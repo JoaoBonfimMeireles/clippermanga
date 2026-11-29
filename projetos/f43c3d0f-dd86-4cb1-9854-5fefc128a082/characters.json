@@ -1,0 +1,1770 @@
+[
+ {
+  "name": "Velho de coque",
+  "look": "coque no alto da cabeça, barba curta, rosto irritado, túnica escura"
+ },
+ {
+  "name": "Jaegal Hye",
+  "look": "Estrategista da Aliança Murim; cabelo longo em rabo de cavalo alto, roupa de manga larga cinza"
+ },
+ {
+  "name": "Líder da Aliança",
+  "look": "homem idoso de barba branca longa e rosto redondo, roupa escura de gola bordada, come com pauzinhos"
+ },
+ {
+  "name": "Figura de coque",
+  "look": "cabelo preso em coque alto, robe escuro, de costas"
+ },
+ {
+  "name": "Mensageiro de branco",
+  "look": "cabelo longo solto, roupa branca, braço estendido à frente"
+ },
+ {
+  "name": "Hu Gong",
+  "look": "cabelo escuro comprido em rabo alto, túnica escura, sorriso confiante ou suado; protagonista, ocupa o corpo de Beom Hang"
+ },
+ {
+  "name": "Figura deitada",
+  "look": "caído no chão ensanguentado, mão no peito, roupa escura"
+ },
+ {
+  "name": "Velho de barba branca",
+  "look": "barba branca longa, sobrancelhas erguidas, túnica escura com padrões"
+ },
+ {
+  "name": "Espadachim Santo",
+  "look": "cabelo longo escuro, roupa escura, espada, de costas, entre bambus à noite"
+ },
+ {
+  "name": "Espadachim",
+  "look": "cabelo escuro bagunçado caindo sobre o rosto, sobrancelhas franzidas, empunha espada longa"
+ },
+ {
+  "name": "Figura de manga bordada",
+  "look": "manga larga com bordado em espiral, braço e punho cerrado"
+ },
+ {
+  "name": "Velho vaidoso",
+  "look": "cabelo branco, bigode longo branco, rosto enrugado de testa franzida, túnica escura"
+ },
+ {
+  "name": "Homens da Aliança",
+  "look": "grupo de homens de roupa escura, armados, em pátio"
+ },
+ {
+  "name": "Figura de perfil",
+  "look": "perfil à esquerda, rosto de velho, identidade incerta"
+ },
+ {
+  "name": "Santo da Espada",
+  "look": "título citado nas falas; aparência ainda não vista"
+ },
+ {
+  "name": "Santo Sangrento",
+  "look": "cabelo longo escuro solto, sorriso dentado, olhos brancos, roupa clara manchada de sangue"
+ },
+ {
+  "name": "Imperador Fantasma",
+  "look": "rosto sorridente, olhos brancos brilhantes, cabelo preso alto, manto escuro"
+ },
+ {
+  "name": "Rei da Morte",
+  "look": "capuz escuro, perfil com olhos brancos brilhantes, roupa negra"
+ },
+ {
+  "name": "Espadachim Muyeon",
+  "look": "espadachim de roupa escura, corre entre árvores, espada"
+ },
+ {
+  "name": "Figura central",
+  "look": "cabelo comprido escuro solto, manto escuro, braços abertos, rosto escurecido"
+ },
+ {
+  "name": "Figura não identificada",
+  "look": "voz fora do quadro, teto quadriculado, sem rosto visível"
+ },
+ {
+  "name": "Figura de cabelo longo",
+  "look": "cabelo longo escuro, de costas, linhas de velocidade, reagindo com susto"
+ },
+ {
+  "name": "Santo",
+  "look": "cabelo escuro, olhos brancos, sorriso dentado, espada, roupa manchada de sangue; antagonista"
+ },
+ {
+  "name": "Monge",
+  "look": "monge careca, mãos em prece, rosto sério, roupa escura de monge"
+ },
+ {
+  "name": "Figura sombria",
+  "look": "silhueta escura envolta em fumaça, fala de culpa e hesitação"
+ },
+ {
+  "name": "Monge Careca",
+  "look": "careca, rosto pálido, olhos arregalados, roupa escura rasgada"
+ },
+ {
+  "name": "Monge Jovem",
+  "look": "careca ou de cabeça raspada, túnica branca, ajoelhado ao lado do Abade"
+ },
+ {
+  "name": "Abade",
+  "look": "careca, túnica escura manchada de sangue, deitado no chão"
+ },
+ {
+  "name": "Figura de cabelo solto",
+  "look": "cabelo comprido escuro solto, roupa escura de mangas largas, de costas"
+ },
+ {
+  "name": "Corredor de cabelo longo",
+  "look": "cabelo comprido escuro, roupa escura, correndo à frente"
+ },
+ {
+  "name": "Corredor de coque",
+  "look": "cabelo escuro preso em coque, roupa escura, correndo atrás"
+ },
+ {
+  "name": "Figura da mão escura",
+  "look": "cabelo longo escuro, punhos enfaixados, mão aberta com energia clara, manga escura"
+ },
+ {
+  "name": "Figura das mãos",
+  "look": "mãos brancas segurando cacos brilhantes de luz, identidade ambígua"
+ },
+ {
+  "name": "Figura da queda",
+  "look": "roupa escura, cabelo longo, cai de costas com rastro de luz branca"
+ },
+ {
+  "name": "Velho Coque",
+  "look": "coque branco com grampo, barba branca longa, rosto furioso, túnica escura com padrões"
+ },
+ {
+  "name": "Figura ferida",
+  "look": "figura ensanguentada caindo sob chuva, roupa escura, identidade incerta"
+ },
+ {
+  "name": "Figura caída",
+  "look": "cabelo escuro espalhado, roupa escura, caída no chão, de cabeça para baixo"
+ },
+ {
+  "name": "Figura de olhos",
+  "look": "cabelo escuro bagunçado, sobrancelhas franzidas, lágrimas, olhos arregalados em close"
+ },
+ {
+  "name": "Gong",
+  "look": "cabelo escuro longo solto, máscara, robe escuro, correndo"
+ },
+ {
+  "name": "Figura ameaçadora",
+  "look": "Figura ensanguentada, cabelo longo solto, roupa escura rasgada"
+ },
+ {
+  "name": "Figura da mão enfaixada",
+  "look": "mão com pulso enfaixado, estendida para cima; identidade incerta"
+ },
+ {
+  "name": "Figura de cabelo branco",
+  "look": "cabelo branco longo solto, roupa clara, de costas, braço estendido"
+ },
+ {
+  "name": "Figura Coque",
+  "look": "cabelo preso em coque no alto, roupa escura, de perfil à direita, fala sobre o arquivo"
+ },
+ {
+  "name": "Figura de robe claro",
+  "look": "robe claro de mangas largas, cabelo escuro, sapatos escuros, chuta objeto"
+ },
+ {
+  "name": "Figura de cabelo escuro",
+  "look": "cabelo escuro comprido, rosto de perfil, roupa escura, ao canto do símbolo"
+ },
+ {
+  "name": "Caído de roupa escura",
+  "look": "de bruços no chão, roupa escura, mão no peito"
+ },
+ {
+  "name": "Figura da mão",
+  "look": "mão pálida estendida saindo de manga escura larga, golpe em arco"
+ },
+ {
+  "name": "Beom Cheon",
+  "look": "velho de cabelo branco, sentado de costas ou com mão no queixo, túnica escura com padrões"
+ },
+ {
+  "name": "Velho barbudo",
+  "look": "cabelo grisalho preso, barba branca longa, túnica escura, mão no queixo"
+ },
+ {
+  "name": "Velho do coque",
+  "look": "cabelo branco em coque alto com grampo, barba branca longa, robe escuro, suado"
+ },
+ {
+  "name": "Velho do rabo de cavalo",
+  "look": "cabelo grisalho longo em rabo alto, rosto enrugado, roupa escura"
+ },
+ {
+  "name": "Figura de cabelo claro",
+  "look": "cabelo claro em penumbra à esquerda, identidade incerta"
+ },
+ {
+  "name": "Figura de costas",
+  "look": "cabelo longo escuro solto, manto escuro, de costas, centro do quadro"
+ },
+ {
+  "name": "Figura de manga larga escura",
+  "look": "manga larga escura, mão que ataca Gong, rosto fora do quadro"
+ },
+ {
+  "name": "Figura ajoelhada",
+  "look": "cabelo comprido, roupa clara, ajoelhada com cabelo puxado por braço"
+ },
+ {
+  "name": "Velho Atingido",
+  "look": "cabelo grisalho, rosto furioso, dentes cerrados, golpeado no rosto"
+ },
+ {
+  "name": "Velho barba branca",
+  "look": "barba branca longa, coque no alto, túnica escura com padrões"
+ },
+ {
+  "name": "Figura Cabelo Longo",
+  "look": "cabelo escuro comprido em rabo, roupa escura de manga larga, salta no telhado"
+ },
+ {
+  "name": "Velho Barba",
+  "look": "barba branca longa, coque branco no alto, rosto assustado, túnica escura com padrões"
+ },
+ {
+  "name": "Coque jovem",
+  "look": "cabelo preso em coque alto com enfeite branco, túnica clara, rosto triste e abatido"
+ },
+ {
+  "name": "Calvo do cogumelo",
+  "look": "careca com cogumelo preto na cabeça, corpo nu, aparece no desenho do cérebro"
+ },
+ {
+  "name": "Figura de robe branco",
+  "look": "robe branco de mangas largas, cabelo preso em coque alto, de costas, andando até a árvore"
+ },
+ {
+  "name": "Velho franzido",
+  "look": "rosto enrugado, olho apertado, sobrancelha franzida, cabelo grisalho"
+ },
+ {
+  "name": "Rabo Alto",
+  "look": "cabelo escuro comprido em rabo alto, túnica escura, suado"
+ },
+ {
+  "name": "Coque",
+  "look": "cabelo preso em coque, túnica clara, rosto preocupado"
+ },
+ {
+  "name": "Pais de Beom Hang",
+  "look": "dois vultos sem rosto sob árvore florida; um de robe claro, outro de túnica escura"
+ },
+ {
+  "name": "Songhwa",
+  "look": "moça chamada por Gong; aparência ainda não vista nestas páginas"
+ },
+ {
+  "name": "Figura de robe",
+  "look": "rosto cerrando os dentes, robe claro com gola e padrão, névoa escura; identidade incerta"
+ },
+ {
+  "name": "Velho de costas",
+  "look": "coque no alto, túnica escura larga com cinto, de costas diante de pagode"
+ },
+ {
+  "name": "Silhueta",
+  "look": "silhueta escura de cabeça e ombros, clarão branco acima"
+ },
+ {
+  "name": "Criada",
+  "look": "coque duplo no alto da cabeça, roupa clara, expressão assustada, boca aberta"
+ },
+ {
+  "name": "Moça de franja",
+  "look": "cabelo escuro comprido preso atrás, franja reta, roupa escura, rosto furioso"
+ },
+ {
+  "name": "Cabelo Longo",
+  "look": "cabelo comprido solto, robe claro sob casaco escuro, sorriso tenso e suando"
+ },
+ {
+  "name": "Líder",
+  "look": "Líder da Aliança, coque, barba volumosa, rosto redondo, roupa escura de gola bordada"
+ },
+ {
+  "name": "Figura de manto",
+  "look": "robe claro de mangas largas, cabelo comprido, de pé"
+ },
+ {
+  "name": "Coque escuro",
+  "look": "cabelo escuro em coque alto com fios soltos, roupa clara, grita de boca aberta"
+ },
+ {
+  "name": "Coque branco",
+  "look": "coque branco no alto da cabeça, roupa clara, de perfil"
+ },
+ {
+  "name": "Beom Hang",
+  "look": "Primeiro jovem mestre do Arquivo Celestial Grandioso, cujo corpo Gong habita"
+ },
+ {
+  "name": "Gordo",
+  "look": "homem gordo de cabeça de porco, túnica clara, segura espada ereta, gesto de V"
+ },
+ {
+  "name": "Figura da lâmina",
+  "look": "mão segurando lâmina longa, figura de cima do quadro, identidade incerta"
+ },
+ {
+  "name": "Velho de cabelo branco",
+  "look": "cabelo branco longo, rosto assustado e suado, roupa clara, sentado na cama"
+ },
+ {
+  "name": "Observador",
+  "look": "rosto masculino em close, cabelo escuro penteado para trás, suando, olhos arregalados"
+ },
+ {
+  "name": "Figura do olho",
+  "look": "silhueta enorme e escura com olho rachado e brilhante"
+ },
+ {
+  "name": "Criado de coque",
+  "look": "coque escuro no alto da cabeça, túnica escura, mãos atrás das costas"
+ },
+ {
+  "name": "Figura da janela",
+  "look": "cabelo preso em coque, roupa escura, come com pauzinhos atrás de grade de janela"
+ },
+ {
+  "name": "Figura de manga larga",
+  "look": "manga larga escura, punho cerrado, rosto fora do quadro"
+ },
+ {
+  "name": "Mão da xícara",
+  "look": "mão pálida segurando xícara floral; quem serve fica fora do quadro"
+ },
+ {
+  "name": "Cabeça da base",
+  "look": "cabeças cortadas na base, uma com tufo de cabelo, outra com coque branco"
+ },
+ {
+  "name": "Jovem de robe claro",
+  "look": "cabelo preso em topete com fita branca, robe claro de mangas largas, rosto assustado"
+ },
+ {
+  "name": "Figura caindo",
+  "look": "cabeça para baixo, cabelo escuro, roupa escura, caindo com poeira"
+ },
+ {
+  "name": "Manga Larga",
+  "look": "manga larga escura, mão pálida apertando o pulso de outra figura, rosto fora do quadro"
+ },
+ {
+  "name": "Figura da cabeça",
+  "look": "mão na testa, cabelo claro desgrenhado, cambaleando, de perfil"
+ },
+ {
+  "name": "Figura fora do quadro",
+  "look": "voz sem rosto visível, fora do quadro"
+ },
+ {
+  "name": "Manto",
+  "look": "cabelo comprido escuro com fio em pé no topo, robe claro de mangas largas, sorriso debochado"
+ },
+ {
+  "name": "Rival",
+  "look": "sorridente, segura bastão no alto, ameaça matar Gong, página 298"
+ },
+ {
+  "name": "Irmão",
+  "look": "cabelo comprido escuro solto, robe claro com faixa escura, braços cruzados, rosto de desdém"
+ },
+ {
+  "name": "Figura do bastão",
+  "look": "de pé, cabelo escuro preso, roupa clara, segura bastão escuro longo, ri"
+ },
+ {
+  "name": "Caminhante",
+  "look": "robe escuro longo, andando sob chuva no pátio"
+ },
+ {
+  "name": "Saltador",
+  "look": "figura de braços abertos caindo no pátio, cabelo preso em coque, roupa escura, linhas de velocidade"
+ },
+ {
+  "name": "Figura das mãos ao chão",
+  "look": "mãos escuras saindo do chão, dedos abertos, sombras"
+ },
+ {
+  "name": "Figura de cinto",
+  "look": "roupa escura com faixa larga, punho cerrado, rosto fora do foco"
+ },
+ {
+  "name": "Figura de punho erguido",
+  "look": "punho alto, cabelo escuro solto, cai entre pedras"
+ },
+ {
+  "name": "Figura agachada",
+  "look": "agachada diante do espelho, cabelo comprido escuro, roupa clara suja"
+ },
+ {
+  "name": "Lutador de cabelo longo",
+  "look": "cabelo comprido escuro em rabo, roupa escura, rosto furioso, grita"
+ },
+ {
+  "name": "Lutador de olhos brancos",
+  "look": "cabelo escuro bagunçado, olhos brancos, roupa escura, recebe golpe"
+ },
+ {
+  "name": "Figura escura",
+  "look": "manto escuro largo em movimento, sem rosto visível, pontos luminosos no corpo"
+ },
+ {
+  "name": "Figura envolta em chamas",
+  "look": "silhueta escura envolta em chamas e névoa negra, em cima de pedra, rosto branco"
+ },
+ {
+  "name": "Figura de manga escura",
+  "look": "manga larga escura em movimento borrado, rosto fora do quadro"
+ },
+ {
+  "name": "Figura da mão de luz",
+  "look": "mão pálida com energia clara erguida, manga escura, cabelo longo escuro, grita"
+ },
+ {
+  "name": "Cinto",
+  "look": "roupa escura com faixa larga, punho cerrado, rosto fora do foco"
+ },
+ {
+  "name": "Brilho",
+  "look": "figura de roupa escura com brilho branco no rosto, identidade incerta"
+ },
+ {
+  "name": "Figura Olhos",
+  "look": "cabelo escuro comprido, olhos arregalados, close no rosto"
+ },
+ {
+  "name": "Figura Mão Escura",
+  "look": "cabelo longo escuro, mão aberta com energia clara, manga escura"
+ },
+ {
+  "name": "Figura Lâmina",
+  "look": "mão segurando lâmina longa escura, vista de cima do quadro"
+ },
+ {
+  "name": "Figura de luz",
+  "look": "cabelo longo escuro solto, roupa escura, golpe de luz branca"
+ },
+ {
+  "name": "Mão da espada",
+  "look": "mão segurando espada em silhueta, sem rosto visível"
+ },
+ {
+  "name": "Topete",
+  "look": "cabelo levantado, irmão de Caído, corre com punhos cerrados em defesa do irmão, página 293"
+ },
+ {
+  "name": "Caída de cabelo longo",
+  "look": "cabelo longo escuro espalhado, rosto pálido, roupa escura, caída no chão na poeira"
+ },
+ {
+  "name": "Figura de primeiro plano",
+  "look": "figura escura de costas em primeiro plano, roupa escura longa, pé descalço"
+ },
+ {
+  "name": "Ancião",
+  "look": "cabelo branco em coque alto, roupa clara, mão no queixo, de pé"
+ },
+ {
+  "name": "Sentado",
+  "look": "cabelo longo escuro com franja, roupa escura, mãos cruzadas sob o queixo"
+ },
+ {
+  "name": "Ajoelhado",
+  "look": "de joelhos, mãos juntas em súplica, roupa clara, rosto apagado"
+ },
+ {
+  "name": "Furioso",
+  "look": "cabelo escuro comprido em rabo, rosto furioso e cerrado, olhos com pupila, fala de baixo"
+ },
+ {
+  "name": "Cabelo Solto",
+  "look": "cabelo comprido escuro solto, roupa escura, sentado à esquerda, rosto sério"
+ },
+ {
+  "name": "Robe Escuro",
+  "look": "robe escuro de mangas largas, coque alto, em pé ao fundo do pátio"
+ },
+ {
+  "name": "Rabo Longo",
+  "look": "cabelo escuro comprido em rabo alto, roupa escura, sentado no terraço"
+ },
+ {
+  "name": "Jovem de Cabelo Solto",
+  "look": "cabelo comprido escuro solto, roupa clara, sorriso, à esquerda"
+ },
+ {
+  "name": "Rabo",
+  "look": "cabelo escuro preso em rabo, roupa escura de mangas largas, sorridente, dentes à mostra"
+ },
+ {
+  "name": "Lutador de rabo",
+  "look": "cabelo longo escuro em rabo alto, rosto furioso, roupa escura, de perfil"
+ },
+ {
+  "name": "Bumong",
+  "look": "Filho de Beom Gang, mexe nas formações armadilha da entrada leste; não é do tipo que mente"
+ },
+ {
+  "name": "Retrato",
+  "look": "rosto em close, cabelo longo escuro, olhos brancos brilhantes, robe escuro; identidade incerta"
+ },
+ {
+  "name": "Irmão fora do quadro",
+  "look": "voz fora do quadro, não visível; reclama de Beom Hang"
+ },
+ {
+  "name": "Bastão",
+  "look": "cabelo escuro preso, robe claro, segura bastão escuro comprido, rosto furioso"
+ },
+ {
+  "name": "Voz fora do quadro",
+  "look": "voz sem rosto visível, fora do quadro, fala sobre a mensagem"
+ },
+ {
+  "name": "Visitante",
+  "look": "cabelo escuro comprido solto, túnica escura, visto de costas, em movimento"
+ },
+ {
+  "name": "Gang",
+  "look": "cabelo longo escuro com fios grisalhos, bigode e cavanhaque, robe claro de mangas largas"
+ },
+ {
+  "name": "Velho de barba",
+  "look": "barba curta e bigode, cabelo grisalho preso, rosto furioso e suado"
+ },
+ {
+  "name": "Pequeno de cabelo bagunçado",
+  "look": "cabelo comprido bagunçado, sorriso de olhos fechados, braços erguidos, no meio do grupo"
+ },
+ {
+  "name": "Figura de ombro escuro",
+  "look": "ombro e roupa escura em primeiro plano, de costas, à esquerda"
+ },
+ {
+  "name": "Figura da porta",
+  "look": "de pé na porta escura, cabelo preso em coque, roupa escura, visto de longe"
+ },
+ {
+  "name": "Figura da mão do livro",
+  "look": "mão pálida saindo de manga escura larga, segura livro marcado 冬"
+ },
+ {
+  "name": "Ju Yang",
+  "look": "não visto nestas páginas; citado como irmão mais velho que queria surpreender"
+ },
+ {
+  "name": "Mãe",
+  "look": "coque no alto da cabeça, gola de pele branca, rosto corado, roupa clara"
+ },
+ {
+  "name": "Jovem de gola de pele",
+  "look": "cabelo castanho preso meio solto, gola de pele branca, rosto corado"
+ },
+ {
+  "name": "Voz",
+  "look": "fala fora do quadro, sem rosto visível"
+ },
+ {
+  "name": "Figura chorando",
+  "look": "cabelo escuro comprido em trança, lágrimas no rosto, vista de cima, flores ao lado"
+ },
+ {
+  "name": "Figura sorridente",
+  "look": "cabelo castanho comprido em rabo, olhos semicerrados, sorriso, roupa clara"
+ },
+ {
+  "name": "Hang",
+  "look": "cabelo longo preso atrás, mão no queixo, olhos fechados, sorriso sem graça, suando"
+ },
+ {
+  "name": "Voz não identificada",
+  "look": "fala de fora do quadro, sem rosto visível"
+ },
+ {
+  "name": "Costas escuras",
+  "look": "cabelo comprido escuro solto, túnica escura, visto de costas, tosse"
+ },
+ {
+  "name": "Robe claro",
+  "look": "robe claro com gola e padrão, mãos cruzadas, de pé à direita"
+ },
+ {
+  "name": "Esposo",
+  "look": "cabelo escuro preso no alto, túnica escura bordada, rosto preocupado"
+ },
+ {
+  "name": "Esposa",
+  "look": "cabelo comprido solto, roupa clara, tosse, deitada na cama"
+ },
+ {
+  "name": "Figura de roupa escura na borda",
+  "look": "roupa escura visível só na borda direita, rosto fora do quadro"
+ },
+ {
+  "name": "Jovem de robe escuro",
+  "look": "cabelo castanho preso, robe escuro, olhos arregalados, grita"
+ },
+ {
+  "name": "Criança atrás da árvore",
+  "look": "menino de roupa escura, escondido atrás do tronco, mão no rosto"
+ },
+ {
+  "name": "Sorridente",
+  "look": "cabelo comprido preso no alto, olhos arregalados, sorriso largo, robe escuro de mangas largas"
+ },
+ {
+  "name": "Gritante",
+  "look": "cabelo longo escuro, boca aberta, canto inferior direito; identidade incerta"
+ },
+ {
+  "name": "Figura de roupa clara",
+  "look": "roupa clara, sendo agarrada por Rabo; identidade incerta"
+ },
+ {
+  "name": "Rabo Sorridente",
+  "look": "cabelo escuro preso em rabo alto, robe escuro de mangas largas, sorriso aberto"
+ },
+ {
+  "name": "Rabo Preocupado",
+  "look": "cabelo escuro preso em rabo alto, rosto suado e preocupado, túnica escura"
+ },
+ {
+  "name": "Cabelo Branco",
+  "look": "cabelo branco longo solto, roupa clara, de costas, enfeite no coque, braço estendido"
+ },
+ {
+  "name": "Moça chorosa",
+  "look": "cabelo castanho claro preso em coque com franja reta, gola clara, chorando de rosto corado"
+ },
+ {
+  "name": "Subordinado",
+  "look": "roupa escura, cabelo preso, assustado, na mesa"
+ },
+ {
+  "name": "Criança da sombra",
+  "look": "silhueta pequena à direita, sem rosto visível, ao lado de dois adultos"
+ },
+ {
+  "name": "Criatura alada",
+  "look": "ave de cauda longa com asas abertas, brilho branco, voando"
+ },
+ {
+  "name": "Figura gigante",
+  "look": "silhueta gigante de cabelo longo escuro com linhas brilhantes no peito"
+ },
+ {
+  "name": "Espreitador esquerdo",
+  "look": "cabelo escuro bagunçado, olhos arregalados, atrás da janela treliçada"
+ },
+ {
+  "name": "Espreitador direito",
+  "look": "cabelo claro espetado, olhos arregalados, suor, atrás da janela treliçada"
+ },
+ {
+  "name": "Gwak Do",
+  "look": "Chefe do clã, cabelo comprido escuro preso, roupa escura; citado pela narração, aparência ainda não mostrada"
+ },
+ {
+  "name": "Yoon",
+  "look": "cabelo preso, robe claro, máscara, de pé no corredor, gritando"
+ },
+ {
+  "name": "Moça de coque duplo",
+  "look": "cabelo castanho em dois coques laterais, roupa clara, mão na boca"
+ },
+ {
+  "name": "Gwak",
+  "look": "Chefe do clã; cabelo escuro preso, rosto sério, fala com firmeza"
+ },
+ {
+  "name": "Figura da manga escura",
+  "look": "manga larga escura, golpe em arco, rosto fora do quadro"
+ },
+ {
+  "name": "Criada de coque",
+  "look": "cabelo preso em dois coques, roupa escura, à esquerda do quadro"
+ },
+ {
+  "name": "Mão",
+  "look": "mãos pálidas saindo de manga escura larga, segurando vasos e folhas de capim"
+ },
+ {
+  "name": "Voz de fora",
+  "look": "voz sem rosto visível, fora do quadro, grita"
+ },
+ {
+  "name": "Mão no rosto",
+  "look": "cabelo comprido escuro solto, robe claro de mangas largas, mão cobrindo o rosto"
+ },
+ {
+  "name": "Rindo",
+  "look": "cabelo preso no alto, boca aberta rindo, roupa escura, aponta"
+ },
+ {
+  "name": "Tapa-nariz",
+  "look": "cabelo escuro preso, tapa o nariz com a mão, roupa escura"
+ },
+ {
+  "name": "Moça de coque",
+  "look": "coque com enfeite, roupa clara com faixa escura, rosto assustado e suado"
+ },
+ {
+  "name": "Lutador calvo",
+  "look": "cabeça raspada, corpo musculoso, pontos de luz no corpo, em luta"
+ },
+ {
+  "name": "Guarda da esquerda",
+  "look": "roupa escura, máscara no rosto, em pé no corredor"
+ },
+ {
+  "name": "Guarda da direita",
+  "look": "roupa escura, máscara no rosto, em pé no corredor"
+ },
+ {
+  "name": "Agachado",
+  "look": "cabelo escuro preso em coque, roupa escura, agachado no chão"
+ },
+ {
+  "name": "Mascarado",
+  "look": "cabelo longo escuro, máscara cobrindo o rosto, robe claro, braços cruzados"
+ },
+ {
+  "name": "Robe Branco",
+  "look": "robe branco de mangas largas, cabelo preso em coque, de pé à esquerda"
+ },
+ {
+  "name": "Roupa Escura",
+  "look": "roupa escura, de pé ao lado do Robe Branco, à esquerda"
+ },
+ {
+  "name": "Figura sentada",
+  "look": "roupa clara, sentada de joelhos no penhasco ao lado de outra figura"
+ },
+ {
+  "name": "Comerciante",
+  "look": "rosto assustado, suado, roupa clara, à esquerda do quadro"
+ },
+ {
+  "name": "Moça dos coques",
+  "look": "cabelo castanho em dois coques laterais, roupa clara, sorriso largo"
+ },
+ {
+  "name": "Jang Ye",
+  "look": "cabelo preto em rabo alto com enfeite, roupa escura, sorriso aberto"
+ },
+ {
+  "name": "Moça de flor no cabelo",
+  "look": "cabelo castanho longo com enfeite de flor, roupa clara, sorriso de olhos fechados"
+ },
+ {
+  "name": "Moça de coque simples",
+  "look": "cabelo preso em coque no alto, roupa clara com faixa escura na cintura"
+ },
+ {
+  "name": "Homens à mesa",
+  "look": "homens de roupa escura sentados à mesa de madeira"
+ },
+ {
+  "name": "Subordinado de faixa",
+  "look": "faixa na cabeça, roupa escura, em pé à mesa, carrancudo"
+ },
+ {
+  "name": "Companheiro da mesa",
+  "look": "roupa escura, sentado à mesa, olhos arregalados, rosto assustado"
+ },
+ {
+  "name": "Tapa-olho",
+  "look": "tapa-olho preto, cabelo preso, túnica escura de mangas largas, aponta com o braço"
+ },
+ {
+  "name": "Subordinados",
+  "look": "homens de roupa escura, cabelo preso em coque, em fila, de pé"
+ },
+ {
+  "name": "Moça de coques",
+  "look": "cabelo castanho em dois coques, roupa clara, sorriso largo"
+ },
+ {
+  "name": "Figura do canto",
+  "look": "cabeça no canto inferior esquerdo, perfil, identidade incerta"
+ },
+ {
+  "name": "Velho de tapa-olho",
+  "look": "tapa-olho preto no olho, coque no alto, rosto furioso, túnica escura"
+ },
+ {
+  "name": "Figura do golpe",
+  "look": "punho pálido fechado, manga escura, golpeia em arco"
+ },
+ {
+  "name": "Figura à esquerda",
+  "look": "roupa escura curta, punho erguido, à esquerda da rua com lanternas"
+ },
+ {
+  "name": "Figura ao canto",
+  "look": "cabeça no canto inferior esquerdo do impacto; aparência incerta"
+ },
+ {
+  "name": "Ximen Hyun",
+  "look": "topete preso no alto, sorriso, suor na testa, gola alta escura"
+ },
+ {
+  "name": "Hyun",
+  "look": "Olhos sorridentes, suado, oferece apoio ativo ao Hang"
+ },
+ {
+  "name": "Garyeong",
+  "look": "mulher de vestido longo escuro, coque com enfeite, braços erguidos cantando, notas musicais"
+ },
+ {
+  "name": "Gyo-in",
+  "look": "citado por Gong sobre técnica; aparência não vista"
+ },
+ {
+  "name": "Rabo-alto",
+  "look": "cabelo preso em rabo alto, robe escuro, rosto de perfil, expressão preocupada"
+ },
+ {
+  "name": "Grampo",
+  "look": "Líder de escolta, cabelo preso, expressão séria, comanda subordinados"
+ },
+ {
+  "name": "Sombra",
+  "look": "figura escura de costas, coque no alto, roupa escura, identidade incerta"
+ },
+ {
+  "name": "Velho do queixo",
+  "look": "coque no alto, barba branca, mão no queixo, túnica escura de mangas largas"
+ },
+ {
+  "name": "Figura de botas",
+  "look": "botas pretas altas, roupa escura de mangas largas, rosto fora do quadro"
+ },
+ {
+  "name": "Stench",
+  "look": "cobra escura com crista hexagonal amarela na cabeça, corpo vermelho escuro, sangue verde"
+ },
+ {
+  "name": "Pyeon",
+  "look": "Doutor Pyeon; foge correndo para cumprir tarefa passada por Hang"
+ },
+ {
+  "name": "Discípulo da esquerda",
+  "look": "cabelo preso, roupa escura, grita que ama o avô"
+ },
+ {
+  "name": "Discípulo da direita",
+  "look": "cabelo preso, roupa escura, pede para sair"
+ },
+ {
+  "name": "Figura da víbora",
+  "look": "cabelo escuro longo, boca aberta, segura víbora de crista pela cabeça"
+ },
+ {
+  "name": "Mão enfaixada",
+  "look": "punho com pulso enfaixado, manga escura, segura frasco e faixa; identidade incerta"
+ },
+ {
+  "name": "Mão da víbora",
+  "look": "mão pálida saindo de manga escura, segura víbora de escamas"
+ },
+ {
+  "name": "Erva venenosa",
+  "look": "erva de folhas largas com flores brancas miúdas"
+ },
+ {
+  "name": "Besouro Yang",
+  "look": "besouro escuro de carapaça brilhante e patas afiadas"
+ },
+ {
+  "name": "Escondido",
+  "look": "fora do quadro, escondido, responde 'Aqui!'"
+ },
+ {
+  "name": "Víbora",
+  "look": "cobra escura de escamas, cabeça com crista hexagonal"
+ },
+ {
+  "name": "Velho do rabo",
+  "look": "cabelo grisalho em rabo alto, rosto enrugado e assustado, roupa escura rasgada; grita"
+ },
+ {
+  "name": "Velho da barba branca",
+  "look": "barba branca longa, robe escuro de mangas largas, rosto de velho"
+ },
+ {
+  "name": "Figura calva",
+  "look": "cabeça calva e pálida, olhos brancos brilhantes, corpo escuro envolto em fumaça"
+ },
+ {
+  "name": "Pa Gol",
+  "look": "monge de chapéu cônico, mãos em prece, túnica escura larga"
+ },
+ {
+  "name": "Careca",
+  "look": "cabeça raspada, testa franzida, robe cinza de mangas largas"
+ },
+ {
+  "name": "Orador de cabelo longo",
+  "look": "cabelo escuro longo, robe escuro, de frente atrás do púlpito, rosto claro"
+ },
+ {
+  "name": "Figura de robe escuro",
+  "look": "robe escuro de mangas largas, mão estendida em movimento, rosto fora do quadro"
+ },
+ {
+  "name": "Figura de costas de cabelo longo",
+  "look": "cabelo escuro comprido, roupa escura, de costas no canto esquerdo"
+ },
+ {
+  "name": "Robe",
+  "look": "robe claro de gola com padrão, mãos cruzadas na cintura, cerra os dentes"
+ },
+ {
+  "name": "Figura de costas de coque",
+  "look": "robe escuro, cabelo em coque no alto, de costas, de pé no centro"
+ },
+ {
+  "name": "Subordinado de coque",
+  "look": "roupa escura, cabelo preso em coque, de pé à direita, rosto claro"
+ },
+ {
+  "name": "Figura de mão agarrando",
+  "look": "mão pálida agarrando pulso, manga escura"
+ },
+ {
+  "name": "Figura da mão no ombro",
+  "look": "mão no ombro de quem chora, orelha visível, roupa escura, voz calma"
+ },
+ {
+  "name": "Jovem de coque",
+  "look": "cabelo preso em coque, robe escuro, segura o golpe de frente"
+ },
+ {
+  "name": "Figura dos gatos",
+  "look": "mão escura de dedos abertos estendida, sem rosto visível, gatos ao redor"
+ },
+ {
+  "name": "Velho da espada",
+  "look": "cabelo grisalho/branco, barba, túnica escura, espada na mão, rosto furioso"
+ },
+ {
+  "name": "Cabeludo",
+  "look": "cabelo escuro comprido solto, roupa escura, rosto de perfil sério, lâmina perto do rosto"
+ },
+ {
+  "name": "Velho Espadachim",
+  "look": "coque com ornamento branco, barba curta, rosto furioso, túnica escura, empunha espada"
+ },
+ {
+  "name": "Figura do Manto",
+  "look": "manto escuro sobre túnica clara, de pé em piso de madeira, mão erguida"
+ },
+ {
+  "name": "Corredor",
+  "look": "roupa escura, corre sobre piso quadriculado, pés visíveis"
+ },
+ {
+  "name": "Espectador de olhos",
+  "look": "cabelo escuro bagunçado, sobrancelhas franzidas, olhos arregalados em close"
+ },
+ {
+  "name": "Mãos brancas",
+  "look": "palmas brancas abertas, sem corpo visível, investem em rajada"
+ },
+ {
+  "name": "Velho furioso",
+  "look": "cabelo grisalho comprido, marcas brancas no rosto, túnica escura, gritando agachado"
+ },
+ {
+  "name": "Sorridente de olhos arregalados",
+  "look": "cabelo escuro comprido solto, olhos arregalados, sorriso tenso, mão no queixo, roupa escura"
+ },
+ {
+  "name": "Oponente de cabelo longo",
+  "look": "cabelo escuro comprido solto, roupa escura, cai de costas"
+ },
+ {
+  "name": "Figura do close",
+  "look": "cabelo escuro comprido, rosto de perfil sério, marca escura na testa, roupa clara"
+ },
+ {
+  "name": "Orador do púlpito",
+  "look": "de costas, coque alto, robe escuro, mão apoiada no púlpito"
+ },
+ {
+  "name": "Grupo em pé",
+  "look": "homens de roupa escura em pé, alguns com brilho branco ao redor"
+ },
+ {
+  "name": "Figura do livro",
+  "look": "chapéu cilíndrico, rosto pálido, segura livro de registros"
+ },
+ {
+  "name": "Pessoas à mesa",
+  "look": "homens de roupa escura sentados à mesa com papéis e objetos"
+ },
+ {
+  "name": "Jovem de topete",
+  "look": "cabelo castanho arrepiado com topete, roupa clara de mangas largas, sorriso aberto, mão erguida"
+ },
+ {
+  "name": "Figura do rosto",
+  "look": "cabelo comprido escuro solto, rosto em close, dentes cerrados, roupa escura"
+ },
+ {
+  "name": "Criatura do olho",
+  "look": "Olho gigante brilhante com baba escorrendo, envolto em fumaça escura"
+ },
+ {
+  "name": "Figura das garras",
+  "look": "mãos e garras acinzentadas erguendo-se do chão, manga escura"
+ },
+ {
+  "name": "Figura da fumaça",
+  "look": "Corpo escuro envolto em fumaça, braços erguidos, identidade incerta"
+ },
+ {
+  "name": "Gyu-in",
+  "look": "capitão da escolta; aparece como massa de carne monstruosa com sangue"
+ },
+ {
+  "name": "Cheon Gyu-in",
+  "look": "mencionado como líder dos traidores; sem aparência nestas páginas"
+ },
+ {
+  "name": "Perfil Escuro",
+  "look": "perfil de cabelo escuro, boca entreaberta, sem rosto completo visível"
+ },
+ {
+  "name": "Mugeuk",
+  "look": "coque alto, costas largas, roupa escura com marcas brancas nas costas, de costas"
+ },
+ {
+  "name": "Ancião de robe claro",
+  "look": "robe branco de mangas largas, coque alto com ornamento, de costas, à esquerda da mesa"
+ },
+ {
+  "name": "Escoltas",
+  "look": "homens de roupa escura com coques, rostos com caretas de susto"
+ },
+ {
+  "name": "Gritador",
+  "look": "rosto em close à direita, boca aberta gritando, roupa escura"
+ },
+ {
+  "name": "Figura da voz",
+  "look": "fala fora do quadro, sem rosto visível"
+ },
+ {
+  "name": "Figura de olhos fechados",
+  "look": "cabelo comprido desgrenhado preso atrás, olhos fechados, sorriso, robe claro com casaco escuro"
+ },
+ {
+  "name": "Escolta",
+  "look": "homens de roupa escura, ajoelhados e de pé, armados com bastões e espadas"
+ },
+ {
+  "name": "Subordinado fora do quadro",
+  "look": "voz sem rosto visível, fora do quadro, falas sobre o roubo"
+ },
+ {
+  "name": "Prostrado",
+  "look": "homem ajoelhado de cabeça baixa no chão, cabelo escuro, roupa escura de mangas largas"
+ },
+ {
+  "name": "Figura da água",
+  "look": "cabelo escuro, submersa na água, rosto não definido"
+ },
+ {
+  "name": "Figura do barco",
+  "look": "figura escura à direita, sobre barco; responde 'Sim' (quem fala não está claro)"
+ },
+ {
+  "name": "Beom-hang",
+  "look": "jovem de coque no alto da cabeça, roupa escura de mangas largas, expressão séria"
+ },
+ {
+  "name": "Figura dos olhos",
+  "look": "cabelo escuro comprido espalhado, olho estreito e sobrancelha franzida em close"
+ },
+ {
+  "name": "Figura de pé",
+  "look": "manto escuro longo, cabelo comprido, de pé à esquerda da sala"
+ },
+ {
+  "name": "Subordinado assustado",
+  "look": "cabelo curto escuro, olhos arregalados, suando, mãos cerradas no chão"
+ },
+ {
+  "name": "Ombro escuro",
+  "look": "ombro e manga escura em primeiro plano, de costas, à esquerda"
+ },
+ {
+  "name": "Subordinado ajoelhado",
+  "look": "roupa escura, cabelo preso, ajoelhado ofegante, mãos no chão"
+ },
+ {
+  "name": "Figura da esquerda",
+  "look": "roupa escura curta, coque no alto, de costas, de botas"
+ },
+ {
+  "name": "Figura da direita",
+  "look": "robe escuro longo, coque alto, de costas, de pé na escadaria"
+ },
+ {
+  "name": "Barbudo de coque",
+  "look": "coque preso no alto, barba curta no queixo, roupa escura de mangas largas"
+ },
+ {
+  "name": "Figura sentada no banco",
+  "look": "sentada de joelhos dobrados no banco, de costas; rosto fora do quadro, roupa escura"
+ },
+ {
+  "name": "Figura da mão no peito",
+  "look": "mão no peito, roupa escura de mangas largas, rosto fora do quadro"
+ },
+ {
+  "name": "Acompanhante",
+  "look": "cabelo escuro preso, robe escuro, olhos arregalados, à direita da mesa"
+ },
+ {
+  "name": "Figura do corredor",
+  "look": "cabelo preso em coque alto, roupa escura, avança em corredor com linhas de velocidade"
+ },
+ {
+  "name": "Escolta da espada",
+  "look": "roupa escura, segura bainha de espada longa, à esquerda, de costas"
+ },
+ {
+  "name": "Figura do rabo",
+  "look": "cabelo escuro preso em rabo, roupa escura de mangas largas, sorridente"
+ },
+ {
+  "name": "Figura pendurada",
+  "look": "de cabeça para baixo, amarrada por corda, roupa escura, cabelo longo"
+ },
+ {
+  "name": "Subordinado amarrado",
+  "look": "cabelo curto escuro, suando muito, olhos arregalados, corda no corpo, rosto em close"
+ },
+ {
+  "name": "Servente de coque duplo",
+  "look": "cabelo preso em dois coques, roupa clara, de pé atrás da cadeira, olhos arregalados"
+ },
+ {
+  "name": "Prisioneiro pendurado",
+  "look": "cabelo escuro longo caído, de cabeça para baixo, pés amarrados com corda, roupa escura rasgada"
+ },
+ {
+  "name": "Ximen Chu",
+  "look": "patriarca do Clã Ximen; sem aparência nestas páginas"
+ },
+ {
+  "name": "Sombra atrás de Gong",
+  "look": "silhueta escura atrás de Gong, olho brilhante, rosto fora de foco"
+ },
+ {
+  "name": "Víbora de crista",
+  "look": "víbora escura de crista hexagonal brilhante, escamas grossas, enrolada"
+ },
+ {
+  "name": "Voz do subordinado",
+  "look": "voz fora do quadro; só o canto inferior mostra a cabeça"
+ },
+ {
+  "name": "Veterano",
+  "look": "cabelo penteado para trás, sobrancelha franzida, rosto severo, roupa escura; à direita do trio"
+ },
+ {
+  "name": "Figura de coque à direita",
+  "look": "coque alto, roupa escura de mangas largas, rosto sério, de pé à direita; dá as ordens"
+ },
+ {
+  "name": "Subordinado da direita",
+  "look": "cabelo preso em coque, roupa escura de mangas largas, boca aberta gritando"
+ },
+ {
+  "name": "Subordinado da esquerda",
+  "look": "cabelo preso em coque, roupa escura, olhos fechados gritando"
+ },
+ {
+  "name": "Líder fora do quadro",
+  "look": "voz sem rosto visível, fora do quadro, ordena espalhar o boato"
+ },
+ {
+  "name": "Voz sem rosto",
+  "look": "voz fora do quadro, sem rosto visível, fala sobre o boato"
+ },
+ {
+  "name": "Passante 1",
+  "look": "fora do quadro, fala na rua de mercado; sem aparência visível"
+ },
+ {
+  "name": "Passante 2",
+  "look": "fora do quadro, fala na rua de mercado; sem aparência visível"
+ },
+ {
+  "name": "Gol",
+  "look": "Monge do Vajrayāna, careca, chapéu cônico, mãos em prece, pesquisa técnicas"
+ },
+ {
+  "name": "Caçula",
+  "look": "cabelo castanho bagunçado, rosto suado e assustado, roupa clara suja de poeira"
+ },
+ {
+  "name": "Subordinado falante",
+  "look": "roupa escura, quase fora do quadro, fala sobre as provas"
+ },
+ {
+  "name": "Mendigo",
+  "look": "cabelo comprido desgrenhado, barba por fazer, manto escuro, rosto furioso ou assustado"
+ },
+ {
+  "name": "Voz de cima",
+  "look": "voz fora do quadro; braço pálido e bastão longo no topo da imagem"
+ },
+ {
+  "name": "Figura da mão aberta",
+  "look": "mão aberta com palma voltada para frente, manga escura"
+ },
+ {
+  "name": "Figura do punho",
+  "look": "punho cerrado, manga escura, fora do quadro"
+ },
+ {
+  "name": "Figura da mão erguida",
+  "look": "mão pálida erguida do chão de madeira, dedos abertos"
+ },
+ {
+  "name": "Rabo Furioso",
+  "look": "cabelo escuro longo em rabo alto, roupa escura, boca aberta gritando"
+ },
+ {
+  "name": "Líder Ban",
+  "look": "coque alto com grampo, barba grisalha, túnica escura de mangas largas; pai de Gyo-in"
+ },
+ {
+  "name": "Servente",
+  "look": "cabelo preso em dois coques, roupa clara, olhos arregalados"
+ },
+ {
+  "name": "Ban Gwang",
+  "look": "coque com grampo, bigode e barba, sorriso largo, robe escuro bordado, aponta"
+ },
+ {
+  "name": "Velho do penhasco",
+  "look": "cabelo grisalho, barba branca longa, túnica escura com padrões, de pé no penhasco"
+ },
+ {
+  "name": "Figura do penhasco",
+  "look": "jovem de robe claro, cabelo preso, de pé ao lado do velho no penhasco"
+ },
+ {
+  "name": "Dama Ban",
+  "look": "citada em fala; sem aparência nestas páginas"
+ },
+ {
+  "name": "Figura pálida à esquerda",
+  "look": "rosto pálido à esquerda, quase fora do quadro, roupa escura"
+ },
+ {
+  "name": "Figura de cabelo comprido",
+  "look": "cabelo longo escuro ondulado, roupa escura, caída de rosto virado sobre livros"
+ },
+ {
+  "name": "Figura do coque",
+  "look": "cabelo longo preso atrás, olhos fechados, sorriso, bochechas coradas"
+ },
+ {
+  "name": "Ban Gyo-in",
+  "look": "citado na fala; sem aparência nestas páginas"
+ },
+ {
+  "name": "Figura do robe",
+  "look": "robe escuro de mangas largas, sem rosto visível no quadro"
+ },
+ {
+  "name": "Lady Ban",
+  "look": "coque duplo com enfeites, roupa clara de gola alta, olhos arregalados ou sorriso largo"
+ },
+ {
+  "name": "Figura da mesa",
+  "look": "cabelo comprido escuro solto, roupa escura, sentado à esquerda da mesa, boca aberta"
+ },
+ {
+  "name": "Coque Claro",
+  "look": "cabelo preso em coque com fita, túnica clara, mãos juntas, sorriso animado"
+ },
+ {
+  "name": "Figura do telhado",
+  "look": "cabelo longo escuro solto, manto escuro, de costas, no telhado de pagode à noite"
+ },
+ {
+  "name": "Gerente do clã",
+  "look": "cabelo preso em coque, amarrado a cadeira de madeira, roupa escura"
+ },
+ {
+  "name": "Subordinado Ximen",
+  "look": "coque no alto, roupa escura, suando, mãos juntas, rosto assustado"
+ },
+ {
+  "name": "Coque Olhos",
+  "look": "cabelo preso em coque, roupa clara, olhos fechados, mãos juntas no queixo"
+ },
+ {
+  "name": "Rabo Corredor",
+  "look": "cabelo escuro preso em rabo alto, robe escuro, corre pelo corredor"
+ },
+ {
+  "name": "Companheiro",
+  "look": "cabelo preso em coque, roupa clara, corre atrás no corredor"
+ },
+ {
+  "name": "Voz Ximen",
+  "look": "fora do quadro, só balão e cabeças borradas embaixo"
+ },
+ {
+  "name": "Encapuzado",
+  "look": "manto escuro com capuz, à esquerda, de costas; cabelo curto escuro visível"
+ },
+ {
+  "name": "Figura da luz",
+  "look": "robe claro envolto em brilho intenso, de pé no centro do salão"
+ },
+ {
+  "name": "Escrivão",
+  "look": "roupa escura de mangas largas, escreve com pincel no papel, de costas, à direita"
+ },
+ {
+  "name": "Cabelo Comprido",
+  "look": "cabelo comprido escuro solto, roupa escura, rosto sério"
+ },
+ {
+  "name": "Olhos Fechados",
+  "look": "cabelo comprido desgrenhado, olhos fechados, robe claro com casaco escuro"
+ },
+ {
+  "name": "Figura da sombra",
+  "look": "silhueta de cabelo longo escuro contra treliça de madeira, sem rosto visível"
+ },
+ {
+  "name": "Figura do espelho",
+  "look": "roupa clara longa caída no piso de madeira ao lado de espelho redondo"
+ },
+ {
+  "name": "Espectadora",
+  "look": "cabelo longo escuro preso, robe escuro, braços cruzados, olhar sério"
+ },
+ {
+  "name": "Ouvinte de costas",
+  "look": "cabelo longo escuro, de costas, canto esquerdo; sem rosto visível"
+ },
+ {
+  "name": "Cabelo Bagunçado",
+  "look": "cabelo escuro bagunçado, roupa escura, boca aberta gritando"
+ },
+ {
+  "name": "Rabo Preso",
+  "look": "cabelo escuro preso em rabo, roupa escura de mangas largas, de costas, à esquerda"
+ },
+ {
+  "name": "Baek Noe",
+  "look": "careca, barba longa grisalha, túnica escura de mangas largas, mãos juntas sobre a mesa; estrategista do Clã Ximen"
+ },
+ {
+  "name": "Coque de costas",
+  "look": "coque alto, robe escuro de mangas largas, de costas, ombros largos"
+ },
+ {
+  "name": "Ximen",
+  "look": "chefe do Clã Ximen; sorri à mesa, segura papel"
+ },
+ {
+  "name": "Figura da treliça",
+  "look": "cabelo longo escuro, roupa escura, caminha por corredor de madeira com treliças"
+ },
+ {
+  "name": "Oong",
+  "look": "cabelo escuro comprido ondulado, robe escuro bordado, sorriso sutil; jovem mestre do Clã Ximen"
+ },
+ {
+  "name": "Mensageiro",
+  "look": "manga larga escura fora do quadro, entrega a carta; identidade incerta"
+ },
+ {
+  "name": "Tossidor",
+  "look": "coque escuro, robe escuro, mão tampando a boca, tossindo"
+ },
+ {
+  "name": "Serva",
+  "look": "cabelo longo escuro solto, robe escuro, de costas, perto do jovem mestre"
+ },
+ {
+  "name": "Figura de roupa escura",
+  "look": "manga larga escura, fora do quadro, sentada à mesa"
+ },
+ {
+  "name": "Passante 3",
+  "look": "cabelo preso, roupa escura de mangas largas, tapa o nariz com a mão, rua de mercado"
+ },
+ {
+  "name": "Figura do olhar",
+  "look": "cabelo comprido ondulado, barba por fazer, sobrancelhas franzidas, segura livro"
+ },
+ {
+  "name": "Grupo da esquerda",
+  "look": "quatro figuras de roupa escura; um de cabelo comprido, um alto, um pequeno"
+ },
+ {
+  "name": "Caminhantes",
+  "look": "dois de roupa escura de mangas largas, de costas, afastando-se na floresta"
+ },
+ {
+  "name": "Figura escondida",
+  "look": "presença atrás de folhagem densa, visível só pelo balão '???'"
+ },
+ {
+  "name": "Cortesã",
+  "look": "coque com enfeite, roupa clara, mão levantada, sorriso nervoso"
+ },
+ {
+  "name": "Braços Cruzados",
+  "look": "cabelo preso, roupa clara de mangas largas, braços cruzados, sorriso"
+ },
+ {
+  "name": "Pisoteador",
+  "look": "roupa escura, pé pisando homem caído no chão"
+ },
+ {
+  "name": "Ajudante",
+  "look": "cabelo escuro bagunçado com fio levantado, roupa escura, mão tampando a boca"
+ },
+ {
+  "name": "Arquivista",
+  "look": "robe claro longo, cabelo preso, rosto apagado, de pé à esquerda do grupo"
+ },
+ {
+  "name": "Oongye",
+  "look": "cabelo branco, barba grisalha, rosto severo, roupa escura"
+ },
+ {
+  "name": "Discípulo",
+  "look": "cabelo castanho bagunçado, robe cinza, mãos em prece, rosto sério"
+ },
+ {
+  "name": "Velho Bigodudo",
+  "look": "cabelo comprido grisalho preso atrás, bigode e barba, suando, olhos arregalados, robe claro"
+ },
+ {
+  "name": "Botas",
+  "look": "roupa escura de mangas largas, botas altas, de pé à direita, rosto fora do quadro"
+ },
+ {
+  "name": "Xi Oongye",
+  "look": "não visto nestas fatias; fala de fora do quadro, chefe de ramo da Aliança dos Mendigos"
+ },
+ {
+  "name": "Ahn Angye",
+  "look": "cabelo escuro bagunçado e comprido, pulsos enfaixados, sorriso aberto, acenando com a mão"
+ },
+ {
+  "name": "Companheiro de cabelo bagunçado",
+  "look": "cabelo escuro bagunçado, roupa escura gasta, boca aberta, irritado"
+ },
+ {
+  "name": "Figura de coque escuro",
+  "look": "cabelo preso em coque alto, robe escuro, de costas à esquerda"
+ },
+ {
+  "name": "Gritona",
+  "look": "coque no alto, robe escuro, boca aberta gritando, braço estendido"
+ },
+ {
+  "name": "Leitora da carta",
+  "look": "cabelo longo escuro, segura folha escrita à mão, vista de costas no primeiro plano"
+ },
+ {
+  "name": "Louchen",
+  "look": "meio-irmão de Oong; cabelo comprido escuro, mão no rosto, sorriso de olhos fechados, roupa escura"
+ },
+ {
+  "name": "Wang Sohan",
+  "look": "Homem gordo de coque no alto, sorriso largo, roupa clara de mangas largas"
+ },
+ {
+  "name": "Dan Kangmoo",
+  "look": "Mãos juntas em prece, roupa escura de mangas largas, cabelo preso"
+ },
+ {
+  "name": "Mok Goong",
+  "look": "Cabelo comprido escuro solto, coque no alto, roupa escura, sobrancelhas franzidas, rosto sério"
+ },
+ {
+  "name": "Multidão",
+  "look": "silhuetas de chapéus de abas largas, de costas, no escuro"
+ },
+ {
+  "name": "Mão ladra",
+  "look": "mão pálida com manga escura segurando colar de pérolas e moedas"
+ },
+ {
+  "name": "Homens caídos",
+  "look": "homens de roupa escura caídos e imóveis no chão, sem rosto visível"
+ },
+ {
+  "name": "Tocador",
+  "look": "cabelo preso em coque, barba curta, pinta no rosto, toca cítara, olhos fechados"
+ },
+ {
+  "name": "Caído",
+  "look": "homem de roupa escura caído no chão à esquerda, ao lado de caixas"
+ },
+ {
+  "name": "Criado",
+  "look": "cabelo preso em coque, robe escuro de mangas largas, curvado em reverência"
+ },
+ {
+  "name": "Passante dos passos",
+  "look": "robe claro longo, visto só da barra para baixo, pisando pedras"
+ },
+ {
+  "name": "Figura do primeiro plano",
+  "look": "figura sorridente em primeiro plano, rosto de sorriso largo, roupa escura"
+ },
+ {
+  "name": "Coque Direita",
+  "look": "coque alto, robe escuro de mangas largas, de pé à direita, braços cruzados"
+ },
+ {
+  "name": "Figura de cabelo preso",
+  "look": "cabelo escuro preso para trás, sobrancelhas erguidas, rosto de perfil"
+ },
+ {
+  "name": "Convidado de cabelo ondulado",
+  "look": "cabelo longo ondulado, de costas, agachado à esquerda"
+ },
+ {
+  "name": "Convidada de cabelo longo",
+  "look": "cabelo longo escuro, de costas, ajoelhada na parte inferior"
+ },
+ {
+  "name": "Convidado de rabo",
+  "look": "cabelo preso em rabo alto, roupa escura, na porta"
+ },
+ {
+  "name": "Atacante",
+  "look": "roupa escura, gira em golpe com arco branco, rosto fora do quadro"
+ },
+ {
+  "name": "Lady Myo",
+  "look": "cabelo preso em coque com enfeites, roupa clara, sorriso largo"
+ },
+ {
+  "name": "Ye",
+  "look": "nome citado em fala; aparência não vista nestas páginas"
+ },
+ {
+  "name": "Wang",
+  "look": "homem gordo de coque no alto, sorriso largo, roupa clara de mangas largas"
+ },
+ {
+  "name": "Rabo 2",
+  "look": "cabelo preso em rabo, boca aberta gritando, roupa escura, no meio do grupo"
+ },
+ {
+  "name": "Cabeça Escura",
+  "look": "cabelo escuro, rosto fora de foco, primeiro plano escuro"
+ },
+ {
+  "name": "Figura sorridente de cabelo ondulado",
+  "look": "cabelo longo ondulado castanho, rosto corado, sorriso largo, roupa escura"
+ },
+ {
+  "name": "Figura da passagem",
+  "look": "cabelo longo escuro solto, manto escuro, de costas, caminha pelas pedras"
+ },
+ {
+  "name": "Figura das costas",
+  "look": "roupa escura de mangas largas, cabelo preso, de costas, à esquerda do quadro"
+ },
+ {
+  "name": "Figura de faixa",
+  "look": "roupa escura com faixa larga, de costas, à direita, reage com espanto"
+ },
+ {
+  "name": "Robe Bordado",
+  "look": "robe escuro de mangas largas com faixa bordada, de pé à esquerda"
+ },
+ {
+  "name": "Beom",
+  "look": "cabelo comprido escuro solto, mecha rebelde no alto, sorriso suado, olhos arregalados"
+ },
+ {
+  "name": "Figura da mecha de cabelo",
+  "look": "mão pálida segurando mecha de cabelo longo escuro, manga escura, rosto fora do quadro"
+ },
+ {
+  "name": "Gargalhante",
+  "look": "cabelo escuro comprido solto, olhos arregalados, boca aberta gargalhando, barba por fazer"
+ },
+ {
+  "name": "Cocheiro",
+  "look": "homem de roupa escura sentado na carruagem, rédeas nas mãos, sob chuva"
+ },
+ {
+  "name": "Cabelo longo de costas",
+  "look": "cabelo longo escuro solto, manto escuro, de costas, centro do quadro"
+ },
+ {
+  "name": "Figura do banho",
+  "look": "cabelo longo ondulado solto, na banheira com vapor, mão segurando objeto vermelho"
+ },
+ {
+  "name": "Figura da mão do jarro",
+  "look": "mão pálida com manga escura segurando jarro com rótulo"
+ },
+ {
+  "name": "Xiao Xingye",
+  "look": "voz fora do quadro, apresenta-se com sorriso; aparência ainda não vista"
+ },
+ {
+  "name": "Cacheado",
+  "look": "cabelo castanho cacheado, de cabeça para baixo, olhos arregalados, roupa clara"
+ },
+ {
+  "name": "Agarrador",
+  "look": "robe claro de mangas largas, mão pálida segura o pulso do Cacheado"
+ },
+ {
+  "name": "Ondulado",
+  "look": "cabelo castanho ondulado comprido, sorriso largo, peito nu, rosto corado"
+ },
+ {
+  "name": "Coque da caixa",
+  "look": "coque alto, brincos, robe escuro, de costas, segura caixa com 12 agulhas"
+ },
+ {
+  "name": "Figura das pernas",
+  "look": "pernas descalças no chão de madeira, uma escura e outra pálida suada; identidade incerta"
+ },
+ {
+  "name": "Figura sem camisa",
+  "look": "cabelo comprido ondulado, sem camisa, expressão furiosa, suado"
+ },
+ {
+  "name": "Gritante de Cabelo Longo",
+  "look": "cabelo escuro longo bagunçado, roupa escura, boca aberta gritando"
+ },
+ {
+  "name": "Figura do Salão",
+  "look": "roupa escura, cabelo escuro, gira no ar com rastro de luz"
+ },
+ {
+  "name": "Robe Esquerdo",
+  "look": "robe escuro de mangas largas, de pé à esquerda do salão"
+ },
+ {
+  "name": "Robe Direito",
+  "look": "robe escuro de mangas largas, de pé à direita do salão"
+ },
+ {
+  "name": "Figura caída de cabelo longo",
+  "look": "cabelo longo escuro esvoaçante, roupa escura, corpo caído, marcas escuras"
+ },
+ {
+  "name": "Figura caindo na água",
+  "look": "roupa escura, cai na água escura com respingos"
+ },
+ {
+  "name": "Figura sombria escura",
+  "look": "silhueta escura pontiaguda, cabelo esvoaçante, sem rosto visível"
+ },
+ {
+  "name": "Figura do impacto",
+  "look": "energia escura e clara em espiral, chão rachado, sem rosto visível"
+ },
+ {
+  "name": "Figura dos olhos arregalados",
+  "look": "cabelo escuro bagunçado, olhos brilhantes arregalados em close"
+ },
+ {
+  "name": "Coque Costas",
+  "look": "cabelo preso em coque alto, robe escuro de mangas largas, de costas, braços cruzados"
+ },
+ {
+  "name": "Sentado Claro",
+  "look": "roupa castanho-clara, sentado na beira do muro"
+ },
+ {
+  "name": "Sentado Escuro",
+  "look": "roupa escura, sentado no chão, mãos apoiadas nos joelhos"
+ },
+ {
+  "name": "Coque Pátio",
+  "look": "cabelo preso em coque, roupa escura, de pé no pátio"
+ },
+ {
+  "name": "Jaegal",
+  "look": "cabelo preso em rabo de cavalo alto, sobrinha de Gong, respeitosa e impaciente"
+ },
+ {
+  "name": "Beom Yoon",
+  "look": "2º jovem mestre do Arquivo Celeste, irmão mais velho de Beom; aparência não vista nestas páginas"
+ },
+ {
+  "name": "Beom Gang",
+  "look": "tio de Beom e pai de Bumong; robe, bigode, fala sentado na cama"
+ },
+ {
+  "name": "Yang",
+  "look": "Senhor Yang; cabelo preso, rosto assustado, recebe carta-convite do Arquivo"
+ },
+ {
+  "name": "Jang",
+  "look": "Segundo jovem mestre do Pavilhão Younghwa; arregala os olhos ao ver os outros"
+ },
+ {
+  "name": "Myo Garyeong",
+  "look": "Filha do mestre do Manor Baekhwa; surpresa, de mão na boca"
+ },
+ {
+  "name": "Cheon",
+  "look": "capitão da escolta, reduzido a massa ensanguentada após o ataque"
+ },
+ {
+  "name": "Gwang",
+  "look": "Líder da Seita da Lua Azul; sorriso largo, barba e bigode, ri alto e gargalha"
+ },
+ {
+  "name": "Baek",
+  "look": "membro do Clã Ximen; mãos juntas à mesa, ri"
+ },
+ {
+  "name": "Coque Barbudo",
+  "look": "coque no alto, barba curta, túnica escura, espada na cintura, rosto furioso"
+ },
+ {
+  "name": "Suado da direita",
+  "look": "de perfil à direita, cabelo preso, roupa escura, suando, fala com tensão"
+ },
+ {
+  "name": "Ximen Heon",
+  "look": "terceiro filho do clã Ximen; ri à mesa, visto de costas"
+ }
+]

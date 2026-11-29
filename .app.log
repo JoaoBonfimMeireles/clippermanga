@@ -1,0 +1,67 @@
+
+> manga-video@0.1.0 app
+> node scripts/next.js build --webpack && node scripts/next.js start -p 3100
+
+▲ Next.js 16.4.6 (webpack)
+- Environments: .env
+✓ Running next.config.ts took 1978ms
+- Experiments (use with caution):
+  ✓ externalDir
+  ✓ webpackMemoryOptimizations
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 24.6min
+  Running TypeScript ...
+  Finished TypeScript in 30.7s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/7) ...
+  Generating static pages using 7 workers (1/7) 
+  Generating static pages using 7 workers (3/7) 
+  Generating static pages using 7 workers (5/7) 
+✓ Generating static pages using 7 workers (7/7) in 1259ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/claude-usage
+├ ƒ /api/exemplos
+├ ƒ /api/exemplos/video
+├ ƒ /api/file
+├ ƒ /api/gestao
+├ ƒ /api/gestao/pending
+├ ƒ /api/learning
+├ ƒ /api/learning/changes
+├ ƒ /api/obras
+├ ƒ /api/perfis
+├ ƒ /api/projects
+├ ƒ /api/projects/[id]
+├ ƒ /api/projects/[id]/edit-stats
+├ ƒ /api/projects/[id]/jobs
+├ ƒ /api/projects/[id]/narration
+├ ƒ /api/projects/[id]/next-part
+├ ƒ /api/projects/[id]/publish
+├ ƒ /api/projects/[id]/shorts
+├ ƒ /api/projects/[id]/subs
+├ ƒ /api/usage
+├ ƒ /api/usage/voices
+├ ƒ /api/voices
+├ ○ /exemplos
+├ ○ /gestao
+├ ƒ /p/[id]
+├ ƒ /p/[id]/editor
+├ ƒ /p/[id]/final
+├ ƒ /p/[id]/narrar
+├ ○ /perfis
+└ ○ /usage
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+▲ Next.js 16.4.6
+- Local:         http://localhost:3100
+- Network:       http://100.113.214.42:3100
+✓ Ready in 1543ms
+✓ Running next.config.ts took 6.7s

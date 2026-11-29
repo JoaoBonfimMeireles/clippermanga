@@ -15,6 +15,8 @@ import { condenseScript } from '@/lib/condense';
 import { checkShots } from '@/lib/shot-check';
 import { enforceProject } from '@/lib/crop-enforce';
 import { restyleProject } from '@/lib/restyle';
+import { replicateEdits, undoReplicate } from '@/lib/replicate';
+import { applyLocalModel, localModelReady, undoLocalModel } from '@/lib/local-model';
 import { lockRendered } from '@/lib/lock';
 import { needsPanelCrops } from '@/lib/crop-guard';
 import { jobLLM } from '@/lib/ai-meter';
@@ -203,7 +205,7 @@ export async function POST(req: Request, { params }: Ctx) {
   }
   // trava: etapas que regravam cortes/roteiro/dúvidas nunca rodam juntas (nem durante um render) no mesmo projeto
   {
-    const MUTATING = ['edit', 'script', 'check', 'restyle', 'enforce', 'condense', 'polish', 'context', 'audit', 'finalizeTest'];
+    const MUTATING = ['edit', 'script', 'check', 'restyle', 'enforce', 'condense', 'polish', 'context', 'audit', 'finalizeTest', 'replicate', 'replicateUndo', 'model', 'modelUndo'];
     const k = (body as { kind: string }).kind;
     if (MUTATING.includes(k)) {
       const busy = projectJobs(id).find((j) => j.status === 'running' && (MUTATING.includes(j.kind) || j.kind === 'render'));
@@ -274,6 +276,8 @@ export async function POST(req: Request, { params }: Ctx) {
         const r = await checkShots(id, ctx, { from: body.from, to: body.to });
         // o gestor audita o resultado já validado (1 chamada); nunca derruba a validação
         await auditProject(id, ctx, signal, 'check').then((m) => ctx.log(m)).catch((e) => ctx.log(`Auditoria do gestor falhou: ${(e as Error).message.slice(0, 160)}`));
+        // o modelo local ajusta o trecho validado ao jeito do dono, antes de ele editar (nunca derruba a validação)
+        if (localModelReady()) await applyLocalModel(id, ctx, { from: body.from, to: body.to }).catch((e) => ctx.log(`Modelo local falhou: ${(e as Error).message.slice(0, 300)}`));
         snapshotBaseline(id);
         return r;
       }, { chain: true }),
@@ -283,6 +287,39 @@ export async function POST(req: Request, { params }: Ctx) {
     if (projectJobs(id).some((j) => (j.kind === 'render' || j.kind === 'polish' || j.kind === 'restyle') && j.status === 'running')) return new Response('Já tem um render ou ajuste rodando neste projeto: espere terminar.', { status: 409 });
     const b = body as unknown as { tidyTo?: number; from?: number; to?: number };
     return Response.json(startJob('restyle', id, async (ctx) => { const r = await restyleProject(id, ctx, { tidyTo: b.tidyTo, from: b.from, to: b.to }); snapshotBaseline(id); return r; }));
+  }
+  if ((body as { kind: string }).kind === 'replicate') {
+    const b = body as unknown as { upTo?: number; to?: number; study?: 'sonnet' | 'haiku' | 'local'; scenes?: boolean };
+    if (b.study === 'local') {
+      // no computador do dono: aprende com as partes revisadas e ajusta os recortes do trecho seguinte (sem IA)
+      const upTo = Math.floor(Number(b.upTo)), to = b.to === undefined ? p.shots.length : Math.floor(Number(b.to));
+      if (!(upTo >= 30 && to > upTo && to <= p.shots.length)) return new Response('Informe até que parte você revisou (30 ou mais) e até onde aplicar', { status: 400 });
+      return Response.json(startJob('model', id, async (ctx) => { const r = await applyLocalModel(id, ctx, { from: upTo + 1, to, learnUpTo: upTo }); snapshotBaseline(id); return r; }));
+    }
+    const study = b.study;
+    return Response.json(startJob('replicate', id, async (ctx) => { const r = await replicateEdits(id, ctx, { upTo: Number(b.upTo), to: b.to === undefined ? undefined : Number(b.to), study, scenes: b.scenes }); snapshotBaseline(id); return r; }));
+  }
+  if ((body as { kind: string }).kind === 'replicateUndo') {
+    try {
+      const r = undoReplicate(id);
+      snapshotBaseline(id);
+      return Response.json(r);
+    } catch (e) {
+      return new Response((e as Error).message, { status: 409 });
+    }
+  }
+  if ((body as { kind: string }).kind === 'model') {
+    const b = body as unknown as { from?: number; to?: number };
+    return Response.json(startJob('model', id, async (ctx) => { const r = await applyLocalModel(id, ctx, { from: b.from, to: b.to }); snapshotBaseline(id); return r; }));
+  }
+  if ((body as { kind: string }).kind === 'modelUndo') {
+    try {
+      const r = undoLocalModel(id, { last: !!(body as unknown as { last?: boolean }).last });
+      snapshotBaseline(id);
+      return Response.json(r);
+    } catch (e) {
+      return new Response((e as Error).message, { status: 409 });
+    }
   }
   if ((body as { kind: string }).kind === 'hooks') {
     if (projectJobs(id).some((j) => (j.kind === 'render' || j.kind === 'script' || j.kind === 'hooks') && j.status === 'running')) return new Response('Já tem um processo rodando neste projeto: espere terminar.', { status: 409 });
@@ -319,6 +356,8 @@ export async function POST(req: Request, { params }: Ctx) {
   }
   if ((body.kind === 'render' || body.kind === 'polish') && projectJobs(id).some((j) => (j.kind === 'render' || j.kind === 'polish') && j.status === 'running'))
     return new Response('Já tem um render rodando neste projeto: espere terminar (ou cancele) antes de começar outro.', { status: 409 });
+  if (body.kind === 'render' && projectJobs(id).some((j) => j.kind === 'model' && j.status === 'running')) return new Response('O modelo local está ajustando os recortes deste projeto: espere terminar antes de renderizar.', { status: 409 });
+  if (body.kind === 'render' && projectJobs(id).some((j) => j.kind === 'replicate' && j.status === 'running')) return new Response('Seus ajustes estão sendo replicados neste projeto: espere terminar antes de renderizar.', { status: 409 });
   // REGRA: a validação (passo 3) é obrigatória antes de qualquer render, venha o pedido do automático, do modal de dúvidas ou do editor
   if (body.kind === 'render') {
     const done = (k: string) => Math.max(0, ...projectJobs(id).filter((j) => j.kind === k && j.status === 'done').map((j) => j.endedAt ?? 0));

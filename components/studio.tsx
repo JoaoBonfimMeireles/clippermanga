@@ -83,7 +83,7 @@ export function Studio({ id }: { id: string }) {
   const [chapter, setChapter] = useState('');
   const [chapterSeq, setChapterSeq] = useState('');
   const [pageSeq, setPageSeq] = useState('');
-  // capítulos de teste do lote (0 = sem teste); null = padrão: 1 quando o lote tem mais de um capítulo
+  // capítulos de teste do lote (0 = sem teste); null = padrão: sem teste
   const [testSel, setTestSel] = useState<number | null>(null);
   const [err, setErr] = useState('');
   const [tab, setTab] = useState<'edit' | 'pages'>('edit');
@@ -126,7 +126,7 @@ export function Studio({ id }: { id: string }) {
   const partKey = useRef<string | null>(null);
   const save = useCallback(async (cur: StudioProject) => {
     dirty.current = false;
-    const r = await fetch(`/api/projects/${id}`, { method: 'PUT', body: JSON.stringify({ title: cur.title, context: cur.context, format: cur.format, narration: cur.narration, voice: cur.voice, subtitles: !!cur.subtitles, chapterContexts: cur.chapterContexts, shots: cur.shots, ...shotsDelta(base.current, cur.shots), cutWords: cur.cutWords, targetMinutes: cur.targetMinutes ?? 0, englishAudio: !!cur.englishAudio, autoPaid: !!cur.autoPaid, series: cur.series ?? '', auto: !!cur.auto, part: cur.part?.number ? { number: cur.part.number, recapUrl: cur.part.recapUrl ?? '' } : null }) });
+    const r = await fetch(`/api/projects/${id}`, { method: 'PUT', body: JSON.stringify({ title: cur.title, context: cur.context, format: cur.format, narration: cur.narration, voice: cur.voice, subtitles: !!cur.subtitles, chapterContexts: cur.chapterContexts, shots: cur.shots, ...shotsDelta(base.current, cur.shots), cutWords: cur.cutWords, targetMinutes: cur.targetMinutes, minMinutes: cur.minMinutes ?? 0, englishAudio: !!cur.englishAudio, autoPaid: !!cur.autoPaid, series: cur.series ?? '', auto: !!cur.auto, part: cur.part?.number ? { number: cur.part.number, recapUrl: cur.part.recapUrl ?? '' } : null }) });
     if (r.ok) {
       base.current = baseOf(cur.shots);
       setServerAuto(!!cur.auto);
@@ -239,9 +239,12 @@ export function Studio({ id }: { id: string }) {
   // as dúvidas só aparecem depois da validação com IA (passo 3) terminar depois da última edição
   const lastDone = (k: string) => Math.max(0, ...jobs.filter((j) => j.kind === k && j.status === 'done').map((j) => j.endedAt ?? 0));
   const validated = lastDone('check') > 0 && lastDone('check') >= Math.max(lastDone('edit'), lastDone('script'));
+  // no automático o modal é a ÚLTIMA etapa: espera o render (que já gera a voz) terminar; se o render falhar, abre mesmo assim
+  const rendered = jobs.some((j) => j.kind === 'render' && j.status !== 'running' && (j.endedAt ?? 0) >= lastDone('check'));
+  const lastStep = validated && (!p?.auto || rendered);
   useEffect(() => {
-    if (doubtKey && validated && !running) setDoubtsOpen(true);
-  }, [doubtKey, validated, running]);
+    if (doubtKey && lastStep && !running) setDoubtsOpen(true);
+  }, [doubtKey, lastStep, running]);
     const englishRef = useRef(false);
   englishRef.current = !!p?.englishAudio;
   const forceRender = useRef(false);
@@ -430,6 +433,20 @@ export function Studio({ id }: { id: string }) {
           />
           min
           {!!p.targetMinutes && p.targetMinutes >= 60 && <span className="text-muted-foreground">({Math.floor(p.targetMinutes / 60)}h{String(Math.round(p.targetMinutes % 60)).padStart(2, '0')})</span>}
+        </label>
+        <label className="flex items-center gap-2 text-sm" title="Duração mínima do vídeo final. Vazio = sem mínimo. Preencha para a IA esticar a história (mais detalhe, menos corte) e o vídeo durar pelo menos isso. Ex.: 60 = no mínimo 1 hora.">
+          Duração mínima
+          <input
+            type="number"
+            min={0}
+            step={5}
+            className="field w-20"
+            placeholder="sem"
+            value={p.minMinutes || ''}
+            onChange={(e) => edit((d) => (d.minMinutes = Math.max(0, Number(e.target.value) || 0)))}
+          />
+          min
+          {!!p.minMinutes && p.minMinutes >= 60 && <span className="text-muted-foreground">({Math.floor(p.minMinutes / 60)}h{String(Math.round(p.minMinutes % 60)).padStart(2, '0')})</span>}
         </label>
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <label className="flex cursor-pointer items-center gap-1 text-sm" title="Ao terminar um passo sem erro, já começa o próximo: roteiro → editar com IA → validar → renderizar. Clique no passo de onde quer começar.">
@@ -819,15 +836,15 @@ export function Studio({ id }: { id: string }) {
             ) : (
               <label className="flex items-center gap-2 text-xs text-muted-foreground" title="Só estes primeiros capítulos passam pelo fluxo (roteiro, edição, validação). Você ajusta os cortes e clica em Teste finalizado: o gestor aprende com o que você mudou e o resto do lote segue com isso.">
                 Capítulos de teste:
-                <select className="field w-auto py-0.5" value={testSel ?? (plan.list.length > 1 ? 1 : 0)} onChange={(e) => setTestSel(Number(e.target.value))}>
+                <select className="field w-auto py-0.5" value={testSel ?? 0} onChange={(e) => setTestSel(Number(e.target.value))}>
                   <option value={0}>sem teste</option>
                   <option value={1}>1</option>
                   <option value={2}>2</option>
                 </select>
-                {(testSel ?? (plan.list.length > 1 ? 1 : 0)) > 0 && plan.list.length > (testSel ?? 1) && <span>os outros {plan.list.length - (testSel ?? 1)} ficam baixados, esperando</span>}
+                {(testSel ?? 0) > 0 && plan.list.length > (testSel ?? 0) && <span>os outros {plan.list.length - (testSel ?? 0)} ficam baixados, esperando</span>}
               </label>
             )}
-            <button className="btn-primary w-full justify-center" disabled={running || !plan.list.length || !!plan.error} onClick={() => start({ kind: 'import', url, html: html || undefined, chapter, chapters: chapterSeq, pages: pageSeq, testCount: p.test ? 0 : (testSel ?? (plan.list.length > 1 ? 1 : 0)) })}>
+            <button className="btn-primary w-full justify-center" disabled={running || !plan.list.length || !!plan.error} onClick={() => start({ kind: 'import', url, html: html || undefined, chapter, chapters: chapterSeq, pages: pageSeq, testCount: p.test ? 0 : (testSel ?? 0) })}>
               {plan.list.length > 1 ? `Baixar ${plan.list.length} capítulos` : 'Baixar páginas'}
             </button>
             <label className="btn w-full cursor-pointer justify-center">

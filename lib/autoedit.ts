@@ -5,6 +5,7 @@
 // quadros pelo número e escreve a narração. Os ajustes finos do recorte (bordas lisas, quadros altos, fundo) são
 // feitos aqui, medindo os pixels da página original.
 import { lockedSet } from './lock';
+import { removeRepeats } from './repeats';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -559,6 +560,11 @@ export function videoBudget(p: { targetMinutes?: number; pages: StudioPage[] }, 
   return Number.POSITIVE_INFINITY; // automático: sem teto, a IA decide pela relevância de cada capítulo
 }
 
+/** Duração mínima pedida em segundos (0 = sem mínimo). */
+export function minBudget(p: { minMinutes?: number }): number {
+  return p.minMinutes && p.minMinutes > 0 ? p.minMinutes * 60 : 0;
+}
+
 /** Instrução de foco para a IA conforme o aperto do orçamento (segundos por página). */
 export function budgetHint(secPerPage: number): string {
   if (secPerPage < 3) return 'Resumo BEM enxuto: mostre só os momentos que mudam a história ou chamam muita atenção (viradas, revelações, lutas, clímax, cenas engraçadas marcantes). Página sem nada disso: pule.';
@@ -685,7 +691,7 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
   }
   if (adPages) ctx.log(`Propaganda da scan achada em ${adPages} página(s): ficou fora dos recortes`);
 
-  const memory = seriesPrompt(p, 800) + learningPrompt(7500) + cutsPrompt(p) + skillsPrompt('cortador') + skillsPrompt('montador');
+  const memory = seriesPrompt(p, 800) + learningPrompt() + cutsPrompt(p) + skillsPrompt('cortador') + skillsPrompt('montador');
   const budget = videoBudget(p, pages);
   const secPerPage = budget / pages.length;
   const capped = Number.isFinite(budget);
@@ -708,7 +714,7 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
   const fixed =
     `${memory}${p.context ? `Contexto da obra: ${p.context.slice(0, 2000)}\n` : ''}` +
     `Tela do vídeo: ${w}x${h} (${p.format}). Modo de narração: ${voice ? 'voz' : 'texto'}. ` +
-    `${capped ? `Orçamento de tempo: o vídeo inteiro tem no máximo ${Math.round(budget / 60)} min para ${pages.length} páginas; cada página tem cerca de ${Math.max(1, Math.round(secPerPage))} s em média. ${budgetHint(secPerPage)}` : 'SEM teto de duração: o tempo de cada página é o que o roteiro pede. Páginas de capítulos importantes (apresentação, origem, poder, explicações) mostram tudo o que o capítulo traz; o que o roteiro não cita fica fora.'} Dê "impact" alto (8-10) só ao que é realmente marcante.
+    `${capped ? `Orçamento de tempo: o vídeo inteiro tem no máximo ${Math.round(budget / 60)} min para ${pages.length} páginas; cada página tem cerca de ${Math.max(1, Math.round(secPerPage))} s em média. ${budgetHint(secPerPage)}` : 'SEM teto de duração: o tempo de cada página é o que o roteiro pede. Páginas de capítulos importantes (apresentação, origem, poder, explicações) mostram tudo o que o capítulo traz; o que o roteiro não cita fica fora.'} ${minBudget(p) ? `DURAÇÃO MÍNIMA: o vídeo final precisa ter PELO MENOS ${Math.round(minBudget(p) / 60)} min: mostre mais quadros e reações, detalhe cenas importantes, dê mais tempo a cada parte e não pule o que o roteiro cita. ` : ''}Dê "impact" alto (8-10) só ao que é realmente marcante.
 `;
   const system = `${EDIT_SYSTEM}\n\n${p.scrollEdit ? `${SCROLL_RULES}\n\n` : ''}${fixed}`;
   let calls = 0;
@@ -876,6 +882,8 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
   // Página que a IA não editou (falha, limite, JSON quebrado): NUNCA fica a tira inteira. Usa os quadros da leitura
   // (sem IA, texto vazio: a narração escreve depois) e, sem eles, passa a imagem antiga pela trava de legibilidade.
   const before = readProject(projectId);
+  // texto antigo de página que a IA não editou: se ela já levou essa fala para outra página, quem sai é a cópia antiga
+  const fallback = new Set<string>();
   for (const pg of pages) {
     if (result.has(pg.id)) continue;
     const img = path.join(projectDir(projectId), pg.file);
@@ -897,6 +905,7 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
     }
     shots = (await legibleOrSplit(img, pg, shots, voice, w / h)).map((s) => softenShot(s, pg, { w, h }));
     for (const sh of shots) sh.bgBand = await pickBgBand(img, pg, sh);
+    for (const sh of shots) fallback.add(sh.id);
     result.set(pg.id, shots);
   }
 
@@ -918,9 +927,12 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
     if (rep) budgetNote += `; ${rep} início(s) de fala que repetiam o fim da anterior foram corrigidos`;
     total = fitted.shots.length;
     cur.shots = [...keep, ...fitted.shots];
+    const twice = removeRepeats(cur, fallback);
+    if (twice.length) budgetNote += `; ${twice.length} fala(s) repetida(s) tiradas`;
+    total = cur.shots.length - keep.length;
     // o roteiro (passo 1) já existe: a edição só reparte o texto nos recortes; o roteiro por página é refeito a partir deles
     const byPage: Record<string, string> = Object.fromEntries(Object.entries(cur.pageScript ?? {}).filter(([id]) => locked.has(id)));
-    for (const s of fitted.shots) if (s.text) byPage[s.pageId] = byPage[s.pageId] ? `${byPage[s.pageId]} ${s.text}` : s.text;
+    for (const s of cur.shots) if (s.text && !locked.has(s.pageId)) byPage[s.pageId] = byPage[s.pageId] ? `${byPage[s.pageId]} ${s.text}` : s.text;
     cur.pageScript = byPage;
   });
   // com falhas, guarda o progresso: rodar de novo só refaz as páginas que faltaram
@@ -935,6 +947,14 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
   } catch (e) {
     if (ctx.signal?.aborted) throw e;
     ctx.log(`Estilo de recorte não aplicado (${(e as Error).message.slice(0, 120)})`);
+  }
+  // depois dos cortes escolhidos: encaixe no quadro (lógica da tecla Z) + conferência pela IA; o que ficar estranho vira dúvida
+  try {
+    const { framePass } = await import('./frame-pass');
+    styleNote += ` · ${await framePass(projectId, ctx)}`;
+  } catch (e) {
+    if (ctx.signal?.aborted) throw e;
+    ctx.log(`Encaixe nos quadros não aplicado (${(e as Error).message.slice(0, 120)})`);
   }
   return `Edição pronta: ${total} partes de ${pages.length} páginas · ${calls} chamada(s) de edição${budgetNote}${fails.length ? `; faltaram ${fails.length} página(s) (${fails[0]}–${fails[fails.length - 1]}): rode de novo para completar` : ''}${styleNote}`;
 }

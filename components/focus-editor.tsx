@@ -1,7 +1,10 @@
 'use client';
 // Área de foco sobre a página: arraste no vazio para desenhar, arraste dentro para mover,
-// e puxe as bordas/cantos (alças) para ajustar cada lado com precisão.
+// e puxe as bordas/cantos (alças) para ajustar cada lado com precisão. Tecla A: encaixa no quadro (largura toda); Z: justo no desenho.
+// Teclado numérico (padrão): 1/2 cresce/diminui a base; 4/5 cresce/diminui o topo. Teclas trocáveis em /comandos.
 import { useEffect, useRef, useState } from 'react';
+import { codeOf, commandOf, keyOf, type CommandId } from '@/lib/hotkeys';
+import { panelBands, pickPanel, trimSides } from '@/lib/panel-detect';
 import type { Rect } from '@/lib/types';
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -42,7 +45,37 @@ const HANDLES: { edge: Edge; style: React.CSSProperties; cls: string }[] = [
   { edge: 'se', style: { left: '100%', top: '100%' }, cls: 'size-3' },
 ];
 
-export function FocusEditor({ src, width, height, focus, onChange, zoom = 1, marks = [], onMark, onMarkChange }: { src: string; width: number; height: number; focus: Rect; onChange: (r: Rect) => void; /** aproximação da página (1 = cabe na tela) */ zoom?: number; /** recortes marcados (vermelho) nesta página */ marks?: Rect[]; /** botão direito: arrastar no vazio marca um recorte para usar em outra parte */ onMark?: (r: Rect) => void; /** botão direito: mover/puxar alças de um recorte marcado */ onMarkChange?: (i: number, r: Rect) => void }) {
+// teclado numérico: quanto cada toque mexe no recorte, em centímetros na tela. Vale para todos os editores deste navegador.
+const STEP_KEY = 'crop-step-cm';
+const stepCm = () => {
+  try {
+    const v = Number(localStorage.getItem(STEP_KEY));
+    return v > 0 ? Math.min(10, v) : 0.5;
+  } catch {
+    return 0.5;
+  }
+};
+/** Comandos de crescer/diminuir: qual borda e para que lado (as teclas são as da tela Comandos). */
+const NUDGE: Partial<Record<CommandId, ['y0' | 'y1', 1 | -1]>> = { bottomGrow: ['y1', 1], bottomShrink: ['y1', -1], topGrow: ['y0', -1], topShrink: ['y0', 1] };
+
+export function CropStep() {
+  const [v, setV] = useState('0.5');
+  const [keys, setKeys] = useState('');
+  useEffect(() => setV(String(stepCm())), []);
+  // sem dependências: acompanha a troca de teclas feita na mesma tela
+  useEffect(() => {
+    setKeys(`Teclas ${keyOf('bottomGrow')} cresce e ${keyOf('bottomShrink')} diminui a base · ${keyOf('topGrow')} cresce e ${keyOf('topShrink')} diminui o topo`);
+  });
+  return (
+    <label className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+      {keys} · passo
+      <input type="number" min={0.05} max={10} step={0.1} className="w-20 rounded border bg-background px-1 py-0.5 text-foreground" value={v} onChange={(e) => { setV(e.target.value); if (Number(e.target.value) > 0) try { localStorage.setItem(STEP_KEY, e.target.value); } catch { /* sem storage */ } }} onBlur={() => setV(String(stepCm()))} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
+      cm (vale para todos os editores)
+    </label>
+  );
+}
+
+export function FocusEditor({ src, width, height, focus, onChange, zoom = 1, marks = [], onMark, onMarkChange, scroll, onCommit }: { /** recorte terminado (soltou o mouse ou teclas A/Z): o novo, o de antes e se veio de tecla */ onCommit?: (r: Rect, before: Rect, byKey?: boolean) => void; /** efeito scroll ligado: mostra a janela da tela dentro do recorte, com a direção e o tamanho */ scroll?: { dir: 'down' | 'up'; zoom: number; aspect: number; onDir: () => void; onZoom: (z: number) => void }; src: string; width: number; height: number; focus: Rect; onChange: (r: Rect) => void; /** aproximação da página (1 = cabe na tela) */ zoom?: number; /** recortes marcados (vermelho) nesta página */ marks?: Rect[]; /** botão direito: arrastar no vazio marca um recorte para usar em outra parte */ onMark?: (r: Rect) => void; /** botão direito: mover/puxar alças de um recorte marcado */ onMarkChange?: (i: number, r: Rect) => void }) {
   const box = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
   const [mdrag, setMdrag] = useState<(Drag & { cur: Rect }) | null>(null); // botão direito
@@ -60,6 +93,61 @@ export function FocusEditor({ src, width, height, focus, onChange, zoom = 1, mar
     window.addEventListener('contextmenu', stop, true);
     return () => window.removeEventListener('contextmenu', stop, true);
   }, [!!mdrag]);
+  // tecla A: encosta o recorte nas bordas do quadro (largura toda)
+  const mouseY = useRef<number | null>(null);
+  const snap = useRef<(tight: boolean) => void>(() => {});
+  snap.current = (tight) => {
+    const img = box.current?.querySelector('img');
+    if (!img?.complete || !img.naturalWidth) return;
+    const w = Math.min(400, img.naturalWidth);
+    const h = Math.max(1, Math.round((w * img.naturalHeight) / img.naturalWidth));
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    if (!g) return;
+    g.drawImage(img, 0, 0, w, h);
+    const px = g.getImageData(0, 0, w, h).data;
+    const papers: number[][] = [];
+    const band = pickPanel(panelBands(px, w, h, papers), focus, mouseY.current);
+    const r = band && tight ? trimSides(px, w, h, band, papers) : band;
+    if (r) {
+      onChange(r);
+      onCommit?.(r, focus, true);
+    }
+  };
+  const nudge = useRef<(side: 'y0' | 'y1', dir: 1 | -1) => void>(() => {});
+  nudge.current = (side, dir) => {
+    const h = box.current?.getBoundingClientRect().height;
+    if (!h) return;
+    const d = (dir * stepCm() * (96 / 2.54)) / h;
+    const r = { ...focus, [side]: side === 'y0' ? clamp(Math.min(focus.y0 + d, focus.y1 - MIN)) : clamp(Math.max(focus.y1 + d, focus.y0 + MIN)) };
+    if (r[side] === focus[side]) return;
+    onChange(r);
+    onCommit?.(r, focus);
+  };
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      const cmd = commandOf(e);
+      const pad = cmd && NUDGE[cmd]; // segurar a tecla repete
+      const isSnap = cmd === 'snapWide' || cmd === 'snapTight';
+      if ((!pad && (!isSnap || e.repeat)) || e.ctrlKey || e.metaKey || (e.altKey && codeOf(e) !== 'Alt')) return;
+      const t = e.target as HTMLElement;
+      if (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName)) return;
+      // só o editor que está à vista responde (não o que ficou atrás de uma janela)
+      const el = box.current;
+      if (!el) return;
+      const b = el.getBoundingClientRect();
+      const x = (Math.max(0, b.left) + Math.min(window.innerWidth, b.right)) / 2;
+      const y = (Math.max(0, b.top) + Math.min(window.innerHeight, b.bottom)) / 2;
+      if (!el.contains(document.elementFromPoint(x, y))) return;
+      e.preventDefault();
+      if (pad) nudge.current(...pad);
+      else snap.current(cmd === 'snapTight');
+    };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, []);
   const pos = (e: React.PointerEvent) => {
     const r = box.current!.getBoundingClientRect();
     return { x: clamp((e.clientX - r.left) / r.width), y: clamp((e.clientY - r.top) / r.height) };
@@ -95,6 +183,7 @@ export function FocusEditor({ src, width, height, focus, onChange, zoom = 1, mar
   };
   const move = (e: React.PointerEvent) => {
     const { x, y } = pos(e);
+    mouseY.current = y;
     if (mdrag) {
       const cur = reshape(mdrag, x, y);
       setMdrag({ ...mdrag, cur });
@@ -114,13 +203,35 @@ export function FocusEditor({ src, width, height, focus, onChange, zoom = 1, mar
       const { x, y } = pos(e);
       const r = reshape(drag, x, y);
       // retângulo minúsculo (clique sem arrastar) volta para a página inteira
-      onChange(r.x1 - r.x0 < 0.03 || r.y1 - r.y0 < 0.03 ? { x0: 0, y0: 0, x1: 1, y1: 1 } : r);
-    } else if (drag) move(e);
+      const done = r.x1 - r.x0 < 0.03 || r.y1 - r.y0 < 0.03 ? { x0: 0, y0: 0, x1: 1, y1: 1 } : r;
+      onChange(done);
+      onCommit?.(done, drag.start);
+    } else if (drag) {
+      move(e);
+      const { x, y } = pos(e);
+      onCommit?.(reshape(drag, x, y), drag.start);
+    }
     setDrag(null);
   };
   const frame = (r: Rect): React.CSSProperties => ({ left: `${r.x0 * 100}%`, top: `${r.y0 * 100}%`, width: `${(r.x1 - r.x0) * 100}%`, height: `${(r.y1 - r.y0) * 100}%` });
+  // janela = o pedaço que aparece na tela de cada vez; começa no topo (descendo) ou na base (subindo) do recorte
+  let win: Rect | null = null;
+  if (scroll) {
+    const ww = (focus.x1 - focus.x0) / scroll.zoom, wh = (ww * width) / scroll.aspect / height;
+    const x0 = (focus.x0 + focus.x1 - ww) / 2, y0 = scroll.dir === 'down' ? focus.y0 : focus.y1 - wh;
+    win = { x0, x1: x0 + ww, y0, y1: y0 + wh };
+  }
+  const resize = (e: React.PointerEvent) => {
+    e.stopPropagation();
+    if (!scroll || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    const b = box.current!.getBoundingClientRect();
+    const y = (e.clientY - b.top) / b.height;
+    const wh = Math.max(MIN, scroll.dir === 'down' ? y - focus.y0 : focus.y1 - y);
+    const z = ((focus.x1 - focus.x0) * width) / (scroll.aspect * wh * height);
+    scroll.onZoom(Math.round(Math.min(2, Math.max(0.3, z)) * 100) / 100);
+  };
   return (
-    <div ref={box} className="relative mx-auto cursor-crosshair touch-none select-none" style={{ aspectRatio: `${width} / ${height}`, width: `calc(min(100%, calc(70vh * ${(width / height).toFixed(4)})) * ${zoom})`, flexShrink: 0 }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onContextMenu={(e) => e.preventDefault()} data-testid="focus-editor">
+    <div ref={box} className="relative mx-auto cursor-crosshair touch-none select-none" style={{ aspectRatio: `${width} / ${height}`, width: `calc(min(100%, calc(70vh * ${(width / height).toFixed(4)})) * ${zoom})`, flexShrink: 0 }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={() => (mouseY.current = null)} onContextMenu={(e) => e.preventDefault()} data-testid="focus-editor">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt="" draggable={false} className="pointer-events-none size-full rounded object-contain" />
       <div className="pointer-events-none absolute inset-0 overflow-hidden rounded">
@@ -139,6 +250,21 @@ export function FocusEditor({ src, width, height, focus, onChange, zoom = 1, mar
           <div key={h.edge} title="Puxe para ajustar a borda" onPointerDown={startEdge(h.edge)} className={`pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 rounded-sm border border-black/50 bg-white shadow ${h.cls}`} style={{ ...h.style, cursor: CURSOR[h.edge] }} />
         ))}
       </div>
+      {scroll && win && (
+        <div className="pointer-events-none absolute z-10 border-2 border-dashed border-cyan-300 bg-cyan-300/10" style={frame(win)} data-testid="scroll-window">
+          <button type="button" title="Clique para inverter a direção do scroll" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={scroll.onDir} className="pointer-events-auto absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-black/60 bg-cyan-300 text-2xl font-bold text-black shadow">
+            {scroll.dir === 'down' ? '↓' : '↑'}
+          </button>
+          <div
+            title="Puxe para mudar quanto da imagem aparece na tela"
+            onPointerDown={(e) => { e.stopPropagation(); e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); }}
+            onPointerMove={resize}
+            onPointerUp={(e) => e.stopPropagation()}
+            className="pointer-events-auto absolute left-1/2 h-3 w-12 -translate-x-1/2 -translate-y-1/2 cursor-ns-resize rounded-sm border border-black/60 bg-cyan-300 shadow"
+            style={{ top: scroll.dir === 'down' ? '100%' : '0%' }}
+          />
+        </div>
+      )}
       {marks.map((m, k) => (
         <div key={k} className="pointer-events-none absolute" style={frame(m)}>
           {HANDLES.map((h) => (

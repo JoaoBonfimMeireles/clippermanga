@@ -13,10 +13,12 @@ export const QUALITY = {
   minArea: 0.4,
   /** Garantia dura: ZERO recortes abaixo de 30% da tela. */
   hardMinArea: 0.3,
-  /** Esticar na horizontal: até 1,9x no máximo (o usuário aceita; só como último recurso). */
-  maxStretch: 1.9,
+  /** REGRA PRIMORDIAL do usuário: nenhuma imagem muito esticada. Teto absoluto do esticar na horizontal. */
+  maxStretch: 1.4,
   /** Esticar preferido: acima disso a imagem deforma; antes tenta-se a janela do quadro. */
   softStretch: 1.4,
+  /** Recorte em pé (altura ≥ 1,4x a largura) já entra esticado pelo menos isto: o usuário achou sem esticar só "mais ou menos". */
+  tallStretch: 1.25,
   /** Janela preferida ao recortar um quadro alto: altura 1,6x a largura (com esticar pequeno chega ao piso). */
   windowTall: 1.6,
   /** Ampliação máxima sobre os pixels originais. */

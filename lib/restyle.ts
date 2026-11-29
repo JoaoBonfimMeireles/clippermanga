@@ -89,7 +89,7 @@ export async function restyleProject(projectId: string, ctx: JobCtx, opts: { tid
   const llm = jobLLM(ctx);
   // regras fixas do job no SYSTEM (igual em todas as chamadas: o provedor guarda em cache e não cobra de novo a cada página).
   // Esta etapa decide qual imagem vai em cada fala: é o trabalho do Montador, então as habilidades dele também entram aqui.
-  const system = `${SYSTEM}${skillsPrompt('montador')}\n${learningPrompt(7500)}${cutsPrompt(p0)}`;
+  const system = `${SYSTEM}${skillsPrompt('montador')}\n${learningPrompt()}${cutsPrompt(p0)}`;
   const locked = lockedSet(p0);
   // páginas em sequência dentro do trecho (uma chamada por página)
   const runs: { pageId: string; idx: number[] }[] = [];

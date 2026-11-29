@@ -19,8 +19,11 @@ export async function GET(req: Request, { params }: Ctx) {
   if (!r) return new Response('Não encontrado', { status: 404 });
   // conserta um teste que estacionou os próprios capítulos (reimportação com o teste ativo)
   const pk = peekProject(pid);
-  if (pk && ((pk.test && pk.parked?.some((x) => pk.test!.chapters.includes(x.chapter))) || hasDuplicateImports(pk))) {
-    updateProject(pid, (cur) => { healTest(cur); dedupeImports(cur); });
+  // durante um download as duas cópias de um capítulo convivem até o fim (a nova substitui a antiga): limpar agora apagaria a nova
+  const importing = projectJobs(pid).some((j) => j.kind === 'import' && j.status === 'running');
+  const duplicated = !!pk && !importing && hasDuplicateImports(pk);
+  if (pk && ((pk.test && pk.parked?.some((x) => pk.test!.chapters.includes(x.chapter))) || duplicated)) {
+    updateProject(pid, (cur) => { healTest(cur); if (!importing) dedupeImports(cur); });
     r = readProjectRaw(pid) ?? r;
   }
   const etag = `"${createHash('sha1').update(r.version).digest('hex').slice(0, 16)}"`;
@@ -66,7 +69,7 @@ export async function PUT(req: Request, { params }: Ctx) {
         if (cur.part) syncHookShots(cur);
         else cur.shots = cur.shots.filter((s) => !s.hook);
       }
-      for (const k of ['title', 'context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'chapterContexts', 'shots', 'cutWords', 'targetMinutes', 'englishAudio', 'autoPaid', 'series', 'fullVideoUrl', 'doubts', 'lockedPages', 'lastImportUrl', 'ytTitle', 'publishedAt', 'partLabel', 'auto'] as const) {
+      for (const k of ['title', 'context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'chapterContexts', 'shots', 'cutWords', 'targetMinutes', 'minMinutes', 'englishAudio', 'autoPaid', 'series', 'fullVideoUrl', 'doubts', 'lockedPages', 'lastImportUrl', 'ytTitle', 'publishedAt', 'partLabel', 'auto'] as const) {
         if (body[k] === undefined) continue;
         // guarda a data anterior para poder voltar (trocar de lugar com a atual = desfazer/refazer)
         if (k === 'publishedAt' && (body[k] || undefined) !== cur.publishedAt) cur.prevPublishedAt = cur.publishedAt;

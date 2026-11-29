@@ -19,6 +19,7 @@ import { NARRATOR_STYLE } from './narrator';
 import { readSeries, seriesKey, seriesPrompt } from './series';
 import { listProjects, projectDir, readProject, updateProject } from './store';
 import { cleanSpeechText } from './speech-text';
+import { withoutTold } from './repeats';
 import { chaptersInOrder } from './timeline';
 import { HOOK_INTRO_ID, HOOK_OUTRO_ID, isHook, partNumber, syncHookShots } from './part-hooks';
 import type { StudioProject } from './types';
@@ -43,7 +44,7 @@ export function seriesParts(p: StudioProject): StudioProject[] {
 const SYSTEM_HOOKS = `Você escreve os dois GANCHOS de uma PARTE de um vídeo narrado de mangá, narrados em primeira pessoa pelo protagonista, em português do Brasil. A série é publicada em partes (parte 1, parte 2, parte 3...), cada uma com vários capítulos.
 Recebe: o número da parte, a memória do que as partes anteriores contaram, o resumo dos capítulos DESTA parte e as últimas frases narradas.
 Escreva:
-- "intro": a ABERTURA, bem curta (30 a 60 palavras). Diga que esta é a parte N da história (com palavras suas). Se N > 1: em 2 ou 3 frases, conte o que aconteceu até aqui (só o essencial das partes anteriores, sem spoilers do que vem nesta parte) e avise que quem ainda não viu as partes anteriores encontra o link na descrição. Termine puxando para o primeiro acontecimento desta parte, sem contar o que acontece nele. Se N = 1: apresente a história e o protagonista de forma simples e empolgante, sem falar de partes anteriores nem de link.
+- "intro": a ABERTURA, bem curta (30 a 60 palavras). Diga que esta é a parte N da história (com palavras suas). Se N > 1: em 2 ou 3 frases, conte o que aconteceu até aqui (só o essencial das partes anteriores, sem spoilers do que vem nesta parte) e avise que quem ainda não viu as partes anteriores encontra o link na descrição. Termine puxando para o primeiro acontecimento desta parte, sem contar o que acontece nele. Se N = 1: apresente a história e o protagonista de forma simples e empolgante, sem falar de partes anteriores nem de link. A abertura é falada logo ANTES do começo da narração e precisa COMPLEMENTAR esse começo: nunca repita nem reescreva com outras palavras o que ele já diz; traga outro ângulo (a situação, o que está em jogo) e emende nele.
 - "outro": o FECHAMENTO, curto (30 a 50 palavras). Deixe um gancho forte: a tensão no ar no final desta parte, uma pergunta, o que está em jogo, e anuncie que a história continua na parte N+1, convidando a não perder. Use SÓ o que está nos resumos e nas últimas frases (nada inventado nem adiantado além do gancho que as páginas já deixam). Sem soar robótico nem clichê.
 Ambos são falas contínuas (sem listas, sem emojis, sem marcações) e seguem o jeito de narrar abaixo.
 ${NARRATOR_STYLE}
@@ -74,8 +75,9 @@ export async function generateHooks(projectId: string, ctx: JobCtx, opts: { llm?
     signal: ctx.signal,
   });
   const out = extractJson(raw) as { intro?: string; outro?: string };
-  const intro = cleanSpeechText(String(out.intro ?? '')).trim();
-  const outro = cleanSpeechText(String(out.outro ?? '')).trim();
+  const told = body.map((s) => s.text);
+  const intro = withoutTold(cleanSpeechText(String(out.intro ?? '')).trim(), told).trim();
+  const outro = withoutTold(cleanSpeechText(String(out.outro ?? '')).trim(), [...told, intro]).trim();
   if (!intro && !outro) throw new Error('A IA não devolveu os ganchos; rode de novo');
   updateProject(projectId, (cur) => {
     const part = (cur.part ??= { number: n });
@@ -117,7 +119,7 @@ function storyWindow(p: StudioProject): { start: number; end: number } | null {
 const SYSTEM_JOIN = `Você escreve a ABERTURA e o FECHAMENTO de um vídeo COMPLETO de mangá, narrado em primeira pessoa pelo protagonista, em português do Brasil. Este vídeo junta várias partes já narradas (a história corre contínua, sem cortes de "parte 2"): só a abertura e o fechamento são novos.
 Recebe: o nome da obra, as partes juntadas (na ordem), o resumo dos capítulos, o começo e as últimas frases narradas.
 Escreva:
-- "intro": a ABERTURA única, curta (25 a 50 palavras): apresente a história e o protagonista de forma simples e empolgante e puxe para o primeiro acontecimento, sem contá-lo. NÃO fale em "parte 1", "parte 2" nem em link.
+- "intro": a ABERTURA única, curta (25 a 50 palavras): apresente a história e o protagonista de forma simples e empolgante e puxe para o primeiro acontecimento, sem contá-lo. Ela é falada logo ANTES do "Começo da narração" e o complementa: nunca repita nem parafraseie as frases dele. NÃO fale em "parte 1", "parte 2" nem em link.
 - "outro": o FECHAMENTO, curto (25 a 45 palavras): deixe no ar o que está em jogo ao final desta história e convide a acompanhar a continuação e a se inscrever. Use SÓ o que está nos resumos/últimas frases. Sem clichê robótico.
 Falas contínuas (sem listas, emojis ou marcações), no jeito de narrar abaixo.
 ${NARRATOR_STYLE}
@@ -162,8 +164,9 @@ async function joinTexts(last: StudioProject, parts: StudioProject[], ctx: JobCt
     signal: ctx.signal,
   });
   const out = extractJson(raw) as { intro?: string; outro?: string };
-  const intro = cleanSpeechText(String(out.intro ?? '')).trim();
-  const outro = cleanSpeechText(String(out.outro ?? '')).trim();
+  const told = parts.flatMap(text);
+  const intro = withoutTold(cleanSpeechText(String(out.intro ?? '')).trim(), told).trim();
+  const outro = withoutTold(cleanSpeechText(String(out.outro ?? '')).trim(), [...told, intro]).trim();
   if (!intro || !outro) throw new Error('A IA não devolveu a abertura e o fechamento do vídeo completo; rode de novo');
   if ('report' in llm) ctx.log((llm as ReturnType<typeof jobLLM>).report());
   fs.mkdirSync(path.dirname(cacheFile), { recursive: true });

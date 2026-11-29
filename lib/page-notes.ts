@@ -140,13 +140,15 @@ export function inheritCast(p: StudioProject): number {
   return added;
 }
 const GENERIC_NAME = /^(um|uma|o|a|os|as)\s|homem|mulher|rapaz|garota|menino|menina|desconhecid|protagonista|narra/i;
+/** Nome de verdade, não descrição ("Figura Capa Longa", "Personagem de cabelo preso"). */
+export const isProperName = (name: string) => /^\p{Lu}/u.test(name) && !GENERIC_NAME.test(name) && !ROLE_WORD.test(name) && !/^(garot[oa]|jovem|senhor[a]?|soldado|pessoa|figura|personagem|criatura)/i.test(name) && !/\s(de|do|da|com)\s+(cabelo|capa|manto|terno|roupa|m[aá]scara|armadura|capuz|[oó]culos|camisa|silhueta)/i.test(name);
 /** Junta os personagens novos na ficha (mesmo nome: atualiza a aparência). Devolve quantos entraram. */
 function mergeCast(cast: CharacterEntry[], add: unknown): number {
   let n = 0;
   for (const c of Array.isArray(add) ? add : []) {
     const name = String(c?.name ?? '').trim().slice(0, 40);
     const look = String(c?.look ?? '').trim().slice(0, 140);
-    if (!name || GENERIC_NAME.test(name)) continue;
+    if (!name || !isProperName(name)) continue;
     const old = cast.find((x) => x.name.toLowerCase() === name.toLowerCase());
     if (old) {
       if (look) old.look = look;
@@ -171,9 +173,14 @@ const castText = (cast: CharacterEntry[], recent: Set<string> = new Set()) => {
   if (!cast.length) return 'Ficha de personagens: vazia por enquanto.\n';
   const line = (c: CharacterEntry) => `- ${shortName(c.name)} (${c.name}): ${c.look}`;
   const hot = cast.filter((c) => recent.has(shortName(c.name)) || recent.has(c.name));
-  const rest = cast.filter((c) => !hot.includes(c)).slice(-Math.max(20, 80 - hot.length));
+  // as descrições que viraram "nome" enchem a ficha: sem elas, os primeiros (protagonista e elenco principal) e os mais novos
+  const named = cast.filter((c) => !hot.includes(c) && isProperName(c.name));
+  const room = Math.max(40, 100 - hot.length);
+  const rest = named.length <= room ? named : [...named.slice(0, 25), ...named.slice(-(room - 25))];
   return `Ficha de personagens (use o NOME CURTO, antes do parêntese; nome completo e aparência só para reconhecer):\n${hot.length ? `Deste capítulo:\n${hot.map(line).join('\n')}\nOutros:\n` : ''}${rest.map(line).join('\n')}\n`;
 };
+/** Ficha para quem escreve a narração: elenco principal e quem aparece nas páginas do trecho. */
+export const castFor = (projectId: string, names: Iterable<string>) => castText(readCast(projectId), new Set(names));
 /** Falas: uma por linha, mesmo que a IA mande lista, ";" ou "|". */
 function normDialogue(d: unknown): string {
   let s = Array.isArray(d) ? d.map(String).join('\n') : String(d ?? '');

@@ -1,21 +1,25 @@
+import { listCovers } from '@/lib/covers';
 import { projectJobs } from '@/lib/jobs';
 import { stepsDone } from '@/lib/stage';
 import { seriesKey } from '@/lib/series';
 import type { StudioProject } from '@/lib/types';
-import { createProject, duplicateProject, listSummaries, updateProject } from '@/lib/store';
+import { createProject, duplicateProject, listSummaries, peekProject, studioDir, updateProject } from '@/lib/store';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export const dynamic = 'force-dynamic';
 
 /** A lista da tela inicial só precisa do nome e das contagens (o projeto inteiro tem roteiro, partes, legendas...). */
-export type ProjectSummary = { id: string; title: string; updatedAt: string; pages: number; shots: number; ytTitle: string; ytTitleIsCustom: boolean; seriesKey: string; seriesName: string; part: number; partLabel: string; publishedAt: string | null; steps: number; prevPublishedAt: string | null; joined: { url: string; duration: number; labels: string[]; at: string } | null; job: { kind: string; progress: number; message: string; startedAt?: number } | null };
+export type ProjectSummary = { id: string; title: string; updatedAt: string; pages: number; shots: number; ytTitle: string; ytTitles: string[]; ytTitleIsCustom: boolean; seriesKey: string; seriesName: string; part: number; partLabel: string; publishedAt: string | null; steps: number; prevPublishedAt: string | null; joined: { url: string; duration: number; labels: string[]; at: string } | null; job: { kind: string; progress: number; message: string; startedAt?: number } | null; isNew: boolean; doubts: number; covers: string[] };
 
-const summarize = (p: StudioProject): Omit<ProjectSummary, 'job' | 'steps'> => ({
+const summarize = (p: StudioProject): Omit<ProjectSummary, 'job' | 'steps' | 'isNew' | 'doubts' | 'covers'> => ({
   id: p.id,
   title: p.title,
   updatedAt: p.updatedAt,
   pages: p.pages.length,
   shots: p.shots.length,
   ytTitle: p.ytTitle?.trim() || p.publish?.title || '',
+  ytTitles: (p.publish?.titles?.length ? p.publish.titles : p.publish?.title ? [p.publish.title] : []).slice(0, 3),
   ytTitleIsCustom: !!p.ytTitle?.trim(),
   seriesKey: seriesKey(p),
   seriesName: p.series?.trim() || p.title,
@@ -26,10 +30,23 @@ const summarize = (p: StudioProject): Omit<ProjectSummary, 'job' | 'steps'> => (
   joined: p.joined ? { url: `/api/file?project=${p.id}&f=${encodeURIComponent(p.joined.file.replace(/\\/g, '/').split(`${p.id}/`).pop() ?? '')}`, duration: p.joined.duration, labels: p.joined.labels ?? p.joined.parts.map((n) => `Parte ${n}`), at: p.joined.at } : null,
 });
 
+/** Ids trazidos de outro computador (projetos/_novos.json): ganham o selo "Novo" na home. Fica fora do project.json para não alterar os projetos. */
+function importedIds(): Set<string> {
+  try {
+    return new Set(JSON.parse(fs.readFileSync(path.join(studioDir(), '_novos.json'), 'utf8')) as string[]);
+  } catch {
+    return new Set();
+  }
+}
+
 export function GET() {
+  const novos = importedIds();
   return Response.json(
     listSummaries(summarize).map((s): ProjectSummary => ({
       ...s,
+      isNew: novos.has(s.id),
+      covers: listCovers(s.id),
+      doubts: peekProject(s.id)?.doubts?.length ?? 0,
       steps: stepsDone(projectJobs(s.id)),
       job: (() => {
         const j = projectJobs(s.id).filter((x) => x.status === 'running').at(-1);

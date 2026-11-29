@@ -8,6 +8,7 @@ import { pageUrl } from './preview';
 const picksCache = new Map<string, Record<string, number>>();
 const prevCache = new Map<string, Record<string, boolean>>();
 const nextCache = new Map<string, Record<string, boolean>>();
+const bulkCache = new Map<string, Set<string>>(); // marcadas pelo botão "manter o recorte da IA em todas"
 
 const REPEAT = 'Repetir o quadro anterior';
 const NEXT = 'Usar o quadro seguinte';
@@ -40,7 +41,8 @@ export async function applyDoubts(p: StudioProject, ds: Doubt[], manual: (d: Dou
   let prevIdx = -1; // última parte COM fala já resolvida (a que "repetir o quadro anterior" copia)
   for (const [i, s] of p.shots.entries()) {
     const d = byShot.get(s.id);
-    const o = d && d.chosen !== undefined ? d.options[d.chosen] : undefined;
+    // marcada em massa = fica como está hoje (inclusive o que você ajustou à mão depois de marcar)
+    const o = d && !d.bulk && d.chosen !== undefined ? d.options[d.chosen] : undefined;
     let next = s;
     if (d && o) {
       if (isRepeat(o)) {
@@ -55,7 +57,7 @@ export async function applyDoubts(p: StudioProject, ds: Doubt[], manual: (d: Dou
   // "usar o quadro seguinte": copia a imagem final da próxima parte com fala (de trás para frente, para encadear)
   for (let i = p.shots.length - 1; i >= 0; i--) {
     const d = byShot.get(p.shots[i].id);
-    const o = d && d.chosen !== undefined ? d.options[d.chosen] : undefined;
+    const o = d && !d.bulk && d.chosen !== undefined ? d.options[d.chosen] : undefined;
     if (!o || !isNext(o)) continue;
     let j = i + 1;
     while (j < p.shots.length && !isSpoken(p, p.shots[j])) j++;
@@ -85,6 +87,8 @@ export function useQueuedDoubts(p: StudioProject | null, busy: boolean | undefin
         picksCache.delete(p.id);
         prevCache.delete(p.id);
         nextCache.delete(p.id);
+
+        bulkCache.delete(p.id);
         setQ(null);
         done.current(shots, job.render);
       })
@@ -124,11 +128,13 @@ export function DoubtsModal({ p, busy, onClose, onDone, onGoTo, onQueue }: { p: 
     for (const d of doubts) if (d.nextToo && out[d.id] === undefined) out[d.id] = true;
     return out;
   });
+  const [bulk] = useState(() => bulkCache.get(p.id) ?? new Set(doubts.filter((d) => d.bulk).map((d) => d.id)));
   const save = (pk: Record<string, number>, pv: Record<string, boolean>, nv: Record<string, boolean> = nextToo) => {
     picksCache.set(p.id, pk);
     prevCache.set(p.id, pv);
     nextCache.set(p.id, nv);
-    fetch(`/api/projects/${p.id}`, { method: 'PUT', body: JSON.stringify({ doubts: doubts.map((d) => ({ ...d, chosen: pk[d.id], prevToo: pv[d.id] && pk[d.id] !== undefined && isRepeat(d.options[pk[d.id]] ?? { label: '' }) ? true : undefined, nextToo: nv[d.id] && pk[d.id] !== undefined && isNext(d.options[pk[d.id]] ?? { label: '' }) ? true : undefined })) }) }).catch(() => {});
+    bulkCache.set(p.id, bulk);
+    fetch(`/api/projects/${p.id}`, { method: 'PUT', body: JSON.stringify({ doubts: doubts.map((d) => ({ ...d, chosen: pk[d.id], bulk: bulk.has(d.id) || undefined, prevToo: pv[d.id] && pk[d.id] !== undefined && isRepeat(d.options[pk[d.id]] ?? { label: '' }) ? true : undefined, nextToo: nv[d.id] && pk[d.id] !== undefined && isNext(d.options[pk[d.id]] ?? { label: '' }) ? true : undefined })) }) }).catch(() => {});
   };
   const setPick = (fn: (x: Record<string, number>) => Record<string, number>) =>
     setPickState((cur) => {
@@ -150,6 +156,7 @@ export function DoubtsModal({ p, busy, onClose, onDone, onGoTo, onQueue }: { p: 
   };
   const adjustPrev = (d: (typeof doubts)[number]) => {
     const k = d.options.findIndex(isRepeat);
+    bulk.delete(d.id);
     const nextPick = { ...pick, [d.id]: k };
     const nextPrev = { ...prevToo, [d.id]: true };
     setPickState(nextPick);
@@ -165,6 +172,7 @@ export function DoubtsModal({ p, busy, onClose, onDone, onGoTo, onQueue }: { p: 
   };
   const adjustNext = (d: (typeof doubts)[number]) => {
     const k = d.options.findIndex(isNext);
+    bulk.delete(d.id);
     const nextPick = { ...pick, [d.id]: k };
     const nv = { ...nextToo, [d.id]: true };
     setPickState(nextPick);
@@ -212,20 +220,30 @@ export function DoubtsModal({ p, busy, onClose, onDone, onGoTo, onQueue }: { p: 
   }, []);
   const choose = (d: (typeof doubts)[number], k: number) => {
     const wasOpen = pick[d.id] === undefined && !mine(d);
+    bulk.delete(d.id);
     setPick((x) => ({ ...x, [d.id]: k }));
     if (!wasOpen) return; // trocar uma resposta já dada não mexe na rolagem
     const open = (x: (typeof doubts)[number]) => x.id !== d.id && pick[x.id] === undefined && !mine(x);
     const next = doubts.slice(doubts.indexOf(d) + 1).find(open) ?? doubts.find(open);
     if (next) scrollToDoubt(next.id, true);
   };
-  const answers = () => doubts.map((d) => ({ ...d, chosen: pick[d.id], prevToo: prevToo[d.id] && pick[d.id] !== undefined && isRepeat(d.options[pick[d.id]]) ? true : undefined, nextToo: nextToo[d.id] && pick[d.id] !== undefined && isNext(d.options[pick[d.id]]) ? true : undefined }));
+  const unanswered = doubts.filter((d) => pick[d.id] === undefined && !mine(d));
+  const keepAll = () => {
+    for (const d of unanswered) bulk.add(d.id);
+    setPick((x) => ({ ...x, ...Object.fromEntries(unanswered.map((d) => [d.id, 0])) }));
+  };
+  // marcada em massa e depois ajustada à mão: vale o ajuste
+  const byHand = (d: (typeof doubts)[number]) => (pick[d.id] === undefined || bulk.has(d.id)) && mine(d);
+  const answers = () => doubts.map((d) => ({ ...d, chosen: byHand(d) ? undefined : pick[d.id], bulk: (bulk.has(d.id) && !byHand(d)) || undefined, prevToo: prevToo[d.id] && pick[d.id] !== undefined && isRepeat(d.options[pick[d.id]]) ? true : undefined, nextToo: nextToo[d.id] && pick[d.id] !== undefined && isNext(d.options[pick[d.id]]) ? true : undefined }));
   const follow = async () => {
     setSaving(true);
-    const shots = await applyDoubts(p, answers(), (d) => pick[d.id] === undefined && mine(d));
+    const shots = await applyDoubts(p, answers(), byHand);
     setSaving(false);
     picksCache.delete(p.id);
     prevCache.delete(p.id);
     nextCache.delete(p.id);
+
+    bulkCache.delete(p.id);
     onDone(shots, renderAfter);
   };
   const followAfterRender = () => {
@@ -246,7 +264,7 @@ export function DoubtsModal({ p, busy, onClose, onDone, onGoTo, onQueue }: { p: 
           {doubts.map((d) => (
             <div key={d.id} data-doubt={d.id} className={`relative space-y-2 rounded border p-2 ${pick[d.id] !== undefined || mine(d) ? 'border-green-500' : ''}`}>
               {(pick[d.id] !== undefined || mine(d)) && (
-                <span className="absolute right-2 top-2 rounded bg-green-600 px-2 py-0.5 text-xs font-semibold text-white">✔ {pick[d.id] !== undefined ? 'Escolhido' : 'Ajustado por você'}</span>
+                <span className="absolute right-2 top-2 rounded bg-green-600 px-2 py-0.5 text-xs font-semibold text-white">✔ {byHand(d) ? 'Ajustado por você' : 'Escolhido'}</span>
               )}
               <p className="pr-40 text-xs">
                 <b>Parte {partNow(d)}</b> · <span className="italic">“{d.text}”</span>
@@ -318,7 +336,10 @@ export function DoubtsModal({ p, busy, onClose, onDone, onGoTo, onQueue }: { p: 
           <label className="flex items-center gap-1">
             <input type="checkbox" checked={renderAfter} onChange={(e) => setRenderAfter(e.target.checked)} /> renderizar depois (só as partes que mudaram)
           </label>
-          <span className="flex-1 text-muted-foreground">{Object.keys(pick).length} escolhida(s) · {doubts.filter((d) => pick[d.id] === undefined && mine(d)).length} ajustada(s) por você</span>
+          <span className="flex-1 text-muted-foreground">{doubts.filter((d) => pick[d.id] !== undefined && !byHand(d)).length} escolhida(s) · {doubts.filter(byHand).length} ajustada(s) por você</span>
+          <button className="btn" disabled={saving || !unanswered.length} onClick={keepAll} title="Marca o palpite da IA (⭐) em todas as que estão sem resposta; as que você já escolheu ou ajustou não mudam. Depois dá para revisar uma a uma antes de seguir.">
+            ⭐ Manter o recorte da IA em todas ({unanswered.length})
+          </button>
           {onQueue && (
             <button className="btn" disabled={!busy || saving} onClick={followAfterRender} title={busy ? 'Fecha o modal e aplica as escolhas (e renderiza só o que mudou) quando o processo em andamento terminar' : 'Só serve enquanto tem um processo rodando; agora use "Seguir"'}>
               Seguir ao fim do render

@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
+import { CoverBox } from '@/components/cover-box';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { jobEta, type StudioProject } from '@/lib/types';
 
-const JOB_NAMES: Record<string, string> = { import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês', restyle: 'Ajuste de estilo', audit: 'Auditoria do gestor', hooks: 'Ganchos da parte', join: 'Juntar partes' };
+const JOB_NAMES: Record<string, string> = { import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês', restyle: 'Ajuste de estilo', audit: 'Auditoria do gestor', hooks: 'Ganchos da parte', join: 'Juntar partes', replicate: 'Replicar ajustes', model: 'Modelo local' };
 import type { ProjectSummary } from './api/projects/route';
 
 const DAY = 86_400_000;
@@ -20,6 +21,24 @@ function PublishedInfo({ at }: { at: string }) {
       Publicado em {d.toLocaleDateString('pt-BR')} · {label}
     </span>
   );
+}
+
+/** Situação da etapa 4 pelas bordas da bolinha: 'render' = só falta renderizar (vermelha), 'modal' = só falta o modal (amarela), 'both' = as duas. */
+function pendingOf(p: { steps: number; doubts: number }): 'render' | 'modal' | 'both' | null {
+  const noRender = p.steps === 3;
+  const modal = p.steps >= 3 && p.doubts > 0;
+  return noRender ? (modal ? 'both' : 'render') : modal ? 'modal' : null;
+}
+const RING = { render: 'shadow-[0_0_0_2px_#ef4444]', modal: 'shadow-[0_0_0_2px_#facc15]', both: 'shadow-[0_0_0_2px_#ef4444,0_0_0_4px_#facc15]' };
+
+/** Bolinha da etapa. Na etapa 4: borda vermelha = falta renderizar; amarela = falta responder o modal de dúvidas; as duas = vermelha com a amarela por fora. */
+function StepBadge({ steps, doubts }: { steps: number; doubts: number }) {
+  const noRender = steps === 3;
+  const pending = steps >= 3 && doubts > 0;
+  const kind = pendingOf({ steps, doubts });
+  const ring = kind ? RING[kind] : '';
+  const title = [steps >= 4 ? 'Todas as etapas prontas' : `Etapa ${steps + 1} de 4 (${steps} pronta${steps === 1 ? '' : 's'})`, noRender && 'falta renderizar', pending && `${doubts} ${doubts === 1 ? 'dúvida' : 'dúvidas'} no modal esperando resposta`].filter(Boolean).join(' · ');
+  return <span className={`ml-3 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${steps >= 4 ? 'bg-green-600' : 'bg-blue-600'} ${ring}`} title={title}>{steps >= 4 ? '✓' : steps + 1}</span>;
 }
 
 export default function Home() {
@@ -49,11 +68,12 @@ export default function Home() {
       clearTimeout(t);
     };
   }, []);
-  // filtro da lista: todos | não publicados | etapa 1..4 (próximo passo a fazer) | finalizados (os 4 passos prontos)
+  // filtro da lista: todos | não publicados | etapa 1..4 (próximo passo a fazer) | variações das bordas | finalizados (4 passos) | concluídos (publicados)
+  // publicado = concluído: sai das etapas, das bordas e dos finalizados; desmarcou, volta para onde estava
   const [filter, setFilter] = useState('all');
   useEffect(() => { try { setFilter(localStorage.getItem('home-filter') || 'all'); } catch {} }, []);
   const pickFilter = (f: string) => { setFilter(f); try { localStorage.setItem('home-filter', f); } catch {} };
-  const passes = (p: ProjectSummary) => filter === 'all' || (filter === 'unpublished' ? !p.publishedAt : filter === 'done' ? p.steps >= 4 : p.steps < 4 && p.steps + 1 === Number(filter));
+  const passes = (p: ProjectSummary) => filter === 'all' || (filter === 'unpublished' ? !p.publishedAt : filter === 'published' ? !!p.publishedAt : filter === 'new' ? p.isNew : !p.publishedAt && (filter === 'done' ? p.steps >= 4 : filter.startsWith('ring-') ? pendingOf(p) === filter.slice(5) : p.steps < 4 && p.steps + 1 === Number(filter)));
   // filtro por data da última edição: qualquer | hoje | ontem | 7 dias | 30 dias
   const [when_, setWhen] = useState('any');
   useEffect(() => { try { setWhen(localStorage.getItem('home-when') || 'any'); } catch {} }, []);
@@ -119,7 +139,26 @@ Apaga tudo deste projeto do computador: páginas, vídeos, narração, progresso
     setBusy('');
     reload();
   };
+  // nome parecido: igual (sem acento/caixa/símbolos) ou com as mesmas 3 primeiras palavras
+  const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+  const dupOf = (name: string): ProjectSummary[] => {
+    const a = norm(name);
+    if (a.length < 1) return [];
+    const k = Math.min(3, a.length);
+    return (list ?? []).filter((p) => [p.seriesName, p.title, p.ytTitle, ...p.ytTitles].some((t) => { const b = norm(t); return b.length >= k && a.slice(0, k).join(' ') === b.slice(0, k).join(' '); }));
+  };
+  const dups = title.trim() ? dupOf(title) : [];
+  const dupKeys = new Set(dups.map((p) => p.seriesKey));
+  const askDup = (): boolean => {
+    if (!dups.length) return true;
+    const names = [...new Set(dups.map((p) => p.seriesName))].slice(0, 5).join(', ');
+    return confirm(`Já existe um mangá/manhwa com nome parecido:
+• ${names}
+
+Criar mesmo assim?`);
+  };
   const create = async () => {
+    if (!askDup()) return;
     const p = (await (await fetch('/api/projects', { method: 'POST', body: JSON.stringify({ title }) })).json()) as StudioProject;
     router.push(`/p/${p.id}`);
   };
@@ -131,6 +170,7 @@ Apaga tudo deste projeto do computador: páginas, vídeos, narração, progresso
   const createObra = async () => {
     const name = title.trim();
     if (!name) return alert('Escreva o nome da obra.');
+    if (!askDup()) return;
     const r = await fetch('/api/obras', { method: 'POST', body: JSON.stringify({ name }) });
     if (!r.ok) return alert(await r.text());
     setTitle('');
@@ -146,6 +186,8 @@ Apaga tudo deste projeto do computador: páginas, vídeos, narração, progresso
     if (!r.ok) return alert(await r.text());
     router.push(`/p/${((await r.json()) as StudioProject).id}`);
   };
+  // concluído (publicado) vai para o fim da lista, qualquer que seja a etapa
+  const stage = (p: ProjectSummary) => (p.publishedAt ? 5 : p.steps);
   // projetos agrupados por obra (mesma série); obras criadas na mão aparecem mesmo sem partes
   const groups = (() => {
     const m = new Map<string, { key: string; name: string; items: ProjectSummary[] }>();
@@ -156,9 +198,9 @@ Apaga tudo deste projeto do computador: páginas, vídeos, narração, progresso
       m.set(p.seriesKey, g);
     }
     const when = (g: { items: ProjectSummary[] }) => g.items.map((x) => x.publishedAt).filter(Boolean).sort().at(-1) ?? null;
-    for (const g of m.values()) g.items.sort((a, b) => a.steps - b.steps || a.part - b.part || a.updatedAt.localeCompare(b.updatedAt)); // quem tem mais passos faltando fica no topo
+    for (const g of m.values()) g.items.sort((a, b) => stage(a) - stage(b) || a.part - b.part || a.updatedAt.localeCompare(b.updatedAt)); // quem tem mais passos faltando fica no topo
     // obras com mais passos faltando no topo (pelo item mais atrasado); empate: mais perto de completar 7 dias da publicação; sem data por último
-    const least = (g: { items: ProjectSummary[] }) => Math.min(4, ...g.items.map((x) => x.steps));
+    const least = (g: { items: ProjectSummary[] }) => (g.items.length ? Math.min(...g.items.map(stage)) : 4);
     return [...m.values()].filter((g) => (filter === 'all' && when_ === 'any') || g.items.length).sort((a, b) => {
       if (least(a) !== least(b)) return least(a) - least(b);
       const x = when(a);
@@ -167,7 +209,7 @@ Apaga tudo deste projeto do computador: páginas, vídeos, narração, progresso
     });
   })();
   return (
-    <div className="mx-auto max-w-[1200px] space-y-6">
+    <div className="mx-auto max-w-[1560px] space-y-6">
       <div className="flex gap-2">
         <input className="field" placeholder="Nome do vídeo (ex.: Solo Leveling cap. 1-3)" value={title} onChange={(e) => setTitle(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && create()} />
         <button className="btn-primary shrink-0" onClick={create}>
@@ -177,10 +219,16 @@ Apaga tudo deste projeto do computador: páginas, vídeos, narração, progresso
           Criar obra
         </button>
       </div>
+      {dups.length > 0 && (
+        <p className="rounded border border-amber-500/60 bg-amber-500/10 px-3 py-2 text-sm text-amber-300">
+          ⚠ Já existe com nome parecido: <b>{[...new Set(dups.map((p) => p.seriesName))].slice(0, 5).join(' · ')}</b> (destacado na lista abaixo)
+        </p>
+      )}
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-muted-foreground">Mostrar:</span>
-        {([['all', 'Todos'], ['unpublished', 'Todos menos os já publicados'], ['1', 'Etapa 1'], ['2', 'Etapa 2'], ['3', 'Etapa 3'], ['4', 'Etapa 4'], ['done', '✓ Finalizados']] as const).map(([k, label]) => (
-          <button key={k} className={filter === k ? 'btn-primary px-2 py-0.5' : 'btn px-2 py-0.5'} onClick={() => pickFilter(k)}>
+        {([['all', 'Todos'], ['unpublished', 'Todos menos os já publicados'], ['1', 'Etapa 1'], ['2', 'Etapa 2'], ['3', 'Etapa 3'], ['4', 'Etapa 4'], ['ring-render', 'Falta renderizar'], ['ring-modal', 'Falta o modal'], ['ring-both', 'Falta render e modal'], ['done', '✓ Finalizados'], ['published', '★ Concluídos'], ['new', 'Só os novos']] as const).map(([k, label]) => (
+          <button key={k} className={`${filter === k ? 'btn-primary px-2 py-0.5' : 'btn px-2 py-0.5'} flex items-center gap-1.5`} onClick={() => pickFilter(k)}>
+            {k.startsWith('ring-') && <span className={`mx-1 size-2.5 rounded-full bg-blue-600 ${RING[k.slice(5) as keyof typeof RING]}`} />}
             {label}
           </button>
         ))}
@@ -196,7 +244,7 @@ Apaga tudo deste projeto do computador: páginas, vídeos, narração, progresso
       {list === null && <p className="p-3 text-sm text-muted-foreground">Carregando…</p>}
       {list?.length === 0 && !obras.length && <p className="p-3 text-sm text-muted-foreground">Nenhum projeto ainda.</p>}
       {groups.map((g) => (
-        <section key={g.key} className="overflow-hidden rounded-lg border">
+        <section key={g.key} className={`overflow-hidden rounded-lg border ${dupKeys.has(g.key) ? 'border-amber-500 ring-2 ring-amber-500/60' : ''}`}>
           <div className="flex items-center justify-between gap-3 border-b bg-muted/40 px-3 py-2">
             <h2 className="min-w-0 truncate font-medium" title="Obra">
               {g.name} <span className="text-xs font-normal text-muted-foreground">· {g.items.length} {g.items.length === 1 ? 'parte' : 'partes'}</span>
@@ -225,6 +273,7 @@ Apaga tudo deste projeto do computador: páginas, vídeos, narração, progresso
           <ul className="divide-y">
             {g.items.map((p) => (
           <li key={p.id} className={`flex items-center ${busy === p.id ? 'opacity-50' : ''}`}>
+            <CoverBox id={p.id} covers={p.covers ?? []} onChange={() => void load()} />
             {g.items.length > 1 && (
               <input type="checkbox" className="ml-3 h-4 w-4 shrink-0 cursor-pointer accent-sky-500" checked={sel.has(p.id)} disabled={!!busy} onChange={() => toggleSel(p.id)} title="Marcar para juntar com outras partes desta obra num vídeo completo" />
             )}
@@ -234,13 +283,24 @@ Apaga tudo deste projeto do computador: páginas, vídeos, narração, progresso
               className="ml-3 h-4 w-4 shrink-0 cursor-pointer accent-orange-500"
               checked={!!p.publishedAt}
               disabled={!!busy}
-              title={p.publishedAt ? 'Publiquei um vídeo novo hoje (reinicia os 7 dias)' : 'Marcar como publicado hoje'}
-              onChange={() => setPublished(p)}
+              title={p.publishedAt ? 'Concluído (publicado). Desmarque para voltar à etapa em que está' : 'Marcar como publicado hoje (concluído)'}
+              onChange={(e) => (e.target.checked ? setPublished(p) : patch(p, { publishedAt: '' }))}
             />
-            <span className={`ml-3 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${p.steps >= 4 ? 'bg-green-600' : 'bg-blue-600'}`} title={p.steps >= 4 ? 'Todas as etapas prontas' : `Etapa ${p.steps + 1} de 4 (${p.steps} pronta${p.steps === 1 ? '' : 's'})`}>{p.steps >= 4 ? '✓' : p.steps + 1}</span>
+            {p.publishedAt ? (
+              <span className="ml-3 shrink-0 rounded-full bg-green-600 px-2 py-0.5 text-xs font-bold text-white" title="Publicado: concluído">Concluído</span>
+            ) : (
+              <StepBadge steps={p.steps} doubts={p.doubts} />
+            )}
             <Link href={`/p/${p.id}`} className="flex min-w-0 flex-1 items-center justify-between gap-3 p-3 hover:bg-muted">
               <span className="min-w-0">
                 <span className="block truncate">{p.title}</span>
+                {p.ytTitles.length > 0 && (
+                  <span className="block text-xs text-muted-foreground" title="Títulos gerados em Publicação (teste A/B)">
+                    {p.ytTitles.map((t, i) => (
+                      <span key={i} className="block truncate">{i + 1}. {t}</span>
+                    ))}
+                  </span>
+                )}
                 <span className={`block truncate text-xs ${p.ytTitle ? 'text-muted-foreground' : 'text-muted-foreground/60'}`} title="Nome no YouTube">
                   {p.ytTitle || 'Sem título do YouTube ainda'}
                 </span>
@@ -253,8 +313,9 @@ Apaga tudo deste projeto do computador: páginas, vídeos, narração, progresso
                   </span>
                 )}
               </span>
-              <span className="shrink-0 text-sm text-muted-foreground">
+              <span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
                 {p.pages} páginas · {p.shots} partes
+                {p.isNew && <span className="rounded-full bg-fuchsia-600 px-2 py-0.5 text-xs font-bold text-white" title="Trazido do outro computador">Novo</span>}
               </span>
             </Link>
             {(p.prevPublishedAt || p.publishedAt) && (

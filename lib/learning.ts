@@ -29,11 +29,11 @@ export interface Learning {
   updatedAt: string;
 }
 
-const FIELDS = ['focus', 'fit', 'motion', 'rotate', 'stretch', 'zoom', 'bgBand', 'duration', 'speed', 'audioCuts', 'text', 'pageId', 'extra'] as const;
+const FIELDS = ['focus', 'fit', 'motion', 'rotate', 'stretch', 'zoom', 'bgBand', 'duration', 'speed', 'audioCuts', 'text', 'pageId', 'extra', 'scroll'] as const;
 type LogEntry = { at: string; kind: 'change' | 'remove' | 'add' | 'move' | 'doubt'; note?: string; id: string; part: number; from?: number; changes?: Record<string, [unknown, unknown]>; text?: string; shotKind?: string; impact?: number };
 
 const learnFile = () => path.join(studioDir(), '_aprendizado.json');
-const logFile = (id: string) => path.join(projectDir(id), '.progress', 'editlog.jsonl');
+export const logFile = (id: string) => path.join(projectDir(id), '.progress', 'editlog.jsonl');
 const markFile = (id: string) => path.join(projectDir(id), '.progress', 'editlog.learned');
 
 export function readLearning(): Learning {
@@ -109,7 +109,7 @@ export function logDoubtAnswers(projectId: string, answers: (Doubt & { manual?: 
   const out: LogEntry[] = [];
   for (const d of answers) {
     const o = d.chosen !== undefined ? d.options[d.chosen] : undefined;
-    if (!o && !d.manual) continue; // sem resposta: não diz nada sobre o gosto do usuário
+    if ((!o && !d.manual) || d.bulk) continue; // sem resposta ou marcada em massa: não diz nada sobre o gosto do usuário
     const others = d.options.filter((x) => x !== o).map((x) => `"${x.label}"`).join(', ');
     const note = o
       ? `DÚVIDA DA IA "${d.question}": o usuário escolheu "${o.label}"${others ? `, rejeitou ${others}` : ''} (${d.chosen === 0 ? 'o palpite da IA estava certo' : `o palpite da IA, "${d.options[0].label}", estava errado`})${d.nextToo ? '; e abriu a cena SEGUINTE para ajustar à mão (a imagem reaproveitada vale para as duas partes): a cena que a IA escolheu para esta fala não estava boa e a imagem da próxima serviu' : ''}${d.prevToo ? '; e abriu a cena ANTERIOR para ajustar à mão (a imagem repetida vale para as duas partes): a cena que a IA escolheu para abrir o trecho não estava boa' : ''}`
@@ -215,6 +215,10 @@ export function pendingFocusPairs(projectId: string, max = 12): { shotId: string
   return [...by].map(([shotId, v]) => ({ shotId, ...v })).filter((p) => score(p) > 0.15).sort((x, y) => score(y) - score(x)).slice(0, max);
 }
 
+/** Limites generosos para nenhuma regra ficar de fora do pedido (antes: 24-30 regras e 7.500 caracteres). */
+const MAX_RULES = 100;
+const MAX_PROMPT = 50_000;
+
 const SYSTEM = `Você aprende o gosto de um editor de vídeos de resumo de mangá no YouTube. A IA dele faz a edição automática
 (recorte de cada quadro da página, encaixe, zoom, esticar, movimento de câmera, duração, velocidade, texto narrado) e
 o usuário corrige no editor. Você recebe as correções que ele fez e as regras que já aprendeu.
@@ -225,12 +229,13 @@ QUEM USA AS REGRAS (escreva para quem pode cumprir):
   a imagem da fala vizinha e quando JUNTAR quadros vizinhos numa cena geral. A maioria das regras é para ela: diga QUANDO
   (tipo de cena ou de fala) fazer cada coisa.
 - A IA que lê as páginas VÊ a imagem e desenha a caixa de cada quadro (a caixa vira o recorte). Para ela, comece a regra
-  com "GEOMETRIA:" (no máximo 6): quanto do quadro a caixa pega, largura, altura, quando dividir, o que deixar de fora.
+  com "GEOMETRIA:" (no máximo 20): quanto do quadro a caixa pega, largura, altura, quando dividir, o que deixar de fora.
 - O app força sozinho: recorte cobrindo a altura da tela, piso de 30-40% da largura, zoom 1, esticar só para cumprir o piso,
   balão aparado das bordas. NÃO escreva regra sobre zoom, stretch, rotate, fit ou bgBand, nem regra que contrarie isso.
-- "rules": a lista COMPLETA e atualizada (máx. 24), em português, uma ideia por regra, até 45 palavras cada, sem coordenadas
+- "rules": a lista COMPLETA e atualizada (máx. ${MAX_RULES}), em português, uma ideia por regra, até 45 palavras cada, sem coordenadas
   nem porcentagens de página (ninguém consegue aplicar "x 0.05–0.95") e sem citar partes ou cenas de uma obra específica.
-  Junte regras parecidas, mantenha as antigas que continuam valendo, remova as que as correções contradizem, e use as respostas do usuário.
+  Você é o GESTOR e tem liberdade total sobre a lista: crie regras novas, junte as parecidas, resuma quando o resumo mantiver o mesmo efeito,
+  mantenha as antigas que continuam valendo, remova as que as correções contradizem, e use as respostas do usuário. Não descarte regra válida só para a lista ficar curta.
   Só crie regra quando houver padrão (3+ mudanças parecidas) ou explicação do usuário.
   Linhas com "passou a usar a MESMA imagem da fala anterior/posterior" mostram que o usuário reaproveita a cena vizinha: descubra QUANDO (fala de transição, mesmo assunto, reação, falas curtas, cena que se estende) e escreva a regra.
   Linhas com "imagens durante a fala: 1 → 2" mostram que ele colocou mais de uma imagem na mesma fala: descubra o padrão.
@@ -275,14 +280,14 @@ export async function learnFromEdits(projectId: string, ctx: JobCtx, signal?: Ab
     const raw = await llm.complete({
       system: SYSTEM,
       images: i === 0 && images.length ? images : undefined,
-      prompt: `Obra: ${p.title}\n\nRegras atuais:\n${rules.map((r, n) => `${n + 1}. ${r}`).join('\n') || '(nenhuma)'}\n\nRespostas do usuário a perguntas anteriores:\n${answered.join('\n') || '(nenhuma)'}\n\nCorreções feitas agora (antes → depois):\n${summary.slice(i, i + 120).join('\n')}${i === 0 ? imageNote : ''}`.slice(0, 40000),
-      maxTokens: 2500,
+      prompt: `Obra: ${p.title}\n\nRegras atuais:\n${rules.map((r, n) => `${n + 1}. ${r}`).join('\n') || '(nenhuma)'}\n\nRespostas do usuário a perguntas anteriores:\n${answered.join('\n') || '(nenhuma)'}\n\nCorreções feitas agora (antes → depois):\n${summary.slice(i, i + 120).join('\n')}${i === 0 ? imageNote : ''}`.slice(0, 90000),
+      maxTokens: 16000, // a resposta traz a lista COMPLETA de regras
       temperature: 0.2,
       tier: 'manager', // gestão: Opus
       signal,
     });
     const out = extractJson(raw) as { rules?: unknown[]; questions?: { part?: number; question?: string }[] };
-    if (Array.isArray(out.rules) && out.rules.length) rules = out.rules.map((r) => String(r).trim()).filter(Boolean).slice(0, 30);
+    if (Array.isArray(out.rules) && out.rules.length) rules = out.rules.map((r) => String(r).trim()).filter(Boolean).slice(0, MAX_RULES);
     asked.push(...(out.questions ?? []));
   }
   const fresh = readLearning();
@@ -303,7 +308,7 @@ export async function learnFromEdits(projectId: string, ctx: JobCtx, signal?: Ab
 const isFraming = (r: string) => /^GEOMETRIA:/i.test(r);
 
 /** Bloco para o prompt do LEITOR: só o que o usuário ensinou sobre enquadramento (as correções dele quase sempre abrem o recorte). */
-export function framingPrompt(max = 1600): string {
+export function framingPrompt(max = 8000): string {
   const rules = readLearning().rules.filter(isFraming).map((r) => r.replace(/^GEOMETRIA:\s*/i, ''));
   if (!rules.length) return '';
   const out: string[] = [];
@@ -317,9 +322,9 @@ export function framingPrompt(max = 1600): string {
 }
 
 /** Bloco para o prompt da edição com IA: regras aprendidas + explicações do usuário. */
-export function learningPrompt(max = 2500): string {
+export function learningPrompt(max = MAX_PROMPT): string {
   const l = readLearning();
-  const qa = l.questions.filter((q) => q.answer).slice(-10).map((q) => `- ${q.question} → ${q.answer}`);
+  const qa = l.questions.filter((q) => q.answer).slice(-60).map((q) => `- ${q.question} → ${q.answer}`);
   const avoid = avoidPrompt(3000);
   if (!l.rules.length && !qa.length) return avoid;
   return `PREFERÊNCIAS DO USUÁRIO (aprendidas das correções dele; siga sempre):\n${l.rules.map((r) => `- ${r}`).join('\n')}${qa.length ? `\nExplicações dele:\n${qa.join('\n')}` : ''}\n`.slice(0, max);

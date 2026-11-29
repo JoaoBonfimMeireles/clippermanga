@@ -35,7 +35,7 @@ type Verdict = 'ok' | 'balloon' | 'mismatch' | 'cut' | 'small';
 
 
 /** Recorte reduzido (lado maior 512, preto e branco) como imagem para a IA. */
-async function cropImage(p: StudioProject, s: Shot, page: StudioPage, dir: string) {
+export async function cropImage(p: StudioProject, s: Shot, page: StudioPage, dir: string) {
   const c = cropPx(s.focus, page.width, page.height);
   const sc = Math.min(1, 512 / Math.max(c.w, c.h));
   const f = path.join(dir, `${s.id}.jpg`);

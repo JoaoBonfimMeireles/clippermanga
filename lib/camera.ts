@@ -12,7 +12,7 @@ export type Fit = 'contain' | 'cover';
  * Ajustes do recorte: girar (0/90/180/270, sentido horário), esticar na horizontal (sem limite prático: o usuário
  * puxa até achar bom) e aproximar (escala do recorte na tela, além do encaixe).
  */
-export interface Adjust { rotate?: number; stretch?: number; zoom?: number; /** pan ao contrário: de baixo para cima (scroll up) */ reverse?: boolean; /** trecho [início, fim] (0..1) do movimento contínuo de uma imagem reaproveitada em várias partes seguidas */ span?: [number, number] }
+export interface Adjust { rotate?: number; stretch?: number; zoom?: number; /** pan ao contrário: de baixo para cima (scroll up) */ reverse?: boolean; /** scroll: o "zoom" vira a largura da imagem na tela (1 = tela toda; menor = laterais desfocadas) */ scroll?: boolean; /** trecho [início, fim] (0..1) do movimento contínuo de uma imagem reaproveitada em várias partes seguidas */ span?: [number, number] }
 /** Limites só para não travar o render com valores absurdos. */
 export const STRETCH_RANGE = [0.25, 6] as const;
 export const ZOOM_RANGE = [0.3, 5] as const;
@@ -67,10 +67,23 @@ function contentSize(cw: number, ch: number, fit: Fit, aspect: number) {
   return { w: ca / aspect, h: 1 };
 }
 
+/** Recorte tão em pé que, encaixado, ocuparia menos de 35% da largura da tela: no editor ele já nasce com scroll. */
+export const TALL_FOR_SCROLL = 0.35;
+export function needsScroll(focus: Rect, pw: number, ph: number, aspect: number): boolean {
+  const w = focus.x1 - focus.x0, h = focus.y1 - focus.y0;
+  if (w * h > 0.9) return false; // página inteira é o "sem recorte"
+  return (w * pw) / (h * ph) / aspect < TALL_FOR_SCROLL;
+}
+
+/** Largura (fração da tela) de um scroll redimensionado à mão; 0 = scroll padrão (largura da tela) ou não é scroll. */
+export const scrollWidth = (adj: Adjust = {}) => (adj.scroll && Math.abs(zoomOf(adj) - 1) > 0.001 ? zoomOf(adj) : 0);
+
 /** O pan só faz sentido quando o recorte em "cover" sobra bastante para um lado. */
 export function isPan(focus: Rect, motion: Motion, fit: Fit | undefined, pw: number, ph: number, aspect: number, adj: Adjust = {}): boolean {
   if (motion !== 'pan' || fit !== 'cover') return false;
   const c = effSize(cropPx(focus, pw, ph), adj);
+  const sw = scrollWidth(adj);
+  if (sw) return (sw * aspect * c.h) / c.w > 1.001; // rola enquanto a faixa for mais alta que a tela
   const s = contentSize(c.w, c.h, 'cover', aspect);
   return Math.max(s.w, s.h) > 1.15;
 }
@@ -86,7 +99,13 @@ export function frameAt(focus: Rect, motion: Motion, fit: Fit | undefined, pw: n
   const whole: Box = { x: 0, y: 0, w: 1, h: 1 };
   if (isPan(focus, motion, f, pw, ph, aspect, adj)) {
     // percorre do começo (topo/esquerda) ao fim (base/direita)
-    const pk = adj.reverse ? 1 - panK(t) : panK(t);
+    const k0 = adj.span ? clamp(tt, 0, 1) : panK(t);
+    const pk = adj.reverse ? 1 - k0 : k0;
+    const sw0 = scrollWidth(adj);
+    if (sw0) {
+      const h = (sw0 * aspect * c.h) / c.w;
+      return { content: { x: (1 - sw0) / 2, y: -(h - 1) * pk, w: sw0, h }, cam: whole };
+    }
     const content = s.h > 1 ? { x: 0, y: -(s.h - 1) * pk, ...s } : { x: -(s.w - 1) * pk, y: 0, ...s };
     return { content, cam: whole };
   }
@@ -124,7 +143,7 @@ export function bgBandRange(band?: 'top' | 'bottom' | 'full'): [number, number] 
  * a câmera continua de onde parou, sem recomeçar nem dar sensação de corte, e o total nunca passa do zoom de uma imagem só.
  * Chave do resultado: `${índice da parte}:${índice da imagem dentro da parte (0 = principal)}`.
  */
-export function continuityMap(shots: Shot[]): Map<string, { span: [number, number]; motion: Motion }> {
+export function continuityMap(shots: Shot[], durOf: (shot: Shot, index: number) => number = (s) => s.duration): Map<string, { span: [number, number]; motion: Motion }> {
   const out = new Map<string, { span: [number, number]; motion: Motion }>();
   const views = shots.flatMap((s, i) => [s, ...(s.extra ?? [])].map((v, k) => ({ i, k, v })));
   const close = (a: number, b: number) => Math.abs(a - b) < 0.02;
@@ -132,8 +151,24 @@ export function continuityMap(shots: Shot[]): Map<string, { span: [number, numbe
     a.pageId === b.pageId && close(a.focus.x0, b.focus.x0) && close(a.focus.x1, b.focus.x1) && close(a.focus.y0, b.focus.y0) && close(a.focus.y1, b.focus.y1) &&
     (a.rotate ?? 0) === (b.rotate ?? 0) && Math.abs((a.stretch ?? 1) - (b.stretch ?? 1)) < 0.01 && Math.abs((a.zoom ?? 1) - (b.zoom ?? 1)) < 0.01 && (a.fit ?? 'contain') === (b.fit ?? 'contain');
   const still = (v: (typeof views)[number]['v']) => v.motion !== 'pan' && !v.scroll;
+  // tempo de cada imagem na tela: a parte divide a duração entre as imagens dela
+  const secs = (v: (typeof views)[number]) => Math.max(0.01, durOf(shots[v.i], v.i)) / (1 + (shots[v.i].extra?.length ?? 0));
   for (let a = 0; a < views.length; ) {
     let b = a + 1;
+    // SCROLL: a mesma faixa, na mesma direção, em imagens seguidas é UMA rolagem só; cada uma anda um trecho
+    // proporcional ao tempo dela (velocidade constante) e só chega ao fim na última
+    const first = views[a].v;
+    if (first.scroll) {
+      while (b < views.length && views[b].v.scroll === first.scroll && same(first, views[b].v)) b++;
+      if (b - a > 1) {
+        const run = views.slice(a, b);
+        const total = run.reduce((n, v) => n + secs(v), 0);
+        let done = 0;
+        for (const v of run) out.set(`${v.i}:${v.k}`, { span: [done / total, (done += secs(v)) / total], motion: first.motion });
+      }
+      a = b;
+      continue;
+    }
     while (b < views.length && still(views[a].v) && still(views[b].v) && same(views[a].v, views[b].v)) b++;
     const m = b - a;
     if (m > 1) for (let j = 0; j < m; j++) out.set(`${views[a + j].i}:${views[a + j].k}`, { span: [j / m, (j + 1) / m], motion: views[a].v.motion });

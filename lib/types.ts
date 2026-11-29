@@ -25,6 +25,8 @@ export interface Shot {
   fit?: 'contain' | 'cover';
   /** Scroll: faixa alta percorrida de cima para baixo (down) ou de baixo para cima (up) durante a fala. Sempre com motion 'pan' e fit 'cover' (lib/autoedit.ts, lib/camera.ts). */
   scroll?: 'down' | 'up';
+  /** Imagem desvinculada das vizinhas: mesmo mostrando a mesma imagem, os ajustes desta não mudam as outras (editor). */
+  solo?: boolean;
   /** Gira o recorte, sentido horário: 0, 90, 180 ou 270. */
   rotate?: number;
   /** Estica na horizontal (1 = original). A IA usa até 1.35; à mão, o quanto quiser. */
@@ -51,7 +53,7 @@ export interface Shot {
 }
 
 /** Uma imagem na tela: página, recorte e câmera (sem fala). */
-export type ShotView = Pick<Shot, 'pageId' | 'focus' | 'fit' | 'rotate' | 'stretch' | 'zoom' | 'motion' | 'bgBand' | 'scroll'>;
+export type ShotView = Pick<Shot, 'pageId' | 'focus' | 'fit' | 'rotate' | 'stretch' | 'zoom' | 'motion' | 'bgBand' | 'scroll' | 'solo'>;
 
 export interface Doubt {
   id: string;
@@ -62,6 +64,8 @@ export interface Doubt {
   options: { label: string; pageId: string; focus: Rect; /** esticar que a opção precisa para ocupar o piso da tela */ stretch?: number }[];
   /** Opção escolhida no modal (ainda não aplicada: "Seguir" aplica). */
   chosen?: number;
+  /** marcada em massa ("manter o recorte da IA em todas"): não mexe na parte nem ensina a IA */
+  bulk?: boolean;
   /** Com "Repetir o quadro anterior" escolhido: a cena anterior também não serviu, então ela troca para a cena desta parte. */
   prevToo?: boolean;
   nextToo?: boolean;
@@ -101,6 +105,8 @@ export interface StudioProject {
   joined?: { file: string; at: string; duration: number; parts: number[]; /** projetos juntados, na ordem */ ids?: string[]; /** nomes das partes no painel */ labels?: string[] };
   /** Duração-alvo do vídeo em minutos (máximo). Vazio = automático: sem teto, a IA decide pela relevância de cada capítulo. */
   targetMinutes?: number;
+  /** Duração mínima do vídeo em minutos: a IA estica a história (mais detalhe, menos corte) para durar pelo menos isso. Vazio = sem mínimo. */
+  minMinutes?: number;
   /** Relevância de cada capítulo para a história (decidida pela IA no passo 1): define quanto ele é destrinchado. */
   chapterRelevance?: Record<string, 'alta' | 'media' | 'baixa' | 'pular'>;
   /** Voz da narração (id de lib/voices.ts). */
@@ -242,7 +248,7 @@ export interface PublishInfo {
 
 export interface JobInfo {
   id: string;
-  kind: 'import' | 'script' | 'edit' | 'check' | 'render' | 'context' | 'polish' | 'publish' | 'subs' | 'shorts' | 'english' | 'restyle' | 'audit' | 'test' | 'hooks' | 'join';
+  kind: 'import' | 'script' | 'edit' | 'check' | 'render' | 'context' | 'polish' | 'publish' | 'subs' | 'shorts' | 'english' | 'restyle' | 'audit' | 'test' | 'hooks' | 'join' | 'replicate' | 'model';
   projectId: string;
   status: 'running' | 'done' | 'error';
   progress: number;

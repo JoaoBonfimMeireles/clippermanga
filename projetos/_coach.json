@@ -2,12 +2,12 @@
   "edicao": {
     "kinds": {
       "cortado": {
-        "hits": 28,
-        "at": 1795210499882
+        "hits": 52,
+        "at": 1795758199904
       },
       "vazio": {
-        "hits": 2,
-        "at": 1795210499882
+        "hits": 3,
+        "at": 1795758199904
       }
     },
     "works": {
@@ -17,7 +17,7 @@
       },
       "": {
         "lessons": [],
-        "at": 1795210499882
+        "at": 1795639975473
       },
       "Kidnapped Dragons": {
         "lessons": [],
@@ -30,63 +30,79 @@
       "Tomb Raider King": {
         "lessons": [],
         "at": 1795060080767
+      },
+      "The Tale Of The Skeleton Messenger": {
+        "lessons": [],
+        "at": 1795672736818
+      },
+      "The Chaebeol's Youngest Son": {
+        "lessons": [],
+        "at": 1795672643911
+      },
+      "Solo Swordmaster completo": {
+        "lessons": [],
+        "at": 1795754884664
+      },
+      "Surviving the Game as a Barbarian": {
+        "lessons": [],
+        "at": 1795758199904
       }
     },
     "global": {
       "lessons": [
-        "Evite recortes em que os personagens aparecem só como topo de cabeça na borda inferior; desça até mostrar os rostos.",
-        "Evite quadros que são quase só balões de fala ou texto sobre fundo liso; escolha o quadro com o personagem ou a ação da narração.",
-        "Garanta que o rosto inteiro (testa ao queixo) e os balões fiquem dentro do recorte, sem cortar na borda.",
-        "Avoid crops that join the end of one panel with the start of the next across the gutter; pick a single complete panel.",
-        "Make sure every speech balloon at the edge of the crop is fully visible; if it is cut, extend the crop to include the whole balloon.",
-        "Quando o rosto ou um balão de fala encosta na borda de baixo do quadro, inclua o quadro seguinte ou estenda o recorte até o rosto e o balão aparecerem inteiros.",
-        "Em quadros de ataque, inclua a cabeça inteira do monstro ou do atacante, não só as garras ou a arma.",
-        "Ao recortar personagens de corpo inteiro em páginas altas, inclua a cabeça; evite quadros que mostram só o tronco e as pernas."
+        "Evite quadros largos e baixos que mostram só efeito sonoro ou fragmento de ação; prefira quadros com o personagem visível por inteiro.",
+        "Não termine o recorte no meio de um balão, de uma caixa de texto ou de um rosto: inclua o elemento inteiro ou pare antes dele.",
+        "Evite quadros de transição com névoa ou fundo branco e escolha o painel logo abaixo, onde aparece o desenho descrito.",
+        "Evite quadros que mostram só pés ou um pedaço de corpo sem rosto; prefira o quadro onde o personagem aparece inteiro ou com o rosto visível.",
+        "Quando o quadro tem balão embaixo e personagem em cima, inclua o personagem inteiro e não só a parte de baixo dele.",
+        "Evite recortes em que personagens aparecem só da cintura para baixo na borda; inclua o corpo inteiro ou escolha outro quadro.",
+        "Inclua balões e caixas de texto inteiros no recorte. Se a fala começa ou termina fora do quadro, estenda até a borda do balão.",
+        "Evite quadros que mostram só fundo decorativo (flores, brilho) com um balão parcial. Prefira o quadro com o rosto do personagem que fala."
       ],
-      "at": 1795210499882
+      "at": 1795758199904
     }
   },
   "roteiro": {
     "kinds": {
       "portugues": {
-        "hits": 26,
-        "at": 1795204005725
+        "hits": 40,
+        "at": 1795750489125
       },
       "nome_generico": {
-        "hits": 31,
-        "at": 1795204005725
+        "hits": 49,
+        "at": 1795750489125
       },
       "so_descreve": {
-        "hits": 19,
-        "at": 1795204005725
+        "hits": 30,
+        "at": 1795750489125
       },
       "contradicao": {
-        "hits": 41,
-        "at": 1795204005725
+        "hits": 65,
+        "at": 1795750489125
       },
       "continuidade": {
-        "hits": 20,
-        "at": 1795204005725
+        "hits": 29,
+        "at": 1795750489125
       },
       "grafia_nome": {
-        "hits": 12,
-        "at": 1795204005725
+        "hits": 18,
+        "at": 1795750489125
       },
       "cortado": {
-        "hits": 21,
-        "at": 1795204005725
+        "hits": 32,
+        "at": 1795750489125
       }
     },
     "works": {
       "": {
         "lessons": [
-          "Chame a personagem principal sempre pelo nome (Renée), nunca de 'encapuzada', 'jovem' ou 'santa'; Vera é o narrador, então use 'eu/me', não 'o Cavaleiro'.",
-          "As três classes oferecidas a Zhou são Mago, Sacerdote e Cavaleiro. Use sempre esses nomes, no masculino, e chame o monstro do teste de Rabby Ancestral.",
-          "O chefe é o Rei dos Minotauros: chame-o por esse nome, nunca de 'Criatura-crânio' ou 'a criatura'.",
-          "A garota de laço que lutou com o Zhou é a Ran: nunca a chame de 'Guerreira'. A cordilheira se chama sempre 'Montanhas Tempestade'.",
-          "O garoto de cabelo e presas, com chamas de dragão, é o Shen, que é homem. Ele luta contra o Zhou no chão, não no ar."
+          "Nesta obra, o adversário transformado/de mão quebrada é o Moyu e a moça de chifres é a Yuan: use sempre esses nomes, nunca 'Grande', 'rival', 'lutador' ou 'garota de chifres'.",
+          "O narrador (Hu Gong) está no corpo de Beom Hang. Nunca chame outro personagem de \"Beom\". O avô é \"o Velho\" e o atacante é \"a Figura\", mesmo que a descrição do quadro diga \"Beom\".",
+          "A criada que treina o protagonista se chama Songhwa; nunca a chame de 'Criada' ou 'Moça'. O homem de sorriso debochado é sempre 'o Manto', nunca 'Santo'.",
+          "Songhwa é a criada que escreve as cartas e acompanha o narrador. Yang é só o destinatário da carta e não está presente na cena.",
+          "O rapaz de cabelo ondulado na banheira é Oong. A fúria pelos livros vazios é de Oong, não do narrador."
         ],
-        "at": 1795204005725
+        "at": 1795623086532
       },
       "Kidnapped Dragons": {
         "lessons": [
@@ -112,20 +128,55 @@
           "Jin-ah é advogada (feminino) e Kwon é homem ('o Kwon', 'capanga do Kwon'). O Si-woo foi zumbificado e preso em Las Vegas."
         ],
         "at": 1795048165113
+      },
+      "The Tale Of The Skeleton Messenger": {
+        "lessons": [
+          "Venlyra é a narradora: quando ela aparece (crânio, capuz, cabelo solto), use 'eu'. Quem fere a perna é Eshur-soma, não ela.",
+          "A Caveira/Skull é a própria Venlyra, a narradora: escreva sempre 'eu', no feminino, nunca 'a Caveira' ou 'Skull' em terceira pessoa.",
+          "Quando a ação é de Venlyra, a narradora, escreva 'eu' e nunca 'alguém'.",
+          "O homem de capa de pele, rosto sujo e lança é o Gil: chame-o sempre pelo nome, nunca de 'aventureiro', 'figura' ou 'homem de capa'."
+        ],
+        "at": 1795655051757
+      },
+      "The Chaebeol's Youngest Son": {
+        "lessons": [
+          "A mulher de cabelo longo que serve na festa e faz carinho em Dojun é a mãe dele: escreva sempre 'minha mãe'.",
+          "O 'homem de terno xadrez' é sempre o avô Yangcheol; o grupo se escreve Soonyang; quem financiou os três políticos foi Yangcheol, não Dojun.",
+          "Bell e Martin são a mesma pessoa: chame-o sempre de Martin. Foi Martin quem vendeu selos, não Yang. O narrador é Jin Dojun (ex-Yoon Hyunwoo), então nunca trate 'Yoon' como outro personagem.",
+          "Não coloque um personagem numa cena onde ele não está. O avô Yangcheol não aparece no campus da faculdade."
+        ],
+        "at": 1795655229934
+      },
+      "Solo Swordmaster completo": {
+        "lessons": [
+          "Limon é homem e foi ele, não o narrador Joo-heon, quem recebeu o confinamento disciplinar. Use sempre o masculino para Limon e não atribua ao narrador falas, ameaças ou parentes que são de outros personagens.",
+          "Limon é quem trai e ameaça Na-kyeong com a espada. A percepção de 'já vi isso' e da regressão é sempre do próprio Joo-heon (eu).",
+          "Limon é sempre o mesmo personagem (cabelo claro, sobretudo) e nunca é o Cavaleiro de armadura de elmo com chifres; não troque um pelo outro."
+        ],
+        "at": 1795748175854
+      },
+      "Surviving the Game as a Barbarian": {
+        "lessons": [
+          "Ainar é a segunda filha de Fenelin e Bjorn é chamado de 'Bjorn, filho de Yandel'; use os nomes em vez de 'alguém' ou 'a loira' e lembre que o grupo todo se perdeu por culpa de Karak.",
+          "O companheiro de noite de Bjorn é Hans, um homem de cabelo longo. Chame-o sempre de Hans, com pronomes masculinos, e nunca de 'a loira' ou 'ela'.",
+          "Neste trecho só estão Bjorn (narrador) e Erwen no segundo andar. Não crie companheiros extras.",
+          "Nesta obra, a figura de elmo/capacete rebitado é o próprio Bjorn (escreva 'eu'), e a loira de tranças, também chamada de elfa ondulada nas descrições, é a Ainar. O Demônio/Death é monstro: não fala nem explica nada."
+        ],
+        "at": 1795750489125
       }
     },
     "global": {
       "lessons": [
-        "Quando o narrador conta a história de outro personagem, escreva os pensamentos e as falas desse personagem na terceira pessoa (ela/ele). Não passe para 'eu'.",
-        "Nunca use rótulos de quadro ('Close', 'figura', 'agressor') como nome. Use o nome do personagem ou conte a ação, sem só descrever o painel.",
-        "Nunca chame de 'alguém', 'um homem', 'uma mulher' ou 'um desconhecido' quem dá para identificar pela cena; nunca use 'Chibi' como nome; não deixe palavras em inglês no texto.",
-        "Não transforme detalhe do quadro (de costas, floresta, banco) em ação ou sujeito da frase; conte quem fala e o que acontece na história.",
-        "Se o quadro mostra o próprio protagonista (camisa, pingente, aura), narre em primeira pessoa. Não o transforme em 'um vulto' ou 'um jogador', ainda mais quando ele está sozinho.",
-        "Narre sempre em primeira pessoa: nunca cite o próprio narrador (Zhou Yi) pelo nome ou em terceira pessoa, e não descreva efeitos do quadro (linhas de movimento, borrão); conte a ação.",
-        "Não repita no começo de um capítulo falas já narradas no fim do anterior, e confira quem fala ou age antes de usar a primeira pessoa.",
-        "Não use rótulos da descrição do quadro (Figura, Cabelo, Criatura, Presas) como se fossem nomes. Use o nome do personagem, ou 'ele/ela' se o nome não estiver na ficha."
+        "Cada frase deve avançar a história. Não liste roupas, cenário ou figurantes do quadro sem dizer o que acontece ou o que o narrador pensa.",
+        "Não escreva frases que só descrevem efeitos visuais (luzes, traços, símbolos). Diga o que está acontecendo na história naquele momento.",
+        "Nunca use rótulos de quadro com hífen (Figura-do-olho, Gola-alta, Mão-espada) como nome. Use o nome real ou um pronome, e nunca fale de 'quadro' ou 'cena seguinte'.",
+        "Nunca use rótulos de quadro (ex.: 'Mascarado de trás', 'Cabeça do rodapé', 'Casaco claro') como se fossem nomes; use o nome real ou uma descrição natural em minúscula.",
+        "Narre o que acontece na história, nunca elementos gráficos do quadro (linhas de velocidade, balões, onomatopeias); quando houver lista de opções, apresente cada uma com clareza ('a primeira opção', 'a segunda').",
+        "Não narre créditos, título ou telas pretas. Também não antecipe nem repita na parte seguinte a revelação que pertence a outra parte.",
+        "Rótulos das descrições (\"Guerreiro-martelo\", \"Guerreiro-explicador\", \"Figura-de-mochila\", \"Guerreiro-escuro\") são o próprio narrador: escreva \"eu\", nunca um terceiro.",
+        "Nunca chame personagem pela aparência do quadro ('guerreiro de elmo', 'figura sombria', 'alguém'). Use o nome que está na ficha ou o 'eu' do narrador."
       ],
-      "at": 1795204005725
+      "at": 1795750489125
     }
   }
 }

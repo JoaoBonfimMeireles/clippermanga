@@ -6,7 +6,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { JobInfo, Shot, ShotView, StudioProject } from '@/lib/types';
 import { MOTIONS, jobEta, quotaFromLogs, quotaText } from '@/lib/types';
 import { baseOf, shotsDelta, type ShotsBase } from '@/lib/shots-merge';
-import { FocusEditor } from './focus-editor';
+import { needsScroll } from '@/lib/camera';
+import { codeOf, commandOf, keyOf } from '@/lib/hotkeys';
+import { CropStep, FocusEditor } from './focus-editor';
 import { CropThumb, DoubtsModal, useQueuedDoubts } from './doubts-modal';
 import { DictateButton } from './learn-helpers';
 import { LearnQuestions } from './learn-questions';
@@ -98,6 +100,10 @@ export function VideoEditor({ id }: { id: string }) {
     try { localStorage.setItem(`marks:${id}`, JSON.stringify(marks)); } catch { /* sem storage */ }
   }, [marks, id]);
   const altRef = useRef<(dir: 1 | -1) => void>(() => {});
+  const scrollKey = useRef<() => void>(() => {}); // tecla S: liga/desliga o scroll na imagem atual
+  const arrowKey = useRef<(dir: 1 | -1) => void>(() => {}); // setas: usar a imagem anterior / posterior
+  const beforeScroll = useRef(new Map<string, Partial<Shot>>()); // como a imagem estava antes do scroll
+  const autoOn = useRef(new Set<string>()); // imagens em que o scroll foi ligado sozinho (recorte alto)
   const doubtKey = (p?.doubts ?? []).map((d) => d.id).join(',');
   useEffect(() => {
     if (doubtKey) setDoubtsOpen(true);
@@ -254,6 +260,8 @@ export function VideoEditor({ id }: { id: string }) {
   }, [id, load]);
 
   const restylingRef = useRef(false);
+  // "replicar meus ajustes": até que parte foi revisada (vazio = a parte selecionada) e como fazer
+  const [rep, setRep] = useState<{ upTo: string; to: string; study: 'local' | 'sonnet' | 'haiku'; scenes: boolean }>({ upTo: '', to: '', study: 'local', scenes: true });
   const save = useCallback(async (cur: StudioProject) => {
     if (restylingRef.current) return; // a IA está mexendo nos recortes: não sobrescreve
     dirty.current = false;
@@ -347,6 +355,12 @@ export function VideoEditor({ id }: { id: string }) {
   const items = useMemo<Item[]>(() => {
     if (!p) return [];
     const segs = new Map((p.lastRender?.segments ?? []).map((g) => [g.id, g]));
+    // o vídeo concatenado é um pouco mais longo que a soma das partes (arredondamento de quadros: ~8 ms por parte, acumulando).
+    // Sem corrigir, depois de ~100 partes o quadro mostrado fica uma parte atrasado em relação ao painel de recorte.
+    const segList = p.lastRender?.segments ?? [];
+    const lastSeg = segList[segList.length - 1];
+    const drift = lastSeg && p.lastRender!.duration > lastSeg.start + lastSeg.dur ? Math.min(0.05, (p.lastRender!.duration - (lastSeg.start + lastSeg.dur)) / segList.length) : 0;
+    const segIdx = new Map(segList.map((g, n) => [g.id, n]));
     let t = 0;
     return p.shots.map((shot, i) => {
       const g = segs.get(shot.id);
@@ -366,7 +380,7 @@ export function VideoEditor({ id }: { id: string }) {
           .sort((x, y) => x[0] - y[0]);
         const cutLen = pend.reduce((n, [a, b]) => n + Math.min(b, segDur) - a, 0);
         const ratio = sp / gs;
-        it = { i, shot, start: t, dur: Math.max(0.1, (segDur - cutLen) / ratio), rendered: true, cuts, segStart: g.start, segDur, gs, ratio, pend };
+        it = { i, shot, start: t, dur: Math.max(0.1, (segDur - cutLen) / ratio), rendered: true, cuts, segStart: g.start + (segIdx.get(shot.id) ?? 0) * drift, segDur, gs, ratio, pend };
       }
       t += it.dur;
       return it;
@@ -506,41 +520,52 @@ export function VideoEditor({ id }: { id: string }) {
     };
   }, [p === null]);
 
-  // atalhos: espaço toca/pausa, Ctrl+Z desfaz
+  // atalhos (teclas trocáveis na tela /comandos); Ctrl+Z/Ctrl+Y são fixos
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
-      if (e.key === 'Alt' && !e.repeat && !e.ctrlKey && !e.shiftKey && !e.metaKey) {
-        // Alt sozinho: vai para a próxima imagem (da fala atual, ou a 1ª da próxima parte)
+      const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      const cmd = commandOf(e), code = codeOf(e);
+      // outra tecla modificadora segurada junto: não é o atalho (a própria tecla do atalho não conta)
+      const mods = e.ctrlKey || e.metaKey || (e.altKey && code !== 'Alt') || (e.shiftKey && code !== 'Shift');
+      // próxima imagem com Alt vale até dentro de um campo; qualquer outra tecla atrapalharia a digitação
+      if (cmd === 'nextImage' && !mods && (!typing || code === 'Alt')) {
         e.preventDefault();
-        altRef.current(1);
+        if (!e.repeat) altRef.current(1);
         return;
       }
-      // Shift sozinho: volta (ignorado ao digitar em campos, onde Shift faz maiúscula)
-      if (e.key === 'Shift' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
-        altRef.current(-1);
+      if (typing) return;
+      if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) {
+        e.preventDefault();
+        redo();
         return;
       }
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (e.key === 'CapsLock' && !e.repeat) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        undo();
+        return;
+      }
+      if (!cmd || mods) return;
+      if (cmd === 'prevImage') {
+        if (!e.repeat) altRef.current(-1);
+      } else if (cmd === 'jumpOther') {
+        if (e.repeat) return;
         // âncora: pula para "Usar outra imagem aqui" (ou, se não houver vizinhas, para as cenas marcadas)
         setTab('parte');
         setTimeout(() => (document.getElementById('usar-outra-imagem') ?? document.getElementById('cenas-marcadas'))?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 50);
-        return;
-      }
-      if (e.key === ' ' && video.current) {
+      } else if (cmd === 'neighbourPrev' || cmd === 'neighbourNext') {
+        e.preventDefault();
+        if (!e.repeat) arrowKey.current(cmd === 'neighbourPrev' ? -1 : 1);
+      } else if (cmd === 'scroll') {
+        e.preventDefault();
+        if (!e.repeat) scrollKey.current();
+      } else if (cmd === 'play' && video.current) {
         e.preventDefault();
         if (video.current.paused) video.current.play();
         else video.current.pause();
-      } else if (e.key === 'Delete') {
+      } else if (cmd === 'deletePart') {
         e.preventDefault();
         deleteRef.current();
-      } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) {
-        e.preventDefault();
-        redo();
-      } else if (e.key.toLowerCase() === 'z' && (e.ctrlKey || e.metaKey)) {
-        e.preventDefault();
-        undo();
       }
     };
     window.addEventListener('keydown', k);
@@ -569,10 +594,10 @@ export function VideoEditor({ id }: { id: string }) {
     edit((d) => {
       const cur = d.shots[sel];
       const KEYS = ['pageId', 'focus', 'zoom', 'stretch', 'rotate', 'fit'] as const;
-      if (cur && KEYS.some((k) => ch[k] !== undefined)) {
+      if (cur && !cur.solo && KEYS.some((k) => ch[k] !== undefined)) {
         // as partes seguidas que mostram a MESMA imagem (antes e depois desta) mudam juntas: quem puxou a imagem de uma
         // vizinha (ou repete a anterior) acompanha o ajuste que você faz em qualquer uma delas
-        const same = (a: Shot, b: Shot) => a.pageId === b.pageId && JSON.stringify(a.focus) === JSON.stringify(b.focus);
+        const same = (a: Shot, b: Shot) => !a.solo && a.pageId === b.pageId && JSON.stringify(a.focus) === JSON.stringify(b.focus);
         const run: Shot[] = [];
         for (let i = sel - 1; i >= 0 && same(d.shots[i], cur); i--) run.push(d.shots[i]);
         for (let i = sel + 1; i < d.shots.length && same(d.shots[i], cur); i++) run.push(d.shots[i]);
@@ -585,6 +610,57 @@ export function VideoEditor({ id }: { id: string }) {
   const curView = viewIdx === 0 ? shot : shot?.extra?.[viewIdx - 1];
   const patchView = (ch: Partial<Shot>) =>
     viewIdx === 0 ? patch(ch) : edit((d) => (d.shots[sel].extra = d.shots[sel].extra?.map((v, j) => (j === viewIdx - 1 ? { ...v, ...ch } : v))));
+  // muda SÓ a imagem que está passando, sem levar junto as vizinhas que mostram a mesma imagem
+  const setView = (ch: Partial<Shot>) =>
+    edit((d) => {
+      if (viewIdx === 0) Object.assign(d.shots[sel], ch);
+      else d.shots[sel].extra = d.shots[sel].extra?.map((v, j) => (j === viewIdx - 1 ? { ...v, ...ch } : v));
+    });
+  // scroll: muda a imagem atual e as partes seguidas ligadas a ela (mesma imagem), para rolarem juntas
+  const setLinked = (ch: Partial<Shot>) =>
+    edit((d) => {
+      const cur = d.shots[sel];
+      if (viewIdx !== 0) {
+        cur.extra = cur.extra?.map((v, j) => (j === viewIdx - 1 ? { ...v, ...ch } : v));
+        return;
+      }
+      const same = (b: Shot) => !cur.solo && !b.solo && b.pageId === cur.pageId && JSON.stringify(b.focus) === JSON.stringify(cur.focus);
+      const run = [cur];
+      for (let i = sel - 1; i >= 0 && same(d.shots[i]); i--) run.push(d.shots[i]);
+      for (let i = sel + 1; i < d.shots.length && same(d.shots[i]); i++) run.push(d.shots[i]);
+      for (const s of run) Object.assign(s, ch);
+    });
+  const toggleScroll = () => {
+    if (!shot || !curView) return;
+    const key = `${shot.id}:${viewIdx}`;
+    if (curView.scroll) {
+      setLinked({ fit: 'contain', motion: 'zoom-in', zoom: 1, stretch: 1, rotate: 0, ...beforeScroll.current.get(key), scroll: undefined });
+    } else {
+      beforeScroll.current.set(key, { fit: curView.fit, motion: curView.motion, zoom: curView.zoom, stretch: curView.stretch, rotate: curView.rotate });
+      setLinked({ scroll: 'down', fit: 'cover', motion: 'pan', zoom: 1, stretch: 1, rotate: 0 });
+    }
+    setAdjusting(false); // a prévia do ajuste cobre o vídeo; aqui o retorno é a janela desenhada na página
+    setTab('parte');
+  };
+  scrollKey.current = toggleScroll;
+  // recorte que ficou alto demais ganha scroll (de cima para baixo) sozinho; se voltar a ser baixo, o scroll automático sai.
+  // Só na passagem de baixo para alto: quem desligar com S não vê ele voltar ao mexer no mesmo recorte alto.
+  // Pelas teclas A e Z o recorte sempre sai SEM scroll; para ter, é a tecla S.
+  const autoScroll = (focus: Shot['focus'], before: Shot['focus'], byKey?: boolean) => {
+    if (!shot || !curView || !pg) return;
+    const aspect = p.format === 'vertical' ? 9 / 16 : 16 / 9;
+    const key = `${shot.id}:${viewIdx}`;
+    const tall = needsScroll(focus, pg.width, pg.height, aspect);
+    if (!byKey && tall && !curView.scroll && !needsScroll(before, pg.width, pg.height, aspect)) {
+      beforeScroll.current.set(key, { fit: curView.fit, motion: curView.motion, zoom: curView.zoom, stretch: curView.stretch, rotate: curView.rotate });
+      autoOn.current.add(key);
+      setLinked({ scroll: 'down', fit: 'cover', motion: 'pan', zoom: 1, stretch: 1, rotate: 0 });
+      setAdjusting(false);
+    } else if (curView.scroll && (byKey || (!tall && autoOn.current.has(key)))) {
+      autoOn.current.delete(key);
+      setLinked({ fit: 'contain', motion: 'zoom-in', zoom: 1, stretch: 1, rotate: 0, ...beforeScroll.current.get(key), scroll: undefined });
+    }
+  };
   // vizinhas da imagem que está passando agora: a de antes e a de depois (dentro da mesma fala ou nas falas ao lado)
   const spokenShot = (x: Shot) => p.narration === 'mic' || !!x.text.trim();
   const neighbour = (dir: -1 | 1): { v: ShotView; label: string } | null => {
@@ -611,7 +687,18 @@ export function VideoEditor({ id }: { id: string }) {
       if (pi) seek(pi.start + (pi.dur * (n - 1)) / n + 0.02, false);
     }
   };
-  const applyNeighbour = (v: ShotView) => patchView({ pageId: v.pageId, focus: v.focus, fit: v.fit, rotate: v.rotate, stretch: v.stretch, zoom: v.zoom, bgBand: v.bgBand });
+  const applyNeighbour = (v: ShotView) => setView({ pageId: v.pageId, focus: v.focus, fit: v.fit, motion: v.motion, scroll: v.scroll, rotate: v.rotate, stretch: v.stretch, zoom: v.zoom, bgBand: v.bgBand, solo: undefined });
+  const showsSame = (v: ShotView) => !!curView && !curView.solo && curView.pageId === v.pageId && JSON.stringify(curView.focus) === JSON.stringify(v.focus);
+  // clicar de novo (ou repetir a seta) na imagem já usada desvincula
+  const pickNeighbour = (v: ShotView) => {
+    if (showsSame(v)) setView({ solo: true });
+    else applyNeighbour(v);
+    setAdjusting(true);
+  };
+  arrowKey.current = (dir) => {
+    const n = neighbour(dir);
+    if (n && !doubtsOpen) pickNeighbour(n.v);
+  };
   // a página e o recorte mostrados à esquerda são os da imagem que está na tela (pode ser a 2ª da mesma fala)
   const pg = curView && pageById.get(curView.pageId ?? shot.pageId);
   jumpToCrop.current = () => {
@@ -619,7 +706,7 @@ export function VideoEditor({ id }: { id: string }) {
     pageBox.current?.scrollIntoView({ block: 'center' });
     zoomToFocus(curView.focus, pg, 0.55);
   };
-  followKey.current = () => (curView && tab === 'parte' ? `${sel}|${curView.pageId}|${playing ? JSON.stringify(curView.focus) : ''}` : '');
+  followKey.current = () => (curView && tab === 'parte' ? `${sel}|${viewIdx}|${curView.pageId}|${playing ? JSON.stringify(curView.focus) : ''}` : '');
   followNow.current = () => {
     if (curView?.focus) centerCrop(curView.focus);
   };
@@ -811,7 +898,7 @@ export function VideoEditor({ id }: { id: string }) {
 
   const runningJobs = jobs.filter((j) => j.status === 'running');
   const lastJob = runningJobs[runningJobs.length - 1] ?? [...jobs].sort((a, b) => (a.startedAt ?? 0) - (b.startedAt ?? 0))[jobs.length - 1];
-  const KIND: Record<string, string> = { render: 'Renderizando', polish: 'Polindo com IA', import: 'Importando', publish: 'Publicação', edit: 'Edição com IA', script: 'Roteiro', context: 'Resumos', shorts: 'Criando shorts', restyle: 'Aplicando seu estilo', audit: 'Auditoria do gestor' };
+  const KIND: Record<string, string> = { render: 'Renderizando', polish: 'Polindo com IA', import: 'Importando', publish: 'Publicação', edit: 'Edição com IA', script: 'Roteiro', context: 'Resumos', shorts: 'Criando shorts', restyle: 'Aplicando seu estilo', audit: 'Auditoria do gestor', replicate: 'Replicando seus ajustes', model: 'Seu computador aprendendo e ajustando os recortes' };
   const tabBtn = (t: Tab, label: string) => (
     <button className={`flex-1 rounded px-2 py-1 text-xs ${tab === t ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'}`} onClick={() => setTab(t)}>
       {label}
@@ -892,7 +979,7 @@ export function VideoEditor({ id }: { id: string }) {
         {(() => {
           const ids = new Set(p.shots.map((x) => x.id));
           const edited = Object.entries(editStats).filter(([k]) => ids.has(k));
-          const sameImg = (x: Shot, y?: Shot) => !!y && x.pageId === y.pageId && JSON.stringify(x.focus) === JSON.stringify(y.focus);
+          const sameImg = (x: Shot, y?: Shot) => !!y && !x.solo && x.pageId === y.pageId && JSON.stringify(x.focus) === JSON.stringify(y.focus);
           const spoken = (x: Shot) => p.narration === 'mic' || !!x.text.trim();
           let prevN = 0, nextN = 0, swapped = 0, crop = 0;
           for (const [sid, fields] of edited) {
@@ -947,6 +1034,9 @@ export function VideoEditor({ id }: { id: string }) {
             </a>
           </>
         )}
+        <button className="btn text-xs" disabled={!p.shots.length} onClick={() => { setRep((r) => ({ ...r, upTo: String(sel + 1) })); setTab('ia'); }} title="A IA estuda o que você ajustou até a parte selecionada e faz o mesmo no restante">
+          ⤵ Replicar meus ajustes
+        </button>
         <div className="ml-auto flex items-center gap-2">
           <LastRenderInfo p={p} />
           <label className="flex items-center gap-1 text-xs" title="Segundos de silêncio no fim do vídeo, com a última imagem parada e saindo com fade (não termina seco). 0 = sem.">
@@ -1037,6 +1127,13 @@ export function VideoEditor({ id }: { id: string }) {
                 {pg && (
                   <div className="rounded border">
                     <div className="flex items-center gap-1 border-b px-1 py-0.5 text-xs">
+                      {/* vínculo com a vizinha: ✔ à esquerda = anterior, à direita = posterior (mesma regra de "Usar outra imagem aqui") */}
+                      {([-1, 1] as const).map((d) => {
+                        const n = neighbour(d);
+                        if (!n || !showsSame(n.v)) return null;
+                        const label = `Vinculada à ${d < 0 ? 'anterior' : 'posterior'} · ${n.label}`;
+                        return <span key={d} role="img" aria-label={label} title={label} className={`flex size-6 shrink-0 items-center justify-center rounded-full bg-green-600 text-sm font-bold text-white ${d < 0 ? '' : 'order-last ml-auto'}`}>✔</span>;
+                      })}
                       <span className="text-muted-foreground">Zoom da página (Ctrl + rolagem):</span>
                       <button className="btn px-2 py-0" onClick={() => setPageZoom((z) => Math.max(1, +(z / 1.25).toFixed(2)))}>−</button>
                       <span className="w-10 text-center font-mono">{Math.round(pageZoom * 100)}%</span>
@@ -1045,30 +1142,31 @@ export function VideoEditor({ id }: { id: string }) {
                       <button className="btn px-2 py-0" onClick={() => zoomToFocus((curView ?? shot).focus, pg)} title="Aproxima no recorte atual">no recorte</button>
                     </div>
                     <div ref={pageBox} className="overflow-x-auto">
-                      <FocusEditor src={pageUrl(p.id, pg)} width={pg.width} height={pg.height} focus={(curView ?? shot).focus} onChange={(focus) => { setAdjusting(true); patchView({ focus }); }} zoom={pageZoom} marks={marks.filter((m) => m.v.pageId === pg.id).map((m) => m.v.focus)} onMarkChange={(i, focus) => setMarks((all) => { const idx = all.map((m, g) => (m.v.pageId === pg.id ? g : -1)).filter((g) => g >= 0)[i]; return idx === undefined ? all : all.map((m, g) => (g === idx ? { ...m, v: { ...m.v, focus } } : m)); })} onMark={(focus) => setMarks((all) => [...all, { part: sel + 1, v: { pageId: pg.id, focus } as ShotView }])} />
+                      <FocusEditor onCommit={autoScroll} scroll={curView?.scroll ? { dir: curView.scroll, zoom: curView.zoom ?? 1, aspect: p.format === 'vertical' ? 9 / 16 : 16 / 9, onDir: () => setLinked({ scroll: curView.scroll === 'down' ? 'up' : 'down' }), onZoom: (zoom) => setLinked({ zoom }) } : undefined} src={pageUrl(p.id, pg)} width={pg.width} height={pg.height} focus={(curView ?? shot).focus} onChange={(focus) => { setAdjusting(true); patchView({ focus }); }} zoom={pageZoom} marks={marks.filter((m) => m.v.pageId === pg.id).map((m) => m.v.focus)} onMarkChange={(i, focus) => setMarks((all) => { const idx = all.map((m, g) => (m.v.pageId === pg.id ? g : -1)).filter((g) => g >= 0)[i]; return idx === undefined ? all : all.map((m, g) => (g === idx ? { ...m, v: { ...m.v, focus } } : m)); })} onMark={(focus) => setMarks((all) => [...all, { part: sel + 1, v: { pageId: pg.id, focus } as ShotView }])} />
                     </div>
                   </div>
                 )}
                 <p className="text-[11px] text-muted-foreground">Arraste na página para escolher o recorte; puxe as alças para ajustar.</p>
+                <CropStep />
                   {(() => {
                     const opts = ([-1, 1] as const).map((d) => ({ d, n: neighbour(d) })).filter((x) => x.n);
                     if (!opts.length) return null;
                     return (
                       <div id="usar-outra-imagem" className="space-y-1 rounded border p-2 text-xs">
                         <p className="font-medium">Usar outra imagem aqui{nViews > 1 ? ` (na imagem ${viewIdx + 1} desta fala, a que está passando)` : ''}</p>
-                        <p className="text-[11px] text-muted-foreground">Clique para trocar o que aparece neste ponto do vídeo pela imagem de antes ou pela de depois (mesmo recorte e ajustes dela).</p>
+                        <p className="text-[11px] text-muted-foreground">Clique para trocar o que aparece neste ponto do vídeo pela imagem de antes ou pela de depois (mesmo recorte e ajustes dela). Clique de novo na marcada para desvincular e ajustar esta imagem sozinha. Atalhos: {keyOf('neighbourPrev')} e {keyOf('neighbourNext')} (troque em Comandos).</p>
                         <div className="flex flex-wrap gap-2">
                           {opts.map(({ d, n }) => {
                             const vp = pageById.get(n!.v.pageId);
                             // selecionada = o que aparece neste ponto já é essa imagem (vale o último clique)
-                            const on = !!curView && curView.pageId === n!.v.pageId && JSON.stringify(curView.focus) === JSON.stringify(n!.v.focus);
+                            const on = showsSame(n!.v);
                             return (
-                              <button key={d} type="button" className={`relative space-y-1 rounded border-2 p-1 text-left ${on ? 'border-green-500 bg-green-500/10' : 'border-transparent hover:border-primary'}`} onClick={() => { applyNeighbour(n!.v); setAdjusting(true); }} title={d < 0 ? 'Usar a imagem anterior' : 'Usar a imagem posterior'}>
+                              <button key={d} type="button" className={`relative space-y-1 rounded border-2 p-1 text-left ${on ? 'border-green-500 bg-green-500/10' : 'border-transparent hover:border-primary'}`} onClick={() => pickNeighbour(n!.v)} title={on ? 'Clique de novo para desvincular: a imagem fica avulsa' : d < 0 ? 'Usar a imagem anterior' : 'Usar a imagem posterior'}>
                                 {on && <span className="absolute right-1 top-1 z-10 flex size-6 items-center justify-center rounded-full bg-green-600 text-sm font-bold text-white">✔</span>}
                                 {vp && <CropThumb src={pageUrl(p.id, vp)} page={vp} focus={n!.v.focus} scale={0.6} />}
                                 <span className="block">
                                   {d < 0 ? '◀ Usar a anterior' : 'Usar a posterior ▶'} · {n!.label}
-                                  {on ? ' · selecionada (entra no próximo render)' : ''}
+                                  {on ? ' · vinculada (clique para desvincular)' : ''}
                                 </span>
                               </button>
                             );
@@ -1083,7 +1181,7 @@ export function VideoEditor({ id }: { id: string }) {
                     <span className="text-[11px] text-red-400">arraste com o botão direito na página</span>
                   </div>
                   {marks.length === 0 ? (
-                    <p className="text-[11px] text-muted-foreground">Na página acima: botão esquerdo ajusta o recorte desta parte (branco); botão direito marca um recorte em vermelho para usar em outra parte. Alt avança para a próxima imagem/parte.</p>
+                    <p className="text-[11px] text-muted-foreground">Na página acima: botão esquerdo ajusta o recorte desta parte (branco); botão direito marca um recorte em vermelho para usar em outra parte. {keyOf('nextImage')} avança para a próxima imagem/parte.</p>
                   ) : (
                     <div className="flex flex-wrap gap-2">
                       {marks.map((m, k) => {
@@ -1150,6 +1248,27 @@ export function VideoEditor({ id }: { id: string }) {
                   </label>
                   {running && <p className="text-muted-foreground">Espere o job atual terminar para enviar uma imagem.</p>}
                 </div>
+                <div id="efeitos" className="space-y-1 rounded border border-cyan-400/60 p-2 text-xs">
+                  <p className="font-medium">✨ Efeitos{nViews > 1 ? ` (imagem ${viewIdx + 1} desta fala)` : ''}</p>
+                  <button type="button" className={`btn px-2 py-0.5 text-xs ${curView?.scroll ? 'border-cyan-300 bg-cyan-400/20' : ''}`} onClick={toggleScroll} aria-pressed={!!curView?.scroll}>
+                    ↕ Scroll ({keyOf('scroll')}){curView?.scroll ? ' · ligado ✔' : ''}
+                  </button>
+                  {curView?.scroll ? (
+                    <>
+                      <button type="button" className="btn ml-1 px-2 py-0.5 text-xs" onClick={() => setLinked({ scroll: curView.scroll === 'down' ? 'up' : 'down' })}>
+                        {curView.scroll === 'down' ? '↓ de cima para baixo' : '↑ de baixo para cima'}
+                      </button>
+                      <label className="flex items-center gap-2">
+                        <span className="whitespace-nowrap">Largura na tela</span>
+                        <input type="range" className="flex-1" min={0.3} max={2} step={0.01} value={curView.zoom ?? 1} onChange={(e) => setLinked({ zoom: Number(e.target.value) })} />
+                        <span className="w-10 text-right font-mono">{Math.round((curView.zoom ?? 1) * 100)}%</span>
+                      </label>
+                      <p className="text-[11px] text-muted-foreground">Na página acima: o recorte branco é tudo o que vai rolar; o quadro azul é o que aparece na tela de cada vez. Clique na seta para inverter e puxe a alça azul para mudar o tamanho. Se o recorte for mais baixo que o quadro azul, não há o que rolar.</p>
+                    </>
+                  ) : (
+                    <p className="text-[11px] text-muted-foreground">A imagem rola pela tela durante a fala. Use em recortes altos.</p>
+                  )}
+                </div>
                 <div className="flex flex-wrap gap-1">
                   {(['contain', 'cover'] as const).map((f) => (
                     <button key={f} className={`btn px-2 py-0.5 text-xs ${(shot.fit ?? 'contain') === f ? 'border-primary' : ''}`} onClick={() => patch(f === 'contain' ? { fit: f, scroll: undefined } : { fit: f })}>
@@ -1169,19 +1288,6 @@ export function VideoEditor({ id }: { id: string }) {
                       Movimento: {v}
                     </option>
                   ))}
-                </select>
-                <select
-                  className="field py-1 text-xs"
-                  value={shot.scroll ?? ''}
-                  title="Scroll: a faixa alta do recorte rola pela tela durante a fala (preenche a largura). Escolha o recorte alto antes. A velocidade é a duração da parte: quanto maior, mais devagar rola."
-                  onChange={(e) => {
-                    const v = e.target.value as '' | 'down' | 'up';
-                    patch(v ? { scroll: v, fit: 'cover', motion: 'pan', stretch: 1, zoom: 1, rotate: 0 } : { scroll: undefined, fit: 'contain', motion: 'zoom-in' });
-                  }}
-                >
-                  <option value="">Scroll: desligado</option>
-                  <option value="down">Scroll: de cima para baixo ↓</option>
-                  <option value="up">Scroll: de baixo para cima ↑</option>
                 </select>
                 <select className="field py-1 text-xs" value={shot.bgBand ?? 'top'} onChange={(e) => patch({ bgBand: e.target.value as Shot['bgBand'] })}>
                   <option value="top">Fundo desfocado: topo do recorte</option>
@@ -1235,6 +1341,68 @@ export function VideoEditor({ id }: { id: string }) {
                 const mmss = (x: number) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
                 return (
                   <>
+                    <div className="space-y-2 rounded border p-2 text-xs">
+                      <p className="font-medium">✂ Modelo local de recorte</p>
+                      <p className="text-muted-foreground">Ajusta os recortes da IA com o que aprendeu das suas correções. Roda no seu computador, sem gastar IA, e já entra no fim da validação. O que você ajustou à mão não muda.</p>
+                      <button className="btn-primary w-full justify-center" disabled={running || starting || !p.shots.length} onClick={() => { if (window.confirm(aiAll ? `Passar o modelo local nas ${p.shots.length} partes?` : `Passar o modelo local nas partes ${f} a ${t}?`)) start(aiAll ? { kind: 'model' } : { kind: 'model', from: f, to: t }); }}>
+                        {aiAll ? 'Ajustar o vídeo todo' : `Ajustar as partes ${f} a ${t}`}
+                      </button>
+                      <button className="btn w-full justify-center text-xs" disabled={running || starting} onClick={async () => {
+                        if (!window.confirm('Voltar ao corte da IA as partes que o modelo local ajustou? As que você ajustou depois ficam como estão.')) return;
+                        if (dirty.current) await save(p);
+                        const r = await fetch(`/api/projects/${id}/jobs`, { method: 'POST', body: JSON.stringify({ kind: 'modelUndo' }), headers: { 'content-type': 'application/json' } });
+                        if (!r.ok) return setErr(await r.text());
+                        const j = (await r.json()) as { restored: number; kept: number };
+                        await load();
+                        setErr(`${j.restored} parte(s) voltaram ao corte da IA${j.kept ? ` · ${j.kept} mudadas depois ficaram como estão` : ''}.`);
+                      }}>
+                        ↶ Desfazer o modelo local
+                      </button>
+                    </div>
+                    {(() => {
+                      const upTo = Number(rep.upTo || sel + 1), end = Number(rep.to || p.shots.length);
+                      const valid = Number.isInteger(upTo) && Number.isInteger(end) && upTo >= 30 && end > upTo && end <= p.shots.length;
+                      return (
+                        <div className="space-y-2 rounded border border-primary/60 p-2 text-xs">
+                          <p className="font-medium">⤵ Replicar meus ajustes no restante</p>
+                          <p className="text-muted-foreground">{rep.study === 'local' ? 'Seu computador aprende com as partes que você revisou (o que mudou e o que deixou como estava) e ajusta os recortes das seguintes. Não gasta IA.' : 'A IA estuda o que você fez nas partes que revisou e reedita as seguintes do mesmo jeito.'} As partes revisadas não mudam, nada é renderizado e dá para desfazer.</p>
+                          <label className="flex items-center gap-2">
+                            Fazer com
+                            <select className="field py-0.5 text-xs" value={rep.study} onChange={(e) => setRep({ ...rep, study: e.target.value as 'local' | 'sonnet' | 'haiku' })}>
+                              <option value="local">Meu computador (recortes)</option>
+                              <option value="sonnet">IA: estudo com Sonnet, edição com Haiku</option>
+                              <option value="haiku">IA: tudo com Haiku (gasta menos, não testado)</option>
+                            </select>
+                          </label>
+                          <div className="flex flex-wrap items-center gap-1">
+                            Revisei da 1 até a parte
+                            <input className="field px-1 py-0.5 text-xs" style={{ width: 72 }} type="number" min={30} max={p.shots.length - 1} value={rep.upTo || String(sel + 1)} onChange={(e) => setRep({ ...rep, upTo: e.target.value })} />
+                            · aplicar até a
+                            <input className="field px-1 py-0.5 text-xs" style={{ width: 72 }} type="number" min={31} max={p.shots.length} value={rep.to || String(p.shots.length)} onChange={(e) => setRep({ ...rep, to: e.target.value })} />
+                            <button className="btn px-2 py-0.5 text-xs" title="Aplicar até a última parte do projeto" onClick={() => setRep({ ...rep, to: '' })}>até o final</button>
+                          </div>
+                          {rep.study !== 'local' && (
+                            <label className="flex items-center gap-2">
+                              <input type="checkbox" checked={rep.scenes} onChange={(e) => setRep({ ...rep, scenes: e.target.checked })} /> repetir a imagem em falas seguidas da mesma cena
+                            </label>
+                          )}
+                          <button className="btn-primary w-full justify-center" disabled={running || starting || !valid} onClick={() => { if (window.confirm(`Estudar as partes 1 a ${upTo} e reeditar as partes ${upTo + 1} a ${end} (${end - upTo} partes)? ${rep.study === 'local' ? 'Roda no seu computador, sem gastar IA.' : 'Usa o limite do seu plano do Claude.'}`)) start({ kind: 'replicate', upTo, to: end, study: rep.study, scenes: rep.scenes }); }}>
+                            {valid ? `Seguir meus ajustes da parte ${upTo + 1} à ${end}` : 'Informe até que parte você revisou (30 ou mais)'}
+                          </button>
+                          <button className="btn w-full justify-center text-xs" disabled={running || starting} onClick={async () => {
+                            if (!window.confirm('Voltar as partes da última replicação ao que eram antes? As que você ajustou depois ficam como estão.')) return;
+                            if (dirty.current) await save(p);
+                            const r = await fetch(`/api/projects/${id}/jobs`, { method: 'POST', body: JSON.stringify(rep.study === 'local' ? { kind: 'modelUndo', last: true } : { kind: 'replicateUndo' }), headers: { 'content-type': 'application/json' } });
+                            if (!r.ok) return setErr(await r.text());
+                            const j = (await r.json()) as { restored: number; kept: number };
+                            await load();
+                            setErr(`${j.restored} parte(s) voltaram ao que eram antes da replicação${j.kept ? ` · ${j.kept} ajustadas por você depois ficaram como estão` : ''}.`);
+                          }}>
+                            ↶ Desfazer a última replicação
+                          </button>
+                        </div>
+                      );
+                    })()}
                     <p className="text-xs text-muted-foreground">Descreva o ajuste; a IA muda recortes, zoom, duração, apaga partes ou reescreve falas (introdução, textos) e renderiza de novo.</p>
                     <textarea className="field h-28 text-sm" value={aiPrompt} onChange={(e) => setAiPrompt(e.target.value)} placeholder="Ex.: deixa a introdução mais impactante; corta as conversas longas; estica as cenas de ação" />
                     <div className="space-y-1 rounded border p-2 text-xs">

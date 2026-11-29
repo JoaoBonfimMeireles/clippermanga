@@ -1,0 +1,1362 @@
+[
+ {
+  "name": "Hansu",
+  "look": "homem de cabelo escuro, camisa cinza, sentado à mesa da biblioteca"
+ },
+ {
+  "name": "Atendente",
+  "look": "homem de colete escuro, cabelo curto, barba rala, pano nas mãos, atrás do balcão"
+ },
+ {
+  "name": "Hansu Lee",
+  "look": "camiseta cinza, sentado, toca a tela com expressão séria (página 732)"
+ },
+ {
+  "name": "Personagem do jogo",
+  "look": "figura pixel de RPG, em grupo de três, tela preto e branco"
+ },
+ {
+  "name": "Guerreiro de trança",
+  "look": "musculoso, cabelo loiro em trança, suado, rosto de perfil"
+ },
+ {
+  "name": "Guerreiro de chifres",
+  "look": "cabelo branco comprido, capacete com chifres, boca aberta sorrindo"
+ },
+ {
+  "name": "Guarda",
+  "look": "armadura metálica completa, elmo fechado, segura uma lança longa"
+ },
+ {
+  "name": "Figura de cabelo espetado",
+  "look": "cabelo branco espetado, de costas, em primeiro plano; fundo preto"
+ },
+ {
+  "name": "Bjorn",
+  "look": "cabelo escuro curto e espetado, ombros largos, armadura de couro e metal; protagonista"
+ },
+ {
+  "name": "Velho barbudo",
+  "look": "idoso de barba branca longa, tranças laterais, cabeça raspada, grita de boca aberta"
+ },
+ {
+  "name": "Barbudo de tranças",
+  "look": "barba longa, tranças, boca aberta gritando, segura espada"
+ },
+ {
+  "name": "Loiro sorridente",
+  "look": "homem loiro de cabelo penteado para trás, sorriso de lado, ombros largos"
+ },
+ {
+  "name": "Karak",
+  "look": "peito nu tatuado, tiras de couro cruzadas, cinto com fivela ornamentada"
+ },
+ {
+  "name": "Ainar",
+  "look": "cabelo loiro longo em tranças, faixa cobrindo os olhos, rosto sério"
+ },
+ {
+  "name": "Guerreiro dos chifres",
+  "look": "barbudo, cabelo branco comprido, capacete com chifres, grita de braços erguidos"
+ },
+ {
+  "name": "Figura invertida",
+  "look": "rosto barbudo de cabelo escuro, de cabeça para baixo, olhar furioso"
+ },
+ {
+  "name": "Figura trêmula",
+  "look": "cabelo castanho bagunçado no alto da página, fala trêmula sobre corações de bárbaro"
+ },
+ {
+  "name": "Oreum",
+  "look": "nome citado em fala; aparência não mostrada nestas páginas"
+ },
+ {
+  "name": "Guerreiro de faixa",
+  "look": "homem musculoso, faixa na testa, cabelo claro, ombros nus, de perfil"
+ },
+ {
+  "name": "Guerreiro musculoso",
+  "look": "cabelo castanho bagunçado, ombro e braço ensanguentados, armadura listrada com marcas circulares"
+ },
+ {
+  "name": "Guerreiro de marcas nos olhos",
+  "look": "homem de cabelo escuro penteado para trás, marcas escuras ao redor dos olhos, de cabeça para baixo"
+ },
+ {
+  "name": "Guerreira de marcas nos olhos",
+  "look": "cabelo preso para trás, marcas escuras nos olhos, braçadeiras tatuadas, top de couro, grita"
+ },
+ {
+  "name": "Guerreiro de armadura",
+  "look": "armadura de couro, faixa na cintura, parado sobre pedra com fogo"
+ },
+ {
+  "name": "Soldados",
+  "look": "fileira de guerreiros de armadura escura, em pé, atrás do Guerreiro de chifres"
+ },
+ {
+  "name": "Serum",
+  "look": "quarto filho de Kenick; possível guerreiro de escudo redondo e peles, pouco visível"
+ },
+ {
+  "name": "Figura de tapa-olho",
+  "look": "homem de cabelo curto escuro, tapa-olho escuro sobre um olho"
+ },
+ {
+  "name": "Multidão de guerreiros",
+  "look": "grupo de guerreiros de armadura e peles, em fileiras, em silêncio"
+ },
+ {
+  "name": "Figura de sandália",
+  "look": "pernas com sandálias de tiras, dono ambíguo"
+ },
+ {
+  "name": "Monstro chifrudo",
+  "look": "criatura de pelagem escura, chifres curvos, presas, olhos claros, suada"
+ },
+ {
+  "name": "Criatura escamosa",
+  "look": "Dragão escamoso de chifres curvos, mandíbulas cheias de presas, olho brilhante"
+ },
+ {
+  "name": "Bárbaro da armadura",
+  "look": "armadura metálica, emblema alado no peitoral, espada nas costas, gargantilha escura"
+ },
+ {
+  "name": "Guerreiro de costas",
+  "look": "de costas, cabelo escuro curto, peles, ao lado de outro guerreiro"
+ },
+ {
+  "name": "Guerreiro de cabelo claro",
+  "look": "cabelo claro curto, armadura, espada, ombros largos"
+ },
+ {
+  "name": "Guerreiro das marcas",
+  "look": "marcas escuras ao redor dos olhos, cabelo escuro penteado para trás"
+ },
+ {
+  "name": "Figura furiosa",
+  "look": "cabelo espetado, rosto de perfil, boca aberta gritando, ombreira listrada"
+ },
+ {
+  "name": "Guerreiro gritão",
+  "look": "cabelo castanho bagunçado, rosto ensanguentado, boca aberta gritando, close"
+ },
+ {
+  "name": "Guerreiro preocupado",
+  "look": "cabelo castanho, rosto apreensivo, ao centro"
+ },
+ {
+  "name": "Guerreira loira",
+  "look": "tranças loiras, top de couro com emblema de chifres"
+ },
+ {
+  "name": "Guerreiro dos gritos",
+  "look": "cabelo castanho longo solto, barba rala, rosto de dor, boca aberta, ombro com armadura"
+ },
+ {
+  "name": "Loira de trança",
+  "look": "cabelo loiro-claro longo com trança lateral, olhar tenso, armadura de couro"
+ },
+ {
+  "name": "Feiticeira",
+  "look": "chapéu de bruxa pontudo, cabelo castanho comprido, mão no rosto"
+ },
+ {
+  "name": "Criatura de rosto largo",
+  "look": "rosto careca e largo, dentes, aparência de monstro"
+ },
+ {
+  "name": "Guerreiro penteado",
+  "look": "cabelo escuro penteado para trás, tiras de couro, de perfil"
+ },
+ {
+  "name": "Guerreiro de cacho",
+  "look": "cabelo escuro cacheado, sardas, grita com dentes à mostra"
+ },
+ {
+  "name": "Figura de espada",
+  "look": "de costas, espada grande nas costas, tiras de couro, sandálias"
+ },
+ {
+  "name": "Guerreiro de cabelo escuro",
+  "look": "cabelo escuro, rosto furioso, boca aberta gritando, ombreira metálica"
+ },
+ {
+  "name": "Jin",
+  "look": "segundo filho de Tetran, nome citado em fala; aparência não mostrada"
+ },
+ {
+  "name": "Garçonete",
+  "look": "cabelo castanho ondulado longo, avental branco, vestido escuro com corselete, sorriso"
+ },
+ {
+  "name": "Careca",
+  "look": "careca, musculoso, ombreiras de armadura, sorriso largo, gargalhando"
+ },
+ {
+  "name": "Figura de peles de costas",
+  "look": "de costas, pernas musculosas, tanga de peles, braceletes"
+ },
+ {
+  "name": "Figura de cabelo ondulado",
+  "look": "cabelo ondulado escuro, rosto pálido, olhos brilhando na sombra"
+ },
+ {
+  "name": "Figura de cabelo longo",
+  "look": "cabelo longo escuro, rosto pálido de perfil"
+ },
+ {
+  "name": "Figura de silhueta escura",
+  "look": "silhueta escura de cabeça e ombros, sem detalhe"
+ },
+ {
+  "name": "Criatura escura",
+  "look": "criatura escura de vulto difuso, surgindo na luz do portal"
+ },
+ {
+  "name": "Guerreiro de cabelo branco",
+  "look": "cabelo branco longo com trança lateral, rosto furioso, boca aberta gritando"
+ },
+ {
+  "name": "Guerreiro do elmo espiral",
+  "look": "elmo com padrão espiral, armadura escura, escudo redondo com rebites"
+ },
+ {
+  "name": "Figura de cabelo escuro",
+  "look": "cabelo escuro, rosto na sombra, cercado de raios brancos"
+ },
+ {
+  "name": "Figura de olho fixo",
+  "look": "olho escuro, sobrancelha grossa em close, suado, olhar raivoso"
+ },
+ {
+  "name": "Guerreiro do elmo",
+  "look": "elmo fechado, grita de boca aberta, à esquerda do portal brilhando"
+ },
+ {
+  "name": "Goblin",
+  "look": "pele cinza, orelhas pontudas, punhos erguidos, sorriso com dentes"
+ },
+ {
+  "name": "Figura sombria",
+  "look": "silhueta escura com cabelo espetado, em caverna de pedra"
+ },
+ {
+  "name": "Figura de botas",
+  "look": "pernas com botas e peles, vista de baixo, em pé sobre Bjorn caído"
+ },
+ {
+  "name": "Figura de pés descalços",
+  "look": "pés descalços ensanguentados sobre chão escuro, dono não mostrado"
+ },
+ {
+  "name": "Cabelo-espetado",
+  "look": "cabelo branco espetado, de costas, em primeiro plano, marcas circulares no ombro"
+ },
+ {
+  "name": "Voz fora do quadro",
+  "look": "fala ou grito sem personagem visível na cena"
+ },
+ {
+  "name": "Caído",
+  "look": "de bruços no chão, costas tatuadas, tiras de couro cruzadas, braço estendido"
+ },
+ {
+  "name": "Figura de escudo",
+  "look": "de escudo redondo com cruz, correndo encosta abaixo, sem rosto visível"
+ },
+ {
+  "name": "Elfa",
+  "look": "Erwen Fornacci di Tersia; cabelo claro comprido, orelhas pontudas, armadura de couro"
+ },
+ {
+  "name": "Garoto de orelhas",
+  "look": "Cabelo castanho espetado, orelhas de gato, colar, roupa clara"
+ },
+ {
+  "name": "Jovem de manto",
+  "look": "Manto cinza-claro com capuz, cabelo castanho curto, segura livro, olhar assustado"
+ },
+ {
+  "name": "Figura de braço musculoso",
+  "look": "braço musculoso e escuro em primeiro plano, sombra, silhueta"
+ },
+ {
+  "name": "Figura de boca aberta",
+  "look": "rosto escuro de boca aberta, dentes à mostra, olho fixo em close"
+ },
+ {
+  "name": "Guerreiro de espada",
+  "look": "armadura metálica, espada longa na mão, capa esvoaçante, correndo encosta abaixo"
+ },
+ {
+  "name": "Figura atordoada",
+  "look": "cabelo escuro, marcas de tontura 'ooo' sobre a cabeça, caída na encosta"
+ },
+ {
+  "name": "Velho de capuz",
+  "look": "velho de barba grisalha, capuz escuro, segura cajado com orbe"
+ },
+ {
+  "name": "Sacerdotisa de tiara",
+  "look": "cabelo castanho longo, tiara clara, pingente com sol, vestes claras"
+ },
+ {
+  "name": "Guerreiro de armadura escura",
+  "look": "cabelo castanho curto, armadura escura, olhar sério, à esquerda"
+ },
+ {
+  "name": "Arqueira de rabo",
+  "look": "cabelo escuro preso em rabo, flechas nas costas, rosto sério"
+ },
+ {
+  "name": "Guerreira de faixas",
+  "look": "armadura de couro com faixas cruzadas, elmo visto no topo"
+ },
+ {
+  "name": "Cavaleiro de peitoral alado",
+  "look": "cabelo claro curto, peitoral com emblema de asas"
+ },
+ {
+  "name": "Ersina",
+  "look": "Clériga do grupo, usa véu e tiara, séria."
+ },
+ {
+  "name": "Guerreiro-apontando",
+  "look": "cabelo escuro espetado, gola alta, ombreira metálica, aponta o dedo e fala"
+ },
+ {
+  "name": "Drous",
+  "look": "Líder do grupo de aventureiros, usa capuz e rosto na sombra."
+ },
+ {
+  "name": "Figura do frasco",
+  "look": "braço musculoso escuro com braceletes, derramando líquido de frasco"
+ },
+ {
+  "name": "Figura de olho aberto",
+  "look": "olho claro de pupila pequena em close, sobrancelha escura, latejando"
+ },
+ {
+  "name": "Patzran",
+  "look": "Aventureiro de cabelo branco, rosto de perfil, sorri de canto."
+ },
+ {
+  "name": "Mão blindada",
+  "look": "manopla metálica escura com pelo na borda, segura lâmina"
+ },
+ {
+  "name": "Figura espetada",
+  "look": "cabelo escuro espetado, visto de trás, sem rosto, em primeiro plano"
+ },
+ {
+  "name": "Guerreiro claro",
+  "look": "cabelo claro curto, armadura com ombreiras, dormindo deitado num banco"
+ },
+ {
+  "name": "Guerreiro escuro",
+  "look": "cabelo castanho curto espetado, armadura escura com ombreira, olhar sério"
+ },
+ {
+  "name": "Sacerdotisa de vestes claras",
+  "look": "figura de vestes brancas e cabelo claro comprido"
+ },
+ {
+  "name": "Guerreiro loiro",
+  "look": "cabelo claro penteado, armadura, ombros largos, martelo de pedra"
+ },
+ {
+  "name": "Guerreiro-blindado",
+  "look": "armadura escura de placas, visto só de baixo, pernas e botas"
+ },
+ {
+  "name": "Guerreiro do escudo",
+  "look": "cabelo castanho espetado, escudo redondo com rebites, de perfil, boca aberta, armadura escura"
+ },
+ {
+  "name": "Figura do olho",
+  "look": "olho claro de pupila pequena em close, sobrancelha escura, latejando"
+ },
+ {
+  "name": "Guerreiro-escudo",
+  "look": "cabelo castanho bagunçado, musculoso, boca aberta gritando, escudo com rebites"
+ },
+ {
+  "name": "Guerreiro-preocupado",
+  "look": "cabelo castanho espetado, rosto sujo de sangue, olhar apreensivo, centro-esquerda"
+ },
+ {
+  "name": "Guerreiro-de-braço-erguido",
+  "look": "braço blindado erguido com faixas e sangue, manopla ensanguentada, lado direito"
+ },
+ {
+  "name": "Figura mastigadora",
+  "look": "rosto claro manchado de sangue, boca aberta com dentes à mostra, close"
+ },
+ {
+  "name": "Guerreiro-explicador",
+  "look": "cabelo castanho, ombreira de couro, sorriso, explica com a mão"
+ },
+ {
+  "name": "Figura de cabelo claro",
+  "look": "cabelo claro, só o topo da cabeça aparece embaixo do balão"
+ },
+ {
+  "name": "Figura de mochila",
+  "look": "cabelo castanho espetado, mochila grande nas costas, cinto com emblema de árvore, sorri de olhos fechados"
+ },
+ {
+  "name": "Hans",
+  "look": "Homem de sorriso malicioso, mochila e cajado, companheiro de noite de Bjorn"
+ },
+ {
+  "name": "Guerreiro-arqueiro",
+  "look": "cabelo escuro, flechas nas costas, armadura de couro, grita"
+ },
+ {
+  "name": "Guerreiro-escuro",
+  "look": "cabelo castanho curto, armadura escura com ombreira, olhar sério"
+ },
+ {
+  "name": "Guerreira-escura",
+  "look": "cabelo escuro curto, roupa escura, rosto sério"
+ },
+ {
+  "name": "Guerreiro adormecido",
+  "look": "cabelo castanho claro, barba rala, dorme de boca aberta, camisa aberta, deitado"
+ },
+ {
+  "name": "Guerreiro-cabelo-escuro",
+  "look": "cabelo escuro espetado, rosto de perfil, olhar de lado, sobrancelhas franzidas"
+ },
+ {
+  "name": "Escudeiro",
+  "look": "escudo redondo com cruz, correndo encosta abaixo, sem rosto visível"
+ },
+ {
+  "name": "Gritador",
+  "look": "rosto escuro de boca aberta, dentes à mostra, close"
+ },
+ {
+  "name": "Voz",
+  "look": "grito fora do quadro, sem personagem visível"
+ },
+ {
+  "name": "Figura de queixo",
+  "look": "queixo e pescoço em close, sujos de sangue, tecido escuro, ambíguo"
+ },
+ {
+  "name": "Figura de cabelo castanho",
+  "look": "cabelo castanho, olhos fechados, sob a espada erguida"
+ },
+ {
+  "name": "Figura do peitoral ensanguentado",
+  "look": "peitoral ensanguentado, fivela redonda com chifres, cinto largo"
+ },
+ {
+  "name": "Figura-de-cabelo-escuro",
+  "look": "cabelo escuro, rosto na sombra, cercado de raios brancos, braço estendido"
+ },
+ {
+  "name": "Figura de luva sem dedos",
+  "look": "mãos com luva sem dedos, ombreira de armadura, cena ambígua"
+ },
+ {
+  "name": "Guerreiro-caído",
+  "look": "armadura escura com luvas, de bruços no chão"
+ },
+ {
+  "name": "Figura-de-boné",
+  "look": "de costas, cabeça coberta por boné escuro, passo ameaçador"
+ },
+ {
+  "name": "Guerreiro-ajoelhado",
+  "look": "cabelo castanho bagunçado, ombreira de couro, ajoelhado de costas, pede desculpas"
+ },
+ {
+  "name": "Figura-olho",
+  "look": "rosto sujo de sangue, olho claro de pupila pequena, sobrancelha grossa, cabelo espetado escuro"
+ },
+ {
+  "name": "Guerreiro atingido",
+  "look": "cabelo castanho espetado, boca aberta, armadura escura, atingido pelo escudo"
+ },
+ {
+  "name": "Guerreiro caído",
+  "look": "armadura escura com emblema de estrela no peito, cabelo castanho, caído no chão"
+ },
+ {
+  "name": "Figura-do-braço",
+  "look": "braço e peito nus, suando, mão estendida, sem rosto visível"
+ },
+ {
+  "name": "Dono-das-botas",
+  "look": "botas e peles, vista de baixo, em pé"
+ },
+ {
+  "name": "Figura-furiosa",
+  "look": "cabelo espetado, ombreira listrada, ensanguentado, cambaleando"
+ },
+ {
+  "name": "Figura-de-costas",
+  "look": "de costas, ombreira de placa, cinto largo, mão enluvada com faca"
+ },
+ {
+  "name": "Figura-de-botas",
+  "look": "botas escuras de couro ou metal, pisando chão rochoso, parte superior do quadro"
+ },
+ {
+  "name": "Guerreiro-de-espada",
+  "look": "capa esvoaçante, espada longa ensanguentada, em movimento"
+ },
+ {
+  "name": "Ensanguentado",
+  "look": "cabelo castanho bagunçado, rosto ensanguentado, boca aberta gritando; ladrão capturado"
+ },
+ {
+  "name": "Guerreiro-gritão",
+  "look": "cabelo castanho bagunçado, rosto ensanguentado, boca aberta gritando, ombreiras"
+ },
+ {
+  "name": "Figura-da-mão",
+  "look": "mão escura estendida, dedos abertos, sombra, sem rosto"
+ },
+ {
+  "name": "Guerreiro-furioso",
+  "look": "cabelo escuro espetado, rosto ensanguentado, sobrancelhas franzidas, boca aberta gritando"
+ },
+ {
+  "name": "Figura-trêmula",
+  "look": "cabelo castanho bagunçado, roupa listrada, cara assustada"
+ },
+ {
+  "name": "Figura-tatuada",
+  "look": "de costas, marcas circulares no ombro e braço, segura escudo redondo com rebites"
+ },
+ {
+  "name": "Figura do golpe",
+  "look": "figura grande em primeiro plano, sombra, golpe borrado"
+ },
+ {
+  "name": "Figura da lâmina",
+  "look": "figura sombria, de costas, lâmina ensanguentada erguida"
+ },
+ {
+  "name": "Figura-de-luva",
+  "look": "mão enluvada sem dedos, ombreira de armadura, toca o peito de Bjorn, cena ambígua"
+ },
+ {
+  "name": "Figura-de-peles-de-costas",
+  "look": "de costas, pernas musculosas, tanga de peles, braceletes, sangue nas pernas"
+ },
+ {
+  "name": "Figura-de-boca-aberta",
+  "look": "rosto escuro, boca aberta com dentes afiados, sorriso cruel, close"
+ },
+ {
+  "name": "Monstro-garras",
+  "look": "criatura de dentes à mostra, garras longas, pele escura"
+ },
+ {
+  "name": "Figura-brilhante",
+  "look": "figura de costas, cabelo castanho, emitindo luz branca intensa"
+ },
+ {
+  "name": "Figura-do-peitoral",
+  "look": "peitoral ensanguentado, fivela redonda com chifres, cinto largo, visto de baixo"
+ },
+ {
+  "name": "Dono-da-manopla",
+  "look": "manopla metálica escura com pelo na borda, segura lâmina, sombra"
+ },
+ {
+  "name": "Figura-do-CRUSH",
+  "look": "rosto de olhos fechados, sorriso, cabelo escuro, ombro com armadura espetada; cena ambígua"
+ },
+ {
+  "name": "Goblin-faca",
+  "look": "pele cinza, orelhas pontudas, lâmina curva na mão"
+ },
+ {
+  "name": "Goblin-machado",
+  "look": "pele cinza, orelhas grandes, machado de cabo longo"
+ },
+ {
+  "name": "Guerreira-de-rabo",
+  "look": "cabelo castanho preso em rabo de cavalo, sorriso discreto, ao fundo"
+ },
+ {
+  "name": "Figura-de-sandália",
+  "look": "pernas com sandálias de tiras, vistas de cima, dono não mostrado"
+ },
+ {
+  "name": "Figura-do-olho",
+  "look": "close de olho arregalado com sobrancelha franzida e gota de suor"
+ },
+ {
+  "name": "Guerreiro-de-faixa",
+  "look": "homem musculoso, faixa na testa, cabelo claro, ombreiras, sorriso, barba rala"
+ },
+ {
+  "name": "Guerreiro-do-escudo",
+  "look": "cabelo escuro, cinto com emblema de árvore, escudo redondo com rebites, de perfil"
+ },
+ {
+  "name": "Elfa-ferida",
+  "look": "elfa de cabelo claro longo, orelhas pontudas, sentada abraçando os joelhos, botas com tiras"
+ },
+ {
+  "name": "Figura-de-cabelo-claro",
+  "look": "cabelo claro curto e espetado, visto de lado à esquerda"
+ },
+ {
+  "name": "Figura-do-cinto",
+  "look": "cinto com fivela de losango, cintura e coxas, vista de perto, na sombra"
+ },
+ {
+  "name": "Figura-de-queixo",
+  "look": "queixo e pescoço em close, colo escuro, boca fechada, sem rosto, ambíguo"
+ },
+ {
+  "name": "Erwen",
+  "look": "Bibliotecária da biblioteca do labirinto, cabelo loiro ondulado, usa feitiços"
+ },
+ {
+  "name": "Figura-de-couro",
+  "look": "peito com armadura de couro e rebites, sem rosto visível"
+ },
+ {
+  "name": "Guerreiro-braços-cruzados",
+  "look": "braços cruzados, armadura escura com faixas, visto só dos braços e peito, fala de cima"
+ },
+ {
+  "name": "Guerreiro-assustado",
+  "look": "rosto suado, cabelo claro curto, ombros largos, capa, boca aberta de susto"
+ },
+ {
+  "name": "Guerreiro-sorridente",
+  "look": "rosto de canto, sorriso largo, gota de suor, close"
+ },
+ {
+  "name": "Guerreiro-de-capa",
+  "look": "cabelo claro curto, capa esvoaçante, broche no peito, armadura escura"
+ },
+ {
+  "name": "Guerreiro-ensanguentado",
+  "look": "armadura escura ensanguentada, de costas, mão erguida, cabelo escuro"
+ },
+ {
+  "name": "Figura-borrada",
+  "look": "silhueta borrada em movimento, linhas de velocidade"
+ },
+ {
+  "name": "Guerreiro-do-rolo",
+  "look": "cabeça com rolo de couro, escudo redondo com rebites, sangue, visto de cima"
+ },
+ {
+  "name": "Figura-de-capa",
+  "look": "silhueta escura com capa, parada em STOP, sob luz fraca"
+ },
+ {
+  "name": "Figura-espetada",
+  "look": "cabelo escuro espetado, visto de trás, sem rosto, em primeiro plano"
+ },
+ {
+  "name": "Elemental",
+  "look": "chama branca com fogo laranja, corpo humanoide flutuando"
+ },
+ {
+  "name": "Figura fora do quadro",
+  "look": "só topo de cabeça escura embaixo da página, balão 'Bom trabalho'"
+ },
+ {
+  "name": "Serdin",
+  "look": "não aparece nestas páginas; citado como caçador que seguia a elfa"
+ },
+ {
+  "name": "Figura-fora-do-quadro",
+  "look": "fora do quadro, só balão de fala na parte de baixo"
+ },
+ {
+  "name": "Figura de boca fechada",
+  "look": "rosto de perfil à direita, boca fechada, pele clara, traço escuro na sombra"
+ },
+ {
+  "name": "Ghoul",
+  "look": "zumbi pálido, calvo, ossudo, braços estendidos, roupa rasgada"
+ },
+ {
+  "name": "Criatura-careca",
+  "look": "cabeça careca pálida, olhos brancos, boca aberta com dentes afiados, braço estendido"
+ },
+ {
+  "name": "Ghoul-calvo",
+  "look": "careca, pele cinza, corpo curvado, boca aberta com dentes, garras"
+ },
+ {
+  "name": "Ghoul-menor",
+  "look": "menor, careca, olhos brancos brilhantes, roupas rasgadas"
+ },
+ {
+  "name": "Carniçal-de-pé",
+  "look": "pele cinza-escura, olhos brancos brilhantes, boca aberta com dentes, de pé no túnel"
+ },
+ {
+  "name": "Carniçal-agachado",
+  "look": "careca, olhos brancos brilhantes, dentes à mostra, baba, agachado"
+ },
+ {
+  "name": "Guerreiro-martelo",
+  "look": "martelo de pedra com emblemas de lis, peles, armadura, segura o martelo"
+ },
+ {
+  "name": "Criatura-escura",
+  "look": "figura escura na sombra, atingida por clarão branco no alto do quadro"
+ },
+ {
+  "name": "Lobo-monstro",
+  "look": "lobo de pelo cinza-escuro desgrenhado, olhos brancos brilhantes, dentes à mostra"
+ },
+ {
+  "name": "Golem-de-pedra",
+  "look": "gigante de pedra escura rachada, punhos erguidos, olhos brancos brilhantes"
+ },
+ {
+  "name": "Golem-menor",
+  "look": "golem menor de pedra, rosto anguloso, olhos brancos irritados, embaixo à esquerda"
+ },
+ {
+  "name": "Feras-uivantes",
+  "look": "feras escuras de focinho pontudo uivando sob a lua cheia"
+ },
+ {
+  "name": "Grupo-de-goblins",
+  "look": "silhuetas de goblins de chapéu, olhos brancos brilhantes, em grupo"
+ },
+ {
+  "name": "Goblin-arqueiro",
+  "look": "goblin de pele escura, olhos brancos brilhantes, segura arco"
+ },
+ {
+  "name": "Figura-de-mochila",
+  "look": "cabelo castanho espetado, mochila grande nas costas, cinto com emblema de árvore, ombreiras de armadura"
+ },
+ {
+  "name": "Figura-do-golpe",
+  "look": "figura grande em primeiro plano, sombra, golpe borrado, atacando de cima"
+ },
+ {
+  "name": "Criatura-grunhido",
+  "look": "criatura escura em close, rosnando, corpo indistinto sob linhas de movimento"
+ },
+ {
+  "name": "Goblin-espada",
+  "look": "goblin de pele cinza, orelhas grandes, dentes à mostra, olhos brancos brilhantes, espada longa"
+ },
+ {
+  "name": "Goblin-de-trás",
+  "look": "goblin de pele cinza, orelhas pontudas, olhos brancos brilhantes, ao lado do goblin-espada"
+ },
+ {
+  "name": "Goblin-do-grito",
+  "look": "goblin de pele cinza, olhos brancos brilhantes, dentes à mostra, rosnando"
+ },
+ {
+  "name": "Figura-caindo",
+  "look": "figura caindo em explosão de poeira, POW, sem rosto visível"
+ },
+ {
+  "name": "Guerreiro-braco-estendido",
+  "look": "armadura, braço musculoso estendido, golpeando, POW"
+ },
+ {
+  "name": "Goblin-atingido",
+  "look": "pele cinza, orelhas pontudas, voando após golpe de martelo"
+ },
+ {
+  "name": "Criatura-caída",
+  "look": "criatura caída de costas, orelhas pontudas, corpo envolto em luz branca e brilhos"
+ },
+ {
+  "name": "Figura-de-chapéu",
+  "look": "chapéu de palha cônico, rosto de perfil, expressão séria"
+ },
+ {
+  "name": "Rastreador",
+  "look": "cabelo castanho escuro espetado, capa escura, armadura de couro, lobo sombrio atrás"
+ },
+ {
+  "name": "Líder-de-capacete",
+  "look": "capacete escuro, armadura, segura objeto quadrado com emblema preto, corre à frente do grupo"
+ },
+ {
+  "name": "Figura-correndo-à-frente",
+  "look": "armadura escura, capa ao vento, corre de costas à frente do grupo, visto de baixo"
+ },
+ {
+  "name": "Figura-do-chapéu",
+  "look": "chapéu cônico de palha, barba, ao lado de Bjorn"
+ },
+ {
+  "name": "Figura-do-capuz",
+  "look": "rosto coberto por pano, segura besta"
+ },
+ {
+  "name": "Figura-de-cabelo-longo",
+  "look": "cabelo escuro longo preso, expressão séria, segura objeto"
+ },
+ {
+  "name": "Guerreiro-armadura-grande",
+  "look": "armadura escura enorme, ombreira, de costas, centro do quadro"
+ },
+ {
+  "name": "Figura-de-barba",
+  "look": "cabelo escuro, barba rala, olhar irritado, ombreira"
+ },
+ {
+  "name": "Besteiro",
+  "look": "cabelo escuro comprido, rosto sério, capa escura, segura besta"
+ },
+ {
+  "name": "Barbudo",
+  "look": "barba rala, cabelo curto escuro, rosto de perfil carrancudo, à direita"
+ },
+ {
+  "name": "Illis",
+  "look": "Guerreiro de chapéu cônico, usa espada, inimigo de Bjorn."
+ },
+ {
+  "name": "Guerreiro-da-faixa-escura",
+  "look": "faixa na testa, cabelo escuro bagunçado, suor, dentes cerrados"
+ },
+ {
+  "name": "Espadachim-ombreira",
+  "look": "cabelo escuro curto, barba rala, ombreiras de armadura, espada longa"
+ },
+ {
+  "name": "Guerreiro-de-elmo",
+  "look": "elmo escuro, armadura, rosto de perfil com dentes à mostra, avança com golpe"
+ },
+ {
+  "name": "Deslizante-capa",
+  "look": "figura escura de capa, deslizando no chão em poeira"
+ },
+ {
+  "name": "Deslizante-braço",
+  "look": "braço nu com cicatrizes, deslizando no chão"
+ },
+ {
+  "name": "Espadachim-careca",
+  "look": "careca, camisa xadrez de mangas, espada curva"
+ },
+ {
+  "name": "Careca-furioso",
+  "look": "careca, rosto furioso de dentes cerrados, golpeia em arco com luz branca"
+ },
+ {
+  "name": "Inimigo-caído",
+  "look": "cabelo escuro, caído no chão aos pés de Bjorn, visto de perto"
+ },
+ {
+  "name": "Parman",
+  "look": "Guerreiro, filho de Nerun, saudado por outros guerreiros"
+ },
+ {
+  "name": "Grupo-de-bárbaros",
+  "look": "guerreiros musculosos de peles e armaduras, à esquerda e sentados na escadaria"
+ },
+ {
+  "name": "Silhuetas-da-praça",
+  "look": "silhuetas escuras de guardas e transeuntes na praça"
+ },
+ {
+  "name": "Arqueiro-do-colete",
+  "look": "cabelo claro curto, aljava com flechas nas costas, colete claro"
+ },
+ {
+  "name": "Guerreiro-de-peles",
+  "look": "caído, armadura com peles e tiras de couro, visto de lado"
+ },
+ {
+  "name": "Criança-do-abraço",
+  "look": "cabelo escuro, pequena, abraçada pelo homem, fala 'Senti sua falta!'"
+ },
+ {
+  "name": "Elfo-de-cabelo-castanho",
+  "look": "elfo de cabelo castanho longo, orelhas pontudas, gola alta, sorriso confiante"
+ },
+ {
+  "name": "Elfa-de-corselete",
+  "look": "elfa de cabelo claro na altura do queixo, orelhas pontudas, corselete com cadarço"
+ },
+ {
+  "name": "Limarion",
+  "look": "homem de cabelo castanho curto, rosto barbudo e suado, segura a esposa"
+ },
+ {
+  "name": "Esposa-do-caído",
+  "look": "cabelo loiro longo preso em rabo baixo, chora gritando"
+ },
+ {
+  "name": "Felix",
+  "look": "irmão desaparecido; não aparece nestas páginas"
+ },
+ {
+  "name": "Mãe-agachada",
+  "look": "cabelo escuro preso em rabo de cavalo, agachada, mãos na cabeça, chorando"
+ },
+ {
+  "name": "Guerreira-ajoelhada",
+  "look": "cabelo castanho escuro longo, armadura escura, ajoelhada, chora"
+ },
+ {
+  "name": "Figura-da-sombra",
+  "look": "silhueta escura na borda esquerda da cena"
+ },
+ {
+  "name": "Velho-do-boné",
+  "look": "homem idoso de boina, bigode grisalho, segura saco de batatas"
+ },
+ {
+  "name": "Figura-de-corselete",
+  "look": "colo com corselete de cadarço, mão no braço, sem rosto visível"
+ },
+ {
+  "name": "Tersia",
+  "look": "Elfa de cabelo loiro, usa corselete, armadura e gola alta, irmã de Erwen."
+ },
+ {
+  "name": "Elfa-da-faixa",
+  "look": "cabelo claro longo em tranças, faixa cobrindo os olhos, rosto sério"
+ },
+ {
+  "name": "Elfa-ondulada",
+  "look": "cabelo loiro ondulado, orelhas pontudas, mão erguida, boca aberta"
+ },
+ {
+  "name": "Elfa-morena",
+  "look": "pele morena, cabelo castanho preso, orelhas pontudas, mão sobre o braço da outra"
+ },
+ {
+  "name": "Figura-de-manopla",
+  "look": "braço com manopla escura, cano de metal, dedo apontando para baixo"
+ },
+ {
+  "name": "Figura-do-coque",
+  "look": "cabelo castanho preso em coque, de costas, roupa marrom, apoiada no balcão"
+ },
+ {
+  "name": "Prisioneiro",
+  "look": "homem de cabelo curto escuro, amordaçado, preso em tronco de madeira"
+ },
+ {
+  "name": "Figura-dormindo",
+  "look": "cabelo claro bagunçado, dormindo de boca aberta, babando"
+ },
+ {
+  "name": "Figura-espiando",
+  "look": "cabelo claro, espiando de canto, rosto pequeno"
+ },
+ {
+  "name": "Figura-da-biblioteca",
+  "look": "homem de pé perto da estante, casaco escuro, segura livro"
+ },
+ {
+  "name": "Figura-sombria",
+  "look": "silhueta escura na sombra, cabelo escuro, aparece embaixo à direita"
+ },
+ {
+  "name": "Guerreiro-cicatriz",
+  "look": "cabelo escuro curto e espetado, cicatriz na bochecha, rosto sério"
+ },
+ {
+  "name": "Bruxa-maligna",
+  "look": "rosto monstruoso com muitos olhos brancos, cabelo escuro fluido, mãos em garra"
+ },
+ {
+  "name": "Mago-do-cajado",
+  "look": "figura encapuzada segurando cajado com luz branca"
+ },
+ {
+  "name": "Figura-pequena",
+  "look": "pequena, encapuzada, cabeça baixa, ao lado do cajado"
+ },
+ {
+  "name": "Encapuzado-escuro",
+  "look": "capuz escuro, rosto na sombra, à esquerda do grupo"
+ },
+ {
+  "name": "Encapuzado-gritando",
+  "look": "capuz, boca aberta gritando, olho branco visível, ao centro"
+ },
+ {
+  "name": "Possuída",
+  "look": "cabelo claro longo, olhos brancos brilhantes, ombros nus, possuída por espírito"
+ },
+ {
+  "name": "Possuído-careca",
+  "look": "careca, na borda esquerda, parcialmente visível, possuído"
+ },
+ {
+  "name": "Clérigo-do-cajado",
+  "look": "vestes brancas, boca aberta gritando, cajado com ornamento erguido"
+ },
+ {
+  "name": "Rabighion III",
+  "look": "figura sentada em trono ornamentado, manto escuro, espada; morto há 150 anos"
+ },
+ {
+  "name": "Cavaleiro-loiro",
+  "look": "cabelo claro curto, armadura com ombreira, espada de cabo em cruz no ombro"
+ },
+ {
+  "name": "Figura-sentada",
+  "look": "pernas femininas cruzadas, vestido branco, sapatos com flor, sentada na borda; rosto não visível"
+ },
+ {
+  "name": "Figura-de-elmo-rebitado",
+  "look": "elmo de metal com rebites, rosto de perfil, faíscas e poeira"
+ },
+ {
+  "name": "Figura-de-trança",
+  "look": "cabelo trançado, pele morena, punhos cerrados, luta com Bjorn"
+ },
+ {
+  "name": "Guerreiro-bronzeado",
+  "look": "cabelo castanho avermelhado, armadura de peitoral e braceletes dourados, sem camisa"
+ },
+ {
+  "name": "Guerreiro-do-beliche",
+  "look": "fora do quadro, fala da parte de baixo onde ficam as camas"
+ },
+ {
+  "name": "Guerreiro-da-pele",
+  "look": "armadura com peles e tiras de couro, ombros largos, em primeiro plano"
+ },
+ {
+  "name": "Lanceiro",
+  "look": "lança longa, armadura de peles, capacete, visto de lado"
+ },
+ {
+  "name": "Figura-de-faixas",
+  "look": "mão enluvada sem dedos, braço com faixas enroladas, de luta"
+ },
+ {
+  "name": "Figura-da-sandália",
+  "look": "pé de sandália em primeiro plano à direita, perna e pilar escuro"
+ },
+ {
+  "name": "Chefe-barbudo",
+  "look": "cabelo branco longo, barba grisalha trançada, ombreiras com peles"
+ },
+ {
+  "name": "Figura-escura",
+  "look": "parte superior escura de figura recuando no impacto, sem rosto visível"
+ },
+ {
+  "name": "Figura-loira-da-espada",
+  "look": "cabelo loiro longo, espada grande nas costas, rosto pequeno"
+ },
+ {
+  "name": "Elfa-orante",
+  "look": "cabelo loiro longo, orelhas pontudas, gargantilha, mãos juntas em oração, olhos fechados"
+ },
+ {
+  "name": "Beastman-cauda",
+  "look": "cabelo castanho bagunçado, orelhas de animal, cauda, roupa escura, braço estendido"
+ },
+ {
+  "name": "Bárbaro-de-costas",
+  "look": "cabelo escuro curto e espetado, costas tatuadas com símbolo mágico, ombros largos"
+ },
+ {
+  "name": "Ancião-branco",
+  "look": "cabelo e barba brancos longos, parte de baixo da cena, vendedor do imprint"
+ },
+ {
+  "name": "Barbudo-do-chifre",
+  "look": "barba e cabelo grisalhos, elmo com chifre, peles, cinto com caveira"
+ },
+ {
+  "name": "Barbudo-da-trança",
+  "look": "cabelo grisalho longo com trança, cicatriz no olho, sorriso de canto"
+ },
+ {
+  "name": "Ancião-de-cabelo-branco",
+  "look": "cabelo e barba brancos longos, rosto suado, testa franzida, dentes cerrados"
+ },
+ {
+  "name": "Velho-gargalhada",
+  "look": "cabelo branco longo, barba branca, cicatriz no rosto, ri de olhos fechados"
+ },
+ {
+  "name": "Figura-sorridente",
+  "look": "close de sorriso largo e dentes à mostra, rosto de perfil; dono não identificado"
+ },
+ {
+  "name": "Bárbaro-sentado",
+  "look": "careca, musculoso, tatuagens nos braços, sentado em nuvens de pernas cruzadas"
+ },
+ {
+  "name": "Bebê",
+  "look": "bebê nu, cabelo escuro curto, olhos fechados, sentado encolhido ao lado de vela"
+ },
+ {
+  "name": "Rindo-de-ossos",
+  "look": "cabelo escuro bagunçado, braços magros com ossos à mostra, sentado, rindo"
+ },
+ {
+  "name": "Figura-da-cortina",
+  "look": "figura atrás da cortina, rosto não visível, fala o agradecimento"
+ },
+ {
+  "name": "Vendedor",
+  "look": "vendedor de armas atrás do balcão da loja, fala de boas-vindas"
+ },
+ {
+  "name": "Atendente-preta",
+  "look": "mulher de cabelo preso, roupa preta, entrega o feitiço no balcão"
+ },
+ {
+  "name": "Mão-enluvada",
+  "look": "mão enluvada escura com punho de pele, emitindo luz branca; dono não visível"
+ },
+ {
+  "name": "Figura-do-visor",
+  "look": "elmo com visor, olho estreito visível, pilar metálico à esquerda"
+ },
+ {
+  "name": "Figura-do-escudo",
+  "look": "elmo de costas, escudo grande preso às costas, armadura escura"
+ },
+ {
+  "name": "Figura-de-peitoral",
+  "look": "peitoral de metal com rebites, cinto de couro, sem rosto visível"
+ },
+ {
+  "name": "Figura-em-movimento",
+  "look": "borrão de movimento, escudo escuro, cabelo claro, correndo"
+ },
+ {
+  "name": "Figura-de-olhos-fechados",
+  "look": "rosto de perfil, olhos semicerrados, cabelo escuro caindo, brilho de partículas no alto"
+ },
+ {
+  "name": "Figura-da-mochila",
+  "look": "mochila grande nas costas, arma de cabo enrolado, de costas"
+ },
+ {
+  "name": "Loira-de-tranças",
+  "look": "cabelo loiro longo em tranças, suada, boca aberta gritando"
+ },
+ {
+  "name": "Figura-das-pernas",
+  "look": "pernas musculosas, botas e saiote de couro, na escuridão"
+ },
+ {
+  "name": "Perna-blindada",
+  "look": "perna com armadura escura, bota com faixas, respingos de lama"
+ },
+ {
+  "name": "Figura-da-tocha",
+  "look": "figura de elmo e armadura, segura tocha acesa no alto da cena"
+ },
+ {
+  "name": "Guerreiro-de-armadura",
+  "look": "cabelo escuro, armadura nos ombros, de costas, braço estendido"
+ },
+ {
+  "name": "Espadachim-do-centro",
+  "look": "pequeno, roupa escura, segura espada erguida"
+ },
+ {
+  "name": "Atacante-de-jaqueta",
+  "look": "cabelo escuro, jaqueta escura, saltando com braço estendido"
+ },
+ {
+  "name": "Criatura-de-chifres",
+  "look": "criatura escura com chifres curvos brilhantes, na sombra"
+ },
+ {
+  "name": "Fantasma-de-cabelo-longo",
+  "look": "cabelo longo e desgrenhado, rosto branco de máscara, vestes rasgadas"
+ },
+ {
+  "name": "Zumbis",
+  "look": "mortos-vivos de olhos brancos brilhantes, roupas esfarrapadas"
+ },
+ {
+  "name": "Esqueletos",
+  "look": "esqueletos brancos dançando, alguns com espada ou escudo"
+ },
+ {
+  "name": "Cavaleiro-do-cavalo",
+  "look": "cavaleiro de armadura escura sobre cavalo de olhos brilhantes"
+ },
+ {
+  "name": "Zumbi-gritando",
+  "look": "zumbi cinza, roupa rasgada, boca aberta com dentes e baba"
+ },
+ {
+  "name": "Zumbi-agachado",
+  "look": "zumbi cinza, agachado, roupa rasgada, mão apoiada no chão"
+ },
+ {
+  "name": "Zumbi-rastejando",
+  "look": "zumbi cinza de pele pálida, rastejando, olhos brancos, dentes à mostra"
+ },
+ {
+  "name": "Figura-cinza",
+  "look": "armadura cinza-escura, de costas, braço estendido em golpe"
+ },
+ {
+  "name": "Monstro-de-dentes",
+  "look": "monstro cinza de focinho largo, dentes afiados, olhos furiosos, atingido por golpe de cima"
+ },
+ {
+  "name": "Esqueleto-arqueiro",
+  "look": "esqueleto branco com arco e flecha, costelas à mostra"
+ },
+ {
+  "name": "Esqueleto-de-elmo",
+  "look": "esqueleto com elmo, voa atingido pelo escudo"
+ },
+ {
+  "name": "Esqueleto-soldado",
+  "look": "esqueleto branco gigante com espada longa, peitoral à mostra"
+ },
+ {
+  "name": "Death Fiend",
+  "look": "criatura de três olhos na testa, presas, cabelo escuro comprido, chifres curvos"
+ },
+ {
+  "name": "Criatura-caveira",
+  "look": "monstro gigante de crânio com três olhos, chifres, dentes à mostra, musculoso"
+ },
+ {
+  "name": "Criatura-de-três-olhos",
+  "look": "criatura cinza de três olhos, chifres curvos, presas, baba, cabelo escuro"
+ },
+ {
+  "name": "Demônio da Morte",
+  "look": "criatura gigante de três olhos, chifres curvos brilhantes, musculosa, dentes à mostra"
+ },
+ {
+  "name": "Gritador-do-elmo",
+  "look": "elmo de metal com crista e viseira laterais, boca aberta gritando, close"
+ },
+ {
+  "name": "Atacante-da-lâmina",
+  "look": "de costas, lâmina larga e pesada, armadura escura"
+ },
+ {
+  "name": "Criatura-do-olho",
+  "look": "criatura de olho negro enorme, pele escamosa e cinza"
+ },
+ {
+  "name": "Figura-da-explosão",
+  "look": "figura escura atingida por explosão, parte inferior do quadro"
+ },
+ {
+  "name": "Figura-correndo",
+  "look": "pernas de calça listrada, correndo no chão, sombra de arma"
+ },
+ {
+  "name": "Figura-do-machado",
+  "look": "figura de armadura com machado iluminado, à esquerda do monstro"
+ },
+ {
+  "name": "Guerreiro-do-escudo-erguido",
+  "look": "elmo, escudo erguido na frente, armadura clara com peles, de frente, golpe"
+ },
+ {
+  "name": "Demônio",
+  "look": "criatura gigante de três olhos, chifres curvos, musculosa, presas, cabelo escuro comprido"
+ },
+ {
+  "name": "Figura-com-maca",
+  "look": "armadura escura, maça de espinhos na mão, braço com faixas listradas"
+ },
+ {
+  "name": "Elfa-de-franja",
+  "look": "cabelo loiro claro liso com franja, orelhas pontudas, mão no queixo, expressão contrariada"
+ },
+ {
+  "name": "Companheiro-de-gola",
+  "look": "cabelo castanho longo e ondulado, gola alta de tricô, expressão séria, ao lado de Bjorn"
+ },
+ {
+  "name": "Arqueiro-do-arco",
+  "look": "cabelo escuro, colete e jaqueta escura, arco na mão, visto de lado"
+ },
+ {
+  "name": "Figura-de-torso-musculoso",
+  "look": "torso masculino musculoso na sombra, pele escura, sem rosto visível"
+ },
+ {
+  "name": "Guerreiro-de-capuz",
+  "look": "cabelo escuro curto, gola de capuz, cara de raiva e suor"
+ },
+ {
+  "name": "Guerreiro-de-gola",
+  "look": "cabelo escuro comprido e ondulado, gola alta de lã, espada nas costas, capa"
+ },
+ {
+  "name": "Figura-caída",
+  "look": "cabelo escuro, caída no chão, boca aberta, rosto virado para cima"
+ },
+ {
+  "name": "Bjorn Yandel",
+  "look": "Bárbaro musculoso cujo corpo Hansu passa a ocupar; protagonista"
+ },
+ {
+  "name": "Karak, terceiro filho de Fanun",
+  "look": "Jovem convocado a dar um passo à frente na cerimônia"
+ },
+ {
+  "name": "Ainar, segunda filha de Fenelin",
+  "look": "Jovem convocada a dar um passo à frente na cerimônia"
+ },
+ {
+  "name": "Serum, quarto filho de Kenick",
+  "look": "Jovem convocado na cerimônia após o nome ser chamado"
+ },
+ {
+  "name": "Jin, segundo filho de Tetran",
+  "look": "Citado como possível líder do grupo na página 113; aparência não descrita"
+ },
+ {
+  "name": "Rabighion",
+  "look": "Fundador do reino, conhecido como o Imortal, morto há 150 anos"
+ },
+ {
+  "name": "Erwen Fornacci di Tersia",
+  "look": "Elfa loira, orelhas pontudas, usa armadura de couro com tiras metálicas e losangos"
+ },
+ {
+  "name": "Velho-de-cicatriz",
+  "look": "cabelo branco longo para trás, barba branca, cicatriz no olho, sorriso largo, de perfil"
+ },
+ {
+  "name": "Figura-de-gorro",
+  "look": "homem de gorro cinza, sentado à mesa da taverna, fala sobre o monstro"
+ },
+ {
+  "name": "Figura-de-cabelo-laranja",
+  "look": "cabelo castanho-alaranjado, camisa larga, aponta para Bjorn"
+ },
+ {
+  "name": "Arqueiro-vendado",
+  "look": "faixa nos olhos, cabelo escuro preso, aljava de flechas, braços cruzados, jaqueta escura"
+ },
+ {
+  "name": "Clérigo-de-chapéu",
+  "look": "chapéu alto de clérigo, mãos juntas, armadura clara"
+ },
+ {
+  "name": "Thomas",
+  "look": "Figura-de-mochila: mochila grande nas costas, arma de cabo enrolado, de costas; chamado de 'seu Thomas duvidoso'"
+ }
+]

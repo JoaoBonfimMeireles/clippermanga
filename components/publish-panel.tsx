@@ -174,7 +174,59 @@ export function PublishPanel({ project: p, running, beforeStart, onJob }: { proj
           )}
         </div>
       </div>
+      <CoversSection projectId={p.id} />
       <SubsSection project={p} running={running} beforeStart={beforeStart} onJob={onJob} />
+    </div>
+  );
+}
+
+/** As mesmas 3 imagens de preview da home, enviadas aqui na hora de publicar. */
+function CoversSection({ projectId }: { projectId: string }) {
+  const api = `/api/projects/${projectId}/preview`;
+  const [covers, setCovers] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const input = useRef<HTMLInputElement>(null);
+  const load = () => fetch(api).then(async (r) => r.ok && setCovers((await r.json()) as string[])).catch(() => {});
+  useEffect(() => {
+    void load();
+  }, [api]);
+  const run = async (req: () => Promise<Response>) => {
+    setBusy(true);
+    setErr('');
+    const r = await req().catch(() => null);
+    if (!r?.ok) setErr(r ? await r.text() : 'Não consegui salvar a imagem.');
+    await load();
+    setBusy(false);
+  };
+  const send = (list: FileList | null) => {
+    if (!list?.length) return;
+    const fd = new FormData();
+    for (const f of Array.from(list)) fd.append('files', f);
+    if (input.current) input.current.value = '';
+    void run(() => fetch(api, { method: 'POST', body: fd }));
+  };
+  return (
+    <div className="space-y-2 border-t pt-3 text-sm" data-testid="covers-panel" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); if (!busy) send(e.dataTransfer.files); }}>
+      <p className="font-medium">Imagens da obra ({covers.length}/3)</p>
+      <p className="text-xs text-muted-foreground">Aparecem no quadradinho da obra na home. Clique para escolher ou arraste as imagens para cá.</p>
+      <div className="flex flex-wrap gap-2">
+        {covers.map((f) => (
+          <div key={f} className="relative">
+            <img src={fileUrl(projectId, `preview/${f}`)} alt="Imagem da obra" className="h-48 w-auto max-w-44 rounded border object-contain" />
+            <button type="button" disabled={busy} title="Tirar esta imagem" className="absolute right-1 top-1 rounded-full bg-black/75 px-1.5 text-xs text-white hover:bg-destructive" onClick={() => void run(() => fetch(`${api}?f=${encodeURIComponent(f)}`, { method: 'DELETE' }))}>
+              ✕
+            </button>
+          </div>
+        ))}
+        {covers.length < 3 && (
+          <button type="button" disabled={busy} className="h-48 w-32 rounded border border-dashed text-xs text-muted-foreground hover:border-primary" onClick={() => input.current?.click()}>
+            {busy ? 'Enviando…' : '+ enviar imagens'}
+          </button>
+        )}
+      </div>
+      <input ref={input} type="file" accept="image/*" multiple className="hidden" onChange={(e) => send(e.target.files)} />
+      {err && <p className="text-destructive">{err}</p>}
     </div>
   );
 }

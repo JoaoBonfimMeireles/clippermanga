@@ -28194,7 +28194,7 @@
     "sig": "876215f3f3b6be22"
   },
   "createdAt": "2026-11-19T22:32:41.961Z",
-  "updatedAt": "2026-11-20T15:28:15.522Z",
+  "updatedAt": "2026-11-25T11:44:38.798Z",
   "subtitles": false,
   "targetMinutes": 0,
   "englishAudio": false,
@@ -29037,5 +29037,5 @@
   "part": {
     "number": 1
   },
-  "auto": false
+  "auto": true
 }

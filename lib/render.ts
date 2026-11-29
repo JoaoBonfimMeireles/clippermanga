@@ -8,7 +8,7 @@ import { MANGA_SIZES } from '@clipper/shared';
 import { dataPaths, getAppSettings } from '@clipper/shared/server';
 import { runFfmpeg } from '@clipper/video-processing';
 import { audioDuration, fileHash } from './media';
-import { continuityMap, cropPx, effSize, frameAt, isPan, rotateFilter, bgBandRange } from './camera';
+import { continuityMap, cropPx, effSize, frameAt, isPan, rotateFilter, bgBandRange, scrollWidth } from './camera';
 import { projectDir, readProject, updateProject } from './store';
 import { dropSilentShots, hasSpeech } from './speech-only';
 import { needsPanelCrops, wholeTallPageShots } from './crop-guard';
@@ -23,6 +23,7 @@ import { syncProjectHooks } from './parts';
 import { mapPool, renderConcurrency, serial } from './pool';
 import { planSpeechGains, polishSpeech } from './speech-polish';
 import { cleanSpeechText } from './speech-text';
+import { removeRepeats } from './repeats';
 
 const FPS = 30;
 
@@ -172,6 +173,14 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
       if (!opts.extra) updateProject(projectId, (cur) => cur.shots.forEach((s) => cleaned.has(s.id) && (s.text = cleaned.get(s.id)!)));
     }
   }
+  // regra fixa: nenhuma fala se repete (última trava antes da voz; pega também texto editado à mão ou por outra etapa)
+  if (p.narration !== 'mic' && !opts.extra) {
+    const twice = removeRepeats(p);
+    if (twice.length) {
+      ctx.log(`${twice.length} fala(s) repetida(s) tiradas antes da voz: ${twice.slice(0, 5).map((r) => `"${r.text}"`).join(', ')}`);
+      updateProject(projectId, (cur) => void removeRepeats(cur));
+    }
+  }
   const { w: W, h: H } = MANGA_SIZES[p.format];
   const CW = W * 2; // tela em 2x: o zoom fica nítido e sem tremido
   const CH = H * 2;
@@ -231,7 +240,8 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
   type SegOut = { seg: string; D: number; wordCuts: number; cached: boolean; sp: number } | null;
 
   // imagem reaproveitada em partes seguidas: o zoom é um movimento só, dividido entre elas (lib/camera.ts)
-  const cont = continuityMap(p.shots);
+  // no scroll dividido entre partes conta o tempo real da fala (voz já gerada, com a velocidade da parte)
+  const cont = continuityMap(p.shots, (s) => { const d = narrated.get(s.id)?.dur; return d ? d / Math.min(4, Math.max(0.25, s.speed ?? 1)) : s.duration; });
   const renderShot = async (shot: (typeof p.shots)[number], i: number): Promise<SegOut> => {
     if (signal?.aborted) throw new Error('cancelado');
     const pg = pageById.get(shot.pageId);
@@ -263,22 +273,27 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
     //    Recorte do foco na resolução original. Parado/zoom leve: tela pronta (recorte + laterais desfocadas)
     //    e a câmera aproxima/afasta sobre ela. Pan: o recorte em tela cheia, percorrido por uma janela.
     const views: ShotView[] = [shot, ...(shot.extra ?? [])];
-    const prepared: { canvas: string; pan: boolean; vpg: StudioPage; v: ShotView; adj: { rotate?: number; stretch?: number; zoom?: number; reverse?: boolean; span?: [number, number] }; motion: ShotView['motion'] }[] = [];
+    const prepared: { canvas: string; pan: boolean; vpg: StudioPage; v: ShotView; adj: { rotate?: number; stretch?: number; zoom?: number; reverse?: boolean; scroll?: boolean; span?: [number, number] }; motion: ShotView['motion'] }[] = [];
     for (const [k, v] of views.entries()) {
       const vpg = pageById.get(v.pageId) ?? pg;
       const vimg = path.join(projectDir(p.id), vpg.file);
       const c = cropPx(v.focus, vpg.width, vpg.height);
       const ct = cont.get(`${i}:${k}`);
-      const adj = { rotate: v.rotate, stretch: v.stretch, zoom: v.zoom, reverse: v.scroll === 'up', ...(ct ? { span: ct.span } : {}) };
+      const adj = { rotate: v.rotate, stretch: v.stretch, zoom: v.zoom, reverse: v.scroll === 'up', scroll: !!v.scroll, ...(ct ? { span: ct.span } : {}) };
       const ef = effSize(c, adj);
       // recorte → girar (0/90/180/270)
       const crop = `crop=${c.w}:${c.h}:${c.x}:${c.y}${rotateFilter(adj)}`;
       const pan = isPan(v.focus, v.motion, v.fit, vpg.width, vpg.height, W / H, adj);
       const canvas = path.join(work, `canvas_${n}_${k}.jpg`);
-      if (pan) {
+      const sw = pan ? scrollWidth(adj) : 0;
+      if (sw && sw < 1) {
+        // scroll mais estreito que a tela: laterais desfocadas montadas na própria faixa, que rola inteira
+        const fw = Math.round((CW * sw) / 2) * 2, fh = Math.round((fw * ef.h) / ef.w / 2) * 2;
+        await runFfmpeg(['-i', vimg, '-filter_complex', `[0:v]${crop},split[a][b];[a]scale=${CW}:${fh}:force_original_aspect_ratio=increase,crop=${CW}:${fh},boxblur=30:3,eq=brightness=-0.15[bg];[b]scale=${fw}:${fh}:flags=lanczos[fg];[bg][fg]overlay=${(CW - fw) / 2}:0`, '-frames:v', '1', '-q:v', '2', canvas], { signal });
+      } else if (pan) {
         const tall = ef.w / ef.h < W / H;
         const stretchF = ef.s !== 1 ? `,scale=trunc(iw*${ef.s.toFixed(3)}/2)*2:ih:flags=lanczos` : '';
-        await runFfmpeg(['-i', vimg, '-vf', `${crop}${stretchF},${tall ? `scale=${CW}:-2` : `scale=-2:${CH}`}:flags=lanczos`, '-frames:v', '1', '-q:v', '2', canvas], { signal });
+        await runFfmpeg(['-i', vimg, '-vf', `${crop}${stretchF}${sw > 1 ? `,crop=trunc(iw/${sw.toFixed(3)}/2)*2:ih` : ''},${tall ? `scale=${CW}:-2` : `scale=-2:${CH}`}:flags=lanczos`, '-frames:v', '1', '-q:v', '2', canvas], { signal });
       } else {
         // mesmo quadro da prévia: o recorte (girado) escalado para a caixa exata (esticar/aproximar/encaixe) e posto no lugar
         const box = frameAt(v.focus, v.motion, v.fit, vpg.width, vpg.height, W / H, 0, adj).content;
@@ -363,7 +378,8 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
       if (pan) {
         // janela do tamanho da tela andando pelo recorte; "t" do crop é o tempo desta imagem
         const u = `min(t/${Dk.toFixed(3)},1)`;
-        const et0 = `(0.6*${u}+0.4*${u}*${u}*(3-2*${u}))`; // igual a panK() de lib/camera.ts
+        // scroll dividido entre partes: só o trecho desta, linear; sozinho: igual a panK() de lib/camera.ts
+        const et0 = adj.span ? `(${adj.span[0].toFixed(5)}+${(adj.span[1] - adj.span[0]).toFixed(5)}*${u})` : `(0.6*${u}+0.4*${u}*${u}*(3-2*${u}))`;
         const et = adj.reverse ? `(1-${et0})` : et0;
         return `crop=w='min(iw,ih*${W}/${H})':h='min(ih,iw*${H}/${W})':x='(iw-ow)*${et}':y='(ih-oh)*${et}',scale=${W}:${H}:flags=lanczos,fps=${FPS}`;
       }

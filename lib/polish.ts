@@ -4,6 +4,7 @@
 import { extractJson } from '@clipper/editing-planner';
 import { STRETCH_RANGE, ZOOM_RANGE } from './camera';
 import { jobLLM } from './ai-meter';
+import { QUALITY } from './crop-quality';
 import { learningPrompt } from './learning';
 import { renderProject } from './render';
 import { readProject, updateProject } from './store';
@@ -17,7 +18,7 @@ Responda SOMENTE JSON:
  "edits":[{"part":12,"stretch":1.3,"zoom":1.2,"fit":"contain","motion":"zoom-in","duration":3,"text":"novo texto narrado","sameImage":true,"remove":false}],
  "note":"o que você fez, em uma frase"}
 Regras: "part" é o número da parte (começa em 1). Inclua em cada edit só os campos que mudam.
-stretch de 1 a 2, zoom de 0.5 a 2, fit "contain" (laterais desfocadas) ou "cover" (tela cheia), motion "zoom-in" | "zoom-out" | "pan" | "static".
+stretch de 1 a 1.4, zoom de 0.5 a 2, fit "contain" (laterais desfocadas) ou "cover" (tela cheia), motion "zoom-in" | "zoom-out" | "pan" | "static".
 "text" reescreve a fala da parte (só quando o pedido é sobre texto, narração ou introdução); mantenha a ligação com as partes vizinhas.
 Se vier um TRECHO A EDITAR, mude só as partes dele; as de antes e depois são contexto para a história ficar coerente.
 "sameImage": true repete exatamente a imagem (página e recorte) da parte anterior: use quando a fala continua a mesma cena/assunto.
@@ -74,7 +75,7 @@ export async function polishProject(projectId: string, prompt: string, ctx: JobC
         s.focus = { ...prevShot.focus };
         s.rotate = prevShot.rotate;
       }
-      if (e.stretch !== undefined) s.stretch = Math.round(clamp(e.stretch, STRETCH_RANGE) * 100) / 100;
+      if (e.stretch !== undefined) s.stretch = Math.min(QUALITY.maxStretch, Math.round(clamp(e.stretch, STRETCH_RANGE) * 100) / 100);
       if (e.zoom !== undefined) s.zoom = Math.round(clamp(e.zoom, ZOOM_RANGE) * 100) / 100;
       if (e.fit === 'contain' || e.fit === 'cover') s.fit = e.fit;
       const m = MOTIONS.find((x) => x === e.motion);

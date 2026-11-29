@@ -27,6 +27,15 @@ import type { PlanItem, Rect, Shot, ShortInfo, ShortPart, StudioProject } from '
 const durations = durationsOf;
 /** Silêncio no fim de cada short do Diretor (s): a última imagem fica parada, sem som; não conta nos 20-40 s. */
 const SHORT_END_SILENCE = 2;
+/** Chamada falada no fim de TODO short, antes do silêncio final: leva para o vídeo completo (o vídeo de referência, no link). */
+const SHORT_CTA = 'Quer saber o que acontece depois? Toca no link aqui embaixo e assiste o vídeo completo!';
+
+/** Acrescenta a chamada como última fala, sobre a última imagem. Na "minha voz" (microfone) não há gravação para ela: fica sem. */
+function withCta(p: StudioProject, shots: Shot[], last: Shot, aspect: number): Shot[] {
+  if (p.narration === 'mic' || !shots.length) return shots;
+  const still = toVertical({ ...last, scroll: undefined, extra: undefined }, p, aspect); // sem rolar de novo na chamada
+  return [...shots, { ...still, id: `${last.id}~cta`, text: SHORT_CTA, hook: undefined, audioCuts: undefined, speed: undefined, motion: 'zoom-in', duration: estimateSpeechSeconds(SHORT_CTA) }];
+}
 
 /**
  * Diretor de Shorts (lib/shorts-director.ts): planeja os shorts (corte e/ou narração nova) e renderiza.
@@ -88,7 +97,8 @@ async function renderPlan(projectId: string, items: PlanItem[], ctx: JobCtx, sig
         // narração nova: texto novo, sem os cortes da voz antiga; id próprio para o cache não confundir com o vídeo longo
         return pt.text ? { ...v, id: `${s.id}~${it.id}~${j}`, text: pt.text, audioCuts: undefined, speed: undefined, duration: Math.max(1.2, estimateSpeechSeconds(pt.text)) } : v;
       });
-      const variant: StudioProject = { ...p, format: 'vertical', shots: slice, endSilence: SHORT_END_SILENCE };
+      const shots = withCta(p, slice, p.shots[idx.get(parts[parts.length - 1].shot)!], w / h);
+      const variant: StudioProject = { ...p, format: 'vertical', shots, endSilence: SHORT_END_SILENCE };
       const name = `short_${stamp}_${k + 1}_${it.mode}${tag}`;
       return renderProject(projectId, { ...ctx, progress: (x, m) => ctx.progress(lo + x * span, `Short ${k + 1}/${items.length}: ${m ?? ''}`) }, signal, { extra: { project: variant, outDir, name, tail: true } });
     };
@@ -122,8 +132,9 @@ async function renderPlan(projectId: string, items: PlanItem[], ctx: JobCtx, sig
     const at = it.parts.map((pt) => idx.get(pt.shot)!);
     const first = Math.min(...at), last = Math.max(...at);
     const real = Math.round(((await audioDuration(file)) || it.parts.reduce((a, pt) => a + partSeconds(dur[idx.get(pt.shot)!], pt.text), 0) + SHORT_END_SILENCE) * 10) / 10;
-    // os 2 s finais de silêncio não entram na conta de 20-45 s (existem só para a última fala não ser cortada)
-    if (real - SHORT_END_SILENCE > HARD_MAX_S) ctx.log(`⚠ "${it.title}" ficou com ${Math.round(real - SHORT_END_SILENCE)} s de conteúdo (passou de ${HARD_MAX_S} s)`);
+    // os 2 s finais de silêncio e a chamada não entram na conta de 20-45 s
+    const content = real - SHORT_END_SILENCE - (p.narration === 'mic' ? 0 : estimateSpeechSeconds(SHORT_CTA));
+    if (content > HARD_MAX_S) ctx.log(`⚠ "${it.title}" ficou com ${Math.round(content)} s de conteúdo (passou de ${HARD_MAX_S} s)`);
     const contiguous = it.mode === 'cut' && at.every((x, i) => i === 0 || x === at[i - 1] + 1);
     out.push({
       id: randomUUID().slice(0, 8),
@@ -176,10 +187,10 @@ export async function renderOneShort(projectId: string, shortId: string, from: n
   const name = `short_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}_${from + 1}-${to + 1}`;
   ctx.log(`Short "${sh.title}": partes ${from + 1}–${to + 1} (${Math.round(total)} s)`);
   const file = await renderProject(projectId, ctx, signal, {
-    extra: { project: { ...p, format: 'vertical', shots: keep.map((i) => toVerticalPages(p.shots[i], p.pages, w / h, frames[p.shots[i].id])) }, outDir, name },
+    extra: { project: { ...p, format: 'vertical', endSilence: SHORT_END_SILENCE, shots: withCta(p, keep.map((i) => toVerticalPages(p.shots[i], p.pages, w / h, frames[p.shots[i].id])), p.shots[keep[keep.length - 1]], w / h) }, outDir, name, tail: true },
   });
   // pedaços cortados em segundos: tira do vídeo e do áudio do short já renderizado
-  let finalDur = total;
+  let finalDur = (await audioDuration(file)) || total;
   if (cuts.length) {
     ctx.progress(0.97, `Cortando ${cuts.length} pedaço(s) do short`);
     const expr = cuts.map(([x, y]) => `between(t,${x.toFixed(3)},${y.toFixed(3)})`).join('+');

@@ -1,29 +1,99 @@
 {
   "rules": [
-    "Nunca use rodapé, créditos, capa com logo da scan ou propaganda (Patreon, Discord, pedidos de apoio) como imagem nem como opção de dúvida. A abertura do capítulo usa o primeiro quadro real da história.",
-    "O foco é sempre a CENA, não os balões, porque a narração já conta a história. Quadro só de balão, céu, luz, teto, letreiro gigante ou caixa de texto narrativo não vale sozinho. Se ele é vizinho do quadro com o personagem, junte os dois numa cena geral.",
-    "Falas vizinhas sobre o mesmo momento usam a MESMA imagem por 2 a 4 falas: reação, resposta, correção, deboche, desafio, pergunta provocadora, desculpa, pensamento, promessa, oferta, negociação que continua, anúncio com mais detalhes, dúvida sobre o que acabou de acontecer.",
-    "Narração de rotina ou deslocamento do protagonista (acordar, chegar, entrar no prédio, pegar o elevador, andar pelo corredor ou pela trilha, comer, pagar, sair, andar sozinho) em quadros seguidos usa a cena geral desses quadros, mantida nas 3 ou 4 falas do trecho.",
-    "Se o que a fala descreve não aparece em nenhum quadro (explosão em outro lugar, pessoa só narrada, voz de outro cômodo, sensação, medo, hipótese, cálculo de chance, garantia, manchete, cartaz já mostrado), repita a cena anterior ou use o quadro mais próximo com os personagens inteiros.",
-    "Fala que encerra uma cena e já leva à próxima ('algo mudou', 'foi então que', 'minha única opção'), ou cujo quadro próprio é fraco enquanto a fala seguinte mostra o lugar ou a cena que ela anuncia (prédio, covil, paisagem, chegada), usa o quadro da fala posterior.",
-    "Quadro fraco (só olhos, queda no vazio, mão, punho, pata ou pedaço de criatura, bilhete, bota, pernas, só cabelo, nariz e boca, fundo preto com balão, círculo mágico no chão) junta-se ao vizinho com a pessoa ou criatura inteira, ou repete a imagem anterior mais completa.",
-    "Texto narrado em partes (termina em vírgula ou reticências, ou a seguinte começa com 'E', 'Que', 'Enquanto', 'Dizendo', 'Perguntando', minúscula ou sem sujeito) usa a mesma imagem em todas as partes. Fragmento solto usa a imagem da fala vizinha que mostra melhor a cena.",
+    "Nunca use rodapé, créditos, capa com logo ou título da obra, letreiro da scan ou propaganda (Patreon, Discord, pedidos de apoio) como imagem nem como opção de dúvida. A abertura do capítulo usa os primeiros quadros reais da história, com personagem.",
+    "O foco é sempre a CENA, não os balões, porque a narração já conta a história. Prefira quadros com personagens e ação. Quadro só de balão, céu, luz, teto, letreiro, legenda, caixa de narração, onomatopeia ou fundo vazio não vale sozinho.",
+    "Janela do sistema só vale quando a fala conta o que ela diz (missão, habilidade, revelação, ficha de personagem). Prefira o quadro que mostra a janela junto do protagonista que a vê ou do retrato do personagem apresentado, não a janela isolada.",
+    "Falas vizinhas sobre o mesmo momento usam a MESMA imagem por 2 a 4 falas: reação, resposta, confirmação, réplica, pedido, proposta, convite, insistência, ordem, indignação, correção, bronca, deboche, desafio, pergunta, desculpa, pensamento, promessa, juramento, negociação, espanto, pânico, vergonha, choro, raiva ou conversa ao telefone.",
+    "Raciocínio do protagonista em várias falas (ganância, ideia, plano, conclusão, decisão, cálculo de custo, falta de dinheiro, análise de registros, ferimentos, o próprio corpo, preço de um poder, prazo, conclusão sobre o poder de alguém) repete a imagem de quem pensa ou da conversa até o raciocínio terminar.",
+    "Fala que começa com 'Mas', 'Porém', 'Porque', 'Só que', 'Aí', 'Agora', 'Já', 'Isso', 'Nisso', 'Ou', 'Como esperado', 'Mesmo assim', 'Em seguida', 'No fim', 'Logo depois', 'Foi aí que', 'Foi quando', 'E ainda', 'Por fim' ou só comenta a anterior repete a imagem anterior.",
+    "'Enquanto isso' no mesmo lugar ou na mesma cena em curso repete a imagem anterior; 'Enquanto isso' que leva a outro lugar ou apresenta outra pessoa com cargo ou título segue a regra de mudança de núcleo.",
+    "Fala que começa com 'Logo', 'Logo uma', 'Logo a', 'Logo em seguida', 'Nesse momento', 'Nesse meio-tempo', 'Sem nem', 'Na real' ou 'Alguns recuaram' e só amplia o mesmo momento (multidão chegando, colega comentando, porta batendo, reação do grupo) repete a imagem anterior, salvo ação nova forte.",
+    "Fala que começa com 'Até que', 'Até o', 'Mas, na prática', 'Por outro lado', 'Eu, por outro lado', 'Eu, que', 'Eu, ainda', 'Eu, confesso', 'Eu, de olho', 'Mas eu', 'Ele ainda', 'Ela ainda', 'Ele completou', 'Ela completou' ou 'O colega completou' e continua o mesmo momento repete a imagem anterior.",
+    "Fala que só situa outro ponto da mesma luta, prova, fuga, festa, corredor, salão, vídeo ou reunião ('Do outro lado', 'Do meu lado', 'Ao lado', 'Lá na frente', 'Ao fundo', 'Logo atrás', 'Atrás de nós', 'Lá em cima', 'Lá embaixo', 'Da escuridão', 'Em meio ao caos') repete o quadro amplo anterior, salvo personagem novo com quadro forte.",
+    "Fala curta que começa com 'E', 'E que', 'E logo atrás', 'E lá estava', 'E eu disse', 'E eu aceitei', 'E eu percebi', 'E foi aí que', 'E num instante', 'E ele mesmo respondeu', 'E garantiu', 'E me convidou', 'E até', 'Ele até', 'Uma delas até', 'Então' ou 'Depois' e continua a mesma conversa, explicação ou ação repete a imagem da fala vizinha.",
+    "Resposta direta ao que foi perguntado, mandado, cobrado, chamado ou ameaçado na fala anterior ('respondi que', 'confirmei na hora', 'rebati', 'ela concordou', 'ele confirmou que sim', 'ele negou', 'eu confessei', 'perguntei sem entender', 'prometi entregar', 'uma voz respondeu', colegas saindo em defesa) repete a imagem da fala anterior.",
+    "Fala curta de uma frase que acrescenta um detalhe ou sentimento ao mesmo momento (caiu gritando, desabou, gelou, ficou em choque, fechou a cara, gaguejou, suou frio, ofegante, sem fôlego, soltou o ar aliviado, agradeceu sorrindo, fez joinha, ficou envergonhada, ria, debochava, pediu calma) repete a imagem da fala anterior.",
+    "Fragmento que só continua a frase anterior, começando com gerúndio ('Garantindo', 'Avisando', 'Cortando', 'Dizendo'), 'Sem conseguir', 'Decidido a', 'Enquanto', 'Incapaz de', 'Pronta para', 'Pronto para', 'Mesmo que', 'Como se', 'Como', 'Que', 'De', 'A', 'Com', 'Para', 'Corada', 'Em vez de' ou 'Avisou que', sem ação nova, repete a imagem da fala anterior.",
+    "Narração de rotina, viagem ou deslocamento (acordar, 'no dia seguinte', viajar, mudar de quarto puxando a mala, ir de moto, depois da aula, sino tocando, caminhar pela rua ou pelo campus, ir à escola, cantina, mercado, floresta, academia, comer) usa a cena geral mais ampla do trecho, mantida nas 3 ou 4 falas.",
+    "Fala que abre descrevendo um lugar (vila, taverna, salão com trono, dormitório, quarto de hotel, acampamento, mercado, escritório, sala de pedra, saguão, arena, auditório, fachada de prédio, campus com prédio ao fundo) e só depois cita uma conversa ou detalhe usa o quadro do lugar com quem está nele, repetido na fala vizinha.",
+    "Fala que muda de núcleo ou de tempo ('Voltando umas horas no tempo', 'Agora a história volta para', 'Bem longe dali', 'Nisso, um encapuzado pensava', 'Enquanto isso, a diretora de tal lugar') usa o primeiro quadro amplo e nítido do novo núcleo com o personagem, e a fala seguinte sobre a mesma situação repete essa imagem.",
+    "Se o que a fala descreve não aparece inteiro em nenhum quadro (corrida narrada, explosão em outro lugar, pessoa só narrada, testemunhas, voz de outro cômodo, boato, sensação, pressão no ar, medo, hipótese, confusão sobre quem ataca quem, sonho, morte passada), repita o quadro mais forte de quem age nesse momento.",
+    "Fala que encerra uma cena e leva à próxima ('algo mudou', 'foi então que'), pressentimento, anúncio de algo chegando, presença avassaladora, voz ou passos da névoa, nova ameaça ou figura imensa no céu ou no horizonte usa o quadro amplo do que chega e de quem o enfrenta; a fala vizinha repete essa imagem.",
+    "Quando o quadro próprio da fala é fraco (focinho em close, mão apontando, mãos com arma, punho, garra, bota, pé chutando em primeiro plano, pés, pernas, passos, maçaneta, só cabelo, nuca ou costas cortadas, cabeça pequena no canto, fundo preto com balão, faixa fina), junte com o quadro vizinho que mostra a pessoa inteira ou repita-o. Exceção: fala sobre aquele objeto.",
+    "Close de olhos brilhando, olho único ou rosto em close vale sozinho quando a fala cita olhos, olhar fixo ou frio, sorriso de dentes afiados, surpresa, palidez, tristeza de olhos fechados, apresenta esse personagem ou é resposta incrédula dele; silhueta vale quando a fala diz que ele está nas sombras.",
+    "Texto narrado em partes (termina em vírgula, dois pontos, reticências, ponto e vírgula, aspas abertas, frase solta sem verbo, fala que é só aspas ou pontuação solta, número que termina a lista anterior, ou a seguinte começa com 'E', 'Que', 'Cujo', 'Até', 'Vendo', 'Dizendo', 'Se', 'Já que', 'Então', 'Com', 'Como', 'De', 'A' ou minúscula) usa a mesma imagem em todas as partes.",
+    "Fala curta incompleta que só prepara a seguinte ('Antes que eu reagisse', 'De repente', 'Quando a luz se acalmou', 'Quando voltamos ao quarto', alguém reconhecendo um nome) usa a mesma imagem da fala seguinte, que mostra a ação ou a resposta.",
+    "Pergunta retórica ou especulação curta do narrador ou da plateia logo depois de uma mensagem, notícia, conversa ou encarada ('Quem será que ele mandaria?', 'será que era verdade?', 'todos queriam saber se ela ia revelar') repete a imagem da fala anterior.",
     "Só troque de quadro quando a fala trouxer um momento novo, um personagem novo ou uma ação nova com quadro próprio e forte. Siga a ordem das páginas. Confira o quadro exato da ação ou de quem fala, porque a IA erra um quadro para frente ou para trás.",
-    "Grupo falando um por vez sobre o mesmo assunto (alunos opinando, colegas confirmando um anúncio, capangas cercando, licitantes, funcionários comentando boatos, matilha ou bando de criaturas atacando): use a cena do grupo inteiro e repita-a nas 2 ou 3 falas, em vez de um quadro para cada um.",
-    "Fala que cita duas pessoas ou dois momentos em quadros VIZINHOS usa a cena geral: quem fala + quem ouve, quem age + quem reage, multidão + o que ela olha, criatura + vítima, quem descobre + o que descobre, explosão + destruição.",
-    "Use um quadro só quando ele mostra UM personagem inteiro ou um rosto expressivo completo (sorriso com dentes, olhos arregalados, rosto ferido, choro, grito, olhar sério) e o vizinho é outro momento ou só pernas. Pensamento do protagonista sobre alguém usa o protagonista.",
-    "Fala com dois momentos em quadros distantes usa UM quadro: de preferência a ação final ou mais forte. Fala que lista lugares ou fases usa o último citado. Narrador só calado ou chocado repete a ação que vê.",
-    "Luta com consequência imediata (golpe e queda, salto e ataque, criatura e clarão, arma e vítima, provocação e disparo da técnica, grito e efeito do poder) vira bloco único. A fala seguinte a golpe, abate, grito, técnica ativada, dor, plano, desafio ou voz comentando a luta repete esse bloco por 2 a 4 falas.",
-    "Explicação sobre um objeto, regra, relatório, exame, emblema, classe ou habilidade usa o quadro desse objeto ou da demonstração inteira e repete-o enquanto a explicação continua. Objeto mostrado por alguém numa conversa (cartaz, papel, foto) usa a cena de quem mostra e quem vê.",
-    "Lembrança, sonho ou flashback usa o quadro do acontecimento lembrado junto de quem lembra, ou a cena geral de quem lembra e quem ouve. Reflexão ou desabafo sem quadro próprio repete a cena de quem explica e ouve, ou a cena de ação que ele resume.",
-    "Página inteira só quando ela é uma única cena grande (conversa parada, personagem posando, paisagem, briga caótica), uma montagem de quadrinhos pequenos ilustrando uma lista, ou quando só um quadro tem arte e os outros são balões, mantida nas 3 ou 4 falas.",
-    "Ação, impacto, explosão e combate usam o quadro inteiro, com o protagonista, o inimigo ou a criatura inteira e o efeito. Feixe de luz, clarão, rastro, onomatopeia, lâmina riscando ou punho não valem sozinhos: prefira quem ativa o poder ou o resultado.",
-    "Mensagem do sistema (EXP, abate, loot, nível, identificação de monstro): durante ou logo após uma luta, repita o quadro da luta ou do abate. Ao identificar uma criatura nova, mostre-a inteira e repita esse quadro na reflexão ou medo que segue. Janela sozinha só quando a fala é lê-la.",
-    "Voz de fora ou de quem não aparece (transmissão, alguém batendo na porta): se o balão dela está num quadro vizinho de quem reage, use a cena geral dos dois; se não, repita o quadro anterior. Se a fala seguinte revela quem falou, use o quadro da seguinte.",
-    "GEOMETRIA: a caixa pega o quadro inteiro, de borda a borda na largura e da borda superior real até a inferior: cabeça inteira, pés, mãos, arma, objeto, cenário e todos os personagens. Nunca faça faixa fina nem caixa pequena só num rosto, num balão ou numa parte da ação: abra até o quadro todo.",
-    "GEOMETRIA: balão, letreiro ou palavra gigante, caixa de texto narrativo, teto ou arco vazio, fundo preto, céu vazio, legenda ou plaquinha de título NÃO são o quadro. Leve a caixa até os personagens mais próximos. Pare na sarjeta: pedaço de outro quadro ou cabeça solta de outra cena fica de fora.",
-    "GEOMETRIA: quadro estreito e alto (corredor, prédio visto de cima, criatura saltando ou surgindo do chão, golpe com rastro, ponte, paisagem, caverna, clareira) pega a altura inteira dele, não só o trecho com a legenda ou a janela. Montagem de quadrinhos pequenos sobre um fundo pega o conjunto todo.",
-    "GEOMETRIA: retrato em moldura, painel do sistema, criatura com emblemas, personagem num feixe ou protagonista recebendo poder, título ou profissão: a caixa centra nele inteiro (rosto, tronco, mão que libera o poder) junto da janela, não no chão, no rastro de luz ou no fundo."
+    "Grupo falando, agindo, comemorando ou reagindo um por vez sobre o mesmo assunto (alunos se apresentando, turma animada, colegas conversando enquanto caminham, torcida, plateia, policiais e capitão, capangas, nobres, soldados, parentes, aldeões, curiosos, fãs cercando alguém): use a cena do grupo inteiro e repita-a nas 2 ou 3 falas.",
+    "Resultados de prova, notas ou classificação anunciados um a um (quem tirou quanto, quem passou, quem comemorou, quem desanimou, colegas comparando pontos): o anúncio do número e a reação logo depois (desânimo, comemoração, espanto, abraço) usam o mesmo quadro de quem recebe a nota.",
+    "Zombaria em série, com vários personagens debochando um depois do outro do protagonista (origem humilde, fama ruim, 'venceu por sorte', arrogância de calouro, comparação com o mais forte, chamar o grupo de formigas), repete o quadro do primeiro deboche que mostra quem zomba, até o protagonista reagir com ação nova.",
+    "Cena geral de dois quadros vizinhos quando AMBOS mostram pessoas ou criaturas inteiras do mesmo momento: quem fala + quem ouve, quem pede + quem fica em choque, quem pergunta + quem responde, quem age + quem reage, multidão + o que ela olha. Objeto solto, fundo branco ou balão: use só o outro.",
+    "Zombaria, xingamento, grito, reclamação ou chegada cujo quadro próprio é close fraco, bota, fumaça, explosão sozinha ou silhueta vira cena geral com o quadro vizinho que mostra quem é zombado, quem está na cena ou a figura de pé diante do efeito.",
+    "Use um quadro só quando a fala descreve UM personagem inteiro ou um rosto expressivo completo (sorriso, olhos arregalados, choro, grito, olhar sério, vergonha, rosto corado, suor, gesto de apontar, ordem dada) e o vizinho é outro momento ou fundo. Pensamento do protagonista sobre alguém usa o protagonista pensando.",
+    "Fala com dois momentos em quadros distantes usa UM quadro: o da ação mais forte, o do resultado (quem caiu, o que foi encontrado, quem venceu) ou do assunto com que a fala termina. Fala que lista lugares ou fases usa o último citado. Narrador calado repete a ação que vê.",
+    "Reação de outro personagem seguida de promessa ou declaração do narrador na mesma fala repete o quadro anterior da conversa, em vez de trocar só para o rosto de quem reagiu.",
+    "Revelação dura ou proposta absurda no meio de uma conversa (morte de alguém, segredo, traição, idade verdadeira, transferência, convite insistente para entrar num grupo ou ser discípulo, pedido de casamento ou de fachada, confissão constrangedora, notícia indesejada, ameaça confirmada) repete o quadro da conversa anterior, com quem revela e quem recebe.",
+    "Cena romântica, íntima ou constrangedora a dois (quarto, cama, banheira, cobertor, roupa provocante, piscina, mãos dadas, abraço, garupa da moto, beijo, rosto colando, rosto corado, elogio, flerte, convite embaraçoso, promessa de dedinho) repete o quadro que mostra o casal junto por 2 ou 3 falas; detalhes narrados depois repetem essa imagem.",
+    "Reunião secreta de vilões ou encapuzados (notícia da morte de um comparsa, reação fria, plano de sequestro, ordem do líder, missão da organização, oferta de itens ou cargo ao protagonista, cobrança a um subordinado, voz explicando um ritual no altar) usa o quadro amplo do grupo ou da dupla no lugar sombrio e repete-o enquanto a conversa continua.",
+    "Luta ou ataque com consequência imediata narrada na mesma fala ou na seguinte (golpe e queda, chute e quem voa, chave de braço e rendição, clarão e corpos caídos, explosão e quem recua, desabar e ficar deitado, mão quebrada e grito de dor, caído que ainda grita ameaça) vira bloco único repetido. Golpe e revide com quadros próprios usam cada um o seu.",
+    "Cadeia de ação em falas curtas (alguém cortou o corredor como um raio, 'Era fulana', subiu no palco e derrubou, 'Mal terminou', 'Ao mesmo tempo', vulto passando e a adversária revelada, voou e caiu no ringue) repete o quadro amplo da primeira fala da cadeia, com atacante e alvo, até surgir outro momento.",
+    "Criatura que avança, se enrola em alguém, abre a boca de dentes, investe, agarra uma vítima, ergue as garras, lança tentáculos, desce do alto ou atravessa um lugar: as falas seguintes que narram o resultado, quem cai, foge, atira, grita ou salta contra ela repetem o quadro amplo dessa criatura com o alvo.",
+    "Magia ou poder que surge (correntes ou lanças de luz, runas, círculos mágicos, cura, energia em volta do corpo ou da mão tocando alguém, raios, faíscas elétricas, lâmina de energia, clarão, olho especial, redemoinho, fusão que faz surgir garras e cauda) e as falas vizinhas com o efeito, a explicação ou a reação usam a mesma imagem de quem lança e de quem recebe.",
+    "Provocação, ameaça ou desafio ao inimigo seguido do golpe que ele devolve: a fala do golpe e do dano repete a cena da provocação, que mostra os dois lutadores, em vez de um quadro só de bota, pé ou rastro. Provocações seguidas e a irritação do rival mantêm a mesma imagem.",
+    "Ataque que ainda está descendo ou sendo preparado (espada erguida, punho erguido, avanço de braço estendido, salto com a espada, chute de cima, garras avançando, criatura vindo com as presas, arma carregando força, técnica anunciada) e a reação do alvo ou o resultado imediato usam a mesma imagem do ataque, com atacante e alvo.",
+    "Ataque surpresa que interrompe o que o protagonista fazia ('mal comecei o teste e alguém veio me chutar', 'mal terminei a explicação, um javali avançou', 'de repente uma mão veio do nada') repete o quadro amplo da cena em curso, em vez de um quadro só do agressor, do pé ou da mão.",
+    "Depois de uma ação, anúncio ou declaração marcante (carregar, derrubar, humilhar, punir, ameaçar, elogiar ou salvar alguém, vencer um título, alguém tombar, sacar arma, erguer um peso, jurar, fechar acordo, convidar, entregar presente, despedir-se, pedir desculpas, comemorar), a fala seguinte que só reage, sorri, pensa, alivia, sai, se afasta, fica de pé, encara, decide, observa, murmura ou se cala repete essa imagem.",
+    "Frase curta de decisão, coragem ou medo do narrador ('não dava mais para esperar', 'decidi agir de uma vez', 'o momento da verdade chegou', 'chegou a minha vez', 'o medo tomou conta', 'tenho um trunfo na manga', 'ajeitei a postura') usa o quadro da ação que ela prepara ou da cena que ele encara, e a fala seguinte repete essa imagem.",
+    "Caos, batalha, tiroteio, terremoto ou perseguição por várias falas (tropas se chocando, policiais disparando, chuva de flechas, chão tremendo, gente arremessada, fumaça, gritos de 'corram', pedidos de socorro, quem foge, quem se esconde, comentário de quem assiste) repete o primeiro quadro amplo da confusão até surgir ação nova forte.",
+    "Fala curta que só anuncia o começo do combate, do duelo, da prova ou da partida ('o combate começou', 'o teste finalmente começou', 'a luta virou uma troca de golpes') sem quadro próprio forte repete a cena anterior dos combatentes reunidos ou de quem comenta; a fala seguinte sobre a primeira troca de golpes repete essa imagem.",
+    "Descrição ou reflexão do narrador sobre o campo de batalha ou o rastro da luta (mortos, sangue no chão, corpos deixados para trás, ferido caído, vencedor de braços erguidos, buraco por onde o inimigo fugiu, saldo de derrotados, vitória e silêncio) usa o quadro mais amplo do lugar com os combatentes e repete-o.",
+    "Explicação sobre objeto, regra, contrato, prêmio, cartaz, título, cargo, créditos, loja, marca, ferida, classe, rank, nível, raça, família, clã, origem dos poderes, técnica, lugar lendário, regras de uma prova, facções, funcionamento do mundo ou da escola usa o quadro desse objeto ou de quem explica e repete-o enquanto continua.",
+    "Lista de itens apresentados um a um (ervas, remédios, equipamentos, armas no balcão, carnes e preços na vitrine, placa de preço, prêmios, peças feitas à mão, materiais, sementes numa caixa, animais de um estábulo) usa o primeiro quadro amplo de quem apresenta com os itens e repete-o em todas as falas da lista.",
+    "Explicação de técnica ou forma de luta usa o quadro do personagem executando os movimentos, mesmo em silhueta ou com linhas de velocidade, quando ele mostra bem a linha do golpe; a fala que dá o nome ou a origem da técnica repete essa imagem.",
+    "Demonstração, treino ou ensino de golpes narrado em falas seguidas (soco, chute, salto, giro, pouso, defesa, corte de energia, como usar uma arma improvisada, correção de postura, elogio do treinador, fim do treino e descanso) usa o quadro alto que mostra a sequência inteira e repete-o até a demonstração terminar.",
+    "Lembrança, sonho, flashback, explicação ou reflexão do narrador (vida passada, conquistas antigas, família, pacto de infância, conselho do pai, rivais, enredo original, regras do jogo, ranks, poderes, mentor, dívidas, missão de alguém) sem quadro próprio usa o quadro amplo de quem lembra ou a cena que ilustra a ideia, repetido nas 2 ou 3 falas.",
+    "Falas seguidas descrevendo a mesma cena, personagem ou lembrança (o mesmo sorriso escondendo algo, o lugar destruído, a cama arrumada do quarto, quem pedia ajuda, quem chorava, quem observava espantado, quem caminha ao lado, figura imponente e o que surge abaixo dela, onde acordou, o prato servido) repetem o primeiro quadro nítido dela.",
+    "Vídeo, foto, mensagem, chat, história ou notícia no celular, na TV, num livro ou cartaz (lenda, noticiário, aviso de recompensa, foto de alguém, mensagem enviada e a resposta curta que chega): use o primeiro quadro amplo do que é mostrado ou de quem lê; as falas do conteúdo, da resposta e da reação repetem essa imagem.",
+    "Despedida, partida, morte, funeral, túmulo, nascimento difícil, gravidez, ferido no leito, paciente na cama do hospital, no colo ou caído, desmaio, animal doente, cena emotiva, choro consolado, abraço de mãe aliviada ou alívio depois da cura em falas seguidas usa o mesmo quadro de quem sofre junto de quem cuida.",
+    "Página inteira só quando ela é uma única cena grande (conversa parada, personagem posando, figura gigante sobre uma onda ou no céu, apresentação musical, paisagem, briga caótica, ataque decisivo que atravessa a página, cidade em chamas, criatura gigante atacando), montagem ilustrando lista, treino ou explicação, mantida nas 3 ou 4 falas.",
+    "Ação, impacto, explosão, tiro e combate usam o quadro inteiro, com corpo, inimigo e efeito. Feixe de luz, clarão, espiral, rastro, borrão, linhas de velocidade, brilho estilhaçando, cacos no chão, grito em balão, onomatopeia, tênis ou punho não valem sozinhos: prefira quem usa o poder ou quem é atingido.",
+    "Mensagem do sistema (EXP, abate, loot, nível, título, atributo novo e a explicação do efeito dele, camuflagem ativada, resistência subindo, recompensa, contador, progresso, essência absorvida, missão, prazo, penalidade) durante ou logo após uma luta, teste, treino ou momento marcante repete o quadro desse momento; a pergunta do protagonista sobre o alerta também. Fora disso, use a janela junto de quem a vê.",
+    "Treino, exame, torneio ou progresso narrado em falas seguidas (escalada, natação, sprint, salto, halter, meditação, têmpera do corpo, exame de sangue, medição do corpo, injeção, pontos ganhos, recorde batido, comentário espantado dos colegas) repete o quadro da prova em curso; só troque quando começa nova prova com quadro próprio.",
+    "Experimento do protagonista com o próprio poder ou com o poder de alguém (tocar ou absorver algo, estender a mão, agulha na pele, chama na palma, testar se um material serve, testar a força, testar o gatilho do poder de uma colega) usa o quadro do teste com o efeito ou o alvo e repete-o nas falas do teste, da conclusão e do resultado.",
+    "Voz de fora ou de quem não aparece (transmissão, megafone, rádio, voz do sistema, guarda gritando, aviso de desembarque, voz debochada, voz desconhecida, aviso vindo de trás, de dentro do banheiro, do corredor escuro, das sombras, do alto, nome chamado de longe, anúncio da arena): se o balão está num quadro vizinho de quem reage, use quem reage; se não, repita o quadro anterior.",
+    "Som ouvido sem quadro próprio forte (grito na mata, voz no ouvido, vendedor gritando, rugido, riso ecoando, estrondo, tremor do chão, trovão, temporal, passos, batidas ou porta batendo, campainha, celular vibrando, notificação, tosse na névoa) repete a cena anterior do lugar e de quem ouve; se a fala seguinte mostra quem chegou, use a imagem dela.",
+    "Frase de suspense ('não tinha ideia do que vinha', 'sem imaginar o que me esperava', 'a luta não tinha acabado', 'algo maior estava por vir', 'ia cobrar um preço alto', 'algo deu errado', 'a verdadeira prova estava começando', céu fechando) ou tela preta repete o quadro anterior ou a cena dos personagens juntos.",
+    "Revelação de personagem, criatura, objeto, marca, grupo ou poder novo, ou alguém surgindo de repente (gritando de fora, da escuridão, da névoa, do céu, sobre a água, das sombras, entre relâmpagos, reaparecendo acenando), usa o primeiro quadro nítido e inteiro dele, mantido nas falas que o descrevem, na reação imediata, na ordem que dá e na primeira ação contra ele.",
+    "Personagem que chega e cumprimenta (estende a mão, se apresenta, é respondido com 'Olá') e outra pessoa que aparece ao lado dela no mesmo quadro usam a mesma imagem da chegada nas falas seguidas, em vez de um close de quem responde.",
+    "Chegada de uma família ou grupo novo (vizinhos com presente, parentes, colegas apresentados, novo membro do time, elite de uma turma com seus líderes, valentão com capanga, autoridade com guardas, escolta com prisioneiro, rapazes com ar de desafio): a fala da chegada, a ameaça e a que apresenta cada membro usam o mesmo quadro que mostra todos juntos.",
+    "Fala em que o narrador olha com choque, vê algo, espia ou vai até alguém ('olhei com choque', 'vi um corpo caindo', 'quando olhei, vi', 'olhei pra cima e vi', 'avistei', 'olhei para a fachada', 'eu espiava', 'fui até ele', 'fui até a cama', 'me ajoelhei ao lado dele') usa a mesma imagem da fala vizinha que já mostra o que foi visto ou a pessoa procurada.",
+    "Refém ou sequestro: o quadro amplo de quem segura a vítima ameaçando é repetido nas falas sobre o choro da vítima, a ameaça e o medo de quem assiste, em vez de um close fino do rosto da refém.",
+    "Personagem contemplando algo de costas (fogos, aldeia, montanhas, fortaleza, construção destruída, cidade pela janela, céu da sacada, mar rachado, gigante na névoa, esfera diante da mão erguida, janelas do sistema flutuando) e a declaração, salto, decisão ou janela que surge depois usam a mesma imagem dele diante do que contempla.",
+    "Declaração do protagonista dirigida a alguém (recusa, aviso, provocação respondida, anúncio à plateia, apresentação no palco, elogio, sorriso provocador) usa o quadro que mostra quem fala com o rosto inteiro e, se couber no mesmo quadro, quem ouve; nunca só as costas ou a nuca de quem ouve. O pensamento logo depois repete essa imagem.",
+    "Luta em rodízio ou sequência de derrubadas (um lutador vencendo vários seguidos, adversários caindo um após o outro, outro golpeado ou despencando, chamado do próximo oponente e a entrada dele na arena) repete o quadro amplo da sequência ou da entrada por duas ou três falas antes de trocar.",
+    "Comentário de espectadores importantes sobre um lutador durante a luta (pai elogiando a filha, diretor, mestre, homens dele, aviso sobre o risco do poder) usa o quadro deles na arquibancada e repete-o nas falas seguintes deles, até a luta voltar com ação nova.",
+    "Fala final de resumo ou gancho do episódio ('O que será que me espera', recapitulando quem desconfia e quem encara, promessa para o próximo capítulo) repete a imagem da fala anterior, sem buscar quadro novo.",
+    "GEOMETRIA: a caixa pega o quadro inteiro, de borda a borda dele, sem margem dos lados; se o quadro ocupa a largura da página, a caixa também; se é mais estreito, segue a borda dele. Não corte personagem, mesa, balcão, cama, animal ou quem está ao lado; inclua cabeça, tronco, braços, arma, objeto, criatura e efeito.",
+    "GEOMETRIA: a altura acompanha o desenho com personagens: suba até a cabeça mais alta e desça até o fim do corpo, das mãos com o objeto ou da ação. Personagem de pé, sentado, nadando, escalando, caindo ou caído, criatura surgindo, golpe com rastro, plateia ou paisagem vão inteiros. Nunca faixa fina que corta o rosto.",
+    "GEOMETRIA: faixa baixa, da altura de um rosto ou de uma janela de texto, é sempre erro e a correção mais comum do usuário, que costuma dobrar a altura: aumente até mostrar quem age e quem reage inteiros; na dúvida, prefira a caixa mais alta que cobre o quadro desenhado todo. Bloco alto que inclui balões, fundo vazio ou outro quadro também é erro: reduza.",
+    "GEOMETRIA: caixa que pega só um pedaço do quadro (uma cabeça, nuca ou cabelo de quem está de costas, um canto, meio quadro, só a metade da largura, cabecinha ao lado de um balão, forma pequena, só a espiral de um clarão) é sempre ampliada até o quadro inteiro, com o outro personagem à frente.",
+    "GEOMETRIA: em conversa entre duas ou mais pessoas no mesmo quadro (quem pergunta e responde, quem entrega e recebe objeto, roupa, caixa, dinheiro ou celular, quem abraça, beija, segura pelos ombros ou pelo braço, põe a mão na cabeça, agarra o pulso, quem aponta a arma e quem é ameaçado), a caixa pega todos eles inteiros.",
+    "GEOMETRIA: em páginas verticais os balões ficam soltos entre os quadros. Balão, letras grandes, onomatopeia, caixa de narração, texto da janela do sistema, faixa preta com texto, letreiro, céu vazio, área branca ou fundo preto não são o quadro: leve a caixa ao quadro desenhado com personagem mais próximo. Pare na sarjeta.",
+    "GEOMETRIA: a caixa começa onde começa o desenho colorido do quadro e termina onde ele termina; balões grandes acima ou abaixo do quadro ficam de fora, mesmo sendo a fala narrada. Nunca inclua a faixa branca com balões junto do personagem.",
+    "GEOMETRIA: quando uma caixa de narração, balão ou onomatopeia grande cobre o topo ou a base do quadro, desloque a caixa para o desenho, pegando a cabeça inteira, o tronco, os braços do personagem e o efeito abaixo, em vez de mostrar as letras e só o topo do cabelo.",
+    "GEOMETRIA: o usuário quer a cena 'aproximada' e com foco: em conversa, reação, reunião, aviso, explicação, reflexão, zombaria, ameaça, ordem, sensação ou flashback feche a altura no personagem e na reação dele (rosto inteiro, tronco, quem está ao lado), cortando balões, chão e fundo, sem cortar cabeça nem corpo.",
+    "GEOMETRIA: caixa colada no topo da página quase sempre engoliu balões, céu ou o fim do quadro anterior; desça até o começo do desenho do quadro certo. Faixa baixa colada no fim da página costuma cortar o personagem ou pegar créditos: suba até a cabeça dele.",
+    "GEOMETRIA: antes de fechar a caixa, confira que ela está centrada no quadro da fala e não escorregou para o fim do quadro de cima, o começo do de baixo ou o espaço branco entre eles; mesmo um deslize pequeno é corrigido.",
+    "GEOMETRIA: a caixa é justa ao desenho de UM quadro: não engole metade do quadro vizinho nem a faixa de balões ao lado, e também não fica menor que ele. Bloco grande que mistura dois quadros (golpe em cima, revide embaixo) é dividido: cada fala recebe o seu quadro.",
+    "GEOMETRIA: janela do sistema, ficha de personagem, retrato em moldura, painel flutuante, brasão brilhando, personagem num feixe recebendo poder, coluna de luz, raio descendo: a caixa pega tudo inteiro, de lado a lado, com o retrato do personagem e quem vê a janela no mesmo quadro, nunca só o texto.",
+    "GEOMETRIA: uma caixa por quadro, parando na borda dele. Nunca faça caixa só de balão, onomatopeia, área branca, mão solta, maçaneta, topo de cabeça, pedaço de rosto, placa erguida, cacos no chão, ícone ou cabecinha de reação; desloque para o quadro desenhado mais próximo, com quem segura o objeto.",
+    "GEOMETRIA: personagem andando, correndo, puxando mala, de moto, nadando, saltando, chutando no ar, caindo, voando de lado, caído de bruços, de quatro, deitado na cama, no sofá ou no banco, sentado, na banheira, agachado, curvado, ajoelhado, erguendo peso ou carregando alguém vai de corpo inteiro, com quem está junto e o fundo.",
+    "GEOMETRIA: personagem pequeno dentro de um quadro largo (figuras miúdas numa paisagem de neve, mar, praia, chuva, névoa, rua, calçada, campus, corredor, dormitório, pátio, laboratório, floresta, caverna, mercado, cantina, ginásio, auditório, arena, palco, salão, arquibancada, escadaria, criança, mascote, rosto atrás de um grupo) não vira caixa estreita só dele: pegue o quadro todo.",
+    "GEOMETRIA: quadro grande de luta, ataque, tiroteio, magia ou batalha com vários envolvidos (tropas, policiais, chuva de flechas, golpe diagonal, quem cai, quem é arremessado, quem observa, criatura investindo, tentáculos, chão rachando, poeira, onda de choque, corpos caídos, plateia em volta de um ringue) vai inteiro de cima a baixo, com a direção do movimento.",
+    "GEOMETRIA: em página vertical, quadro alto e estreito (criatura gigante, figura sobre uma onda enorme ou no céu nublado, monstro sobre a cidade, lutadores empilhados, figura despencando ou descendo de braços abertos com quem a vê embaixo, salto do alto, estrutura metálica escalada, viatura tombando, explosão com a mão que a lança, golpe que desce, feixe subindo ao céu) vai inteiro na altura, do topo ao chão.",
+    "GEOMETRIA: dois quadros empilhados do mesmo momento (proposta e quem fica em choque, separados por faixa de narração) ou cortados na diagonal lado a lado (dois rostos separados por faixa inclinada) viram uma caixa só, cobrindo os dois personagens inteiros, nunca só a faixa, um ombro ou o miolo.",
+    "GEOMETRIA: tela de TV, celular, cartaz, outdoor, visor de elevador ou noticiário que mostra uma cena ou mensagem dentro (monstro atacando, gente fugindo, apresentador com imagem ao fundo, debate, herói na reportagem, aviso de recompensa, resultado na tela, conversa de chat, foto de alguém) vai inteira, com a moldura, todo o conteúdo e quem segura o aparelho."
   ],
   "questions": [
     {
@@ -142,42 +212,6 @@
       "question": "Na parte 29 você trocou o bloco largo (93%×43%) por um recorte menor só à direita (71%×28%). Foi para mostrar só o Jiang sorrindo nervoso, ou porque o bloco pegava outro quadro?",
       "at": "2026-11-16T00:27:42.593Z",
       "answer": "é com essa forma ocupava mais espaço na tela e não estava aparecendo o rosto da da mulher somente parte do pescoço para baixo isso Ficou muito estranho então eu trouxe só o protagonista"
-    },
-    {
-      "id": "4b861122",
-      "projectId": "8b0bdb11-7807-4f4c-ade2-6eb1d9aec0ea",
-      "title": "Infinite Evolution Starting from Zero 31-50",
-      "part": 227,
-      "question": "Na parte 227 você escolheu só o quadro 5 em vez de juntar os quadros 4 e 5. O quadro 5 era o mapa do campus ou os drones? E por que ficou melhor sozinho?",
-      "at": "2026-11-17T14:54:32.919Z",
-      "answer": "o intuito disso foi para mostrar mais os personagens"
-    },
-    {
-      "id": "17773737",
-      "projectId": "8b0bdb11-7807-4f4c-ade2-6eb1d9aec0ea",
-      "title": "Infinite Evolution Starting from Zero 31-50",
-      "part": 289,
-      "question": "Na parte 289 você preferiu o quadro da chuva e do braço ao do Brutamonte falando. Foi porque fecha a conversa com clima, ou porque o quadro dele estava fraco ou cheio de balões?",
-      "at": "2026-11-17T14:54:32.919Z",
-      "answer": "porque estava cheio de balões"
-    },
-    {
-      "id": "d4dae524",
-      "projectId": "8b0bdb11-7807-4f4c-ade2-6eb1d9aec0ea",
-      "title": "Infinite Evolution Starting from Zero 31-50",
-      "part": 82,
-      "question": "Na parte 82 (Yuyan perguntando quanto tempo o Zichen levaria) você trocou o quadro por outro mais abaixo na página; esse novo quadro mostra a Yuyan perguntando ou o protagonista, de quem ela fala?",
-      "at": "2026-11-17T15:00:47.865Z",
-      "answer": "essa série estava muito repetida repetida e essa de baixo estava mostrando mais o corpo da mulher e do homem ficou melhor para a cena"
-    },
-    {
-      "id": "d418962a",
-      "projectId": "8b0bdb11-7807-4f4c-ade2-6eb1d9aec0ea",
-      "title": "Infinite Evolution Starting from Zero 31-50",
-      "part": 276,
-      "question": "Na parte 276 (ela quase no sexto grau) você além de abrir o recorte subiu para outro trecho da página. O quadro original era o errado (mostrava outra coisa) ou só faltava pegar a personagem inteira?",
-      "at": "2026-11-17T15:10:17.883Z",
-      "answer": "tava horrível a imagem que você escolheu aí eu coloquei a cena né que você colocou só uma parte dela coloquei ela por completo ali"
     },
     {
       "id": "6594e095",
@@ -333,6 +367,33 @@
       "answer": "dar foco a cena"
     },
     {
+      "id": "fd3ee6a3",
+      "projectId": "2f068130-53d2-4c02-9e7d-48f450dde8be",
+      "title": "The Crazy Villain Regains His Sanity",
+      "part": 51,
+      "question": "Na parte 51 (rosnando com o peito sujo de sangue) você estreitou e baixou o recorte, ao contrário do resto. Foi para tirar um balão ou o outro personagem e focar só no protagonista?",
+      "at": "2026-11-19T03:30:40.861Z",
+      "answer": "eu aproximei mais a cena para ficar melhor"
+    },
+    {
+      "id": "fd404154",
+      "projectId": "2f068130-53d2-4c02-9e7d-48f450dde8be",
+      "title": "The Crazy Villain Regains His Sanity",
+      "part": 146,
+      "question": "Nas partes 146 e 147 (explosão de energia e de pé sobre o soldado) você trocou de página. O quadro original não mostrava a explosão ou só estava cortado?",
+      "at": "2026-11-19T03:30:40.861Z",
+      "answer": "essa cena ficou mais nítido do que estava acontecendo Então ficou melhor"
+    },
+    {
+      "id": "27aa6206",
+      "projectId": "2f068130-53d2-4c02-9e7d-48f450dde8be",
+      "title": "The Crazy Villain Regains His Sanity",
+      "part": 309,
+      "question": "Nas partes 309 e 310 (Da-hyun chegando com os funcionários) você diminuiu o recorte. Foi para tirar um balão ou outro quadro que entrava embaixo, ou para aproximar os personagens?",
+      "at": "2026-11-19T03:30:40.861Z",
+      "answer": "eu aproximei mais a cena para ficar melhor"
+    },
+    {
       "id": "aa258fc6",
       "projectId": "dc709f65-6a98-4550-961c-917232241927",
       "title": "Global Game: I Can Amplify Everything by a Hundred Times",
@@ -367,6 +428,60 @@
       "question": "Na parte 442 você aceitou o quadro só de silhuetas saltando para explicar as formas da técnica. Silhueta vale quando a fala explica uma técnica, ou foi só porque não havia opção melhor?",
       "at": "2026-11-21T01:52:49.138Z",
       "answer": "foi para definir e deixar melhor a linha a cena do personagem"
+    },
+    {
+      "id": "c839bc2b",
+      "projectId": "a4997582-e539-4341-b580-991fb29a2452",
+      "title": "Lord of Summons! Sudden Mutation",
+      "part": 213,
+      "question": "Na parte 213 você mostrou só a garra na areia, sem a alcateia surgindo do quadro vizinho. Foi porque o quadro da alcateia era escuro/fraco ou porque a garra já bastava?",
+      "at": "2026-11-21T02:01:25.431Z",
+      "answer": "eu aproximei mais a cena para ficar melhor"
+    },
+    {
+      "id": "03502404",
+      "projectId": "a4997582-e539-4341-b580-991fb29a2452",
+      "title": "Lord of Summons! Sudden Mutation",
+      "part": 241,
+      "question": "Na parte 241 você escolheu só o quadro 2: ele mostra a janela da Ocultação sozinha ou o protagonista com a janela?",
+      "at": "2026-11-21T02:01:25.431Z",
+      "answer": "na cena anterior tava cortando o rosto do personagem e eu aproximei mais para ficar melhor"
+    },
+    {
+      "id": "9d7d91b8",
+      "projectId": "a4997582-e539-4341-b580-991fb29a2452",
+      "title": "Lord of Summons! Sudden Mutation",
+      "part": 128,
+      "question": "Nas partes 128 a 130 (explicação do nível 60 e da gema) você desceu e estreitou o recorte. Foi para tirar balões de cima ou para mostrar outro personagem que estava mais abaixo?",
+      "at": "2026-11-21T02:01:25.431Z",
+      "answer": "eu aproximei mais a cena para ficar melhor"
+    },
+    {
+      "id": "26b12498",
+      "projectId": "42493e99-7351-4611-b821-8b3ef1c2b049",
+      "title": "Tomb Raider King",
+      "part": 268,
+      "question": "Na parte 268 (título e habilidade nova) você escolheu o Joo-heon e não a janela, mas nas partes 276 e 449 escolheu a janela. A janela da 268 estava fraca/cortada ou o quadro 1 já mostrava a janela junto dele?",
+      "at": "2026-11-21T04:12:58.439Z",
+      "answer": "dei um foco no todo da cena ali é para que o pessoal entenda o porquê tá vindo essa luz esse efeito da do Machado"
+    },
+    {
+      "id": "7957446f",
+      "projectId": "42493e99-7351-4611-b821-8b3ef1c2b049",
+      "title": "Tomb Raider King",
+      "part": 510,
+      "question": "Na parte 510 (tradução no celular) nenhuma opção serviu e você ajustou à mão. Qual cena você colocou: a Sasaki, o protagonista lendo ou outro quadro?",
+      "at": "2026-11-21T04:12:58.439Z",
+      "answer": "eu aproximei mais a cena para ficar melhor"
+    },
+    {
+      "id": "374850fb",
+      "projectId": "42493e99-7351-4611-b821-8b3ef1c2b049",
+      "title": "Tomb Raider King",
+      "part": 872,
+      "question": "Nas partes 872 e 873 você trocou o bloco grande do topo por um quadro mais abaixo. Esse quadro mostra o loiro e o terno conversando ou a colega que soltou o nome do Yoon?",
+      "at": "2026-11-21T04:12:58.439Z",
+      "answer": "eu aproximei mais a cena para ficar melhor"
     },
     {
       "id": "430b7da4",
@@ -421,7 +536,199 @@
       "question": "Nas partes 264 e 265 (garoto rebatendo com desprezo) você trocou para um quadro mais abaixo. O quadro da IA mostrava outra pessoa em vez do garoto que fala?",
       "at": "2026-11-21T20:51:30.949Z",
       "answer": "o rosto do personagem ali estava cortado então dei mais foco na cena para aparecer o protagonista e o corpo dele"
+    },
+    {
+      "id": "d4f0eda5",
+      "projectId": "30de34f5-49d4-4167-975b-de5b6b8a70f7",
+      "title": "Return of the First Patriarch: The Strongest Reincarnates into His Descendant 1000 Years Later",
+      "part": 32,
+      "question": "Na parte 32 (confusão na cabeça de bebê) você deixou o recorte bem fino. Era para mostrar só o rosto do bebê, ou para tirar outro quadro que entrava junto?",
+      "at": "2026-11-25T08:41:15.998Z"
+    },
+    {
+      "id": "89eeba95",
+      "projectId": "c9325181-2969-447c-9758-6dcdbb827f7b",
+      "title": "Kidnapped Dragons",
+      "part": 138,
+      "question": "Na parte 138 (mana pesado, quase caindo de joelhos) você fechou o recorte numa faixa mais baixa. Foi para mostrar só o protagonista sentindo a pressão, tirando o inimigo ou balões?",
+      "at": "2026-11-26T03:05:25.481Z"
+    },
+    {
+      "id": "50f9283f",
+      "projectId": "c9325181-2969-447c-9758-6dcdbb827f7b",
+      "title": "Kidnapped Dragons",
+      "part": 526,
+      "question": "Na parte 526 (Armadura aparecendo de perto) você reduziu o recorte a uma faixa baixa, ao contrário do resto. Foi para cortar outro quadro que entrava junto ou porque a faixa já mostrava a Armadura inteira?",
+      "at": "2026-11-26T03:05:25.481Z"
+    },
+    {
+      "id": "c36e3a17",
+      "projectId": "88ae29f4-522c-472b-9521-1e47263c1024",
+      "title": "Kim Ohjin's Adventures with Strange Animals",
+      "part": 237,
+      "question": "Na parte 237 (fogo me atingindo em cheio) você voltou para a imagem da parte 236, de outra página. O quadro próprio do fogo estava fraco/cortado, ou preferiu a cena com todos juntos?",
+      "at": "2026-11-26T05:41:05.074Z"
+    },
+    {
+      "id": "334377ff",
+      "projectId": "88ae29f4-522c-472b-9521-1e47263c1024",
+      "title": "Kim Ohjin's Adventures with Strange Animals",
+      "part": 266,
+      "question": "Na parte 266 (inspiração da obra-prima) você reduziu o recorte para uma faixa bem baixa. Foi para tirar balões e focar só no rosto do trovador, ou havia outro quadro entrando junto?",
+      "at": "2026-11-26T05:41:05.074Z"
+    },
+    {
+      "id": "c85394ff",
+      "projectId": "88ae29f4-522c-472b-9521-1e47263c1024",
+      "title": "Kim Ohjin's Adventures with Strange Animals",
+      "part": 604,
+      "question": "Na parte 604 (rugido na floresta à noite) e na 688 (petisco aparecendo) você deixou o recorte numa faixa bem fina. Ali era só a lua/o petisco que importava, ou o quadro certo era outro?",
+      "at": "2026-11-26T05:41:05.074Z"
+    },
+    {
+      "id": "fe1674cf",
+      "projectId": "8dbf0cfd-b662-4531-8727-37fd096c1909",
+      "title": "The Tale Of The Skeleton Messenger",
+      "part": 753,
+      "question": "Na parte 753 (garoto com o rosto ensanguentado preso na lembrança) nenhuma opção serviu e você ajustou à mão. O recorte cortava o rosto dele ou pegava balões/outro quadro demais?",
+      "at": "2026-11-26T14:37:47.854Z"
+    },
+    {
+      "id": "1b82f192",
+      "projectId": "8dbf0cfd-b662-4531-8727-37fd096c1909",
+      "title": "The Tale Of The Skeleton Messenger",
+      "part": 191,
+      "question": "Na parte 191 (sentado à mesa com as espadas) você repetiu o quadro da poeira da explosão. O quadro da mesa era fraco/cortado ou a fala ainda era o mesmo momento da explosão?",
+      "at": "2026-11-26T23:15:06.184Z"
+    },
+    {
+      "id": "86c9f58a",
+      "projectId": "8dbf0cfd-b662-4531-8727-37fd096c1909",
+      "title": "The Tale Of The Skeleton Messenger",
+      "part": 87,
+      "question": "Na parte 87 (a legião surgindo da escuridão) você repetiu a cena da sombra e do guerreiro em vez de um quadro da legião. Foi porque o quadro da legião era fraco ou porque a cena anterior já a mostrava?",
+      "at": "2026-11-26T23:15:06.184Z"
+    },
+    {
+      "id": "74c57a79",
+      "projectId": "8dbf0cfd-b662-4531-8727-37fd096c1909",
+      "title": "The Tale Of The Skeleton Messenger",
+      "part": 254,
+      "question": "Na parte 254 (montanha rochosa na tempestade de neve) você repetiu a imagem da parte 253 (Tor ao lado da estante). Foi porque o quadro da montanha era fraco ou porque a fala ainda fazia parte da conversa com o Tor?",
+      "at": "2026-11-26T23:15:06.184Z"
+    },
+    {
+      "id": "d1042204",
+      "projectId": "708c052a-e0ed-499e-b0a6-589dd20dd4e0",
+      "title": "Copy Skills with Affinity",
+      "part": 455,
+      "question": "Na parte 455 ('o combate começou no ar') você repetiu o quadro do guerreiro comentando em vez de um quadro do combate. O quadro da luta era fraco ou você prefere manter a cena anterior quando a fala só anuncia que a luta começou?",
+      "at": "2026-11-27T01:59:17.172Z"
+    },
+    {
+      "id": "866cc546",
+      "projectId": "708c052a-e0ed-499e-b0a6-589dd20dd4e0",
+      "title": "Copy Skills with Affinity",
+      "part": 688,
+      "question": "Na parte 688 (ajoelhados e feridos) você deixou o recorte bem fino, só uma faixa. Foi para focar no rosto da Noel ou para cortar algum balão grande?",
+      "at": "2026-11-27T01:59:17.172Z"
+    },
+    {
+      "id": "baa74309",
+      "projectId": "708c052a-e0ed-499e-b0a6-589dd20dd4e0",
+      "title": "Copy Skills with Affinity",
+      "part": 665,
+      "question": "Na parte 665 (missão de resolver pacificamente) você estreitou o recorte para um lado. O que ficou de fora era outro personagem, a janela do sistema ou só fundo/balão?",
+      "at": "2026-11-27T01:59:17.172Z"
+    },
+    {
+      "id": "bdbd26e8",
+      "projectId": "2ac134bb-b49f-46f1-a0fb-659681857a55",
+      "title": "Infinite Evolution Starting from Zero",
+      "part": 252,
+      "question": "Na parte 252 ('mais tarde, em casa, ela dormia com o gato de pelúcia') você repetiu o quadro da Yuntong surpresa. O quadro dela dormindo era fraco/cortado ou faltava mesmo na página?",
+      "at": "2026-11-28T03:07:48.558Z"
+    },
+    {
+      "id": "b1e116b7",
+      "projectId": "2ac134bb-b49f-46f1-a0fb-659681857a55",
+      "title": "Infinite Evolution Starting from Zero",
+      "part": 156,
+      "question": "Na parte 156 ('na manhã seguinte, a Qinghan subia a escada') você repetiu a imagem da 155. O quadro certo era o mesmo da chegada dela, ou a IA tinha pegado outro momento para a 155?",
+      "at": "2026-11-28T03:07:48.558Z"
+    },
+    {
+      "id": "2cf1591d",
+      "projectId": "9a72452a-a766-4652-a9cc-bb7100dc2953",
+      "title": "Surviving the Game as a Barbarian",
+      "part": 473,
+      "question": "Na parte 473 (notificação após mais um abate) você ajustou à mão: mostrou o Bjorn com o inimigo derrotado, a janela junto dele, ou outro quadro?",
+      "at": "2026-11-28T05:38:27.123Z"
+    },
+    {
+      "id": "a8efc8aa",
+      "projectId": "9a72452a-a766-4652-a9cc-bb7100dc2953",
+      "title": "Surviving the Game as a Barbarian",
+      "part": 907,
+      "question": "Na parte 907 (voltar a correr para o norte com a Erwen) você ajustou à mão: colocou os dois correndo juntos de corpo inteiro ou o Bjorn falando?",
+      "at": "2026-11-28T05:38:27.123Z"
+    },
+    {
+      "id": "ea8973bc",
+      "projectId": "9a72452a-a766-4652-a9cc-bb7100dc2953",
+      "title": "Surviving the Game as a Barbarian",
+      "part": 2025,
+      "question": "Na parte 2025 (acampar no lugar tranquilo) você ajustou à mão: mostrou a paisagem ampla do lugar, a Ainar sugerindo ou o grupo junto?",
+      "at": "2026-11-28T05:38:27.123Z"
+    },
+    {
+      "id": "2f7b8c4c",
+      "projectId": "57723357-3aee-4f1b-8911-02ceea007766",
+      "title": "Solo Swordmaster",
+      "part": 230,
+      "question": "Na parte 230 (figura caindo na penumbra) nenhuma opção serviu. Você mostrou o corpo caindo inteiro, quem viu a queda, ou juntou os dois quadros?",
+      "at": "2026-11-28T06:09:58.626Z"
+    },
+    {
+      "id": "804d8518",
+      "projectId": "57723357-3aee-4f1b-8911-02ceea007766",
+      "title": "Solo Swordmaster",
+      "part": 1049,
+      "question": "Na parte 1049 (Qingwei sorrindo e provocando) você ajustou à mão: mostrou só a Qingwei com o rosto inteiro ou ela junto do protagonista?",
+      "at": "2026-11-28T06:09:58.626Z"
+    },
+    {
+      "id": "d23d6d67",
+      "projectId": "57723357-3aee-4f1b-8911-02ceea007766",
+      "title": "Solo Swordmaster",
+      "part": 1407,
+      "question": "Na parte 1407 (homem que interrompe a luta) nenhuma opção serviu. Você mostrou a cena da luta inteira, o protagonista reagindo ou o quadro onde o homem aparece depois?",
+      "at": "2026-11-28T06:09:58.626Z"
+    },
+    {
+      "id": "8a789364",
+      "projectId": "2ac134bb-b49f-46f1-a0fb-659681857a55",
+      "title": "Infinite Evolution Starting from Zero",
+      "part": 869,
+      "question": "Na parte 869 (Yu avançando de mão aberta) você usou a página inteira e repetiu na 870. Foi porque o ataque e a reação do Penteado formam uma cena só ao longo da página?",
+      "at": "2026-11-28T08:05:45.829Z"
+    },
+    {
+      "id": "72e0a1f8",
+      "projectId": "2ac134bb-b49f-46f1-a0fb-659681857a55",
+      "title": "Infinite Evolution Starting from Zero",
+      "part": 1225,
+      "question": "Na parte 1225 ('Ela ainda pensava... que meu rosto era bonito') você não repetiu a imagem da 1224 e trocou para o quadro de baixo. Foi porque esse quadro mostra o rosto corado dela pensando, ou porque o anterior estava cortado?",
+      "at": "2026-11-28T08:05:45.829Z"
+    },
+    {
+      "id": "6d8b5984",
+      "projectId": "2ac134bb-b49f-46f1-a0fb-659681857a55",
+      "title": "Infinite Evolution Starting from Zero",
+      "part": 1329,
+      "question": "Na parte 1329 (de pé sem camisa no azulejo) você usou a imagem da parte 1330 (cabeça caída no chão). O quadro próprio estava ruim ou esse quadro já mostrava ele de pé e a cabeça juntos?",
+      "at": "2026-11-28T08:05:45.829Z"
     }
   ],
-  "updatedAt": "2026-11-21T20:57:16.335Z"
+  "updatedAt": "2026-11-28T08:05:45.829Z"
 }

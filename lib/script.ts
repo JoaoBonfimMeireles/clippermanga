@@ -12,14 +12,15 @@ import { isClaude, jobLLM } from './ai-meter';
 import { clearCheckpoint, loadCheckpoint, saveCheckpoint } from './checkpoint';
 import { condenseScript, MAX_OVER, SCRIPT_WPS, scriptWords } from './condense';
 import { dropSilentShots } from './speech-only';
-import { budgetHint, videoBudget } from './autoedit';
+import { budgetHint, minBudget, videoBudget } from './autoedit';
 import { NARRATOR_STYLE } from './narrator';
 import { cleanSpeechText } from './speech-text';
 import { makeCoach } from './coach';
 import { noteReview } from './review';
-import { ensurePageNotes, pageText, panelsIn, type PageNote } from './page-notes';
+import { castFor, ensurePageNotes, pageText, panelsIn, type PageNote } from './page-notes';
 import { readSeries, seriesPrompt, updateSeriesMemory } from './series';
 import { generateHooks, isHook, partNumber } from './parts';
+import { findRepeats } from './repeats';
 import { readProject, updateProject } from './store';
 import { chaptersInOrder } from './timeline';
 import type { JobCtx } from './jobs';
@@ -50,6 +51,7 @@ Escreva UM texto por parte contando o que acontece ali, sem descrever o desenho.
 - Leia os textos deste trecho em sequência antes de responder: precisam soar como um único parágrafo corrido, dividido em pedaços.
 ${NARRATOR_STYLE}
 Tamanho máximo por parte: {LIMIT}.
+- NOMES: chame cada personagem pelo NOME CURTO da ficha (protagonista, aliados e vilões). Só descreva ("um homem") quem a ficha e as páginas realmente não nomeiam; nunca identifique alguém pelo cabelo, roupa ou corpo se o nome é conhecido. Não invente nomes.
 - NARRE O QUE ACONTECE NAS IMAGENS (personagem, ação, cenário, o que o personagem faz ou mostra), não leia balões: a fala de um balão vira narração do que a cena mostra. Cada frase deve poder ser ilustrada por um desenho da própria página.
 - FIDELIDADE: use SÓ o que está nas páginas do capítulo em questão; nunca invente nem adiante o que vem nos próximos capítulos.
 - RELEVÂNCIA do capítulo (vem no pedido): "alta" = destrinche tudo o que o capítulo traz (quem é, de onde vem, como o poder funciona, o que muda), com todos os detalhes importantes; "media" = resuma a trama sem detalhe por detalhe; "baixa" = capítulo resumido menor, sem destaque, em poucas frases que mostram o que há nele (o resto das partes pode ficar com texto vazio ""). NUNCA pule um capítulo: todos entram no vídeo.
@@ -255,7 +257,13 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
   ctx.log(capped ? `Duração-alvo: até ${Math.round(budget / 60)} min (~${secPerPage.toFixed(1)} s por página)` : 'Duração automática: sem teto por capítulo; a IA decide pela relevância de cada capítulo');
   // segundos por página conforme a relevância do capítulo (sem teto): alta destrincha, baixa/pular quase nada
   const relOf = (ch: string): 'alta' | 'media' | 'baixa' => (p!.chapterRelevance?.[ch] === 'pular' ? 'baixa' : p!.chapterRelevance?.[ch]) ?? 'media';
-  const secFor = (ch: string) => (capped ? secPerPage : { alta: 14, media: 7, baixa: 3.5 }[relOf(ch)]);
+  const baseSec = (ch: string) => (capped ? secPerPage : { alta: 14, media: 7, baixa: 3.5 }[relOf(ch)]);
+  // duração mínima: se a soma dos tempos não alcança o mínimo, estica todas as páginas na mesma proporção
+  const minSec = Math.min(minBudget(p), capped ? budget : Infinity);
+  const baseTotal = p.pages.reduce((n, pg) => n + baseSec(pg.chapter), 0);
+  const stretch = minSec > 0 && baseTotal > 0 ? Math.max(1, minSec / baseTotal) : 1;
+  if (stretch > 1) ctx.log(`Duração mínima: ${Math.round(minSec / 60)} min · história esticada ${stretch.toFixed(1)}x (mais detalhe por página)`);
+  const secFor = (ch: string) => baseSec(ch) * stretch;
   const shots = draft
     ? p.pages.map((pg): Shot => ({ id: `pg-${pg.id}`, pageId: pg.id, duration: Math.max(1, Math.round(secFor(pg.chapter) * 10) / 10), focus: FULL, motion: 'zoom-in', text: '' }))
     : p.shots.filter((s) => pageOf.has(s.pageId) && !locked.has(s.pageId));
@@ -271,10 +279,15 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
   if (reused) ctx.log(`Retomando: ${reused} parte(s) já escritas antes foram reaproveitadas`);
   // continuação: tira o encerramento do trecho pronto e a história segue da última fala dele
   const tail = locked.size ? await trimOldOutro(projectId, llm, ctx) : [];
+  // memória deste próprio projeto (protagonista e elenco), quando já existe: a de outras partes vem em `memory`
+  const ownBible = () => {
+    const bible = readSeries(p!)?.bible;
+    return bible && !memory ? `PERSONAGENS DA OBRA (chame cada um pelo nome): ${bible.split(/\n(?=TERMOS|HIST)/)[0].slice(0, 3000)}\n` : '';
+  };
   let recent: string[] = tail; // últimas frases narradas, para a próxima parte continuar delas
   const remember = (got: string[]) => (recent = [...recent, ...got.filter(Boolean)].slice(-3));
   const focusNote = (ch: string) =>
-    `${capped ? `Duração-alvo do vídeo: ${Math.round(budget / 60)} min no total. ${budgetHint(secPerPage)} ` : 'SEM teto de duração: o tamanho de cada texto acompanha o tempo da parte. '}Relevância deste capítulo: ${relOf(ch)}. Parte sem importância pode ficar com texto vazio ("") e a narração das importantes pode ser um pouco maior. O que foi pulado tem que ser costurado: o texto seguinte resume em poucas palavras o que aconteceu no meio e liga com naturalidade à cena atual, para a narração soar contínua, linear e sem saltos.
+    `${capped ? `Duração-alvo do vídeo: ${Math.round(budget / 60)} min no total. ${budgetHint(secPerPage)} ` : 'SEM teto de duração: o tamanho de cada texto acompanha o tempo da parte. '}${minBudget(p!) ? `DURAÇÃO MÍNIMA do vídeo: ${Math.round(minBudget(p!) / 60)} min. Escreva textos mais completos (cerca de ${secFor(ch).toFixed(0)} s por página): detalhe cenas, emoções e contexto, estique a história sem enrolar nem repetir. ` : ''}Relevância deste capítulo: ${relOf(ch)}. Parte sem importância pode ficar com texto vazio ("") e a narração das importantes pode ser um pouco maior. O que foi pulado tem que ser costurado: o texto seguinte resume em poucas palavras o que aconteceu no meio e liga com naturalidade à cena atual, para a narração soar contínua, linear e sem saltos.
 `;
   let calls = 0;
   // Opus confere o texto escrito ao chegar em 10%, 25%, 50% e 100% e corrige na hora o que estiver errado (só texto, 1 chamada por marco)
@@ -294,7 +307,7 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
     try {
       const raw = await llm.complete({
         system: CHECK_SYSTEM,
-        prompt: `${memory.slice(0, 2500)}${p!.context ? `Obra: ${p!.context.slice(0, 800)}\n` : ''}${before ? `Texto logo antes deste trecho: "${before.slice(-400)}"\n` : ''}\nPARTES JÁ ESCRITAS (${label}):\n${list}`.slice(0, 28000),
+        prompt: `${memory.slice(0, 2500)}${p!.context ? `Obra: ${p!.context.slice(0, 800)}\n` : ''}${castFor(projectId, rows.flatMap((r) => notes[r.sh.pageId]?.characters ?? []))}${before ? `Texto logo antes deste trecho: "${before.slice(-400)}"\n` : ''}\nPARTES JÁ ESCRITAS (${label}):\n${list}`.slice(0, 28000),
         maxTokens: 2500,
         temperature: 0.2,
         tier: 'manager',
@@ -369,7 +382,7 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
           system,
           // parte fixa do job primeiro (memória da série, obra, duração), o que muda por lote depois: ajuda o cache de prompt
           prompt:
-            `${memory}${coach.prompt()}${p.context ? `Obra: ${p.context.slice(0, 2000)}\n` : ''}${focusNote(ch)}${contexts[ch] ? `Resumo de ${ch}: ${contexts[ch]}\n` : ''}` +
+            `${memory}${coach.prompt()}${p.context ? `Obra: ${p.context.slice(0, 2000)}\n` : ''}${castFor(projectId, batch.flatMap((s) => notes[s.pageId]?.characters ?? []))}${ownBible()}${focusNote(ch)}${contexts[ch] ? `Resumo de ${ch}: ${contexts[ch]}\n` : ''}` +
             `${recent.length ? `Narração até aqui: "${recent.join(' ')}"\n` : part ? `Início da PARTE ${part}: a abertura (quem sou eu, o que houve antes e o aviso da parte) já é dita por um gancho à parte; comece direto no primeiro acontecimento destes capítulos, sem apresentação nem recapitular.\n` : prevVideo ? `Início do vídeo, CONTINUAÇÃO do anterior, que terminou assim: "${prevVideo.slice(-300)}". Abra retomando em uma ou duas frases onde a história parou (para quem não viu o anterior entender) e siga.\n` : 'Início do vídeo: abra a história me apresentando e situando quem assiste.\n'}` +
             `${ahead ? `Vem depois: ${ahead}\n` : ''}\n${desc}`,
           maxTokens: (600 + batch.length * 200) * attempt,
@@ -408,6 +421,14 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
     }
   }
   if (shots.length) await opusCheck(shots.length, '100%');
+  // nenhuma fala repetida: o texto novo é comparado com ele mesmo e com o dos capítulos prontos
+  {
+    const ready = p.shots.filter((s) => locked.has(s.pageId) && !isHook(s));
+    const all = [...ready, ...shots.filter((s) => !isHook(s))].map((s) => ({ id: s.id, text: texts.get(s.id) ?? s.text }));
+    const twice = findRepeats(all);
+    for (const s of shots) if (twice.texts.has(s.id)) texts.set(s.id, twice.texts.get(s.id)!);
+    if (twice.removed.length) ctx.log(`${twice.removed.length} fala(s) repetida(s) tiradas do roteiro: ${twice.removed.slice(0, 3).map((r) => `"${r.text}"`).join(', ')}`);
+  }
   updateProject(projectId, (cur) => {
     cur.shots.forEach((s) => texts.has(s.id) && (s.text = texts.get(s.id)!));
     // roteiro por página: a edição com IA usa para saber o que mostrar

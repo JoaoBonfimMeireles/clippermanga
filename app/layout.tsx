@@ -33,6 +33,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/exemplos" className="ml-4 text-sm text-muted-foreground hover:text-foreground">
               Assets de exemplo
             </Link>
+            <Link href="/comandos" className="ml-4 text-sm text-muted-foreground hover:text-foreground" title="Atalhos do teclado: o que cada um faz e como trocar">
+              Comandos
+            </Link>
             <Link href="/usage" className="ml-4 text-sm text-muted-foreground hover:text-foreground">
               Consumo IA
             </Link>

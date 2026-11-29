@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { baseOf, mergeShots, shotsDelta } from '../lib/shots-merge';
 import { syncHookShots, isHook } from '../lib/part-hooks';
+import { removeRepeats } from '../lib/repeats';
 import type { Shot, StudioProject } from '../lib/types';
 
 const shot = (id: string, y0 = 0, extra: Partial<Shot> = {}): Shot => ({ id, pageId: 'p1', duration: 3, focus: { x0: 0, y0, x1: 1, y1: y0 + 0.1 }, motion: 'zoom-in', text: `fala ${id}`, ...extra });
@@ -85,6 +86,50 @@ test('partes: sem número os ganchos saem; sem gancho escrito nada é criado', (
   assert.deepEqual(p.shots.map((s) => s.id), ['a', 'b']);
   const q = proj([shot('a')], { number: 1 });
   assert.equal(syncHookShots(q), false);
+});
+
+test('falas repetidas: parte que junta as duas anteriores sai e a imagem diferente vai para a vizinha', () => {
+  const a = 'Eu era apenas um veterinário, até ser invocado por um dragão.';
+  const b = 'Tudo começou com uma lenda antiga.';
+  const p = proj([shot('a', 0, { text: a }), shot('b', 0.1, { text: b }), shot('c', 0.5, { text: `${a} ${b}` }), shot('d', 0.6, { text: 'Dizem que existe um curandeiro.' })]);
+  assert.equal(removeRepeats(p).length, 2);
+  assert.deepEqual(p.shots.map((s) => s.id), ['a', 'b', 'd']);
+  assert.equal(p.shots[1].extra?.length, 1);
+  assert.equal(removeRepeats(p).length, 0);
+});
+
+test('falas repetidas: quase igual e frase dividida entre partes saem; frase curta e diferente ficam', () => {
+  const p = proj([
+    shot('a', 0, { text: 'Eu era apenas um veterinário tentando sobreviver, mas tudo mudou. Corre!' }),
+    shot('b', 0.1, { text: 'Eu era só um veterinário tentando sobreviver, mas tudo mudou. Corre!' }),
+    shot('c', 0.2, { text: 'Eu era apenas um veterinário tentando sobreviver,' }),
+    shot('d', 0.3, { text: 'mas tudo mudou. O dragão rugiu para mim.' }),
+  ]);
+  removeRepeats(p);
+  assert.deepEqual(p.shots.map((s) => s.text), ['Eu era apenas um veterinário tentando sobreviver, mas tudo mudou. Corre!', 'Corre!', 'O dragão rugiu para mim.']);
+});
+
+test('falas repetidas: a abertura perde para a história e não volta pelo gancho guardado', () => {
+  const same = 'Eu era apenas um veterinário comum.';
+  const p = proj([shot('a', 0, { text: same })], { number: 1, intro: `${same} Mas um dragão tinha outros planos.` });
+  syncHookShots(p);
+  removeRepeats(p);
+  syncHookShots(p);
+  assert.deepEqual(p.shots.map((s) => s.text), ['Mas um dragão tinha outros planos.', same]);
+  p.shots[0].text = p.part!.intro = same;
+  removeRepeats(p);
+  syncHookShots(p);
+  assert.deepEqual(p.shots.map((s) => s.id), ['a']);
+});
+
+test('falas repetidas: a mesma fala com outra pontuação, junta ou separada, sai', () => {
+  const p = proj([
+    shot('a', 0, { text: 'Achei que tinha salvado outro mundo.' }),
+    shot('b', 0.1, { text: 'Mas a Terra virou um inferno.' }),
+    shot('c', 0.2, { text: 'Achei que tinha salvado outro mundo, mas a Terra virou um inferno. Eu tomei um banho.' }),
+  ]);
+  removeRepeats(p);
+  assert.deepEqual(p.shots.map((s) => s.text), ['Achei que tinha salvado outro mundo.', 'Mas a Terra virou um inferno.', 'Eu tomei um banho.']);
 });
 
 console.log(`\n${n} testes passaram`);

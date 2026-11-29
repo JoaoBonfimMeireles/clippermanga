@@ -15,7 +15,7 @@ import { studioDir } from './store';
 export type { Agent } from './skills-default';
 export const AGENTS: Agent[] = ['leitor', 'cortador', 'montador', 'diretor'];
 /** Habilidades aprendidas (gestao-*) ativas por agente. */
-export const MAX_LEARNED = 4;
+export const MAX_LEARNED = 20;
 const LEARNED = /^gestao-/;
 
 const dirOf = (a: Agent) => path.join(studioDir(), '_skills', a);
@@ -66,7 +66,7 @@ const HEAD: Record<Agent, string> = { leitor: 'HABILIDADES DO LEITOR', cortador:
  * (as fixas entram primeiro). Das aprendidas pelo gestor só entram as MAX_LEARNED mais novas, sem a linha "Por quê:"
  * (a justificativa é para você, na tela /gestao; para o agente é só token).
  */
-export function skillsPrompt(agent: Agent, max = 6000): string {
+export function skillsPrompt(agent: Agent, max = 20000): string {
   const list = readSkills(agent);
   if (!list.length) return '';
   const lines: string[] = [];

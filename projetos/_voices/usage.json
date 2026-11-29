@@ -45,14 +45,14 @@
     "voice": "fish-animado-dark",
     "name": "Animado Dark",
     "provider": "fishaudio",
-    "requests": 36164,
-    "ok": 36111,
-    "fail": 53,
+    "requests": 60129,
+    "ok": 60060,
+    "fail": 69,
     "quotaHits": 0,
-    "chars": 4040787,
-    "audioSec": 203341.8317348199,
-    "ms": 137900043,
-    "lastAt": "2026-11-21T20:56:33.222Z",
+    "chars": 6963477,
+    "audioSec": 346210.2750056868,
+    "ms": 226531286,
+    "lastAt": "2026-11-29T03:26:18.668Z",
     "days": {
       "2026-11-05": {
         "requests": 661,
@@ -149,6 +149,36 @@
         "chars": 424339,
         "audioSec": 21039.95210416664,
         "fail": 30
+      },
+      "2026-11-25": {
+        "requests": 14589,
+        "chars": 1789012,
+        "audioSec": 87554.71254166678,
+        "fail": 5
+      },
+      "2026-11-26": {
+        "requests": 4748,
+        "chars": 497897,
+        "audioSec": 24539.9492916667,
+        "fail": 6
+      },
+      "2026-11-27": {
+        "requests": 4521,
+        "chars": 622550,
+        "audioSec": 30125.812979166716,
+        "fail": 4
+      },
+      "2026-11-28": {
+        "requests": 90,
+        "chars": 11925,
+        "audioSec": 580.8074583333336,
+        "fail": 1
+      },
+      "2026-11-29": {
+        "requests": 17,
+        "chars": 1306,
+        "audioSec": 67.161,
+        "fail": 0
       }
     },
     "lastError": "fetch failed"

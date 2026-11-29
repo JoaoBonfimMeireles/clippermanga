@@ -337,7 +337,7 @@ export async function auditProject(projectId: string, ctx: JobCtx, signal?: Abor
   const raw = await llm.complete({
     system: SYSTEM,
     images: sheet ? [sheet] : undefined,
-    prompt: `Obra: ${p.title} (${p.shots.length} partes)\n\nPlacar atual: ${MANAGED.map((a) => `${AGENT_NAME[a]} ${score.agents[a].score}/100`).join(', ')}\n\nPreferências já aprendidas das correções do dono (não repita):\n${rules.map((r) => `- ${clip(r, 160)}`).join('\n') || '(nenhuma)'}\n\nHabilidades atuais dos agentes (não repita):\n${skills.join('\n')}\n\nHabilidades arquivadas (já testadas e retiradas; não proponha de novo):\n${archived.join('\n') || '(nenhuma)'}\n\nPropostas já recusadas pelo dono (não repita, nem com outras palavras):\n${rejected.join('\n') || '(nenhuma)'}\n\n${sheetNote}AMOSTRA:\n${lines.join('\n')}`.slice(0, 36000),
+    prompt: `Obra: ${p.title} (${p.shots.length} partes)\n\nPlacar atual: ${MANAGED.map((a) => `${AGENT_NAME[a]} ${score.agents[a].score}/100`).join(', ')}\n\nPreferências já aprendidas das correções do dono (não repita):\n${rules.map((r) => `- ${clip(r, 160)}`).join('\n') || '(nenhuma)'}\n\nHabilidades atuais dos agentes (não repita):\n${skills.join('\n')}\n\nHabilidades arquivadas (já testadas e retiradas; não proponha de novo):\n${archived.join('\n') || '(nenhuma)'}\n\nPropostas já recusadas pelo dono (não repita, nem com outras palavras):\n${rejected.join('\n') || '(nenhuma)'}\n\n${sheetNote}AMOSTRA:\n${lines.join('\n')}`.slice(0, 60000),
     maxTokens: 3000,
     temperature: 0.2,
     tier: 'manager', // o gestor é sempre o Opus

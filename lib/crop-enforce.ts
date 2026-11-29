@@ -4,11 +4,12 @@
 //  1) VERTICAL: o recorte cobre a altura inteira da tela, colado em cima e embaixo (nunca zoom < 1, nunca mais largo
 //     que 16:9: se sobrar largura, corta as laterais; só abre para cima e para baixo se faltar muito).
 //  2) HORIZONTAL: o recorte ocupa pelo menos 40% da largura da tela (meta) e NUNCA menos de 30% (zero exceções).
-//     Esticar até 1,4x ajuda; se não bastar, o quadro alto vira UMA JANELA dele (altura ≈ 1,6x a largura) no trecho
+//     Recorte em pé entra esticado pelo menos 1,25x; esticar até 1,4x (teto absoluto) ajuda; se não bastar, o quadro alto vira UMA JANELA dele (altura ≈ 1,6x a largura) no trecho
 //     mais forte (arte e ação, sem balão), com as bordas caindo em linhas calmas para não cortar rosto ou tronco de
-//     forma brusca; só em último caso estica até 1,9x.
+//     forma brusca. Se nem assim chegar ao piso, fica com as laterais desfocadas: NUNCA estica além do teto.
 // Só geometria e uma leitura em tons de cinza feita pelo FFmpeg: não gasta IA. Não mexe em páginas protegidas, em
-// recortes girados nem em tela cheia. O piso vale também para ajustes à mão: zero exceções.
+// recortes girados nem em tela cheia. Recorte ajustado à mão pelo dono ou pelo modelo local (lib/local-model.ts) não é
+// cortado nem redimensionado: só respeita o teto de esticar (o dono pediu: quadro alto fica inteiro).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -16,6 +17,7 @@ import { randomUUID } from 'node:crypto';
 import { runFfmpeg } from '@clipper/video-processing';
 import { cropPx } from './camera';
 import { cropMetrics, QUALITY } from './crop-quality';
+import { keptCrops } from './local-model';
 import { lockedSet } from './lock';
 import { mapPool } from './pool';
 import { projectDir, readProject, updateProject } from './store';
@@ -311,8 +313,8 @@ export async function enforceFocus(img: string, page: StudioPage, focus: Rect, c
 async function enforceFocusRaw(img: string, page: StudioPage, focus: Rect, cur: { stretch?: number; zoom?: number } = {}): Promise<Enforced> {
   const zoom0 = cur.zoom ?? 1;
   let f = focus;
-  let stretch = cur.stretch ?? 1;
-  let changed = zoom0 < 1; // zoom < 1 deixa o recorte solto no meio da tela: volta a 1
+  let stretch = Math.min(cur.stretch ?? 1, QUALITY.maxStretch);
+  let changed = zoom0 < 1 || stretch !== (cur.stretch ?? 1); // zoom < 1 deixa o recorte solto no meio da tela: volta a 1
   // 0) só a arte: balão, caixa de texto e branco liso das bordas saem
   let rows = await grayRows(img, page, f);
   if (rows) {
@@ -334,6 +336,10 @@ async function enforceFocusRaw(img: string, page: StudioPage, focus: Rect, cur: 
     }
   }
   // 2) horizontal: pelo menos a meta (40% da tela); nunca menos de 30%
+  if (ratioEff(f, page, 1) >= 1.4 && stretch < QUALITY.tallStretch) {
+    stretch = QUALITY.tallStretch;
+    changed = true;
+  }
   const areaOf = (r: Rect, s: number) => cropMetrics(r, page, { stretch: s, zoom: 1 }).area;
   if (areaOf(f, stretch) >= TARGET) return { focus: f, stretch, zoom: 1, changed };
   const s1 = stretchFor(f, page, QUALITY.softStretch);
@@ -360,17 +366,17 @@ async function enforceFocusRaw(img: string, page: StudioPage, focus: Rect, cur: 
     const y0 = f.y0 + (i0 / SH) * total;
     const win: Rect = { x0: f.x0, x1: f.x1, y0, y1: Math.min(f.y1, y0 + (n / SH) * total) };
     const s = stretchFor(win, page, QUALITY.softStretch);
-    if (s !== null) return { focus: win, stretch: s, zoom: 1, changed: true };
+    if (s !== null) return { focus: win, stretch: ratioEff(win, page, 1) >= 1.4 ? Math.max(s, QUALITY.tallStretch) : s, zoom: 1, changed: true };
     last = { f: win, s: stretchFor(win, page, QUALITY.maxStretch) ?? QUALITY.maxStretch };
   }
-  // último recurso: esticar mais (até 1,9x) para nunca ficar abaixo do piso
+  // último recurso: o teto do esticar (o piso de tamanho cede antes de deformar a imagem)
   if (last) return { focus: last.f, stretch: last.s, zoom: 1, changed: true };
   const sMax = stretchFor(f, page, QUALITY.maxStretch) ?? QUALITY.maxStretch;
   return { focus: f, stretch: Math.max(stretch, sMax), zoom: 1, changed: true };
 }
 
-type View = Pick<Shot, 'pageId' | 'focus' | 'fit' | 'rotate' | 'stretch' | 'zoom' | 'motion' | 'bgBand'>;
-const viewOf = (s: Shot): View => ({ pageId: s.pageId, focus: s.focus, fit: s.fit, rotate: s.rotate, stretch: s.stretch, zoom: s.zoom, motion: s.motion, bgBand: s.bgBand });
+type View = Pick<Shot, 'pageId' | 'focus' | 'fit' | 'rotate' | 'stretch' | 'zoom' | 'motion' | 'bgBand' | 'scroll' | 'solo'>;
+const viewOf = (s: Shot): View => ({ pageId: s.pageId, focus: s.focus, fit: s.fit, rotate: s.rotate, stretch: s.stretch, zoom: s.zoom, motion: s.motion, bgBand: s.bgBand, ...(s.scroll ? { scroll: s.scroll } : {}), ...(s.solo ? { solo: s.solo } : {}) });
 
 /** Mesmo trecho da mesma página (um contém o outro em boa parte): é "a mesma imagem em outro ângulo". */
 function sameImage(a: View, b: View): boolean {
@@ -422,6 +428,7 @@ export async function enforceProject(projectId: string, ctx?: JobCtx): Promise<s
   const locked = lockedSet(p);
   const pages = new Map(p.pages.map((x) => [x.id, x]));
   const dir = projectDir(projectId);
+  const kept = keptCrops(projectId);
   const fixed = new Map<string, View[]>();
   let merged = 0;
   let i = 0;
@@ -432,14 +439,20 @@ export async function enforceProject(projectId: string, ctx?: JobCtx): Promise<s
     if (!pg0 || locked.has(s.pageId)) return;
     // 1) imagens repetidas da mesma fala (mesmo quadro, ângulo parecido): fica só a mais completa
     const before = 1 + (s.extra?.length ?? 0);
-    const views = await mergeViews(dir, pages, s);
+    const own = kept(s.id, s.focus);
+    const views = own ? [viewOf(s), ...(s.extra ?? [])] : await mergeViews(dir, pages, s);
     merged += before - views.length;
     // 2) cada imagem: só a arte, colada em cima e embaixo, nunca abaixo do piso
     const outViews: View[] = [];
     let any = views.length !== before;
     for (const v of views) {
       const pg = pages.get(v.pageId);
-      if (!pg || v.rotate || v.fit === 'cover') { outViews.push(v); continue; }
+      if (!pg || v.rotate || v.fit === 'cover' || (own && v === views[0])) {
+        const capped = (v.stretch ?? 1) > QUALITY.maxStretch;
+        if (capped) any = true;
+        outViews.push(capped ? { ...v, stretch: QUALITY.maxStretch } : v);
+        continue;
+      }
       const r = await enforceFocus(path.join(dir, pg.file), pg, v.focus, v);
       if (r.changed) any = true;
       // recorte com o formato da tela a menos de 2% (o encaixe arredonda em pixels e sobra 1,79 em vez de 1,78): em

@@ -1,5 +1,9 @@
-/* Só varre apps/manga (o Next roda da raiz do repositório; sem isto o Tailwind olharia data/). */
-@import 'tailwindcss' source('..');
+/* Só varre o código das telas. Não volte a apontar para a raiz do app: o Tailwind entraria em projetos/ (milhares de
+   arquivos de dados) e o build passa de 1 h só nesta etapa. Pasta nova com classes = mais um @source aqui. */
+@import 'tailwindcss' source(none);
+@source '.';
+@source '../components';
+@source '../lib';
 
 :root {
   --background: oklch(0.145 0.01 265);

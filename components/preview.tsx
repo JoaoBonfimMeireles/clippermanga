@@ -2,7 +2,7 @@
 // Prévia ao vivo: mesmo enquadramento do render (lib/camera.ts): recorte do foco, laterais desfocadas, câmera e legenda.
 import { useEffect, useRef, useState } from 'react';
 import { MANGA_SIZES, type MangaFormat } from '@clipper/shared';
-import { cleanRect, cropPx, effSize, frameAt, normRotate, bgBandRange, STRETCH_RANGE, ZOOM_RANGE } from '@/lib/camera';
+import { cleanRect, continuityMap, cropPx, effSize, frameAt, normRotate, bgBandRange, STRETCH_RANGE, ZOOM_RANGE } from '@/lib/camera';
 import { fmtClock, fmtDuration } from '@/lib/duration';
 import type { Shot, StudioPage } from '@/lib/types';
 
@@ -79,7 +79,7 @@ export function Preview({ projectId, format, shots, pages, selected, onSelect, s
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected]);
 
-  const frame = shot && pg ? frameAt(shot.focus, shot.motion, shot.fit, pg.width, pg.height, W / H, shot.duration ? (externalTime ?? time) / shot.duration : 0, { rotate: shot.rotate, stretch: shot.stretch, zoom: shot.zoom, reverse: shot.scroll === 'up' }) : null;
+  const frame = shot && pg ? frameAt(shot.focus, shot.motion, shot.fit, pg.width, pg.height, W / H, shot.duration ? (externalTime ?? time) / shot.duration : 0, { rotate: shot.rotate, stretch: shot.stretch, zoom: shot.zoom, reverse: shot.scroll === 'up', scroll: !!shot.scroll, span: shot.scroll ? continuityMap(shots).get(`${selected}:0`)?.span : undefined }) : null;
   const cam = frame?.cam;
   const band = bgBandRange(shot?.bgBand);
   const r = shot ? cleanRect(shot.focus) : null;
