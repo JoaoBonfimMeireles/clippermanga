@@ -209,11 +209,13 @@ function CoversSection({ projectId }: { projectId: string }) {
   return (
     <div className="space-y-2 border-t pt-3 text-sm" data-testid="covers-panel" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); if (!busy) send(e.dataTransfer.files); }}>
       <p className="font-medium">Imagens da obra ({covers.length}/3)</p>
-      <p className="text-xs text-muted-foreground">Aparecem no quadradinho da obra na home. Clique para escolher ou arraste as imagens para cá.</p>
+      <p className="text-xs text-muted-foreground">Aparecem no quadradinho desta parte na home (cada parte tem as suas 3). Clique numa imagem para baixar; para enviar, escolha ou arraste para cá.</p>
       <div className="flex flex-wrap gap-2">
         {covers.map((f) => (
           <div key={f} className="relative">
-            <img src={fileUrl(projectId, `preview/${f}`)} alt="Imagem da obra" className="h-48 w-auto max-w-44 rounded border object-contain" />
+            <a href={`${api}?download=${encodeURIComponent(f)}`} download title="Clique para baixar no tamanho original">
+              <img src={fileUrl(projectId, `preview/${f}`)} alt="Imagem da obra" className="h-48 w-auto max-w-44 cursor-pointer rounded border object-contain" />
+            </a>
             <button type="button" disabled={busy} title="Tirar esta imagem" className="absolute right-1 top-1 rounded-full bg-black/75 px-1.5 text-xs text-white hover:bg-destructive" onClick={() => void run(() => fetch(`${api}?f=${encodeURIComponent(f)}`, { method: 'DELETE' }))}>
               ✕
             </button>

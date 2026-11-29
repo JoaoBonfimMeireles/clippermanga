@@ -41,7 +41,9 @@ export function CoverBox({ id, covers, onChange }: { id: string; covers: string[
           <div className="flex items-stretch gap-2 rounded-lg border bg-card p-2 shadow-xl">
             {covers.map((f) => (
               <div key={f} className="relative">
-                <img src={url(f)} alt="" className="h-72 w-auto max-w-60 rounded object-contain" />
+                <a href={`/api/projects/${id}/preview?download=${encodeURIComponent(f)}`} download title="Clique para baixar no tamanho original">
+                  <img src={url(f)} alt="" className="h-72 w-auto max-w-60 cursor-pointer rounded object-contain" />
+                </a>
                 <button type="button" disabled={busy} title="Tirar esta imagem" className="absolute right-1 top-1 rounded-full bg-black/75 px-1.5 text-xs text-white hover:bg-destructive" onClick={() => void run(fetch(`/api/projects/${id}/preview?f=${encodeURIComponent(f)}`, { method: 'DELETE' }))}>
                   ✕
                 </button>

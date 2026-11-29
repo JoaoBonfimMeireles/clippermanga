@@ -168,6 +168,8 @@ export interface StudioProject {
   publishedAt?: string;
   /** Data anterior de publicação (para desfazer um clique errado no check). */
   prevPublishedAt?: string;
+  /** Último envio ao YouTube pela API (lib/youtube-upload.ts). */
+  youtube?: { videoId: string; privacy: 'public' | 'unlisted' | 'private'; publishAt?: string; at: string; renderAt?: string; note?: string; /** legenda pt-BR já enviada a esse vídeo. */ captions?: boolean };
   /** Dúvidas da IA sobre o recorte (lib/restyle.ts): o usuário escolhe no modal do editor. */
   doubts?: Doubt[];
   lastRender: { file: string; at: string; duration: number; /** assinatura da linha do tempo usada (lib/sig.ts) */ sig?: string; segments?: { id: string; start: number; dur: number; cuts?: [number, number][]; speed?: number }[] } | null;
@@ -224,6 +226,8 @@ export interface ShortInfo {
   file: string;
   duration: number;
   at: string;
+  /** Envio deste short ao YouTube (file = o arquivo que foi enviado). */
+  youtube?: { videoId: string; publishAt?: string; at: string; file: string };
 }
 
 export interface PublishInfo {
@@ -248,7 +252,7 @@ export interface PublishInfo {
 
 export interface JobInfo {
   id: string;
-  kind: 'import' | 'script' | 'edit' | 'check' | 'render' | 'context' | 'polish' | 'publish' | 'subs' | 'shorts' | 'english' | 'restyle' | 'audit' | 'test' | 'hooks' | 'join' | 'replicate' | 'model';
+  kind: 'import' | 'script' | 'edit' | 'check' | 'render' | 'context' | 'polish' | 'publish' | 'subs' | 'shorts' | 'english' | 'restyle' | 'audit' | 'test' | 'hooks' | 'join' | 'replicate' | 'model' | 'youtube';
   projectId: string;
   status: 'running' | 'done' | 'error';
   progress: number;

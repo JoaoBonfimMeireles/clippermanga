@@ -456,7 +456,7 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
   await updateSeriesMemory(readProject(projectId) as StudioProject, llm, ctx.log);
   if (part && !draft) {
     try {
-      ctx.log(await generateHooks(projectId, ctx, { llm }));
+      ctx.log(await generateHooks(projectId, ctx, { llm, cuttable: new Set(shots.map((s) => s.id)) }));
     } catch (e) {
       if (ctx.signal?.aborted) throw e;
       ctx.log(`Ganchos da parte não saíram (${(e as Error).message.slice(0, 140)}); use "Gerar ganchos" na tela`);

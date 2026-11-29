@@ -136,7 +136,7 @@ function persist(projectId: string, now = false) {
 }
 
 /** Passos que o modo automático emenda (o render só passa para o inglês se o projeto pede). */
-const AUTO_NEXT: Record<string, string | undefined> = { script: 'edit', edit: 'check', check: 'render', render: 'english' };
+const AUTO_NEXT: Record<string, string | undefined> = { script: 'edit', edit: 'check', check: 'model', model: 'render', render: 'english' };
 
 /** Modo automático no servidor: o passo terminou bem e o projeto está com `auto` → pede o próximo pela própria rota (mesmas travas). */
 function chainNext(job: JobInfo, tries = 0): void {

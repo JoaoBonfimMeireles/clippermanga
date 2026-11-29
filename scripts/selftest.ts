@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { baseOf, mergeShots, shotsDelta } from '../lib/shots-merge';
 import { syncHookShots, isHook } from '../lib/part-hooks';
-import { removeRepeats } from '../lib/repeats';
+import { removeRepeats, replaceTexts } from '../lib/repeats';
 import type { Shot, StudioProject } from '../lib/types';
 
 const shot = (id: string, y0 = 0, extra: Partial<Shot> = {}): Shot => ({ id, pageId: 'p1', duration: 3, focus: { x0: 0, y0, x1: 1, y1: y0 + 0.1 }, motion: 'zoom-in', text: `fala ${id}`, ...extra });
@@ -120,6 +120,13 @@ test('falas repetidas: a abertura perde para a história e não volta pelo ganch
   removeRepeats(p);
   syncHookShots(p);
   assert.deepEqual(p.shots.map((s) => s.id), ['a']);
+});
+
+test('fala cortada na revisão da abertura sai e a imagem diferente vai para a vizinha', () => {
+  const p = proj([shot('a', 0), shot('b', 0.5), shot('c', 0.6)]);
+  replaceTexts(p, new Map([['b', '']]));
+  assert.deepEqual(p.shots.map((s) => s.id), ['a', 'c']);
+  assert.equal(p.shots[0].extra?.length, 1);
 });
 
 test('falas repetidas: a mesma fala com outra pontuação, junta ou separada, sai', () => {

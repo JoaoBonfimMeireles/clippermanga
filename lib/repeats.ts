@@ -109,7 +109,12 @@ const view = (s: Shot): ShotView => ({ pageId: s.pageId, focus: s.focus, fit: s.
 export function removeRepeats(p: Pick<StudioProject, 'shots' | 'part'>, later: Iterable<string> = []): Repeat[] {
   const lose = new Set([...later, ...p.shots.filter((s) => s.hook).map((s) => s.id)]);
   const { texts, removed } = findRepeats(p.shots, lose);
-  if (!removed.length) return removed;
+  if (removed.length) replaceTexts(p, texts);
+  return removed;
+}
+
+/** Troca as falas de `texts` (altera `p`). Texto vazio tira a parte; a imagem dela passa para a vizinha. */
+export function replaceTexts(p: Pick<StudioProject, 'shots' | 'part'>, texts: ReadonlyMap<string, string>): void {
   const out: Shot[] = [];
   let lead: ShotView[] = [];
   for (const s of p.shots) {
@@ -141,5 +146,4 @@ export function removeRepeats(p: Pick<StudioProject, 'shots' | 'part'>, later: I
     out.push(s);
   }
   p.shots = out;
-  return removed;
 }

@@ -1343,7 +1343,7 @@ export function VideoEditor({ id }: { id: string }) {
                   <>
                     <div className="space-y-2 rounded border p-2 text-xs">
                       <p className="font-medium">✂ Modelo local de recorte</p>
-                      <p className="text-muted-foreground">Ajusta os recortes da IA com o que aprendeu das suas correções. Roda no seu computador, sem gastar IA, e já entra no fim da validação. O que você ajustou à mão não muda.</p>
+                      <p className="text-muted-foreground">Ajusta os recortes da IA com o que aprendeu das suas correções. Roda no seu computador, sem gastar IA (é o passo 4 do estúdio). O que você ajustou à mão não muda.</p>
                       <button className="btn-primary w-full justify-center" disabled={running || starting || !p.shots.length} onClick={() => { if (window.confirm(aiAll ? `Passar o modelo local nas ${p.shots.length} partes?` : `Passar o modelo local nas partes ${f} a ${t}?`)) start(aiAll ? { kind: 'model' } : { kind: 'model', from: f, to: t }); }}>
                         {aiAll ? 'Ajustar o vídeo todo' : `Ajustar as partes ${f} a ${t}`}
                       </button>

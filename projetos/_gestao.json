@@ -3478,6 +3478,54 @@
         "loose": 21,
         "repeated": 563
       }
+    },
+    {
+      "at": "2026-11-29T03:41:17.469Z",
+      "projectId": "2ac134bb-b49f-46f1-a0fb-659681857a55",
+      "title": "Infinite Evolution Starting from Zero",
+      "shots": 2433,
+      "scores": {
+        "leitor": 68,
+        "cortador": 24,
+        "montador": 81
+      },
+      "criteria": 2,
+      "stage": "render",
+      "corrected": {
+        "leitor": 788,
+        "cortador": 1845,
+        "montador": 463
+      },
+      "auto": {
+        "below40": 86,
+        "below30": 0,
+        "loose": 21,
+        "repeated": 562
+      }
+    },
+    {
+      "at": "2026-11-29T04:24:11.599Z",
+      "projectId": "2ac134bb-b49f-46f1-a0fb-659681857a55",
+      "title": "Infinite Evolution Starting from Zero",
+      "shots": 2433,
+      "scores": {
+        "leitor": 68,
+        "cortador": 24,
+        "montador": 81
+      },
+      "criteria": 2,
+      "stage": "render",
+      "corrected": {
+        "leitor": 788,
+        "cortador": 1845,
+        "montador": 463
+      },
+      "auto": {
+        "below40": 86,
+        "below30": 0,
+        "loose": 21,
+        "repeated": 563
+      }
     }
   ],
   "audits": [

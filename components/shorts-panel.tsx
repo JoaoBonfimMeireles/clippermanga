@@ -15,6 +15,8 @@ import { MANGA_SIZES } from '@clipper/shared';
 const VERT = MANGA_SIZES.vertical.w / MANGA_SIZES.vertical.h;
 
 const fileUrl = (projectId: string, f: string, v: string) => `/api/file?project=${projectId}&f=${encodeURIComponent(f)}&v=${encodeURIComponent(v)}`;
+import { shortDescription } from '@/lib/youtube';
+
 const MAX_SHORT = 180; // o YouTube aceita shorts de até 3 minutos
 /** "1:05,3" — tempo do short com décimos, para os cortes em segundos. */
 const tcd = (x: number) => `${tc(x)},${Math.floor((Math.max(0, x) % 1) * 10)}`;
@@ -47,7 +49,6 @@ function CopyBtn({ text, label }: { text: string; label: string }) {
 }
 
 /** Descrição do short como vai para o YouTube: o texto + o link do vídeo completo (se houver). */
-export const shortDescription = (desc: string, url?: string) => (url?.trim() ? `${desc.trim()}\n\n▶ Assista ao vídeo completo: ${url.trim()}` : desc.trim());
 
 type Cut = { from: number; to: number; skip: string[]; cuts: [number, number][]; frames: Record<string, Rect> };
 const SPEEDS = [1, 1.5, 2, 3, 4];

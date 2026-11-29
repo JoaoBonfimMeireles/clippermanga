@@ -1,5 +1,5 @@
 // MODELO LOCAL de recorte (roda na placa de vídeo do dono, sem gastar IA): treinado com os ajustes dele, corrige a caixa
-// que a IA propôs. Entra no fim da validação (passo 3), antes de ele editar, e pode ser desfeito. O treino fica fora do
+// que a IA propôs. É o passo 4 do estúdio (depois da validação e antes do render) e pode ser desfeito. O treino fica fora do
 // app, em ../modelo-recorte (retreinar.py). Este arquivo também diz quais recortes o piso de tamanho não pode mexer: os
 // ajustados à mão e os do modelo local.
 import { spawn } from 'node:child_process';

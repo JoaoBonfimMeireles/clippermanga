@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { jobEta, type StudioProject } from '@/lib/types';
 
-const JOB_NAMES: Record<string, string> = { import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês', restyle: 'Ajuste de estilo', audit: 'Auditoria do gestor', hooks: 'Ganchos da parte', join: 'Juntar partes', replicate: 'Replicar ajustes', model: 'Modelo local' };
+const JOB_NAMES: Record<string, string> = { import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês', restyle: 'Ajuste de estilo', audit: 'Auditoria do gestor', hooks: 'Ganchos da parte', join: 'Juntar partes', replicate: 'Replicar ajustes', model: 'Ajuste no computador', youtube: 'Envio ao YouTube' };
 import type { ProjectSummary } from './api/projects/route';
 
 const DAY = 86_400_000;
@@ -23,22 +23,22 @@ function PublishedInfo({ at }: { at: string }) {
   );
 }
 
-/** Situação da etapa 4 pelas bordas da bolinha: 'render' = só falta renderizar (vermelha), 'modal' = só falta o modal (amarela), 'both' = as duas. */
+/** Situação das últimas etapas pelas bordas da bolinha: 'render' = só falta renderizar (vermelha), 'modal' = só falta o modal (amarela), 'both' = as duas. */
 function pendingOf(p: { steps: number; doubts: number }): 'render' | 'modal' | 'both' | null {
-  const noRender = p.steps === 3;
+  const noRender = p.steps === 4;
   const modal = p.steps >= 3 && p.doubts > 0;
   return noRender ? (modal ? 'both' : 'render') : modal ? 'modal' : null;
 }
 const RING = { render: 'shadow-[0_0_0_2px_#ef4444]', modal: 'shadow-[0_0_0_2px_#facc15]', both: 'shadow-[0_0_0_2px_#ef4444,0_0_0_4px_#facc15]' };
 
-/** Bolinha da etapa. Na etapa 4: borda vermelha = falta renderizar; amarela = falta responder o modal de dúvidas; as duas = vermelha com a amarela por fora. */
+/** Bolinha da etapa. Na etapa 5: borda vermelha = falta renderizar; amarela = falta responder o modal de dúvidas; as duas = vermelha com a amarela por fora. */
 function StepBadge({ steps, doubts }: { steps: number; doubts: number }) {
-  const noRender = steps === 3;
+  const noRender = steps === 4;
   const pending = steps >= 3 && doubts > 0;
   const kind = pendingOf({ steps, doubts });
   const ring = kind ? RING[kind] : '';
-  const title = [steps >= 4 ? 'Todas as etapas prontas' : `Etapa ${steps + 1} de 4 (${steps} pronta${steps === 1 ? '' : 's'})`, noRender && 'falta renderizar', pending && `${doubts} ${doubts === 1 ? 'dúvida' : 'dúvidas'} no modal esperando resposta`].filter(Boolean).join(' · ');
-  return <span className={`ml-3 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${steps >= 4 ? 'bg-green-600' : 'bg-blue-600'} ${ring}`} title={title}>{steps >= 4 ? '✓' : steps + 1}</span>;
+  const title = [steps >= 5 ? 'Todas as etapas prontas' : `Etapa ${steps + 1} de 5 (${steps} pronta${steps === 1 ? '' : 's'})`, noRender && 'falta renderizar', pending && `${doubts} ${doubts === 1 ? 'dúvida' : 'dúvidas'} no modal esperando resposta`].filter(Boolean).join(' · ');
+  return <span className={`ml-3 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${steps >= 5 ? 'bg-green-600' : 'bg-blue-600'} ${ring}`} title={title}>{steps >= 5 ? '✓' : steps + 1}</span>;
 }
 
 export default function Home() {
@@ -68,12 +68,12 @@ export default function Home() {
       clearTimeout(t);
     };
   }, []);
-  // filtro da lista: todos | não publicados | etapa 1..4 (próximo passo a fazer) | variações das bordas | finalizados (4 passos) | concluídos (publicados)
+  // filtro da lista: todos | não publicados | etapa 1..5 (próximo passo a fazer) | variações das bordas | finalizados (5 passos) | concluídos (publicados)
   // publicado = concluído: sai das etapas, das bordas e dos finalizados; desmarcou, volta para onde estava
   const [filter, setFilter] = useState('all');
   useEffect(() => { try { setFilter(localStorage.getItem('home-filter') || 'all'); } catch {} }, []);
   const pickFilter = (f: string) => { setFilter(f); try { localStorage.setItem('home-filter', f); } catch {} };
-  const passes = (p: ProjectSummary) => filter === 'all' || (filter === 'unpublished' ? !p.publishedAt : filter === 'published' ? !!p.publishedAt : filter === 'new' ? p.isNew : !p.publishedAt && (filter === 'done' ? p.steps >= 4 : filter.startsWith('ring-') ? pendingOf(p) === filter.slice(5) : p.steps < 4 && p.steps + 1 === Number(filter)));
+  const passes = (p: ProjectSummary) => filter === 'all' || (filter === 'unpublished' ? !p.publishedAt : filter === 'published' ? !!p.publishedAt : filter === 'new' ? p.isNew : !p.publishedAt && (filter === 'done' ? p.steps >= 5 : filter.startsWith('ring-') ? pendingOf(p) === filter.slice(5) : p.steps < 5 && p.steps + 1 === Number(filter)));
   // filtro por data da última edição: qualquer | hoje | ontem | 7 dias | 30 dias
   const [when_, setWhen] = useState('any');
   useEffect(() => { try { setWhen(localStorage.getItem('home-when') || 'any'); } catch {} }, []);
@@ -187,7 +187,7 @@ Criar mesmo assim?`);
     router.push(`/p/${((await r.json()) as StudioProject).id}`);
   };
   // concluído (publicado) vai para o fim da lista, qualquer que seja a etapa
-  const stage = (p: ProjectSummary) => (p.publishedAt ? 5 : p.steps);
+  const stage = (p: ProjectSummary) => (p.publishedAt ? 6 : p.steps);
   // projetos agrupados por obra (mesma série); obras criadas na mão aparecem mesmo sem partes
   const groups = (() => {
     const m = new Map<string, { key: string; name: string; items: ProjectSummary[] }>();
@@ -200,7 +200,7 @@ Criar mesmo assim?`);
     const when = (g: { items: ProjectSummary[] }) => g.items.map((x) => x.publishedAt).filter(Boolean).sort().at(-1) ?? null;
     for (const g of m.values()) g.items.sort((a, b) => stage(a) - stage(b) || a.part - b.part || a.updatedAt.localeCompare(b.updatedAt)); // quem tem mais passos faltando fica no topo
     // obras com mais passos faltando no topo (pelo item mais atrasado); empate: mais perto de completar 7 dias da publicação; sem data por último
-    const least = (g: { items: ProjectSummary[] }) => (g.items.length ? Math.min(...g.items.map(stage)) : 4);
+    const least = (g: { items: ProjectSummary[] }) => (g.items.length ? Math.min(...g.items.map(stage)) : 5);
     return [...m.values()].filter((g) => (filter === 'all' && when_ === 'any') || g.items.length).sort((a, b) => {
       if (least(a) !== least(b)) return least(a) - least(b);
       const x = when(a);
@@ -226,7 +226,7 @@ Criar mesmo assim?`);
       )}
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-muted-foreground">Mostrar:</span>
-        {([['all', 'Todos'], ['unpublished', 'Todos menos os já publicados'], ['1', 'Etapa 1'], ['2', 'Etapa 2'], ['3', 'Etapa 3'], ['4', 'Etapa 4'], ['ring-render', 'Falta renderizar'], ['ring-modal', 'Falta o modal'], ['ring-both', 'Falta render e modal'], ['done', '✓ Finalizados'], ['published', '★ Concluídos'], ['new', 'Só os novos']] as const).map(([k, label]) => (
+        {([['all', 'Todos'], ['unpublished', 'Todos menos os já publicados'], ['1', 'Etapa 1'], ['2', 'Etapa 2'], ['3', 'Etapa 3'], ['4', 'Etapa 4'], ['5', 'Etapa 5'], ['ring-render', 'Falta renderizar'], ['ring-modal', 'Falta o modal'], ['ring-both', 'Falta render e modal'], ['done', '✓ Finalizados'], ['published', '★ Concluídos'], ['new', 'Só os novos']] as const).map(([k, label]) => (
           <button key={k} className={`${filter === k ? 'btn-primary px-2 py-0.5' : 'btn px-2 py-0.5'} flex items-center gap-1.5`} onClick={() => pickFilter(k)}>
             {k.startsWith('ring-') && <span className={`mx-1 size-2.5 rounded-full bg-blue-600 ${RING[k.slice(5) as keyof typeof RING]}`} />}
             {label}

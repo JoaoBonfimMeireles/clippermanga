@@ -1,5 +1,5 @@
 'use client';
-// Aba do navegador nas telas de uma obra (/p/<id>/...): título = nome da obra; favicon = etapa atual (1 a 4) ou ✓ quando tudo terminou.
+// Aba do navegador nas telas de uma obra (/p/<id>/...): título = nome da obra; favicon = etapa atual (1 a 5) ou ✓ quando tudo terminou.
 import { useEffect } from 'react';
 import { stepsDone } from '@/lib/stage';
 
@@ -9,7 +9,7 @@ function icon(n: number): string {
   const c = document.createElement('canvas');
   c.width = c.height = 64;
   const g = c.getContext('2d')!;
-  const finished = n >= 4;
+  const finished = n >= 5;
   g.fillStyle = finished ? '#16a34a' : '#2563eb';
   g.beginPath();
   g.arc(32, 32, 32, 0, Math.PI * 2);

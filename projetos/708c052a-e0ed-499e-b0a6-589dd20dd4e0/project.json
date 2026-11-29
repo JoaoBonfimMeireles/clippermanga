@@ -30284,7 +30284,7 @@
     "sig": "d8f058c16b569fb4"
   },
   "createdAt": "2026-11-24T22:18:01.767Z",
-  "updatedAt": "2026-11-27T20:56:01.342Z",
+  "updatedAt": "2026-11-29T07:00:23.493Z",
   "subtitles": false,
   "targetMinutes": 0,
   "englishAudio": false,
@@ -31160,5 +31160,12 @@
       "duration": 32.9,
       "at": "2026-11-27T19:58:47.513Z"
     }
-  ]
+  ],
+  "youtube": {
+    "videoId": "9EFu4JUQiNY",
+    "privacy": "private",
+    "publishAt": "2026-12-31T00:00:00.000Z",
+    "at": "2026-11-29T07:00:23.493Z",
+    "renderAt": "2026-11-27T01:49:55.458Z"
+  }
 }

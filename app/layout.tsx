@@ -3,6 +3,7 @@ import Link from 'next/link';
 import './globals.css';
 import { QuestionsLink } from '@/components/learn-questions';
 import { ClaudeUsageBadge } from '@/components/claude-usage-badge';
+import { TrainButton } from '@/components/train-button';
 
 export const metadata: Metadata = { title: 'Mangá em Vídeo', description: 'Transforme capítulos de mangá em vídeo com controle manual' };
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Mangá <span className="text-primary">em Vídeo</span>
             </Link>
             <ClaudeUsageBadge />
+            <TrainButton />
             <Link href="/gestao" className="ml-auto text-sm text-muted-foreground hover:text-foreground">
               Gestão
             </Link>

@@ -82,7 +82,7 @@
     "GEOMETRIA: em páginas verticais os balões ficam soltos entre os quadros. Balão, letras grandes, onomatopeia, caixa de narração, texto da janela do sistema, faixa preta com texto, letreiro, céu vazio, área branca ou fundo preto não são o quadro: leve a caixa ao quadro desenhado com personagem mais próximo. Pare na sarjeta.",
     "GEOMETRIA: a caixa começa onde começa o desenho colorido do quadro e termina onde ele termina; balões grandes acima ou abaixo do quadro ficam de fora, mesmo sendo a fala narrada. Nunca inclua a faixa branca com balões junto do personagem.",
     "GEOMETRIA: quando uma caixa de narração, balão ou onomatopeia grande cobre o topo ou a base do quadro, desloque a caixa para o desenho, pegando a cabeça inteira, o tronco, os braços do personagem e o efeito abaixo, em vez de mostrar as letras e só o topo do cabelo.",
-    "GEOMETRIA: o usuário quer a cena 'aproximada' e com foco: em conversa, reação, reunião, aviso, explicação, reflexão, zombaria, ameaça, ordem, sensação ou flashback feche a altura no personagem e na reação dele (rosto inteiro, tronco, quem está ao lado), cortando balões, chão e fundo, sem cortar cabeça nem corpo.",
+    "GEOMETRIA: o usuário quer a cena 'aproximada' e com foco: em conversa, reação, reunião, aviso, explicação, reflexão, zombaria, ameaça, ordem, sensação ou flashback feche a altura e as laterais no personagem e na reação dele (rosto inteiro, tronco, quem está ao lado), cortando balões, chão, margens vazias e fundo, sem cortar cabeça nem corpo.",
     "GEOMETRIA: caixa colada no topo da página quase sempre engoliu balões, céu ou o fim do quadro anterior; desça até o começo do desenho do quadro certo. Faixa baixa colada no fim da página costuma cortar o personagem ou pegar créditos: suba até a cabeça dele.",
     "GEOMETRIA: antes de fechar a caixa, confira que ela está centrada no quadro da fala e não escorregou para o fim do quadro de cima, o começo do de baixo ou o espaço branco entre eles; mesmo um deslize pequeno é corrigido.",
     "GEOMETRIA: a caixa é justa ao desenho de UM quadro: não engole metade do quadro vizinho nem a faixa de balões ao lado, e também não fica menor que ele. Bloco grande que mistura dois quadros (golpe em cima, revide embaixo) é dividido: cada fala recebe o seu quadro.",
@@ -538,20 +538,13 @@
       "answer": "o rosto do personagem ali estava cortado então dei mais foco na cena para aparecer o protagonista e o corpo dele"
     },
     {
-      "id": "d4f0eda5",
-      "projectId": "30de34f5-49d4-4167-975b-de5b6b8a70f7",
-      "title": "Return of the First Patriarch: The Strongest Reincarnates into His Descendant 1000 Years Later",
-      "part": 32,
-      "question": "Na parte 32 (confusão na cabeça de bebê) você deixou o recorte bem fino. Era para mostrar só o rosto do bebê, ou para tirar outro quadro que entrava junto?",
-      "at": "2026-11-25T08:41:15.998Z"
-    },
-    {
       "id": "89eeba95",
       "projectId": "c9325181-2969-447c-9758-6dcdbb827f7b",
       "title": "Kidnapped Dragons",
       "part": 138,
       "question": "Na parte 138 (mana pesado, quase caindo de joelhos) você fechou o recorte numa faixa mais baixa. Foi para mostrar só o protagonista sentindo a pressão, tirando o inimigo ou balões?",
-      "at": "2026-11-26T03:05:25.481Z"
+      "at": "2026-11-26T03:05:25.481Z",
+      "answer": "aprozimar a cena"
     },
     {
       "id": "50f9283f",
@@ -559,7 +552,8 @@
       "title": "Kidnapped Dragons",
       "part": 526,
       "question": "Na parte 526 (Armadura aparecendo de perto) você reduziu o recorte a uma faixa baixa, ao contrário do resto. Foi para cortar outro quadro que entrava junto ou porque a faixa já mostrava a Armadura inteira?",
-      "at": "2026-11-26T03:05:25.481Z"
+      "at": "2026-11-26T03:05:25.481Z",
+      "answer": "aprozimar a cena"
     },
     {
       "id": "c36e3a17",
@@ -567,7 +561,8 @@
       "title": "Kim Ohjin's Adventures with Strange Animals",
       "part": 237,
       "question": "Na parte 237 (fogo me atingindo em cheio) você voltou para a imagem da parte 236, de outra página. O quadro próprio do fogo estava fraco/cortado, ou preferiu a cena com todos juntos?",
-      "at": "2026-11-26T05:41:05.074Z"
+      "at": "2026-11-26T05:41:05.074Z",
+      "answer": "aprozimar a cena"
     },
     {
       "id": "334377ff",
@@ -575,7 +570,8 @@
       "title": "Kim Ohjin's Adventures with Strange Animals",
       "part": 266,
       "question": "Na parte 266 (inspiração da obra-prima) você reduziu o recorte para uma faixa bem baixa. Foi para tirar balões e focar só no rosto do trovador, ou havia outro quadro entrando junto?",
-      "at": "2026-11-26T05:41:05.074Z"
+      "at": "2026-11-26T05:41:05.074Z",
+      "answer": "aprozimar a cena"
     },
     {
       "id": "c85394ff",
@@ -583,7 +579,8 @@
       "title": "Kim Ohjin's Adventures with Strange Animals",
       "part": 604,
       "question": "Na parte 604 (rugido na floresta à noite) e na 688 (petisco aparecendo) você deixou o recorte numa faixa bem fina. Ali era só a lua/o petisco que importava, ou o quadro certo era outro?",
-      "at": "2026-11-26T05:41:05.074Z"
+      "at": "2026-11-26T05:41:05.074Z",
+      "answer": "aprozimar a cena"
     },
     {
       "id": "fe1674cf",
@@ -591,7 +588,8 @@
       "title": "The Tale Of The Skeleton Messenger",
       "part": 753,
       "question": "Na parte 753 (garoto com o rosto ensanguentado preso na lembrança) nenhuma opção serviu e você ajustou à mão. O recorte cortava o rosto dele ou pegava balões/outro quadro demais?",
-      "at": "2026-11-26T14:37:47.854Z"
+      "at": "2026-11-26T14:37:47.854Z",
+      "answer": "aprozimar a cena"
     },
     {
       "id": "1b82f192",
@@ -599,7 +597,8 @@
       "title": "The Tale Of The Skeleton Messenger",
       "part": 191,
       "question": "Na parte 191 (sentado à mesa com as espadas) você repetiu o quadro da poeira da explosão. O quadro da mesa era fraco/cortado ou a fala ainda era o mesmo momento da explosão?",
-      "at": "2026-11-26T23:15:06.184Z"
+      "at": "2026-11-26T23:15:06.184Z",
+      "answer": "aprozimar a cena"
     },
     {
       "id": "86c9f58a",
@@ -607,7 +606,8 @@
       "title": "The Tale Of The Skeleton Messenger",
       "part": 87,
       "question": "Na parte 87 (a legião surgindo da escuridão) você repetiu a cena da sombra e do guerreiro em vez de um quadro da legião. Foi porque o quadro da legião era fraco ou porque a cena anterior já a mostrava?",
-      "at": "2026-11-26T23:15:06.184Z"
+      "at": "2026-11-26T23:15:06.184Z",
+      "answer": "aprozimar a cena"
     },
     {
       "id": "74c57a79",
@@ -615,7 +615,8 @@
       "title": "The Tale Of The Skeleton Messenger",
       "part": 254,
       "question": "Na parte 254 (montanha rochosa na tempestade de neve) você repetiu a imagem da parte 253 (Tor ao lado da estante). Foi porque o quadro da montanha era fraco ou porque a fala ainda fazia parte da conversa com o Tor?",
-      "at": "2026-11-26T23:15:06.184Z"
+      "at": "2026-11-26T23:15:06.184Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "d1042204",
@@ -623,7 +624,8 @@
       "title": "Copy Skills with Affinity",
       "part": 455,
       "question": "Na parte 455 ('o combate começou no ar') você repetiu o quadro do guerreiro comentando em vez de um quadro do combate. O quadro da luta era fraco ou você prefere manter a cena anterior quando a fala só anuncia que a luta começou?",
-      "at": "2026-11-27T01:59:17.172Z"
+      "at": "2026-11-27T01:59:17.172Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "866cc546",
@@ -631,7 +633,8 @@
       "title": "Copy Skills with Affinity",
       "part": 688,
       "question": "Na parte 688 (ajoelhados e feridos) você deixou o recorte bem fino, só uma faixa. Foi para focar no rosto da Noel ou para cortar algum balão grande?",
-      "at": "2026-11-27T01:59:17.172Z"
+      "at": "2026-11-27T01:59:17.172Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "baa74309",
@@ -639,7 +642,8 @@
       "title": "Copy Skills with Affinity",
       "part": 665,
       "question": "Na parte 665 (missão de resolver pacificamente) você estreitou o recorte para um lado. O que ficou de fora era outro personagem, a janela do sistema ou só fundo/balão?",
-      "at": "2026-11-27T01:59:17.172Z"
+      "at": "2026-11-27T01:59:17.172Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "bdbd26e8",
@@ -647,7 +651,8 @@
       "title": "Infinite Evolution Starting from Zero",
       "part": 252,
       "question": "Na parte 252 ('mais tarde, em casa, ela dormia com o gato de pelúcia') você repetiu o quadro da Yuntong surpresa. O quadro dela dormindo era fraco/cortado ou faltava mesmo na página?",
-      "at": "2026-11-28T03:07:48.558Z"
+      "at": "2026-11-28T03:07:48.558Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "b1e116b7",
@@ -655,7 +660,8 @@
       "title": "Infinite Evolution Starting from Zero",
       "part": 156,
       "question": "Na parte 156 ('na manhã seguinte, a Qinghan subia a escada') você repetiu a imagem da 155. O quadro certo era o mesmo da chegada dela, ou a IA tinha pegado outro momento para a 155?",
-      "at": "2026-11-28T03:07:48.558Z"
+      "at": "2026-11-28T03:07:48.558Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "2cf1591d",
@@ -663,7 +669,8 @@
       "title": "Surviving the Game as a Barbarian",
       "part": 473,
       "question": "Na parte 473 (notificação após mais um abate) você ajustou à mão: mostrou o Bjorn com o inimigo derrotado, a janela junto dele, ou outro quadro?",
-      "at": "2026-11-28T05:38:27.123Z"
+      "at": "2026-11-28T05:38:27.123Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "a8efc8aa",
@@ -671,7 +678,8 @@
       "title": "Surviving the Game as a Barbarian",
       "part": 907,
       "question": "Na parte 907 (voltar a correr para o norte com a Erwen) você ajustou à mão: colocou os dois correndo juntos de corpo inteiro ou o Bjorn falando?",
-      "at": "2026-11-28T05:38:27.123Z"
+      "at": "2026-11-28T05:38:27.123Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "ea8973bc",
@@ -679,7 +687,8 @@
       "title": "Surviving the Game as a Barbarian",
       "part": 2025,
       "question": "Na parte 2025 (acampar no lugar tranquilo) você ajustou à mão: mostrou a paisagem ampla do lugar, a Ainar sugerindo ou o grupo junto?",
-      "at": "2026-11-28T05:38:27.123Z"
+      "at": "2026-11-28T05:38:27.123Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "2f7b8c4c",
@@ -687,7 +696,8 @@
       "title": "Solo Swordmaster",
       "part": 230,
       "question": "Na parte 230 (figura caindo na penumbra) nenhuma opção serviu. Você mostrou o corpo caindo inteiro, quem viu a queda, ou juntou os dois quadros?",
-      "at": "2026-11-28T06:09:58.626Z"
+      "at": "2026-11-28T06:09:58.626Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "804d8518",
@@ -695,7 +705,8 @@
       "title": "Solo Swordmaster",
       "part": 1049,
       "question": "Na parte 1049 (Qingwei sorrindo e provocando) você ajustou à mão: mostrou só a Qingwei com o rosto inteiro ou ela junto do protagonista?",
-      "at": "2026-11-28T06:09:58.626Z"
+      "at": "2026-11-28T06:09:58.626Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "d23d6d67",
@@ -703,7 +714,8 @@
       "title": "Solo Swordmaster",
       "part": 1407,
       "question": "Na parte 1407 (homem que interrompe a luta) nenhuma opção serviu. Você mostrou a cena da luta inteira, o protagonista reagindo ou o quadro onde o homem aparece depois?",
-      "at": "2026-11-28T06:09:58.626Z"
+      "at": "2026-11-28T06:09:58.626Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "8a789364",
@@ -711,7 +723,8 @@
       "title": "Infinite Evolution Starting from Zero",
       "part": 869,
       "question": "Na parte 869 (Yu avançando de mão aberta) você usou a página inteira e repetiu na 870. Foi porque o ataque e a reação do Penteado formam uma cena só ao longo da página?",
-      "at": "2026-11-28T08:05:45.829Z"
+      "at": "2026-11-28T08:05:45.829Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "72e0a1f8",
@@ -719,7 +732,8 @@
       "title": "Infinite Evolution Starting from Zero",
       "part": 1225,
       "question": "Na parte 1225 ('Ela ainda pensava... que meu rosto era bonito') você não repetiu a imagem da 1224 e trocou para o quadro de baixo. Foi porque esse quadro mostra o rosto corado dela pensando, ou porque o anterior estava cortado?",
-      "at": "2026-11-28T08:05:45.829Z"
+      "at": "2026-11-28T08:05:45.829Z",
+      "answer": "aproximar a cena"
     },
     {
       "id": "6d8b5984",
@@ -727,8 +741,18 @@
       "title": "Infinite Evolution Starting from Zero",
       "part": 1329,
       "question": "Na parte 1329 (de pé sem camisa no azulejo) você usou a imagem da parte 1330 (cabeça caída no chão). O quadro próprio estava ruim ou esse quadro já mostrava ele de pé e a cabeça juntos?",
-      "at": "2026-11-28T08:05:45.829Z"
+      "at": "2026-11-28T08:05:45.829Z",
+      "answer": "aproximar a cena"
+    },
+    {
+      "id": "10a8924a",
+      "projectId": "2ac134bb-b49f-46f1-a0fb-659681857a55",
+      "title": "Infinite Evolution Starting from Zero",
+      "part": 2,
+      "question": "Na parte 2 (sentado num trono cercado de monstros) você apagou a fala. Foi porque repetia a abertura da parte 1, porque o quadro era fraco, ou porque isso não acontece na história?",
+      "at": "2026-11-29T03:42:43.332Z",
+      "answer": "aproximar a cena"
     }
   ],
-  "updatedAt": "2026-11-28T08:05:45.829Z"
+  "updatedAt": "2026-11-29T06:43:53.780Z"
 }

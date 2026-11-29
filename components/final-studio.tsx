@@ -7,13 +7,14 @@ import type { JobInfo, StudioProject } from '@/lib/types';
 import { baseOf, shotsDelta, type ShotsBase } from '@/lib/shots-merge';
 import { pageUrl } from './preview';
 import { PublishPanel } from './publish-panel';
+import { PublishedButton } from './published-button';
 import { ShortsPanel } from './shorts-panel';
 import { LastRenderInfo } from './last-render';
 import { PaidAsk } from './paid-ask';
 import { fmtDuration } from '@/lib/duration';
 
 const fmtTime = (t: number) => fmtDuration(t);
-const KIND: Record<JobInfo['kind'], string> = { import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês', restyle: 'Meu estilo', audit: 'Auditoria do gestor', test: 'Teste finalizado', hooks: 'Ganchos da parte', join: 'Juntar partes', replicate: 'Replicar ajustes', model: 'Modelo local' };
+const KIND: Record<JobInfo['kind'], string> = { import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês', restyle: 'Meu estilo', audit: 'Auditoria do gestor', test: 'Teste finalizado', hooks: 'Ganchos da parte', join: 'Juntar partes', replicate: 'Replicar ajustes', model: 'Ajuste no computador', youtube: 'Envio ao YouTube' };
 
 export function FinalStudio({ id }: { id: string }) {
   const [p, setP] = useState<StudioProject | null>(null);
@@ -109,11 +110,19 @@ export function FinalStudio({ id }: { id: string }) {
           ← Voltar ao estúdio
         </a>
         <h1 className="text-lg font-semibold">{p.title} · 3 · Vídeo final{p.lastRender ? ` (${fmtTime(p.lastRender.duration)})` : ''}</h1>
-        {p.lastRender && (
-          <a className="btn ml-auto" href={`/api/file?project=${p.id}&video=1&download=1`}>
-            Baixar MP4
-          </a>
-        )}
+        <span className="ml-auto flex flex-wrap items-center gap-2">
+          <PublishedButton id={id} p={p} onChanged={load} />
+          {p.lastRender && (
+            <a className="btn" href={`/api/file?project=${p.id}&video=1&download=1`}>
+              Baixar MP4
+            </a>
+          )}
+          {p.lastRender && (
+            <a className="btn-primary" href={`/p/${id}/publicar`}>
+              ⬆ Publicar no YouTube
+            </a>
+          )}
+        </span>
       </div>
 
       {err && <p className="text-sm text-destructive">{err}</p>}
@@ -170,6 +179,12 @@ export function FinalStudio({ id }: { id: string }) {
         <div className="rounded-lg border p-3">
           <p className="mb-2 text-sm font-medium">Passo 2 · Publicação</p>
           <PublishPanel project={p} running={running} beforeStart={flush} onJob={addJob} />
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t pt-3">
+            <PublishedButton id={id} p={p} onChanged={load} />
+            <a className="btn-primary" href={`/p/${id}/publicar`}>
+              ⬆ Publicar no YouTube
+            </a>
+          </div>
         </div>
       )}
 

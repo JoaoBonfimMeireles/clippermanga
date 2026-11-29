@@ -16,7 +16,8 @@ import { checkShots } from '@/lib/shot-check';
 import { enforceProject } from '@/lib/crop-enforce';
 import { restyleProject } from '@/lib/restyle';
 import { replicateEdits, undoReplicate } from '@/lib/replicate';
-import { applyLocalModel, localModelReady, undoLocalModel } from '@/lib/local-model';
+import { checkUpload, uploadToYoutube } from '@/lib/youtube-upload';
+import { applyLocalModel, undoLocalModel } from '@/lib/local-model';
 import { lockRendered } from '@/lib/lock';
 import { needsPanelCrops } from '@/lib/crop-guard';
 import { jobLLM } from '@/lib/ai-meter';
@@ -276,8 +277,6 @@ export async function POST(req: Request, { params }: Ctx) {
         const r = await checkShots(id, ctx, { from: body.from, to: body.to });
         // o gestor audita o resultado já validado (1 chamada); nunca derruba a validação
         await auditProject(id, ctx, signal, 'check').then((m) => ctx.log(m)).catch((e) => ctx.log(`Auditoria do gestor falhou: ${(e as Error).message.slice(0, 160)}`));
-        // o modelo local ajusta o trecho validado ao jeito do dono, antes de ele editar (nunca derruba a validação)
-        if (localModelReady()) await applyLocalModel(id, ctx, { from: body.from, to: body.to }).catch((e) => ctx.log(`Modelo local falhou: ${(e as Error).message.slice(0, 300)}`));
         snapshotBaseline(id);
         return r;
       }, { chain: true }),
@@ -310,7 +309,8 @@ export async function POST(req: Request, { params }: Ctx) {
   }
   if ((body as { kind: string }).kind === 'model') {
     const b = body as unknown as { from?: number; to?: number };
-    return Response.json(startJob('model', id, async (ctx) => { const r = await applyLocalModel(id, ctx, { from: b.from, to: b.to }); snapshotBaseline(id); return r; }));
+    // passo 4: no vídeo todo emenda o render no modo automático; num trecho (aba IA do editor), não
+    return Response.json(startJob('model', id, async (ctx) => { const r = await applyLocalModel(id, ctx, { from: b.from, to: b.to }); snapshotBaseline(id); return r; }, { chain: !b.from && !b.to }));
   }
   if ((body as { kind: string }).kind === 'modelUndo') {
     try {
@@ -319,6 +319,18 @@ export async function POST(req: Request, { params }: Ctx) {
       return Response.json(r);
     } catch (e) {
       return new Response((e as Error).message, { status: 409 });
+    }
+  }
+  if ((body as { kind: string }).kind === 'youtube') {
+    // publica no canal do dono: só a tela do próprio app pode pedir
+    const origin = req.headers.get('origin');
+    if (origin && new URL(origin).host !== req.headers.get('host')) return new Response('Origem não permitida', { status: 403 });
+    if (projectJobs(id).some((j) => (j.kind === 'render' || j.kind === 'youtube') && j.status === 'running')) return new Response('Há um render ou envio rodando neste projeto: espere terminar.', { status: 409 });
+    try {
+      const upload = checkUpload(id, (body as unknown as { upload?: Record<string, unknown> }).upload ?? {});
+      return Response.json(startJob('youtube', id, (ctx) => uploadToYoutube(id, upload, ctx)));
+    } catch (e) {
+      return new Response((e as Error).message, { status: 400 });
     }
   }
   if ((body as { kind: string }).kind === 'hooks') {
@@ -356,6 +368,8 @@ export async function POST(req: Request, { params }: Ctx) {
   }
   if ((body.kind === 'render' || body.kind === 'polish') && projectJobs(id).some((j) => (j.kind === 'render' || j.kind === 'polish') && j.status === 'running'))
     return new Response('Já tem um render rodando neste projeto: espere terminar (ou cancele) antes de começar outro.', { status: 409 });
+  // renderizar apagaria o vídeo antigo no meio do envio
+  if (body.kind === 'render' && projectJobs(id).some((j) => j.kind === 'youtube' && j.status === 'running')) return new Response('O vídeo está sendo enviado ao YouTube: espere terminar antes de renderizar.', { status: 409 });
   if (body.kind === 'render' && projectJobs(id).some((j) => j.kind === 'model' && j.status === 'running')) return new Response('O modelo local está ajustando os recortes deste projeto: espere terminar antes de renderizar.', { status: 409 });
   if (body.kind === 'render' && projectJobs(id).some((j) => j.kind === 'replicate' && j.status === 'running')) return new Response('Seus ajustes estão sendo replicados neste projeto: espere terminar antes de renderizar.', { status: 409 });
   // REGRA: a validação (passo 3) é obrigatória antes de qualquer render, venha o pedido do automático, do modal de dúvidas ou do editor

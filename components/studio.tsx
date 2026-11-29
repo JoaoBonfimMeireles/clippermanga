@@ -1,4 +1,5 @@
 'use client';
+import { stepDone as stepOk } from '@/lib/stage';
 // Estúdio do projeto: importar páginas → montar a linha do tempo (ordem, duração, foco, movimento, texto)
 // com a prévia ao lado → escolher a narração → gerar roteiro pela IA (opcional) → renderizar.
 import { ChapterLimitControl } from './chapter-limit-control';
@@ -210,8 +211,8 @@ export function Studio({ id }: { id: string }) {
     } catch {
       /* sem storage */
     }
-    const next = NEXT[a.kind];
     const forced = a.kind === 'check' && forceRender.current;
+    const next = forced ? 'render' : NEXT[a.kind];
     forceRender.current = false;
     if (done.status === 'done' && next && forced) {
       load().then(() => startRef.current?.({ kind: next }));
@@ -345,14 +346,7 @@ export function Studio({ id }: { id: string }) {
   // o que está rodando vale mais que um job antigo (cancelado/com erro) que calhou de estar depois na lista
   const pickKind = (k: string) => jobs.filter((j) => j.kind === k).sort((a, b) => Number(a.status === 'running') - Number(b.status === 'running') || (a.startedAt ?? 0) - (b.startedAt ?? 0)).at(-1);
   const lastOf = pickKind;
-  const ORDER = ['script', 'edit', 'check', 'render'];
-  const stepDone = (k: string): boolean => {
-    const j = lastOf(k);
-    if (j?.status !== 'done') return false;
-    const prev = ORDER[ORDER.indexOf(k) - 1];
-    if (!prev) return true;
-    return stepDone(prev) && (j.endedAt ?? 0) >= (lastOf(prev)?.endedAt ?? 0); // só vale se todos os passos anteriores também estão prontos
-  };
+  const stepDone = (k: string): boolean => stepOk(jobs, k);
   const stepCls = (k: string, _prev?: string) => (stepDone(k) ? 'btn border-green-500 bg-green-600/25 text-green-300' : 'btn');
   const lastJobs = [...new Set(jobs.map((j) => j.kind))].flatMap((k) => pickKind(k) ?? []).sort(
     (a, b) => Number(b.status === 'running') - Number(a.status === 'running') || (b.endedAt ?? b.startedAt ?? 0) - (a.endedAt ?? a.startedAt ?? 0),
@@ -449,13 +443,13 @@ export function Studio({ id }: { id: string }) {
           {!!p.minMinutes && p.minMinutes >= 60 && <span className="text-muted-foreground">({Math.floor(p.minMinutes / 60)}h{String(Math.round(p.minMinutes % 60)).padStart(2, '0')})</span>}
         </label>
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <label className="flex cursor-pointer items-center gap-1 text-sm" title="Ao terminar um passo sem erro, já começa o próximo: roteiro → editar com IA → validar → renderizar. Clique no passo de onde quer começar.">
+          <label className="flex cursor-pointer items-center gap-1 text-sm" title="Ao terminar um passo sem erro, já começa o próximo: roteiro → editar com IA → validar → ajustar no computador → renderizar. Clique no passo de onde quer começar.">
             <input type="checkbox" checked={!!p.auto} onChange={(e) => edit((d) => (d.auto = e.target.checked))} />
             Automático
           </label>
           {p.auto && !autoSaved && <span className="text-xs text-amber-500">salvando…</span>}
           {p.auto && autoSaved && (
-            <span className="rounded bg-emerald-600/25 px-1.5 py-0.5 text-xs font-medium text-emerald-300" title="Ativo e salvo no servidor: o próximo passo começa sozinho quando o anterior terminar, mesmo com esta tela fechada, recarregada ou o computador sem ninguém. Roteiro → edição → validação → render (→ inglês, se marcado).">
+            <span className="rounded bg-emerald-600/25 px-1.5 py-0.5 text-xs font-medium text-emerald-300" title="Ativo e salvo no servidor: o próximo passo começa sozinho quando o anterior terminar, mesmo com esta tela fechada, recarregada ou o computador sem ninguém. Roteiro → edição → validação → ajuste no computador → render (→ inglês, se marcado).">
               ✔ Automático ativo
             </span>
           )}
@@ -473,14 +467,17 @@ export function Studio({ id }: { id: string }) {
           <button className={stepCls('check', 'edit')} disabled={running || !p.shots.length || needsPanelCrops(p)} onClick={() => start({ kind: 'check' })} title={!p.shots.length ? 'Travado: faça o passo 2 (Editar com IA) antes' : 'Passo 3: uma IA leve confere se o texto bate com a imagem, se não é só balão e se a cena não ficou cortada ou pequena; troca o que estiver errado.'}>
             3 · Validar (IA)
           </button>
+          <button className={stepCls('model')} disabled={running || !p.shots.length || needsPanelCrops(p)} onClick={() => start({ kind: 'model' })} title={!p.shots.length ? 'Travado: faça o passo 2 (Editar com IA) antes' : 'Passo 4: seu computador ajusta os recortes com o que aprendeu das suas correções. Não gasta IA, não mexe no que você ajustou à mão e dá para desfazer na aba IA do editor. Pode rodar sozinho.'}>
+            4 · Ajustar no computador
+          </button>
           <LastRenderInfo p={p} />
           <button
             className={stepDone('render') ? 'btn border-green-500 bg-green-600 text-white' : 'btn-primary'}
             disabled={running || !p.shots.length || needsPanelCrops(p) || !Object.keys(p.pageScript ?? {}).length}
-            title={needsPanelCrops(p) ? 'Travado: faça o passo 2 (Editar com IA) antes' : !Object.keys(p.pageScript ?? {}).length ? 'Travado: faça o passo 1 (Gerar roteiro) antes' : 'Passo 4: renderiza o vídeo'}
+            title={needsPanelCrops(p) ? 'Travado: faça o passo 2 (Editar com IA) antes' : !Object.keys(p.pageScript ?? {}).length ? 'Travado: faça o passo 1 (Gerar roteiro) antes' : 'Passo 5: renderiza o vídeo'}
             onClick={() => start({ kind: 'render' })}
           >
-            4 · Renderizar vídeo
+            5 · Renderizar vídeo
           </button>
           {/* opcional: depois do vídeo em português, a IA traduz o roteiro e gera também o áudio em inglês */}
           <label className="flex cursor-pointer items-center gap-1 text-sm" title="Depois que o vídeo em português ficar pronto, traduz o roteiro para inglês e gera também a versão com narração em inglês (arquivo à parte). Opcional.">
@@ -1007,7 +1004,7 @@ export function Studio({ id }: { id: string }) {
   );
 }
 
-const NEXT: Record<string, string | undefined> = { script: 'edit', edit: 'check', check: 'render', render: 'english' };
+const NEXT: Record<string, string | undefined> = { script: 'edit', edit: 'check', check: 'model', model: 'render', render: 'english' };
 
 function JobLogList({ logs, running }: { logs: string[]; running: boolean }) {
   const ref = useStickBottom<HTMLOListElement>(logs.length);

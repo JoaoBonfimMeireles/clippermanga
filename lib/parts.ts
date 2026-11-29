@@ -19,7 +19,7 @@ import { NARRATOR_STYLE } from './narrator';
 import { readSeries, seriesKey, seriesPrompt } from './series';
 import { listProjects, projectDir, readProject, updateProject } from './store';
 import { cleanSpeechText } from './speech-text';
-import { withoutTold } from './repeats';
+import { replaceTexts, withoutTold } from './repeats';
 import { chaptersInOrder } from './timeline';
 import { HOOK_INTRO_ID, HOOK_OUTRO_ID, isHook, partNumber, syncHookShots } from './part-hooks';
 import type { StudioProject } from './types';
@@ -50,8 +50,39 @@ Ambos são falas contínuas (sem listas, sem emojis, sem marcações) e seguem o
 ${NARRATOR_STYLE}
 Responda SOMENTE JSON: {"intro":"...","outro":"..."}`;
 
+const SYSTEM_REVIEW = `Você revisa a emenda entre a ABERTURA de um vídeo narrado e as primeiras falas numeradas da história, ditas logo depois dela.
+Procure REPETIÇÃO DE SENTIDO, mesmo com palavras totalmente diferentes: uma fala que volta a apresentar a mesma situação, cena, perigo ou promessa que a abertura acabou de dizer (ex.: a abertura fala em inimigos que nem imagino e a fala seguinte volta a dizer que estou cercado de monstros que não entendo), ou que quebra a fluidez entre a abertura e o que vem em seguida.
+- Se uma fala repete e NÃO traz fato novo necessário para entender a história, coloque o número dela em "cut" (no máximo 2). A abertura precisa emendar direto na primeira fala que sobrar.
+- Se a fala traz um fato necessário, não corte: reescreva a abertura para não antecipar esse conteúdo.
+- Sem problema: "cut": [] e a abertura igual.
+A abertura continua em primeira pessoa, português do Brasil, 25 a 60 palavras, sem inventar fatos.
+Responda SOMENTE JSON: {"cut":[],"intro":"..."}`;
+
+/**
+ * A trava de `repeats` só pega frase igual ou quase igual; aqui a IA compara o SENTIDO da abertura com o começo da história.
+ * Só corta falas que estão em `cuttable` (roteiro recém-escrito); nas demais, quem muda é a abertura.
+ */
+async function reviewIntro(llm: LLMProvider, intro: string, start: { id: string; text: string }[], cuttable: ReadonlySet<string>, ctx: JobCtx): Promise<{ intro: string; cut: string[] }> {
+  try {
+    const raw = await llm.complete({
+      system: SYSTEM_REVIEW,
+      prompt: `ABERTURA: "${intro}"\n\nPrimeiras falas da história:\n${start.map((s, i) => `${i + 1}. ${cuttable.has(s.id) ? '' : '(NÃO pode ser cortada) '}${s.text}`).join('\n')}`,
+      maxTokens: 800,
+      temperature: 0.2,
+      signal: ctx.signal,
+    });
+    const out = extractJson(raw) as { cut?: unknown[]; intro?: string };
+    const cut = [...new Set((out.cut ?? []).map((n) => start[Number(n) - 1]?.id))].filter((id): id is string => !!id && cuttable.has(id)).slice(0, 2);
+    return { intro: cleanSpeechText(String(out.intro ?? '')).trim() || intro, cut };
+  } catch (e) {
+    if (ctx.signal?.aborted) throw e;
+    ctx.log(`Revisão da abertura não saiu (${(e as Error).message.slice(0, 140)}): confira o começo do vídeo`);
+    return { intro, cut: [] };
+  }
+}
+
 /** Escreve (ou refaz) os dois ganchos da parte com a IA e coloca na linha do tempo. */
-export async function generateHooks(projectId: string, ctx: JobCtx, opts: { llm?: LLMProvider; only?: 'intro' | 'outro' } = {}): Promise<string> {
+export async function generateHooks(projectId: string, ctx: JobCtx, opts: { llm?: LLMProvider; only?: 'intro' | 'outro'; cuttable?: ReadonlySet<string> } = {}): Promise<string> {
   let p = readProject(projectId);
   if (!p) throw new Error('Projeto não encontrado');
   const n = partNumber(p);
@@ -75,11 +106,26 @@ export async function generateHooks(projectId: string, ctx: JobCtx, opts: { llm?
     signal: ctx.signal,
   });
   const out = extractJson(raw) as { intro?: string; outro?: string };
-  const told = body.map((s) => s.text);
-  const intro = withoutTold(cleanSpeechText(String(out.intro ?? '')).trim(), told).trim();
+  let draft = cleanSpeechText(String(out.intro ?? '')).trim();
+  let cut: string[] = [];
+  if (draft && opts.only !== 'outro') ({ intro: draft, cut } = await reviewIntro(llm, draft, body.slice(0, 4), opts.cuttable ?? new Set(), ctx));
+  const dropped = body.filter((s) => cut.includes(s.id));
+  const told = body.filter((s) => !cut.includes(s.id)).map((s) => s.text);
+  const intro = withoutTold(draft, told).trim();
   const outro = withoutTold(cleanSpeechText(String(out.outro ?? '')).trim(), [...told, intro]).trim();
   if (!intro && !outro) throw new Error('A IA não devolveu os ganchos; rode de novo');
   updateProject(projectId, (cur) => {
+    // sem abertura nova, nada é cortado
+    if (intro && dropped.length) {
+      replaceTexts(cur, new Map(dropped.map((s) => [s.id, ''])));
+      // a edição com IA reparte o roteiro por página: a fala cortada sai dele também
+      for (const s of dropped) {
+        const t = cur.pageScript?.[s.pageId];
+        if (t) cur.pageScript![s.pageId] = t.replace(s.text, '').replace(/\s+/g, ' ').trim();
+        if (cur.pageScript && !cur.pageScript[s.pageId]) delete cur.pageScript[s.pageId];
+      }
+      ctx.log(`Fala(s) do começo que repetiam a abertura tiradas: ${dropped.map((s) => `"${s.text}"`).join(', ')}`);
+    }
     const part = (cur.part ??= { number: n });
     for (const [kind, text] of [['intro', intro], ['outro', outro]] as const) {
       if (!text || (opts.only && opts.only !== kind)) continue;

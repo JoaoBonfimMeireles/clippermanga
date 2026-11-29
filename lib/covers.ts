@@ -15,3 +15,15 @@ export function listCovers(id: string): string[] {
     return [];
   }
 }
+
+/** O arquivo enviado, sem redução (preview/original/<mesmo nome>.<ext>); null nas imagens antigas. */
+export function originalOf(id: string, cover: string): string | null {
+  const dir = path.join(coverDir(id), 'original');
+  const base = cover.replace(/\.jpg$/, '');
+  try {
+    const f = fs.readdirSync(dir).find((x) => path.parse(x).name === base);
+    return f ? path.join(dir, f) : null;
+  } catch {
+    return null;
+  }
+}
