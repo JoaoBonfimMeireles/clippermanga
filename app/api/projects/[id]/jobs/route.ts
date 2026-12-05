@@ -56,6 +56,9 @@ export async function POST(req: Request, { params }: Ctx) {
     const intro = form.get('intro') === '1';
     let at = Math.max(0, Math.floor(Number(form.get('at')) || 0)); // posição na linha do tempo (0 = começo)
     const replaceShot = (form.get('replace') as string | null) || ''; // id da parte que troca de imagem
+    // índice (0 = primeira imagem extra) da imagem durante a fala que troca; vazio = a imagem principal da parte
+    const replaceExtraRaw = form.get('replaceExtra') as string | null;
+    const replaceExtra = replaceExtraRaw === null || replaceExtraRaw === '' ? -1 : Math.floor(Number(replaceExtraRaw));
     return Response.json(
       startJob('import', id, async (ctx) => {
         const before = new Set(readProject(id)?.pages.map((x) => x.id));
@@ -70,11 +73,19 @@ export async function POST(req: Request, { params }: Ctx) {
             const added = cur.pages.find((x) => !before.has(x.id));
             const s = cur.shots.find((x) => x.id === replaceShot);
             if (!added || !s) return;
+            if (replaceExtra >= 0) {
+              // imagem extra (durante a fala): troca só ela, a principal e as outras ficam como estão
+              const ex = s.extra?.[replaceExtra];
+              if (!ex) return;
+              Object.assign(ex, { pageId: added.id, focus: FULL, fit: 'contain' as const, rotate: undefined, stretch: undefined, zoom: undefined, scroll: undefined });
+              ok = true;
+              return;
+            }
             Object.assign(s, { pageId: added.id, focus: FULL, fit: 'contain' as const, rotate: undefined, stretch: undefined, zoom: undefined, newImage: true });
             ok = true;
           });
-          if (!ok) throw new Error('Não achei a parte para trocar a imagem (ela foi apagada?)');
-          return 'Imagem da parte trocada';
+          if (!ok) throw new Error('Não achei a parte (ou a imagem durante a fala) para trocar (ela foi apagada?)');
+          return replaceExtra >= 0 ? 'Imagem durante a fala trocada' : 'Imagem da parte trocada';
         }
         if (intro) {
           // imagem inicial: entra no começo da linha do tempo, inteira, com laterais desfocadas

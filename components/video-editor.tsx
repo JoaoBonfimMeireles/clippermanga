@@ -906,11 +906,13 @@ export function VideoEditor({ id }: { id: string }) {
     start(fd);
   };
   // troca a imagem da parte selecionada por um arquivo novo (a fala e a duração ficam)
-  const replaceImage = (f: File) => {
+  // extraIdx: troca uma imagem "durante a fala" (0 = a primeira extra); sem ele, troca a imagem principal da parte
+  const replaceImage = (f: File, extraIdx?: number) => {
     const fd = new FormData();
     fd.append('files', f);
     fd.append('chapter', 'Imagens');
     fd.append('replace', shot.id);
+    if (extraIdx !== undefined) fd.append('replaceExtra', String(extraIdx));
     start(fd);
   };
   // partes só com imagem, sem fala nenhuma
@@ -1395,7 +1397,7 @@ export function VideoEditor({ id }: { id: string }) {
                 </div>
                 <div className="space-y-1 rounded border p-2 text-xs">
                   <p className="font-medium">🎞 Imagens durante a fala ({1 + (shot.extra?.length ?? 0)})</p>
-                  <p className="text-[11px] text-muted-foreground">Enquanto a voz fala esta parte, as imagens vão trocando, nesta ordem. O tempo da parte é dividido entre elas.</p>
+                  <p className="text-[11px] text-muted-foreground">Enquanto a voz fala esta parte, as imagens vão trocando, nesta ordem. O tempo da parte é dividido entre elas. Para trocar uma delas por uma imagem do seu computador (ex.: a foto do protagonista), clique em “trocar” embaixo da miniatura.</p>
                   <div className="flex flex-wrap gap-1">
                     {[{ pageId: shot.pageId }, ...(shot.extra ?? [])].map((v, k) => {
                       const vp = pageById.get(v.pageId);
@@ -1403,6 +1405,20 @@ export function VideoEditor({ id }: { id: string }) {
                         <div key={k} className="relative">
                           {vp && <img src={pageUrl(p.id, vp, 96)} alt="" className="h-16 w-12 rounded-sm border object-cover" />}
                           <span className="absolute left-0.5 top-0.5 rounded bg-black/70 px-1 text-[10px]">{k + 1}</span>
+                          <label className={`absolute bottom-0.5 left-0.5 right-0.5 rounded bg-black/70 py-0.5 text-center text-[10px] ${running ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:bg-primary'}`} title={running ? 'Espere o job atual terminar para enviar uma imagem.' : `Enviar do computador uma imagem para trocar a ${k + 1}ª deste trecho`}>
+                            ↑ trocar
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              disabled={running}
+                              onChange={(e) => {
+                                const f = e.target.files?.[0];
+                                e.target.value = '';
+                                if (f) replaceImage(f, k === 0 ? undefined : k - 1);
+                              }}
+                            />
+                          </label>
                           {k > 0 && (
                             <button className="absolute -right-1 -top-1 rounded-full bg-destructive px-1 text-[10px] text-white" title="Tirar esta imagem" onClick={() => patch({ extra: shot.extra!.filter((_, j) => j !== k - 1) })}>
                               ✕
