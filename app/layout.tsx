@@ -3,7 +3,10 @@ import Link from 'next/link';
 import './globals.css';
 import { QuestionsLink } from '@/components/learn-questions';
 import { ClaudeUsageBadge } from '@/components/claude-usage-badge';
+import { AntigravityUsageBadge } from '@/components/antigravity-usage-badge';
+import { AiModeSwitch } from '@/components/ai-mode-switch';
 import { TrainButton } from '@/components/train-button';
+import { AntigravityLoginButton } from '@/components/antigravity-login-button';
 
 export const metadata: Metadata = { title: 'Mangá em Vídeo', description: 'Transforme capítulos de mangá em vídeo com controle manual' };
 
@@ -23,8 +26,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="font-semibold">
               Mangá <span className="text-primary">em Vídeo</span>
             </Link>
-            <ClaudeUsageBadge />
+            <AiModeSwitch />
+            <div className="ml-4 flex flex-col gap-0.5">
+              <ClaudeUsageBadge />
+              <AntigravityUsageBadge />
+            </div>
             <TrainButton />
+            <AntigravityLoginButton />
             <Link href="/gestao" className="ml-auto text-sm text-muted-foreground hover:text-foreground">
               Gestão
             </Link>

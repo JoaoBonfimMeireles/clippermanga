@@ -1,3 +1,4 @@
+import { obraTexto } from './obra';
 // Encurta o roteiro já escrito até caber na duração-alvo do vídeo (só texto, sem reler páginas).
 // Trabalha em trechos seguidos do mesmo capítulo: a IA reescreve as falas do trecho com um teto de palavras,
 // mantendo a ordem, a continuidade e uma fala por parte (parte sem importância pode ficar vazia).
@@ -96,7 +97,7 @@ export async function condenseScript(projectId: string, ctx: JobCtx): Promise<st
       try {
         const raw = await llm.complete({
           system: SYSTEM,
-          prompt: `${p.context ? `Obra: ${p.context.slice(0, 1500)}\n` : ''}${p.chapterContexts?.[chapterOf.get(chunk[0].pageId) ?? ''] ? `Resumo do capítulo: ${p.chapterContexts[chapterOf.get(chunk[0].pageId)!].slice(0, 400)}
+          prompt: `${p.context ? `Obra: ${obraTexto(p)}\n` : ''}${p.chapterContexts?.[chapterOf.get(chunk[0].pageId) ?? ''] ? `Resumo do capítulo: ${p.chapterContexts[chapterOf.get(chunk[0].pageId)!].slice(0, 400)}
 ` : ''}${prevTail ? `Narração logo antes deste trecho (contexto, não reescreva): "${prevTail.slice(-300)}"\n` : ''}TETO OBRIGATÓRIO: ${cap} palavras no total (hoje são ${have}, corte para ~${Math.round(ratio * 100)}%). Respeite o "máx" de cada parte.${feedback} ${spoken.length} partes:\n${list}`,
           maxTokens: 400 + cap * 3,
           temperature: 0.3,

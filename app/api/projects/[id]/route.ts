@@ -6,7 +6,7 @@ import type { Doubt, StudioProject } from '@/lib/types';
 import { dedupeImports, hasDuplicateImports, healTest } from '@/lib/cut-profiles';
 import { logDoubtAnswers, logEdits } from '@/lib/learning';
 import { mergeShots } from '@/lib/shots-merge';
-import { syncHookShots } from '@/lib/parts';
+import { forgetRemovedHooks, syncHookShots } from '@/lib/parts';
 import { applyChapterLimit } from '@/lib/chapter-limit';
 
 export const dynamic = 'force-dynamic';
@@ -47,6 +47,7 @@ export async function PUT(req: Request, { params }: Ctx) {
       // a tela diz quais partes mudou: só essas valem; o resto fica como está no disco (um job pode ter mexido depois
       // que a tela carregou). Sem isso o salvamento desfazia o trabalho do job e anotava a diferença como correção sua.
       if (body.shots && Array.isArray(body.changedIds)) body.shots = mergeShots(cur.shots, body.shots, { changedIds: body.changedIds, removedIds: body.removedIds ?? [] });
+      const shotsBefore = cur.shots;
       // anota o que o usuário mudou na linha do tempo (a IA aprende com isso depois do render)
       if (body.shots) {
         try {
@@ -69,13 +70,15 @@ export async function PUT(req: Request, { params }: Ctx) {
         if (cur.part) syncHookShots(cur);
         else cur.shots = cur.shots.filter((s) => !s.hook);
       }
-      for (const k of ['title', 'context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'chapterContexts', 'shots', 'cutWords', 'targetMinutes', 'minMinutes', 'englishAudio', 'autoPaid', 'series', 'fullVideoUrl', 'doubts', 'lockedPages', 'lastImportUrl', 'ytTitle', 'publishedAt', 'partLabel', 'auto'] as const) {
+      for (const k of ['title', 'context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'chapterContexts', 'shots', 'cutWords', 'bgm', 'targetMinutes', 'minMinutes', 'englishAudio', 'autoPaid', 'series', 'fullVideoUrl', 'doubts', 'lockedPages', 'lastImportUrl', 'ytTitle', 'publishedAt', 'partLabel', 'auto'] as const) {
         if (body[k] === undefined) continue;
         // guarda a data anterior para poder voltar (trocar de lugar com a atual = desfazer/refazer)
         if (k === 'publishedAt' && (body[k] || undefined) !== cur.publishedAt) cur.prevPublishedAt = cur.publishedAt;
         // string vazia = limpar o campo
         (cur as unknown as Record<string, unknown>)[k] = (k === 'ytTitle' || k === 'publishedAt' || k === 'partLabel') && !body[k] ? undefined : body[k];
       }
+      // gancho apagado na tela: o texto guardado sai junto (o render não pode recriar)
+      if (body.shots) forgetRemovedHooks(cur, shotsBefore);
     });
     return Response.json(p);
   } catch (e) {

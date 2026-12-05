@@ -100,7 +100,7 @@ export async function translateZh(projectId: string, ctx: JobCtx, signal: AbortS
   const p = readProject(projectId);
   if (!p?.lastRender?.segments?.length) throw new Error('Renderize o vídeo antes');
   const parts = spoken(p);
-  const llm = createMangaLLM({ paidGate: ctx.paid });
+  const llm = createMangaLLM({ paidGate: ctx.paid, noClaude: ctx.noClaude });
   llm.onNotice = ctx.log;
   const version = 'zh1';
   const done = loadCheckpoint<string>(projectId, 'subs-zh', version);

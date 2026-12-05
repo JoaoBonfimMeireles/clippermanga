@@ -3,11 +3,11 @@
 // que antes baixavam a página inteira (tiras de webtoon com vários MB) para mostrar 100 px.
 import fs from 'node:fs';
 import path from 'node:path';
-import { Readable } from 'node:stream';
 import { createHash } from 'node:crypto';
 import { isInside } from '@clipper/shared/server';
 import { runFfmpeg } from '@clipper/video-processing';
 import { projectDir, peekProject } from '@/lib/store';
+import { fileStream } from '@/lib/file-stream';
 
 export const dynamic = 'force-dynamic';
 
@@ -137,7 +137,7 @@ export async function GET(req: Request) {
     const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
     const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
     if (start >= size || start > end) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size}` } });
-    return new Response(Readable.toWeb(fs.createReadStream(full, { start, end })) as unknown as ReadableStream, { status: 206, headers: { ...headers, 'content-range': `bytes ${start}-${end}/${size}`, 'content-length': String(end - start + 1) } });
+    return new Response(fileStream(full, { start, end }), { status: 206, headers: { ...headers, 'content-range': `bytes ${start}-${end}/${size}`, 'content-length': String(end - start + 1) } });
   }
-  return new Response(Readable.toWeb(fs.createReadStream(full)) as unknown as ReadableStream, { headers: { ...headers, 'content-length': String(size) } });
+  return new Response(fileStream(full), { headers: { ...headers, 'content-length': String(size) } });
 }

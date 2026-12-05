@@ -15,8 +15,8 @@ function install() {
   setLLMUsageListener((e) => als.getStore()?.push(e));
 }
 
-/** O provedor atual é o Claude (assinatura pelo CLI ou API)? Pago/limitado: vale economizar chamadas. */
-export const isClaude = (llm: Pick<LLMProvider, 'name'>) => /claude|anthropic/i.test(llm.name);
+/** O provedor atual é Claude ou Antigravity (assinatura pelo CLI ou API)? Pago/limitado: vale economizar chamadas. */
+export const isClaude = (llm: Pick<LLMProvider, 'name'>) => /claude|anthropic|antigravity/i.test(llm.name);
 
 interface Row {
   provider: string;
@@ -123,8 +123,8 @@ export function meter(llm: LLMProvider): MeteredLLM {
 }
 
 /** Provedor do job (OmniRoute → reserva do app de cortes), com avisos no log e medidor de uso. */
-export function jobLLM(ctx: Pick<JobCtx, 'log' | 'paid'>): MeteredLLM {
-  const llm = createMangaLLM({ paidGate: ctx.paid });
+export function jobLLM(ctx: Pick<JobCtx, 'log' | 'paid' | 'noClaude'>): MeteredLLM {
+  const llm = createMangaLLM({ paidGate: ctx.paid, noClaude: ctx.noClaude });
   if (!llm) throw new Error('Configure um provedor de IA (OMNIROUTE_API_KEY no .env ou Configurações do app de cortes)');
   llm.onNotice = ctx.log;
   return meter(llm);

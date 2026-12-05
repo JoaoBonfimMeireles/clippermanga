@@ -1,3 +1,4 @@
+import { obraTexto } from './obra';
 // Etapa 3 · Polir com IA: o usuário descreve o ajuste em texto ("tira a palavra cara", "estica mais a parte 12",
 // "deixa as partes de conversa mais curtas") e a IA transforma isso em mudanças na linha do tempo. Depois o vídeo
 // é renderizado de novo — a narração já está em cache, então não gasta voz.
@@ -50,7 +51,7 @@ export async function polishProject(projectId: string, prompt: string, ctx: JobC
         .filter(Boolean)
         .join('\n\n');
   if (!whole) ctx.log(`Polindo só as partes ${from}–${to}`);
-  const about = p.context ? `Sobre a obra: ${p.context.slice(0, 1500)}\n\n` : '';
+  const about = p.context ? `Sobre a obra: ${obraTexto(p)}\n\n` : '';
   const raw = await llm.complete({ system: SYSTEM, prompt: `${learningPrompt()}Pedido: ${prompt}\n\n${about}Partes:\n${list}`.slice(0, 90000), maxTokens: 6000, temperature: 0.2, tier: 'small', signal });
   const out = extractJson(raw) as { cutWords?: string[]; edits?: { part?: number; text?: string; stretch?: number; zoom?: number; fit?: string; motion?: string; duration?: number; remove?: boolean; sameImage?: boolean }[]; note?: string };
   const words = (out.cutWords ?? []).map((w) => String(w).trim()).filter(Boolean);

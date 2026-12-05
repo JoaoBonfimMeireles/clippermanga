@@ -174,7 +174,7 @@ export async function planShorts(p: StudioProject, ctx: JobCtx, signal: AbortSig
   if (cached) ctx.log('Usando o plano de shorts já feito antes (nenhuma chamada de IA)');
   rawAll ??= [];
   let res = normalizePlan(p, rawAll, ctx.log);
-  const llm = cached ? null : createMangaLLM({ paidGate: ctx.paid });
+  const llm = cached ? null : createMangaLLM({ paidGate: ctx.paid, noClaude: ctx.noClaude });
   if (llm) llm.onNotice = ctx.log;
   for (let attempt = 1; llm && attempt <= MAX_ATTEMPTS && res.items.length < n; attempt++) {
     const need = n - res.items.length;

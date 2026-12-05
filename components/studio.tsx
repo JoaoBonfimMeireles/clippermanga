@@ -10,6 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MANGA_SIZES, type MangaFormat } from '@clipper/shared';
 import { FULL, jobEta, quotaFromLogs, quotaText, MOTIONS, type JobInfo, type Motion, type Rect, type Shot, type StudioPage, type StudioProject } from '@/lib/types';
 import { expandChapters, hasVar, numbersIn, parseRange } from '@/lib/ranges';
+import { OBRA_MAX, OBRA_MIN, temSinopse } from '@/lib/obra';
 import { addPagesToTimeline, buildTimeline, chapterNum, chaptersInOrder } from '@/lib/timeline';
 import { DEFAULT_VOICE } from '@/lib/voices';
 import { needsPanelCrops } from '@/lib/crop-guard';
@@ -30,7 +31,7 @@ const srtT = (t: number) => {
 /** Baixa o roteiro em inglês (txt) ou a legenda (srt, com os tempos do último render em português). */
 /** Nome do passo + posição na ordem 1 roteiro → 2 edição → 3 validação → 4 render. */
 const STEP_NO: Record<string, number> = { script: 1, edit: 2, check: 3, render: 4 };
-const JOB_NAMES: Record<string, string> = { test: 'Teste finalizado', import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês' };
+const JOB_NAMES: Record<string, string> = { test: 'Teste finalizado', import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', read: 'Leitura das páginas', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês' };
 const jobLabel = (kind: string) => `${JOB_NAMES[kind] ?? kind}${STEP_NO[kind] ? ` (${STEP_NO[kind]}/4)` : ''}`;
 
 function dl(p: StudioProject, kind: 'txt' | 'srt') {
@@ -864,9 +865,9 @@ export function Studio({ id }: { id: string }) {
           <div className="space-y-2 rounded-lg border p-3">
             <p className="text-sm font-medium">Resumo da obra</p>
             <p className="text-xs text-muted-foreground">
-              Cole o resumo do webtoon ou do anime: personagens principais (nomes certos), a trama e o tom. A IA usa desde a leitura das páginas, no recorte e na narração, para acertar quem é quem e o que importa.
+              Cole a sinopse completa da obra, quanto mais detalhada melhor: personagens principais e secundários (nomes certos), a trama capítulo a capítulo, o tom e o que é segredo ou revelação futura. A IA lê tudo isso antes de escrever, para acertar quem é quem, a pegada da história e não contar o que ainda não aconteceu. Sem pelo menos {OBRA_MIN} caracteres o roteiro não é gerado.
             </p>
-            <textarea className="field h-32 text-sm" placeholder="Ex.: Joo-heon é um caçador de relíquias que volta 15 anos no tempo..." value={p.context} onChange={(e) => (setCtxSaved(false), edit((d) => (d.context = e.target.value)))} />
+            <textarea className="field h-64 text-sm" placeholder="Ex.: Joo-heon é um caçador de relíquias que volta 15 anos no tempo..." value={p.context} onChange={(e) => (setCtxSaved(false), edit((d) => (d.context = e.target.value)))} />
             <div className="flex items-center gap-2">
               <button
                 className="btn-primary"
@@ -877,7 +878,7 @@ export function Studio({ id }: { id: string }) {
               >
                 Salvar resumo da obra
               </button>
-              <span className="text-xs text-muted-foreground">{ctxSaved ? '✓ salvo' : `${p.context.length} caracteres (usa até 2.000)`}</span>
+              <span className={`text-xs ${temSinopse(p) ? 'text-muted-foreground' : 'text-amber-600'}`}>{ctxSaved ? '✓ salvo' : `${p.context.length.toLocaleString('pt-BR')} caracteres (a IA lê até ${OBRA_MAX.toLocaleString('pt-BR')})${temSinopse(p) ? '' : ' · falta sinopse para gerar o roteiro'}`}</span>
             </div>
           </div>
           <div className="space-y-2">

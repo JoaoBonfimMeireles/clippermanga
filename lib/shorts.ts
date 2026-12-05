@@ -243,7 +243,7 @@ export async function shortCaption(projectId: string, shortId: string, from: num
   to = Math.max(from, Math.min(n, Math.floor(to)));
   const text = p.shots.slice(from, to + 1).filter((s) => !skip.has(s.id)).map((s) => s.text.trim()).filter(Boolean).join(' ');
   if (!text) throw new Error('O trecho não tem fala para escrever a legenda');
-  const llm = createMangaLLM();
+  const llm = createMangaLLM({ paidGate: { allowed: () => true, denied: () => false, ask: () => undefined } });
   const raw = await llm.complete({ system: SYSTEM_CAPTION, prompt: `${exemplosPrompt()}Obra: ${p.series || p.title}\n\nNarração do trecho:\n${text.slice(0, 6000)}`, maxTokens: 1500, temperature: 0.6, signal });
   const j = extractJson(raw) as { title?: unknown; description?: unknown; tags?: unknown };
   const cap = {

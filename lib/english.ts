@@ -24,7 +24,7 @@ async function translateEn(projectId: string, ctx: JobCtx, signal: AbortSignal):
     .map((s) => ({ id: s.id, text: (cut.length ? stripWords(s.text, cut) : s.text).trim() }))
     .filter((x) => x.text);
   if (!parts.length) throw new Error('Nenhuma parte tem narração para traduzir');
-  const llm = createMangaLLM({ paidGate: ctx.paid });
+  const llm = createMangaLLM({ paidGate: ctx.paid, noClaude: ctx.noClaude });
   llm.onNotice = ctx.log;
   const done = loadCheckpoint<string>(projectId, 'audio-en', VERSION);
   const out: Record<string, string> = {};

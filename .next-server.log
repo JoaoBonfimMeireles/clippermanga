@@ -1,0 +1,1027 @@
+▲ Next.js 16.4.6
+- Local:         http://localhost:3100
+- Network:       http://100.113.214.42:3100
+✓ Ready in 1130ms
+✓ Running next.config.ts took 875ms
+[manga:check] Partes a validar: 840
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 1 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 2 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 3 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 4 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 5 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 6 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 7 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 8 neste job
+[manga:edit] Leitura das páginas: 871 já lidas antes (sem gastar IA)
+[manga:edit] Edição pela IA: 871 páginas, só texto, várias páginas por chamada
+[manga:edit] Leitura das páginas: 682 já lidas antes (sem gastar IA)
+[manga:edit] Edição pela IA: 682 páginas, só texto, várias páginas por chamada
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 9 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 10 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 11 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 12 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 13 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 14 neste job
+[manga:edit] Recortes: 487 borda(s) de quadro que cortavam o desenho foram encostadas na faixa lisa mais perto
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 15 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 16 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 17 neste job
+[manga:edit] Recortes: 688 borda(s) de quadro que cortavam o desenho foram encostadas na faixa lisa mais perto
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 18 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 19 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 20 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 21 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 22 neste job
+[manga:edit] Duração automática: sem teto por capítulo, a IA decide pela relevância de cada um
+[manga:edit] Usando o roteiro de 682 página(s) como guia do que focar
+[manga:edit] Retomando: 144 página(s) já editadas antes foram reaproveitadas
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 1 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 23 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 24 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 25 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 26 neste job
+[manga:edit] Duração automática: sem teto por capítulo, a IA decide pela relevância de cada um
+[manga:edit] Usando o roteiro de 871 página(s) como guia do que focar
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 1 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 27 neste job
+[manga:edit] Página 145 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 146: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 146: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 146 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 147 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 148 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 149 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 150 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, scene)
+[manga:edit] Página 151 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, action)
+[manga:edit] Página 152: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 152 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 2 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 28 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 29 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 30 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 31 neste job
+[manga:edit] Página 1 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, action)
+[manga:edit] Página 2 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 3 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, action)
+[manga:edit] Página 4 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 5 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, scene)
+[manga:edit] Página 6 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 7 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 8 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 2 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 32 neste job
+[manga:edit] Conferência do Opus em 10% não saiu (Resposta da IA sem JSON); segue sem ela
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 3 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 33 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 34 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 35 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 36 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 37 neste job
+[manga:edit] Página 9 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 10 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 11 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, reaction)
+[manga:edit] Página 12 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 13 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 14 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 15 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 16 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 3 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 38 neste job
+[manga:edit] Página 153 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 154 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 155: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 155 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 156: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 156 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (action, action, action)
+[manga:edit] Página 157 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, reaction)
+[manga:edit] Página 158 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 159: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 159 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 160 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 4 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 39 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 40 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 41 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 42 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 43 neste job
+[manga:edit] Página 17: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 17 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (reaction, reaction, reaction)
+[manga:edit] Página 18 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 19 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 20 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 21 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 22 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 23 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, scene)
+[manga:edit] Página 24 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 4 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 44 neste job
+[manga:edit] Página 161 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 162 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 163 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 164 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 165: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 165: 2 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 165 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 166 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 167 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 168 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 5 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 45 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 46 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 47 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 48 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 49 neste job
+[manga:edit] Página 25: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 25 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 26 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 27 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 28 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 29 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 30 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 31 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 32 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 5 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 50 neste job
+[manga:edit] Página 169 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 170: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 170 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 171 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 172: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 172 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 173 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 174 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 175 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 176 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 6 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 51 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 52 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 53 neste job
+[manga:edit] Página 33 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 34 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, scene)
+[manga:edit] Página 35 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 36: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 36 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 37 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 38: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 38 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 39 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 40 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 6 neste job
+[manga:edit] Conferência do Opus em 25% não saiu (Resposta da IA sem JSON); segue sem ela
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 7 neste job
+[manga:check] Reprovadas pela IA: 264 de 840 (balão 15, não bate 10, cortada 237, pequena 2)
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 54 neste job
+[manga:edit] Página 177 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 178 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 179: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 179 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 180: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 180 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 181: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 181 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 182: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 182 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 183 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 184: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 184 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 8 neste job
+[manga:edit] Página 41: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 41 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 42 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 43: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 43 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 44 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, reaction)
+[manga:edit] Página 45 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 46 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 47 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 48: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 48 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 7 neste job
+[manga:edit] Página 185 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 186 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 187: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 187 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 188 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 189: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 189: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 189 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 190: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 190 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (reaction, reaction, action)
+[manga:edit] Página 191 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 192 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 9 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 55 neste job
+[manga:edit] Página 193: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 193 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (dialogue, dialogue, scene)
+[manga:edit] Página 194 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, dialogue)
+[manga:edit] Página 195 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 196 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, reaction)
+[manga:edit] Página 197 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, reaction)
+[manga:edit] Página 198 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 199: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 199 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 200 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 10 neste job
+[manga:edit] Página 49 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 50 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 51: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 51 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 52 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 53 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 54 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 55 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 56 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 8 neste job
+[manga:edit] Página 201 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 202 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 203 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 204 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 205: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 205 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 206 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, reaction)
+[manga:edit] Página 207 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 208 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 11 neste job
+[manga:check] Trocadas por outro quadro: 25 · recorte ampliado para a cena inteira: 239
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 56 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 57 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 58 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 59 neste job
+[manga:edit] Página 209: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 209 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 210 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 211 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 212 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 213: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 213 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 214: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 214: 2 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 214 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 215: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 215 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 216: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 216 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 12 neste job
+[manga:edit] Página 57 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 58 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 59 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, action)
+[manga:edit] Página 60 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 61: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 61 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 62 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 63: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 63 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 64 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 9 neste job
+[manga:edit] Página 217 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 218: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 218: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 218 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, dialogue)
+[manga:edit] Página 219 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, dialogue)
+[manga:edit] Página 220 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 221: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 221 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (dialogue, dialogue, reaction)
+[manga:edit] Página 222 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 223 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 224 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 13 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 60 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 61 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 62 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 63 neste job
+[manga:edit] Página 225 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, dialogue)
+[manga:edit] Página 226 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 227 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 228: quadros altos divididos em cortes rápidos (2 → 4)
+[manga:edit] Página 228: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 228 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (reaction, scene, scene)
+[manga:edit] Página 229 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 230 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 231 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 232 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 14 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 64 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 65 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 66 neste job
+[manga:edit] Página 65: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 65: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 65 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 66 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 67 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 68 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 69 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 70: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 70 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 71 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 72 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 10 neste job
+[manga:edit] Página 233 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 234 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 235 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 236 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 237 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 238 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 239 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 240 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 15 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 67 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 68 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 69 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 70 neste job
+[manga:edit] Página 241 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 242 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 243: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 243 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 244 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 245 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 246 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 247 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 248 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 16 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 71 neste job
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 72 neste job
+[manga:edit] Página 73 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 74 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, reaction)
+[manga:edit] Página 75 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 76 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, dialogue)
+[manga:edit] Página 77: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 77: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 77 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 78: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 78: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 78 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, dialogue)
+[manga:edit] Página 79 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 80 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 11 neste job
+[manga:edit] Página 249 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (reaction, dialogue, reaction)
+[manga:edit] Página 250 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, action)
+[manga:edit] Página 251 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 252: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 252 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (scene, reaction, reaction)
+[manga:edit] Página 253 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, dialogue)
+[manga:edit] Página 254 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 255 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 256 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 17 neste job
+[manga:check] Revalidação: 144 aprovadas, 120 voltaram ao original
+[manga:check] Uso da IA neste job — grátis: 0 chamada(s) · Claude: 72 chamada(s), 880k tokens de entrada, 81k de saída
+  · antigravity (gemini-4-hydrogen-low): 72 chamada(s), 1104 imagem(ns), 880k tokens de entrada (7.9k do cache), 81k de saída · equivalente a US$ 1.925
+[manga:edit] Página 257 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 258: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 258: 2 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 258 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 259 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 260 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, scene)
+[manga:edit] Página 261: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 261 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (scene, scene, scene)
+[manga:edit] Página 262 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 263 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 264 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 18 neste job
+[manga:check] Recortes limpos e dimensionados: 698 partes ajustadas, 2 imagem(ns) repetida(s) da mesma fala juntadas (só a arte, colados em cima e embaixo, nunca menos de 30% da tela, meta 40%)
+[manga:edit] Página 81: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 81 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:check] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 1 neste job
+[manga:edit] Página 82: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 82 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 83 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 84: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 84 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 85 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 86 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 87 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 88 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 12 neste job
+[manga:edit] Página 265 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, dialogue)
+[manga:edit] Página 266: quadros altos divididos em cortes rápidos (3 → 4)
+[manga:edit] Página 266 [antigravity: gemini-4-hydrogen-low]: 4 recorte(s) (reaction, reaction, reaction, dialogue)
+[manga:edit] Página 267 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 268 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 269: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 269 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:check] Auditoria do gestor falhou: Resposta da IA sem JSON
+[manga:edit] Página 270 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 271 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 272 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 19 neste job
+[manga:auto] 8d163edf-7cbd-4ed5-8cf5-88df4e0247a7: check → model
+[manga:edit] Conferência do Opus em 10% não saiu (Resposta da IA sem JSON); segue sem ela
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 13 neste job
+[manga:edit] Página 273: quadros altos divididos em cortes rápidos (2 → 4)
+[manga:edit] Página 273 [antigravity: gemini-4-hydrogen-low]: 4 recorte(s) (scene, scene, dialogue, dialogue)
+[manga:edit] Página 274: 2 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 274 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 275: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 275 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (scene, scene, dialogue)
+[manga:edit] Página 276: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 276 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (action, reaction, reaction)
+[manga:edit] Página 277 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 278 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, dialogue)
+[manga:edit] Página 279 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 280: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 280: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 280 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 20 neste job
+[manga:edit] Página 89: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 89 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 90 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 91 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 92: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 92: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 92 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 93 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 94 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 95 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, reaction)
+[manga:edit] Página 96 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 14 neste job
+[manga:model] Preparando 830 recortes
+[manga:model] Preparando 830 recortes para ajustar
+[manga:edit] Página 281 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 282 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 283 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, scene)
+[manga:edit] Página 284 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 285 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 286 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 287: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 287 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 288 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 21 neste job
+[manga:model] Ajustando 830 recortes
+[manga:edit] Página 97 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 98 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 99 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 100 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, scene)
+[manga:edit] Página 101 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, dialogue)
+[manga:edit] Página 102 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 103 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 104 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 15 neste job
+[manga:edit] Página 289 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, dialogue)
+[manga:edit] Página 290 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 291 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 292 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:model] Modelo local: 580 de 830 recortes ajustados (dá para desfazer na aba IA do editor)
+[manga:edit] Página 293: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 293 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 294 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 295 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 296 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 22 neste job
+[manga:edit] Página 105 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 106 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 107 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 108 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (reaction, scene, dialogue)
+[manga:edit] Página 109 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 110 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 111 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 112 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 16 neste job
+[manga:edit] Página 297: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 297 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 298: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 298 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 299 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 300: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 300 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 301 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 302: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 302 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 303 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 304: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 304 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 23 neste job
+[manga:edit] Página 113 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 114 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 115 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 116 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 117 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 118 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 119 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 120 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 17 neste job
+[manga:edit] Página 305 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (dialogue, dialogue, scene)
+[manga:edit] Página 306 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 307: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 307 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 308 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 309: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 309: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 309 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 310 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 311: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 311 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 312 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 24 neste job
+[manga:edit] Página 121 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 122 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 123: quadros altos divididos em cortes rápidos (2 → 4)
+[manga:edit] Página 123: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 123 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (dialogue, reaction, reaction)
+[manga:edit] Página 124 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 125 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 126 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, action)
+[manga:edit] Página 127: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 127 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 128 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 18 neste job
+[manga:edit] Página 313 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, dialogue)
+[manga:edit] Página 314 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 315 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 316 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 317 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 318 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 319 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, reaction)
+[manga:edit] Página 320 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 25 neste job
+[manga:edit] Página 129 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 130 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 131: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 131 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 132: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 132 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 133 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 134 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, action)
+[manga:edit] Página 135: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 135 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 136: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 136 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 19 neste job
+[manga:edit] Página 321 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 322 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 323: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 323 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 324 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 325 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 326: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 326 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 327: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 327 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 328 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 26 neste job
+[manga:edit] Página 137 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, action)
+[manga:edit] Página 138 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 139 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 140: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 140 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 141: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 141 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 142: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 142 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 143 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, reaction)
+[manga:edit] Página 144 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 20 neste job
+[manga:edit] Páginas 329–336: resposta inválida, tentando de novo
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 27 neste job
+[manga:edit] Página 145: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 145 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 146 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 147 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 148 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 149: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 149 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 150 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 151 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 152 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 21 neste job
+[manga:edit] Página 329 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 330 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 331 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 332 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 333 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 334 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 335 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 336 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 28 neste job
+[manga:edit] Página 153 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 154 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 155 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 156: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 156 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 157: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 157: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 157 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, action)
+[manga:edit] Página 158 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 159 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 160: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 160: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 160 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 22 neste job
+[manga:edit] Página 337 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 338 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 339 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 340 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 341 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 342 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 343: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 343 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 344: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 344: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 344 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 29 neste job
+[manga:edit] Página 161 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 162 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, action)
+[manga:edit] Página 163: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 163 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 164: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 164 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 165: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 165: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 165 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 166 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 167 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 168 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 23 neste job
+[manga:edit] Página 345 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 346 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, action)
+[manga:edit] Página 347 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 348: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 348: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 348 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, action)
+[manga:edit] Página 349: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 349 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 350 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 351 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 352 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 30 neste job
+[manga:edit] Página 169 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, scene)
+[manga:edit] Página 170: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 170 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 171: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 171 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 172 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 173 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, reaction)
+[manga:edit] Página 174: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 174 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 175 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 176: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 176 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 24 neste job
+[manga:edit] Página 353 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 354 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 355 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 356 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 357 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 358 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 359 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 360: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 360 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 31 neste job
+[manga:edit] Página 177: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 177 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 178 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 179: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 179 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 180: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 180 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 181 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, action)
+[manga:edit] Página 182 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 183 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 184: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 184: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 184 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 25 neste job
+[manga:edit] Página 361 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 362 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 363 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 364: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 364 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 365 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 366 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 367: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 367 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 368 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 32 neste job
+[manga:edit] Página 185 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 186: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 186 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 187 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, dialogue)
+[manga:edit] Página 188: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 188 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (dialogue, action, action)
+[manga:edit] Página 189 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 190 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 191 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 192: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 192 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 26 neste job
+[manga:edit] Página 369: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 369 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 370 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 371 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 372 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 373: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 373 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 374 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 375 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 376 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 33 neste job
+[manga:edit] Página 193 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, dialogue)
+[manga:edit] Página 194 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, reaction)
+[manga:edit] Página 195 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 196: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 196 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 197 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 198: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 198 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 199 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, scene)
+[manga:edit] Página 200 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 27 neste job
+[manga:script] Roteiro com antigravity (gemini-4-hydrogen-low)
+[manga:script] Leitura das páginas: 453 já lidas antes (sem gastar IA)
+[manga:script] Nomes encurtados (só o nome próprio) em 44 página(s)
+[manga:script] Leitura das páginas: 453 já lidas antes (sem gastar IA)
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 1 neste job
+[manga:edit] Página 377 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 378: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 378 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 379 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 380 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 381: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 381 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 382: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 382 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 383: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 383 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 384: quadros altos divididos em cortes rápidos (3 → 4)
+[manga:edit] Página 384: 2 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 384 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 34 neste job
+[manga:edit] Página 201 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 202: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 202 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (dialogue, dialogue, action)
+[manga:edit] Página 203 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 204 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, dialogue)
+[manga:edit] Página 205 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 206 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 207 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 208 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 28 neste job
+[manga:script] Capítulo 1: relevância alta
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 2 neste job
+[manga:edit] Página 209 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 210 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 211 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 212 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 213 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 214 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 215: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 215 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 216 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 29 neste job
+[manga:edit] Página 385 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 386 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 387: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 387 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 388: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 388 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (action, action, action)
+[manga:edit] Página 389 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 390 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 391 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Página 392 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 35 neste job
+[manga:edit] Página 217 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, dialogue)
+[manga:edit] Página 218 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 219: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 219 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (reaction, reaction, reaction)
+[manga:edit] Página 220 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 221 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 222 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 223: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 223 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 224: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 224 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 30 neste job
+[manga:script] Capítulo 2: relevância media
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 3 neste job
+[manga:edit] Conferência do Opus em 25% não saiu (Resposta da IA sem JSON); segue sem ela
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 31 neste job
+[manga:script] Roteiro com antigravity (gemini-4-hydrogen-low)
+[manga:edit] Página 393 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 394 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 395 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, action)
+[manga:edit] Página 396 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 397 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 398 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 399 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, dialogue)
+[manga:edit] Página 400 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 36 neste job
+[manga:edit] Página 225 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 226 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 227 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 228 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 229 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 230 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, reaction)
+[manga:edit] Página 231 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 232 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 32 neste job
+[manga:script] Capítulo 3: relevância media
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 4 neste job
+[manga:edit] Página 233 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:script] 4 página(s) sem história (em branco, logo ou créditos do fim do capítulo) puladas sem gastar IA
+[manga:edit] Página 234: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 234 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 235 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, reaction)
+[manga:edit] Página 236: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 236 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 237 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 238: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 238 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 239 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 240 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 33 neste job
+[manga:edit] Página 401 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 402: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 402 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 403: quadros altos divididos em cortes rápidos (2 → 4)
+[manga:edit] Página 403: 2 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 403 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 404: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 404 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 405: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 405: 2 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 405 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 406: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 406: 2 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 406 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 407 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 408: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 408 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 37 neste job
+[manga:edit] Página 241 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 242 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:script] Lendo 997 página(s) com a IA de visão: cada página é vista uma vez só
+[manga:edit] Página 243 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 244: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 244: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 244 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, scene)
+[manga:edit] Página 245: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 245 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 246 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 247: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 247 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (dialogue, reaction, reaction)
+[manga:edit] Página 248 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 34 neste job
+[manga:script] Leitura em paralelo: 76 lote(s) em mosaico único de até 14 trechos, 1 ao mesmo tempo
+[manga:script] Capítulo 4: relevância alta
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 5 neste job
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 1 neste job
+[manga:edit] Página 249 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 250 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 251 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 252 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 253: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 253 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (dialogue, dialogue, action)
+[manga:edit] Página 254 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 255 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 256: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 256 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 35 neste job
+[manga:edit] Página 409 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 410: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 410 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 411: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 411: 2 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 411 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 412 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 413: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 413: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 413 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 414: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 414: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 414 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 415: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 415 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 416: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 416 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 38 neste job
+[manga:edit] Página 257 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 258 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 259 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 260: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 260 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 261 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 262 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 263 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 264 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 36 neste job
+[manga:script] Capítulo 5: relevância media
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 6 neste job
+[manga:script] Ficha de personagens: +2 (Jin-woo, Deris); 2 no total
+[manga:script] Travas: relendo 2 de 14 trecho(s) (página alta dada como divulgação; recortes em fatias iguais)
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 2 neste job
+[manga:edit] Página 265 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 266 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 267 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 268 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 269: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 269: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 269 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 270 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 271 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, scene)
+[manga:edit] Página 272 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 37 neste job
+[manga:script] Capítulo 6: relevância alta
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 7 neste job
+[manga:edit] Página 417: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 417 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 418 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 419 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 420 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 421 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 422: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 422: 2 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 422 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 423: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 423 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 424 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 39 neste job
+[manga:edit] Página 273 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 274 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 275 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 276 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 277 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 278 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 279 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 280 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 38 neste job
+[manga:script] Capítulo 7: relevância alta
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 8 neste job
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 3 neste job
+[manga:edit] Página 281: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 281 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 282 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 283 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 284 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 285: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 285 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 286: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 286 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 287 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 288 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 39 neste job
+[manga:script] Capítulo 8: relevância media
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 9 neste job
+[manga:edit] Página 425: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 425 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 426: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 426 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 427: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 427: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 427 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 428: 2 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 428 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 429 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 430 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 431 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 432 [antigravity: gemini-4-hydrogen-low]: pulada (sem conteúdo relevante)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 40 neste job
+[manga:edit] Página 289: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 289 [antigravity: gemini-4-hydrogen-low]: 3 recorte(s) (action, action, action)
+[manga:edit] Página 290 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (action)
+[manga:edit] Página 291 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 292 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, reaction)
+[manga:edit] Página 293 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 294 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 295 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, action)
+[manga:edit] Página 296 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 40 neste job
+[manga:script] Capítulo 9: relevância media
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 10 neste job
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 4 neste job
+[manga:edit] Página 297 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, dialogue)
+[manga:edit] Página 298 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 299 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 300 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, scene)
+[manga:edit] Página 301 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 302: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 302 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 303 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 304: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 304 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 41 neste job
+[manga:script] Capítulo 10: relevância alta
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 11 neste job
+[manga:edit] Página 433: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 433 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (reaction, reaction)
+[manga:edit] Página 434 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 435 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 436 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 437 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 438: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 438 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (scene, scene)
+[manga:edit] Página 439 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 440 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 41 neste job
+[manga:edit] Página 305 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (scene)
+[manga:edit] Página 306 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 307 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (dialogue)
+[manga:edit] Página 308 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (action, scene)
+[manga:edit] Página 309 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 310: quadros altos divididos em cortes rápidos (2 → 3)
+[manga:edit] Página 310: 1 recorte(s) sem fala viraram imagens extras durante a fala vizinha
+[manga:edit] Página 310 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Página 311 [antigravity: gemini-4-hydrogen-low]: 1 recorte(s) (reaction)
+[manga:edit] Página 312: quadros altos divididos em cortes rápidos (1 → 2)
+[manga:edit] Página 312 [antigravity: gemini-4-hydrogen-low]: 2 recorte(s) (dialogue, dialogue)
+[manga:edit] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 42 neste job
+[manga:script] Capítulo 11: relevância media
+[manga:script] Antigravity (gemini-4-hydrogen-low, effort: low) — chamada 12 neste job

@@ -18,6 +18,7 @@ import { restyleProject } from '@/lib/restyle';
 import { replicateEdits, undoReplicate } from '@/lib/replicate';
 import { checkUpload, uploadToYoutube } from '@/lib/youtube-upload';
 import { applyLocalModel, undoLocalModel } from '@/lib/local-model';
+import { readPagesOnly } from '@/lib/read-pages';
 import { lockRendered } from '@/lib/lock';
 import { needsPanelCrops } from '@/lib/crop-guard';
 import { jobLLM } from '@/lib/ai-meter';
@@ -206,7 +207,7 @@ export async function POST(req: Request, { params }: Ctx) {
   }
   // trava: etapas que regravam cortes/roteiro/dúvidas nunca rodam juntas (nem durante um render) no mesmo projeto
   {
-    const MUTATING = ['edit', 'script', 'check', 'restyle', 'enforce', 'condense', 'polish', 'context', 'audit', 'finalizeTest', 'replicate', 'replicateUndo', 'model', 'modelUndo'];
+    const MUTATING = ['read', 'edit', 'script', 'check', 'restyle', 'enforce', 'condense', 'polish', 'context', 'audit', 'finalizeTest', 'replicate', 'replicateUndo', 'model', 'modelUndo'];
     const k = (body as { kind: string }).kind;
     if (MUTATING.includes(k)) {
       const busy = projectJobs(id).find((j) => j.status === 'running' && (MUTATING.includes(j.kind) || j.kind === 'render'));
@@ -257,6 +258,8 @@ export async function POST(req: Request, { params }: Ctx) {
     );
   }
   if ((body as { kind: string }).kind === 'audit') return Response.json(startJob('audit', id, (ctx, signal) => auditProject(id, ctx, signal)));
+  // só a leitura das páginas (cota do Antigravity), sem roteiro
+  if ((body as { kind: string }).kind === 'read') return Response.json(startJob('read', id, (ctx) => readPagesOnly(id, ctx)));
   if (body.kind === 'context') return Response.json(startJob('context', id, async (ctx) => `Contexto de ${await generateChapterContexts(id, ctx, { force: true })} capítulo(s) pronto`));
   // memória da série: só texto, sem reler páginas (grava a etapa deste projeto na bíblia da série)
   if ((body as { kind: string }).kind === 'memory')
@@ -288,12 +291,12 @@ export async function POST(req: Request, { params }: Ctx) {
     return Response.json(startJob('restyle', id, async (ctx) => { const r = await restyleProject(id, ctx, { tidyTo: b.tidyTo, from: b.from, to: b.to }); snapshotBaseline(id); return r; }));
   }
   if ((body as { kind: string }).kind === 'replicate') {
-    const b = body as unknown as { upTo?: number; to?: number; study?: 'sonnet' | 'haiku' | 'local'; scenes?: boolean };
+    const b = body as unknown as { upTo?: number; to?: number; study?: 'sonnet' | 'haiku' | 'local'; scenes?: boolean; touch?: boolean };
     if (b.study === 'local') {
-      // no computador do dono: aprende com as partes revisadas e ajusta os recortes do trecho seguinte (sem IA)
+      // no computador do dono: aprende com as partes revisadas e ajusta os recortes do trecho seguinte (IA só no retoque, se pedido)
       const upTo = Math.floor(Number(b.upTo)), to = b.to === undefined ? p.shots.length : Math.floor(Number(b.to));
       if (!(upTo >= 30 && to > upTo && to <= p.shots.length)) return new Response('Informe até que parte você revisou (30 ou mais) e até onde aplicar', { status: 400 });
-      return Response.json(startJob('model', id, async (ctx) => { const r = await applyLocalModel(id, ctx, { from: upTo + 1, to, learnUpTo: upTo }); snapshotBaseline(id); return r; }));
+      return Response.json(startJob('model', id, async (ctx) => { const r = await applyLocalModel(id, ctx, { from: upTo + 1, to, learnUpTo: upTo, touch: !!b.touch }); snapshotBaseline(id); return r; }));
     }
     const study = b.study;
     return Response.json(startJob('replicate', id, async (ctx) => { const r = await replicateEdits(id, ctx, { upTo: Number(b.upTo), to: b.to === undefined ? undefined : Number(b.to), study, scenes: b.scenes }); snapshotBaseline(id); return r; }));
@@ -308,9 +311,9 @@ export async function POST(req: Request, { params }: Ctx) {
     }
   }
   if ((body as { kind: string }).kind === 'model') {
-    const b = body as unknown as { from?: number; to?: number };
-    // passo 4: no vídeo todo emenda o render no modo automático; num trecho (aba IA do editor), não
-    return Response.json(startJob('model', id, async (ctx) => { const r = await applyLocalModel(id, ctx, { from: b.from, to: b.to }); snapshotBaseline(id); return r; }, { chain: !b.from && !b.to }));
+    const b = body as unknown as { from?: number; to?: number; touch?: boolean };
+    // passo 4: encadeamento com render desativado
+    return Response.json(startJob('model', id, async (ctx) => { const r = await applyLocalModel(id, ctx, { from: b.from, to: b.to, touch: !!b.touch });snapshotBaseline(id); return r; }, { chain: false }));
   }
   if ((body as { kind: string }).kind === 'modelUndo') {
     try {

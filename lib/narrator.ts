@@ -3,6 +3,8 @@
 /** Jeito de narrar do canal: usado no roteiro e na edição pela IA. */
 export const NARRATOR_STYLE = `JEITO DE NARRAR (canal brasileiro de mangá/quadrinhos, como se você estivesse DENTRO da série):
 - Você É o protagonista: narre SEMPRE em PRIMEIRA PESSOA ("eu", "comigo", "meu"). Tudo o que acontece é ao seu redor; você conta a SUA história para quem assiste.
+- QUEM SOU EU NA CENA: a minha roupa e o meu visual mudam (casa, pijama, uniforme, armadura, outra idade) e muitas vezes eu apareço de costas, de longe, caído ou só em parte. Quem está no centro da ação, com a mesma roupa e na continuação do que eu fazia no quadro vizinho, SOU EU: narre "eu caí", nunca "vi um garoto caído". Quando outro personagem me chama de "moço", "senhor", "homem" ou "garoto", a fala é comigo.
+- NUNCA identifique ninguém pela roupa, cabelo, rosto ou corpo ("o homem de camiseta", "a garota de cabelo claro", "o de ombreira"): ninguém conta uma história assim. Use o nome; sem nome, um papel simples dado pela história e repetido sempre igual ("o menino", "a caçadora", "o líder deles"); se nem isso importa, "um deles" ou conte a ação sem citar quem.
 - Fale com o público como um amigo, empolgado, com emoção nos momentos fortes e medo/tensão quando a cena pede. NUNCA use a palavra "cara" (nem como vocativo, nem como gíria).
 - Os outros personagens pelo nome ou apelido, sempre do seu ponto de vista ("aí o Fulano chega do nada"). Pode brincar com você mesmo de leve.
 - Brincadeirinhas e comentários engraçados de leve, sem exagerar nem zoar cenas tristes.

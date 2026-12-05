@@ -34,6 +34,14 @@ export function applyChapterLimit(p: StudioProject, n: number | undefined): numb
   return want;
 }
 
+/** O que uma parte nova herda da anterior da mesma obra (inclui o link de importação com {n}). */
+export const inheritFromPart = (src: StudioProject) =>
+  Object.fromEntries(
+    (['context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'englishAudio', 'autoPaid', 'lastImportUrl', 'ytTitle'] as const)
+      .filter((k) => src[k] !== undefined)
+      .map((k) => [k, src[k]]),
+  ) as Partial<StudioProject>;
+
 /**
  * Cria a próxima parte: um projeto novo com os capítulos estacionados deste (as pastas de imagens são movidas, não baixadas de novo),
  * mesma série/formato/voz/contexto. Este projeto passa a ser a "parte N" (1 se ainda não tinha número) e o novo a "parte N+1".
@@ -69,19 +77,8 @@ export function createNextPart(id: string): StudioProject {
   for (const f of ['characters.json', 'page-notes.json', 'page-hashes.json']) if (fs.existsSync(path.join(from, f))) fs.cpSync(path.join(from, f), path.join(to, f));
   const pages = moved.flatMap((x) => x.pages);
   next.pages = pages;
-  Object.assign(next, {
-    context: src.context,
-    format: src.format,
-    narration: src.narration,
+  Object.assign(next, inheritFromPart(src), {
     series: src.series,
-    voice: src.voice,
-    subtitles: src.subtitles,
-    endSilence: src.endSilence,
-    endTalkPad: src.endTalkPad,
-    englishAudio: src.englishAudio,
-    autoPaid: src.autoPaid,
-    lastImportUrl: src.lastImportUrl,
-    ytTitle: src.ytTitle,
     part: { number: n + 1, recapUrl: src.part?.recapUrl },
     chapterContexts: src.chapterContexts && Object.fromEntries(moved.map((x) => [x.chapter, src.chapterContexts![x.chapter]]).filter(([, v]) => v)),
   });

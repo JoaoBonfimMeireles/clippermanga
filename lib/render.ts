@@ -24,6 +24,7 @@ import { mapPool, renderConcurrency, serial } from './pool';
 import { planSpeechGains, polishSpeech } from './speech-polish';
 import { cleanSpeechText } from './speech-text';
 import { removeRepeats } from './repeats';
+import { mixBackground } from './bgm';
 
 const FPS = 30;
 
@@ -461,6 +462,8 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
   fs.writeFileSync(path.join(work, 'list.txt'), segs.map((f) => `file '${f.replace(/\\/g, '/').replace(/'/g, `'\\''`)}'`).join('\n'), 'utf8');
   const out = path.join(outDir, name);
   await runFfmpeg(['-f', 'concat', '-safe', '0', '-i', 'list.txt', '-c', 'copy', '-movflags', '+faststart', out], { cwd: work, signal });
+  // som de fundo (trilha escolhida em Edição): mistura por cima do vídeo montado; sem trilha, não faz nada
+  if (!opts.extra) await mixBackground(p, out, ctx, signal);
   const dur = (await audioDuration(out)) || total;
   if (opts.extra) {
     fs.rmSync(work, { recursive: true, force: true, maxRetries: 3 });

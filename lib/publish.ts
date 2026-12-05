@@ -1,3 +1,4 @@
+import { obraTexto } from './obra';
 // Material de publicação (fim da etapa 3): título, descrição (pt-BR) e tags para o YouTube, e a thumbnail.
 // Texto: IA de texto (createMangaLLM) com o contexto do projeto (obra, resumos dos capítulos, roteiro).
 // Thumb: a IA de visão escolhe a página/recorte e o texto da thumb vendo as referências do usuário; depois
@@ -56,7 +57,7 @@ function projectContext(p: StudioProject): string {
   const ctxs = chapters.map((c) => (p.chapterContexts?.[c] ? `- ${c}: ${p.chapterContexts[c]}` : `- ${c}`)).join('\n');
   const narr = p.shots.map((s) => s.text.trim()).filter(Boolean);
   const script = (narr.length ? narr : Object.values(p.pageScript ?? {})).join(' ').replace(/\s+/g, ' ');
-  return [`Título do projeto: ${p.title}`, p.context && `Obra: ${p.context.slice(0, 1500)}`, `Capítulos:\n${ctxs}`, script && `Narração do vídeo:\n${script.slice(0, 12_000)}`, p.lastRender && `Duração: ${Math.round(p.lastRender.duration)} s`]
+  return [`Título do projeto: ${p.title}`, p.context && `Obra: ${obraTexto(p)}`, `Capítulos:\n${ctxs}`, script && `Narração do vídeo:\n${script.slice(0, 12_000)}`, p.lastRender && `Duração: ${Math.round(p.lastRender.duration)} s`]
     .filter(Boolean)
     .join('\n\n');
 }
@@ -183,7 +184,7 @@ export async function generatePublish(projectId: string, input: PublishInput, ct
   const version = hash(`${context}|${input.prompt}|${refs.join(',')}|${input.refs.map((r) => r.data.length).join(',')}`);
   const cp = 'publish';
   const saved = loadCheckpoint<unknown>(projectId, cp, version);
-  const llm = createMangaLLM({ paidGate: ctx.paid });
+  const llm = createMangaLLM({ paidGate: ctx.paid, noClaude: ctx.noClaude });
   llm.onNotice = ctx.log;
 
   // 1) título, descrição e tags

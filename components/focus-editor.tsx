@@ -56,7 +56,28 @@ const stepCm = () => {
   }
 };
 /** Comandos de crescer/diminuir: qual borda e para que lado (as teclas são as da tela Comandos). */
-const NUDGE: Partial<Record<CommandId, ['y0' | 'y1', 1 | -1]>> = { bottomGrow: ['y1', 1], bottomShrink: ['y1', -1], topGrow: ['y0', -1], topShrink: ['y0', 1] };
+const NUDGE: Partial<Record<CommandId, ['x0' | 'x1' | 'y0' | 'y1', 1 | -1]>> = { bottomGrow: ['y1', 1], bottomShrink: ['y1', -1], topGrow: ['y0', -1], topShrink: ['y0', 1], leftShrink: ['x0', 1], rightShrink: ['x1', -1] };
+/** A página está à vista de verdade: alguma parte dela aparece na tela e dentro dos painéis com rolagem que a cortam. */
+function shownOnScreen(el: HTMLElement): boolean {
+  const r = el.getBoundingClientRect();
+  if (r.width === 0 || r.height === 0) return false;
+  let top = r.top, bottom = r.bottom, left = r.left, right = r.right;
+  for (let a = el.parentElement; a; a = a.parentElement) {
+    const s = getComputedStyle(a);
+    if (s.overflowX !== 'visible' || s.overflowY !== 'visible') {
+      const ar = a.getBoundingClientRect();
+      top = Math.max(top, ar.top);
+      bottom = Math.min(bottom, ar.bottom);
+      left = Math.max(left, ar.left);
+      right = Math.min(right, ar.right);
+    }
+  }
+  top = Math.max(top, 0);
+  left = Math.max(left, 0);
+  bottom = Math.min(bottom, window.innerHeight);
+  right = Math.min(right, window.innerWidth);
+  return bottom > top && right > left;
+}
 
 export function CropStep() {
   const [v, setV] = useState('0.5');
@@ -64,7 +85,7 @@ export function CropStep() {
   useEffect(() => setV(String(stepCm())), []);
   // sem dependências: acompanha a troca de teclas feita na mesma tela
   useEffect(() => {
-    setKeys(`Teclas ${keyOf('bottomGrow')} cresce e ${keyOf('bottomShrink')} diminui a base · ${keyOf('topGrow')} cresce e ${keyOf('topShrink')} diminui o topo`);
+    setKeys(`Teclas ${keyOf('bottomGrow')} cresce e ${keyOf('bottomShrink')} diminui a base · ${keyOf('topGrow')} cresce e ${keyOf('topShrink')} diminui o topo · ${keyOf('leftShrink')} diminui a esquerda · ${keyOf('rightShrink')} diminui a direita`);
   });
   return (
     <label className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
@@ -95,33 +116,50 @@ export function FocusEditor({ src, width, height, focus, onChange, zoom = 1, mar
   }, [!!mdrag]);
   // tecla A: encosta o recorte nas bordas do quadro (largura toda)
   const mouseY = useRef<number | null>(null);
+  const hover = useRef(false); // mouse sobre a página
+  // aviso curto sobre a página quando A/Z não conseguem encaixar (antes falhavam em silêncio)
+  const [note, setNote] = useState('');
+  const noteTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const say = (m: string) => {
+    setNote(m);
+    clearTimeout(noteTimer.current);
+    noteTimer.current = setTimeout(() => setNote(''), 3500);
+  };
   const snap = useRef<(tight: boolean) => void>(() => {});
   snap.current = (tight) => {
     const img = box.current?.querySelector('img');
-    if (!img?.complete || !img.naturalWidth) return;
+    if (!img?.complete || !img.naturalWidth) return say('A imagem da página ainda não carregou');
     const w = Math.min(400, img.naturalWidth);
     const h = Math.max(1, Math.round((w * img.naturalHeight) / img.naturalWidth));
     const c = document.createElement('canvas');
     c.width = w;
     c.height = h;
     const g = c.getContext('2d', { willReadFrequently: true });
-    if (!g) return;
-    g.drawImage(img, 0, 0, w, h);
-    const px = g.getImageData(0, 0, w, h).data;
+    if (!g) return say('O navegador não deixou ler a imagem');
+    let px: Uint8ClampedArray;
+    try {
+      g.drawImage(img, 0, 0, w, h);
+      px = g.getImageData(0, 0, w, h).data;
+    } catch (e) {
+      return say(`Não consegui ler os pixels da imagem (${(e as Error).name})`);
+    }
     const papers: number[][] = [];
     const band = pickPanel(panelBands(px, w, h, papers), focus, mouseY.current);
-    const r = band && tight ? trimSides(px, w, h, band, papers) : band;
-    if (r) {
-      onChange(r);
-      onCommit?.(r, focus, true);
-    }
+    if (!band) return say('Não achei o quadro nesta página (sem faixa de fundo lisa para separar)');
+    const r = tight ? trimSides(px, w, h, band, papers) : band;
+    const same = (['x0', 'y0', 'x1', 'y1'] as const).every((k) => Math.abs(r[k] - focus[k]) < 0.002);
+    if (same) return say('O recorte já está encaixado');
+    onChange(r);
+    onCommit?.(r, focus, true);
   };
-  const nudge = useRef<(side: 'y0' | 'y1', dir: 1 | -1) => void>(() => {});
+  const nudge = useRef<(side: 'x0' | 'x1' | 'y0' | 'y1', dir: 1 | -1) => void>(() => {});
   nudge.current = (side, dir) => {
-    const h = box.current?.getBoundingClientRect().height;
-    if (!h) return;
-    const d = (dir * stepCm() * (96 / 2.54)) / h;
-    const r = { ...focus, [side]: side === 'y0' ? clamp(Math.min(focus.y0 + d, focus.y1 - MIN)) : clamp(Math.max(focus.y1 + d, focus.y0 + MIN)) };
+    const bx = box.current?.getBoundingClientRect();
+    const size = side[0] === 'x' ? bx?.width : bx?.height;
+    if (!size) return;
+    const d = (dir * stepCm() * (96 / 2.54)) / size;
+    // x0/y0 são a borda de cima/esquerda (não passa da de baixo/direita); x1/y1 o contrário
+    const r = { ...focus, [side]: side === 'x0' || side === 'y0' ? clamp(Math.min(focus[side] + d, focus[side === 'x0' ? 'x1' : 'y1'] - MIN)) : clamp(Math.max(focus[side] + d, focus[side === 'x1' ? 'x0' : 'y0'] + MIN)) };
     if (r[side] === focus[side]) return;
     onChange(r);
     onCommit?.(r, focus);
@@ -137,10 +175,9 @@ export function FocusEditor({ src, width, height, focus, onChange, zoom = 1, mar
       // só o editor que está à vista responde (não o que ficou atrás de uma janela)
       const el = box.current;
       if (!el) return;
-      const b = el.getBoundingClientRect();
-      const x = (Math.max(0, b.left) + Math.min(window.innerWidth, b.right)) / 2;
-      const y = (Math.max(0, b.top) + Math.min(window.innerHeight, b.bottom)) / 2;
-      if (!el.contains(document.elementFromPoint(x, y))) return;
+      // com o mouse sobre a página ela com certeza está à vista; senão basta ela aparecer na tela (o mouse pode estar
+      // no vídeo, ao apertar espaço, e o teste do ponto central falhava quando a página estava parcialmente rolada)
+      if (!hover.current && !shownOnScreen(el)) return;
       e.preventDefault();
       if (pad) nudge.current(...pad);
       else snap.current(cmd === 'snapTight');
@@ -184,6 +221,7 @@ export function FocusEditor({ src, width, height, focus, onChange, zoom = 1, mar
   const move = (e: React.PointerEvent) => {
     const { x, y } = pos(e);
     mouseY.current = y;
+    hover.current = true;
     if (mdrag) {
       const cur = reshape(mdrag, x, y);
       setMdrag({ ...mdrag, cur });
@@ -231,9 +269,10 @@ export function FocusEditor({ src, width, height, focus, onChange, zoom = 1, mar
     scroll.onZoom(Math.round(Math.min(2, Math.max(0.3, z)) * 100) / 100);
   };
   return (
-    <div ref={box} className="relative mx-auto cursor-crosshair touch-none select-none" style={{ aspectRatio: `${width} / ${height}`, width: `calc(min(100%, calc(70vh * ${(width / height).toFixed(4)})) * ${zoom})`, flexShrink: 0 }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={() => (mouseY.current = null)} onContextMenu={(e) => e.preventDefault()} data-testid="focus-editor">
+    <div ref={box} className="relative mx-auto cursor-crosshair touch-none select-none" style={{ aspectRatio: `${width} / ${height}`, width: `calc(min(100%, calc(70vh * ${(width / height).toFixed(4)})) * ${zoom})`, flexShrink: 0 }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={() => { mouseY.current = null; hover.current = false; }} onContextMenu={(e) => e.preventDefault()} data-testid="focus-editor">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt="" draggable={false} className="pointer-events-none size-full rounded object-contain" />
+      {note && <div className="pointer-events-none absolute inset-x-1 top-1 z-20 rounded bg-black/85 px-2 py-1 text-[11px] text-amber-300">{note}</div>}
       <div className="pointer-events-none absolute inset-0 overflow-hidden rounded">
         <div className="absolute border-2 border-primary bg-primary/10" style={{ ...frame(focus), boxShadow: '0 0 0 9999px rgb(0 0 0 / 0.45)' }} />
       </div>

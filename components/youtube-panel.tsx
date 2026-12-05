@@ -321,7 +321,7 @@ export function YoutubePanel({ id }: { id: string }) {
             <input type="checkbox" checked={captions && canCaption} disabled={!canCaption} onChange={(e) => setCaptions(e.target.checked)} />
             Enviar a legenda em português
             <span className="text-xs text-muted-foreground">
-              {sent?.captions && !main ? '(já enviada)' : !st?.captions ? '(conecte o canal de novo para liberar)' : !main ? '(no vídeo já enviado; também marca “sem promoção paga” nele)' : ''}
+              {sent?.captions && !main ? '(já enviada)' : !st?.captions ? '(conecte o canal de novo para liberar)' : !main ? '(no vídeo já enviado)' : ''}
             </span>
             {p.lastRender?.segments?.length ? <a className="underline" href={`/api/projects/${id}/subs?f=pt`}>baixar .srt</a> : null}
           </label>

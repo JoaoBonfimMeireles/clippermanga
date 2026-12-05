@@ -1,3 +1,4 @@
+import { obraTexto } from './obra';
 // Edição automática pela IA: monta a linha do tempo inteira — quais quadros mostrar, o recorte de cada um (foco),
 // tela cheia ou laterais desfocadas, movimento leve, duração e o texto.
 // Economia: a IA de visão lê cada página UMA vez (lib/page-notes.ts: quadros com a caixa justa, tipo, impacto, giro,
@@ -29,6 +30,8 @@ import { cutsPrompt } from './cut-profiles';
 import { skillsPrompt } from './skills';
 import { maxHeightFrac, softenShot } from './crop-quality';
 import { projectDir, readProject, updateProject } from './store';
+import { coverAllPages } from './cover';
+import { totalWeight } from './page-weight';
 import type { JobCtx } from './jobs';
 import type { Motion, Shot, ShotView, StudioPage } from './types';
 
@@ -566,9 +569,9 @@ export function minBudget(p: { minMinutes?: number }): number {
 }
 
 /** Instrução de foco para a IA conforme o aperto do orçamento (segundos por página). */
-export function budgetHint(secPerPage: number): string {
-  if (secPerPage < 3) return 'Resumo BEM enxuto: mostre só os momentos que mudam a história ou chamam muita atenção (viradas, revelações, lutas, clímax, cenas engraçadas marcantes). Página sem nada disso: pule.';
-  if (secPerPage < 7) return 'Resumo enxuto: priorize os momentos importantes e legais (viradas, ação, revelações, emoção forte); conversa e transição viram 1 recorte curto ou somem.';
+export function budgetHint(secPerUnit: number): string {
+  if (secPerUnit < 3) return 'Resumo BEM enxuto: mostre só os momentos que mudam a história ou chamam muita atenção (viradas, revelações, lutas, clímax, cenas engraçadas marcantes). Página sem nada disso: pule.';
+  if (secPerUnit < 7) return 'Resumo enxuto: priorize os momentos importantes e legais (viradas, ação, revelações, emoção forte); conversa e transição viram 1 recorte curto ou somem.';
   return 'Há tempo de sobra: pode mostrar mais detalhes e reações, mas sempre com ritmo, sem enrolar.';
 }
 
@@ -647,6 +650,9 @@ interface PlanShot extends RawShot {
 }
 
 export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> {
+  // toda página (fora dos capítulos prontos) entra na edição: nenhuma some por faltar na linha do tempo
+  const newParts = coverAllPages(projectId);
+  if (newParts) ctx.log(`Linha do tempo: ${newParts} página(s) sem parte entraram na edição`);
   const p = readProject(projectId);
   if (!p) throw new Error('Projeto não encontrado');
   // Páginas: as que já estão na linha do tempo (na ordem), ou todas se ela estiver vazia.
@@ -693,9 +699,10 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
 
   const memory = seriesPrompt(p, 800) + learningPrompt() + cutsPrompt(p) + skillsPrompt('cortador') + skillsPrompt('montador');
   const budget = videoBudget(p, pages);
-  const secPerPage = budget / pages.length;
+  // o tempo é dividido por IMAGEM ORIGINAL, não por página do app (uma tira emendada vale as imagens que contém): lib/page-weight.ts
+  const secPerUnit = budget / totalWeight(pages);
   const capped = Number.isFinite(budget);
-  ctx.log(capped ? `Duração-alvo: até ${Math.round(budget / 60)} min · ~${secPerPage.toFixed(1)} s por página` : 'Duração automática: sem teto por capítulo, a IA decide pela relevância de cada um');
+  ctx.log(capped ? `Duração-alvo: até ${Math.round(budget / 60)} min · ~${secPerUnit.toFixed(1)} s por imagem original` : 'Duração automática: sem teto por capítulo, a IA decide pela relevância de cada um');
   const result = new Map<string, Shot[]>();
   const failed: number[] = [];
   // continuação: a edição já começa sabendo o que aconteceu no último capítulo pronto
@@ -705,16 +712,16 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
   const script: Record<string, string> = { ...p.pageScript };
   for (const s of p.shots) if (s.text && !p.pageScript?.[s.pageId]) script[s.pageId] = script[s.pageId] ? `${script[s.pageId]} ${s.text}` : s.text;
   // roteiro já escrito (passo 1): página sem narração no roteiro está FORA do resumo (capítulo pulado/sem relevância)
-  if (Object.keys(script).length) for (const pg of pages) if (!script[pg.id]) script[pg.id] = '(sem narração: o roteiro não usa esta página; devolva "shots": [])';
+  if (Object.keys(script).length) for (const pg of pages) if (!script[pg.id]) script[pg.id] = '(sem roteiro escrito para esta página: escolha os quadros que mostram o que acontece e conte isso em poucas palavras, sem pular a página)';
   if (Object.keys(script).length) ctx.log(`Usando o roteiro de ${Object.keys(script).length} página(s) como guia do que focar`);
   // páginas já editadas antes de uma interrupção (progresso salvo): reaproveita sem gastar IA
   const done = loadCheckpoint<{ shots: Shot[]; summary?: string }>(projectId, 'edit', EDIT_CK_VERSION);
   const reused = pages.filter((pg) => done.has(pg.id)).length;
   if (reused) ctx.log(`Retomando: ${reused} página(s) já editadas antes foram reaproveitadas`);
   const fixed =
-    `${memory}${p.context ? `Contexto da obra: ${p.context.slice(0, 2000)}\n` : ''}` +
+    `${memory}${p.context ? `Contexto da obra: ${obraTexto(p)}\n` : ''}` +
     `Tela do vídeo: ${w}x${h} (${p.format}). Modo de narração: ${voice ? 'voz' : 'texto'}. ` +
-    `${capped ? `Orçamento de tempo: o vídeo inteiro tem no máximo ${Math.round(budget / 60)} min para ${pages.length} páginas; cada página tem cerca de ${Math.max(1, Math.round(secPerPage))} s em média. ${budgetHint(secPerPage)}` : 'SEM teto de duração: o tempo de cada página é o que o roteiro pede. Páginas de capítulos importantes (apresentação, origem, poder, explicações) mostram tudo o que o capítulo traz; o que o roteiro não cita fica fora.'} ${minBudget(p) ? `DURAÇÃO MÍNIMA: o vídeo final precisa ter PELO MENOS ${Math.round(minBudget(p) / 60)} min: mostre mais quadros e reações, detalhe cenas importantes, dê mais tempo a cada parte e não pule o que o roteiro cita. ` : ''}Dê "impact" alto (8-10) só ao que é realmente marcante.
+    `${capped ? `Orçamento de tempo: o vídeo inteiro tem no máximo ${Math.round(budget / 60)} min para ${pages.length} páginas (${Math.round(totalWeight(pages))} imagens originais); cada imagem original tem cerca de ${Math.max(1, Math.round(secPerUnit))} s em média. ${budgetHint(secPerUnit)}` : 'SEM teto de duração: o tempo de cada página é o que o roteiro pede. Páginas de capítulos importantes (apresentação, origem, poder, explicações) mostram tudo o que o capítulo traz; o que o roteiro não cita fica fora.'} ${minBudget(p) ? `DURAÇÃO MÍNIMA: o vídeo final precisa ter PELO MENOS ${Math.round(minBudget(p) / 60)} min: mostre mais quadros e reações, detalhe cenas importantes, dê mais tempo a cada parte e não pule o que o roteiro cita. ` : ''}Dê "impact" alto (8-10) só ao que é realmente marcante.
 `;
   const system = `${EDIT_SYSTEM}\n\n${p.scrollEdit ? `${SCROLL_RULES}\n\n` : ''}${fixed}`;
   let calls = 0;
@@ -853,6 +860,11 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
         for (const sh of split) sh.bgBand = await pickBgBand(img, pg, sh);
         if (split.length > shots.length) ctx.log(`Página ${n}: quadros altos divididos em cortes rápidos (${shots.length} → ${split.length})`);
         const spoken = withSpeech(split);
+        // a IA não escolheu nenhum recorte numa página que tem conteúdo: não pula; vai pelos quadros da leitura (fallback abaixo)
+        if (!spoken.length && note && !note.empty && note.panels.length) {
+          ctx.log(`Página ${n}: a IA não escolheu recorte; usando os quadros da leitura para não pular a página`);
+          continue;
+        }
         if (spoken.length < split.length) ctx.log(`Página ${n}: ${split.length - spoken.length} recorte(s) sem fala viraram imagens extras durante a fala vizinha`);
         result.set(pg.id, spoken);
         if (got.summary) story += ' ' + got.summary;
@@ -890,8 +902,10 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
     const ads = adsOf.get(pg.id) ?? [];
     const note = notes[pg.id];
     let shots: Shot[] = [];
-    const panels = (note?.panels ?? []).filter((q) => q.impact >= 4).slice(0, 8);
-    if (panels.length) {
+    const strong = (note?.panels ?? []).filter((q) => q.impact >= 4);
+    const panels = (strong.length ? strong : (note?.panels ?? [])).slice(0, 8);
+    // limite da IA atingido: a página NÃO é reescrita com quadros crus; fica como estava (com o roteiro) para rodar de novo
+    if (panels.length && !stop) {
       const raws: RawShot[] = panels.map((q) => ({ box: [q.box.x0, q.box.y0, q.box.x1, q.box.y1], rotate: q.rotate, kind: q.kind, impact: q.impact, fit: 'contain', text: '' }));
       shots = toShots(pg, raws, voice, w / h);
       for (const sh of shots) {
@@ -955,6 +969,18 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
   } catch (e) {
     if (ctx.signal?.aborted) throw e;
     ctx.log(`Encaixe nos quadros não aplicado (${(e as Error).message.slice(0, 120)})`);
+  }
+  // parte de série: gera abertura e fechamento novos no fim da edição (substituindo textos antigos antes do render)
+  if (p.part?.number && total > 0) {
+    try {
+      const { generateHooks } = await import('./parts');
+      const curAfter = readProject(projectId);
+      const cutIds = new Set((curAfter?.shots ?? []).filter((s) => !locked.has(s.pageId)).map((s) => s.id));
+      ctx.log(await generateHooks(projectId, ctx, { llm, cuttable: cutIds }));
+    } catch (e) {
+      if (ctx.signal?.aborted) throw e;
+      ctx.log(`Ganchos da parte não saíram (${(e as Error).message.slice(0, 140)})`);
+    }
   }
   return `Edição pronta: ${total} partes de ${pages.length} páginas · ${calls} chamada(s) de edição${budgetNote}${fails.length ? `; faltaram ${fails.length} página(s) (${fails[0]}–${fails[fails.length - 1]}): rode de novo para completar` : ''}${styleNote}`;
 }

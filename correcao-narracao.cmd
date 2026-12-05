@@ -1,0 +1,4 @@
+@echo off
+cd /d J:\proprio\clippermanga
+set CLIPPER_ROOT=J:/proprio/videos
+"C:\Users\joaob\AppData\Local\nvm\v22.23.5\node.exe" ../videos/node_modules/tsx/dist/cli.mjs scripts/fix-narration.ts fbd4a5ba-49ce-4227-8f81-e963f01d575f cca8d30f-0ff9-41e5-9338-aae0e40d31c9 30de34f5-49d4-4167-975b-de5b6b8a70f7 57723357-3aee-4f1b-8911-02ceea007766 6e92eda2-c2d2-47ce-8ea9-84370629a1b6 725f13da-b71a-4014-ade1-8e02880ffc2f 748234fe-fa1e-4f81-94aa-148273264b7e 8d163edf-7cbd-4ed5-8cf5-88df4e0247a7 8dbf0cfd-b662-4531-8727-37fd096c1909 9a72452a-a766-4652-a9cc-bb7100dc2953 a29645ed-d75a-4882-b646-22f4299ad88e cc97a93d-57a8-4c06-906a-54d900b79fd2 f43c3d0f-dd86-4cb1-9854-5fefc128a082 fe453a07-69f4-4d96-8ab9-db57064d3adb --paralelo=2 --manter=57723357-3aee-4f1b-8911-02ceea007766:589-637 >> correcao-narracao.log 2>&1

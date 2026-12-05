@@ -1,0 +1,278 @@
+[
+ {
+  "name": "Relíquia-dragão",
+  "look": "Dragão-relíquia de escamas grandes; ataca de boca aberta e fala em balões de medo"
+ },
+ {
+  "name": "CEO Kwon",
+  "look": "nome citado na narração; sem aparência nestas páginas"
+ },
+ {
+  "name": "Serpente",
+  "look": "serpente gigante escura, chifres, boca aberta, corpo longo enrolado"
+ },
+ {
+  "name": "Rival-castanho",
+  "look": "cabelo castanho bagunçado, rosto irritado com dentes à mostra, roupa escura"
+ },
+ {
+  "name": "Cacheado",
+  "look": "cabelo castanho cacheado volumoso, jaqueta escura aberta, sobrancelhas franzidas, aponta e grita"
+ },
+ {
+  "name": "Loiro",
+  "look": "cabelo loiro-claro desgrenhado, jaqueta escura, de perfil ou de costas"
+ },
+ {
+  "name": "Kiyoshi",
+  "look": "membro da equipe japonesa, sorridente, cita Abe e a relíquia-guia"
+ },
+ {
+  "name": "Muramasa",
+  "look": "katana relíquia que fala em balões, reclama para ser solta"
+ },
+ {
+  "name": "Corda",
+  "look": "relíquia de corda trançada que se enrola no braço e fala por pensamento"
+ },
+ {
+  "name": "Vilão",
+  "look": "cabelo escuro bagunçado, camisa escura de gola alta, sorriso largo, mãos em garra"
+ },
+ {
+  "name": "Kim Oo",
+  "look": "cabelo castanho curto, casaco escuro de gola alta, rosto preocupado de boca aberta"
+ },
+ {
+  "name": "Abe",
+  "look": "cabelo espetado, marcado pela relíquia-guia, contatou o coreano"
+ },
+ {
+  "name": "Yuka",
+  "look": "cabelo castanho claro em trança lateral, grampo no cabelo, uniforme escolar, gravata escura"
+ },
+ {
+  "name": "Sasaki",
+  "look": "cabelo castanho-claro ondulado longo, presilha de flor, blusa escura de manga longa"
+ },
+ {
+  "name": "Líder-camuflado",
+  "look": "cabelo curto escuro, uniforme camuflado, gritando irritado, dedo apontado"
+ },
+ {
+  "name": "Irene",
+  "look": "cabelo loiro longo e liso, blusa escura de gola clara, perfil com gota de suor"
+ },
+ {
+  "name": "Tae-joon",
+  "look": "Kwon Tae-joon, da TKBM; terno e gravata escuros, cabelo escuro penteado"
+ },
+ {
+  "name": "Si-woo",
+  "look": "cabelo escuro bagunçado, óculos finos, gola alta escura; nome completo Yoon Si-woo"
+ },
+ {
+  "name": "Negociador",
+  "look": "cabelo escuro espetado e bagunçado, terno escuro, camisa clara aberta, sorriso largo"
+ },
+ {
+  "name": "Pó-zumbi",
+  "look": "pó branco caindo de tubo de vidro; fala em balão escuro de relíquia"
+ },
+ {
+  "name": "Lee Jin-ah",
+  "look": "advogado citado por Terno-cabelo-escuro; não aparece nestas páginas"
+ },
+ {
+  "name": "Yoon",
+  "look": "(aparência ainda não vista) chefe do departamento; seus pertences sumiram."
+ },
+ {
+  "name": "Seo Joo-heon",
+  "look": "cabelo preto espetado e bagunçado, jaqueta escura aberta sobre camiseta escura; protagonista"
+ },
+ {
+  "name": "Corvo",
+  "look": "relíquia falante em forma de corvo; fala em balões escuros sem corpo visível"
+ },
+ {
+  "name": "Relíquia-controle",
+  "look": "balão preto sem corpo, comandos de controle mental"
+ },
+ {
+  "name": "Set",
+  "look": "figura de máscara de bico ou cabeça animal com cajado; criatura alongada de chifres e fitas"
+ },
+ {
+  "name": "Anúbis",
+  "look": "figura de cabeça de chacal, pele escura, colar; ligada à relíquia de Anúbis"
+ },
+ {
+  "name": "Osíris",
+  "look": "figura de cajado, mangual e colar, cabeça ornamentada"
+ },
+ {
+  "name": "Múmia",
+  "look": "múmia enfaixada, olhos brilhantes, corpo largo, sem nome"
+ },
+ {
+  "name": "Múmia-gigante",
+  "look": "múmia enorme enfaixada, meio coberta de entulho"
+ },
+ {
+  "name": "Jurados",
+  "look": "42 figuras sombrias sobre a balança gigante"
+ },
+ {
+  "name": "Aquiles",
+  "look": "herói mítico das pinturas, ferido no tendão do calcanhar"
+ },
+ {
+  "name": "Tétis",
+  "look": "deusa do mar em pintura, mulher segurando o filho mergulhado no rio"
+ },
+ {
+  "name": "Yoojaeha",
+  "look": "homem de capuz claro, cabelo claro espetado, brilho ao redor; o Rei da Fraude"
+ },
+ {
+  "name": "Edward",
+  "look": "homem grisalho de barba e terno escuro, rosto sério"
+ },
+ {
+  "name": "Kwon",
+  "look": "colar cervical, roupão de hospital, braço enfaixado, cabelo escuro, raivoso"
+ },
+ {
+  "name": "Apresentador",
+  "look": "apresentador de terno no noticiário, tela escura"
+ },
+ {
+  "name": "Recepcionista",
+  "look": "mulher atrás do balcão de recepção, blusa escura"
+ },
+ {
+  "name": "Yoonminhyi",
+  "look": "assistente de Yoojaeha citada na página 1; aparência ainda não vista"
+ },
+ {
+  "name": "Cliente",
+  "look": "cliente de costas no balcão, agradece no fim da página 3"
+ },
+ {
+  "name": "Richard",
+  "look": "homem careca de barba curta, sorriso confiante, terno escuro, professor de arte"
+ },
+ {
+  "name": "Relíquia-bastão",
+  "look": "barra de bronze que solta nuvem preta e fala em balão preto"
+ },
+ {
+  "name": "Keira",
+  "look": "general militar americana, chamada de Rainha da Guerra; aparência ainda não vista"
+ },
+ {
+  "name": "James Horton",
+  "look": "irmão de Irene Horton, citado; aparência ainda não vista"
+ },
+ {
+  "name": "Medusa",
+  "look": "mulher amarrada com cordas, cabelo cheio de serpentes, olhar irritado, boca amordaçada"
+ },
+ {
+  "name": "Vivian Lucy",
+  "look": "cabelo castanho cacheado, uniforme escolar, gravata escura, gola branca"
+ },
+ {
+  "name": "Lynda Walker",
+  "look": "cabelo castanho ondulado, blazer escuro sobre blusa clara"
+ },
+ {
+  "name": "Thomas",
+  "look": "cabelo loiro espetado, rosto irritado, terno escuro"
+ },
+ {
+  "name": "Inimigo-raio",
+  "look": "figura envolta em raios e ondas, fala em balão preto"
+ },
+ {
+  "name": "Shinra",
+  "look": "citado na janela da espada; sem aparência nestas páginas"
+ },
+ {
+  "name": "Mascarado",
+  "look": "máscara escura cobrindo os olhos, estampa de leopardo, sorriso largo"
+ },
+ {
+  "name": "Agente-boné",
+  "look": "boné, jaqueta escura, rosto tenso, membro de grupo de agentes"
+ },
+ {
+  "name": "Agente-terno",
+  "look": "homem de terno escuro, cabelo penteado, na sede da CIA"
+ },
+ {
+  "name": "Albert",
+  "look": "primeiro-ministro citado na página 11; aparência ainda não vista"
+ },
+ {
+  "name": "John Smith",
+  "look": "homem de terno escuro, cabelo escuro espetado, da TSOF"
+ },
+ {
+  "name": "Jim Evans",
+  "look": "homem de terno escuro, colega de John Smith, da TSOF"
+ },
+ {
+  "name": "Vendedor",
+  "look": "homem de chapéu de chef, barba, avental, vende kebab"
+ },
+ {
+  "name": "Grisalho-camuflado",
+  "look": "homem grisalho de uniforme camuflado, rosto sério, barba curta"
+ },
+ {
+  "name": "Estátua-dourada",
+  "look": "homem transformado em estátua de ouro, pose de susto"
+ },
+ {
+  "name": "Mão-dourada",
+  "look": "mão dourada brilhante com raios, fala em balão"
+ },
+ {
+  "name": "Relíquia-peso",
+  "look": "balão preto de relíquia que reclama de peso; sem corpo visível"
+ },
+ {
+  "name": "Bebê",
+  "look": "bebê deitado em cama, roupa clara, chorando"
+ },
+ {
+  "name": "Careca-terno",
+  "look": "careca de terno escuro, rosto sério, sorriso de canto"
+ },
+ {
+  "name": "Casal-Holton",
+  "look": "casal de meia-idade, expressão de alegria"
+ },
+ {
+  "name": "Agente-capacete",
+  "look": "capacete e máscara escura cobrindo o rosto, uniforme tático preto"
+ },
+ {
+  "name": "Coronel",
+  "look": "homem de uniforme escuro, cabelo curto, rosto sério (página 4)"
+ },
+ {
+  "name": "Soldado 1",
+  "look": "Capacete tático e óculos escuros, colete, em primeiro plano à esquerda."
+ },
+ {
+  "name": "Subordinado",
+  "look": "homem de jaqueta escura, cabelo escuro, boca aberta gritando, rosto parcial"
+ },
+ {
+  "name": "Pandora",
+  "look": "(aparência ainda não vista) organização que finge proteger a humanidade das relíquias, mas as entrega a quem as monopoliza. Surge três ano"
+ }
+]

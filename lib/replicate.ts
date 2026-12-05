@@ -11,6 +11,7 @@ import { getAppSettings } from '@clipper/shared/server';
 import { extractJson } from '@clipper/editing-planner';
 import { runFfmpeg } from '@clipper/video-processing';
 import { meter, type MeteredLLM } from './ai-meter';
+import { createAntigravityVisionProvider } from './llm';
 import { QUALITY } from './crop-quality';
 import { logFile } from './learning';
 import { lockedSet } from './lock';
@@ -96,6 +97,8 @@ async function draw(c: Content, p: StudioProject, pageId: string, boxes: { f: Re
 }
 
 function claude(model: StudyModel): MeteredLLM {
+  const vision = createAntigravityVisionProvider();
+  if (vision) return meter(vision);
   const llm = createLLM({ ...getAppSettings(), aiProvider: 'claude-code', claudeCodeModel: model }, 'edit');
   if (!llm) throw new Error('Claude Code não encontrado neste computador');
   return meter(llm);

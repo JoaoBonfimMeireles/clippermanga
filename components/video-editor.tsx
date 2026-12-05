@@ -9,6 +9,7 @@ import { baseOf, shotsDelta, type ShotsBase } from '@/lib/shots-merge';
 import { needsScroll } from '@/lib/camera';
 import { codeOf, commandOf, keyOf } from '@/lib/hotkeys';
 import { CropStep, FocusEditor } from './focus-editor';
+import { BgmPanel } from './bgm-panel';
 import { CropThumb, DoubtsModal, useQueuedDoubts } from './doubts-modal';
 import { DictateButton } from './learn-helpers';
 import { LearnQuestions } from './learn-questions';
@@ -102,6 +103,7 @@ export function VideoEditor({ id }: { id: string }) {
   const altRef = useRef<(dir: 1 | -1) => void>(() => {});
   const scrollKey = useRef<() => void>(() => {}); // tecla S: liga/desliga o scroll na imagem atual
   const arrowKey = useRef<(dir: 1 | -1) => void>(() => {}); // setas: usar a imagem anterior / posterior
+  const rotateKey = useRef<() => void>(() => {}); // tecla +: gira a imagem 90°
   const beforeScroll = useRef(new Map<string, Partial<Shot>>()); // como a imagem estava antes do scroll
   const autoOn = useRef(new Set<string>()); // imagens em que o scroll foi ligado sozinho (recorte alto)
   const doubtKey = (p?.doubts ?? []).map((d) => d.id).join(',');
@@ -120,7 +122,11 @@ export function VideoEditor({ id }: { id: string }) {
   const [adjusting, setAdjusting] = useState(false);
   const keepAdjusting = useRef(false); // veio do "Ajustar eu mesmo": a troca de parte abre direto na prévia do recorte
   useEffect(() => {
-    setAdjusting(keepAdjusting.current); // outra parte: volta a mostrar o vídeo
+    // outra parte: volta a mostrar o vídeo; mas uma parte girada fica com a prévia do ajuste, porque o vídeo renderizado
+    // ainda é o de antes do giro (sem isso o giro parecia ter sumido ao voltar para a parte)
+    const cur = p?.shots[sel];
+    const rotated = !!cur && (!!cur.rotate || !!cur.extra?.some((v) => v.rotate));
+    setAdjusting(keepAdjusting.current || rotated);
     keepAdjusting.current = false;
   }, [sel]);
   const stage = useRef<HTMLDivElement>(null);
@@ -261,11 +267,13 @@ export function VideoEditor({ id }: { id: string }) {
 
   const restylingRef = useRef(false);
   // "replicar meus ajustes": até que parte foi revisada (vazio = a parte selecionada) e como fazer
+  // retoque do Claude depois do enquadramento do computador
+  const [touch, setTouch] = useState(true);
   const [rep, setRep] = useState<{ upTo: string; to: string; study: 'local' | 'sonnet' | 'haiku'; scenes: boolean }>({ upTo: '', to: '', study: 'local', scenes: true });
   const save = useCallback(async (cur: StudioProject) => {
     if (restylingRef.current) return; // a IA está mexendo nos recortes: não sobrescreve
     dirty.current = false;
-    const r = await fetch(`/api/projects/${id}`, { method: 'PUT', body: JSON.stringify({ shots: cur.shots, ...shotsDelta(base.current, cur.shots), cutWords: cur.cutWords, endSilence: cur.endSilence ?? 3, endTalkPad: cur.endTalkPad ?? 0.8 }) });
+    const r = await fetch(`/api/projects/${id}`, { method: 'PUT', body: JSON.stringify({ shots: cur.shots, ...shotsDelta(base.current, cur.shots), cutWords: cur.cutWords, bgm: cur.bgm ?? null, endSilence: cur.endSilence ?? 3, endTalkPad: cur.endTalkPad ?? 0.8 }) });
     if (r.ok) base.current = baseOf(cur.shots);
   }, [id]);
   useEffect(() => {
@@ -482,6 +490,7 @@ export function VideoEditor({ id }: { id: string }) {
     let raf = 0;
     const loop = () => {
       if (video.current && !video.current.paused) onVideoTick();
+      duckFrame(!!video.current && !video.current.paused);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -492,6 +501,7 @@ export function VideoEditor({ id }: { id: string }) {
   // cada atualização redesenha o editor inteiro (prévia, trilhas, painéis)
   const lastTick = useRef(0);
   const onVideoTime = (t: number) => {
+    syncBgm(t); // a cada quadro: a música acompanha o vídeo sem atraso
     const nowMs = performance.now();
     if (!video.current?.paused && nowMs - lastTick.current < 50) return;
     lastTick.current = nowMs;
@@ -559,6 +569,9 @@ export function VideoEditor({ id }: { id: string }) {
       } else if (cmd === 'scroll') {
         e.preventDefault();
         if (!e.repeat) scrollKey.current();
+      } else if (cmd === 'rotate90') {
+        e.preventDefault();
+        if (!e.repeat) rotateKey.current();
       } else if (cmd === 'play' && video.current) {
         e.preventDefault();
         if (video.current.paused) video.current.play();
@@ -585,6 +598,120 @@ export function VideoEditor({ id }: { id: string }) {
     setP({ ...p, shots, doubts: [] });
     if (render) start({ kind: 'render', cacheOnly: true });
   });
+  // hooks da música de fundo ficam antes do retorno antecipado (ordem de hooks fixa)
+  const [bgmTracks, setBgmTracks] = useState<{ id: string; title: string; duration: number }[]>([]);
+  const bgmTrackId = p?.bgm?.trackId;
+  const [bgmDrag, setBgmDrag] = useState<{ start: number; end: number } | null>(null);
+  const bgmOrigin = useRef<{ mode: 'move' | 'end'; x: number; start: number; end: number } | null>(null);
+  useEffect(() => {
+    fetch('/api/bgm').then((r) => r.json()).then(setBgmTracks).catch(() => {});
+  }, [bgmTrackId]);
+  // prévia da música: toca junto com o vídeo, no volume do painel "Som de fundo" (em cima), com o mesmo início,
+  // duração, repetição e fade do render. A baixada na fala só acontece no render final.
+  const bgmEl = useRef<HTMLAudioElement | null>(null);
+  const bgmCfg = useRef<{ trackId: string; start: number; length?: number; loop: boolean; fade: number; volume: number; duck: boolean; dur: number } | null>(null);
+  const totalRef = useRef(0);
+  const bgmBase = useRef(0); // volume × fade (sem o ducking)
+  const duckEnv = useRef(0); // 0 = narração em silêncio, 1 = narração falando (suavizado)
+  const audioGraph = useRef<{ ctx: AudioContext; bgm: GainNode; analyser: AnalyserNode; buf: Float32Array<ArrayBuffer>; videoEl?: HTMLVideoElement } | null>(null);
+  const syncBgm = (t: number) => {
+    const a = bgmEl.current;
+    const c = bgmCfg.current;
+    if (!a) return;
+    const tot = totalRef.current;
+    const s = Math.min(Math.max(0, c?.start ?? 0), tot);
+    const e = c ? (c.length && c.length > 0 ? Math.min(tot, s + c.length) : tot) : 0;
+    const local0 = t - s;
+    if (!c || t < s || t >= e || (local0 >= c.dur && !c.loop)) {
+      bgmBase.current = 0;
+      if (!a.paused) a.pause();
+      return;
+    }
+    const local = local0 >= c.dur ? local0 % c.dur : local0;
+    const fadeIn = Math.min(1, local0 / 0.8);
+    const toEnd = e - t;
+    const fadeOut = c.fade > 0 && toEnd < c.fade ? Math.max(0, toEnd / c.fade) : 1;
+    bgmBase.current = c.volume * Math.min(fadeIn, fadeOut);
+    const playing = !!video.current && !video.current.paused;
+    if (playing) {
+      if (Math.abs(a.currentTime - local) > 0.3) a.currentTime = local;
+      if (a.paused) a.play().catch(() => {});
+    } else {
+      if (!a.paused) a.pause();
+      if (Math.abs(a.currentTime - local) > 0.05) a.currentTime = local;
+      if (audioGraph.current) audioGraph.current.bgm.gain.value = bgmBase.current;
+    }
+  };
+  // Web Audio: a música passa por um ganho (o ducking mexe nele); o áudio do vídeo passa por um analisador que
+  // diz quando a narração fala. Criado no primeiro play, dentro do clique do usuário (o navegador exige isso).
+  const getGraph = () => {
+    if (audioGraph.current) return audioGraph.current;
+    const a = bgmEl.current;
+    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!a || !AC) return null;
+    const ctx = new AC();
+    const bgm = ctx.createGain();
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 1024;
+    bgm.connect(ctx.destination);
+    ctx.createMediaElementSource(a).connect(bgm);
+    audioGraph.current = { ctx, bgm, analyser, buf: new Float32Array(new ArrayBuffer(1024 * 4)) };
+    return audioGraph.current;
+  };
+  const attachVideoAudio = () => {
+    const g = getGraph();
+    const v = video.current;
+    if (!g || !v) return;
+    if (g.ctx.state !== 'running') g.ctx.resume().catch(() => {});
+    if (g.videoEl === v) return;
+    const src = g.ctx.createMediaElementSource(v);
+    src.connect(g.ctx.destination);
+    src.connect(g.analyser);
+    g.videoEl = v;
+  };
+  // a cada quadro, enquanto o vídeo toca: baixa a música quando a narração fala (se "baixar na narração" estiver ligado)
+  const duckFrame = (playing: boolean) => {
+    const g = audioGraph.current;
+    if (!g) return;
+    let target = 0;
+    if (playing && bgmCfg.current?.duck) {
+      g.analyser.getFloatTimeDomainData(g.buf);
+      let sum = 0;
+      for (let i = 0; i < g.buf.length; i++) sum += g.buf[i] * g.buf[i];
+      if (Math.sqrt(sum / g.buf.length) > 0.03) target = 1; // mesmo limiar do sidechain do render
+    }
+    // ataque rápido e soltura lenta, como no render (20 ms / 400 ms)
+    duckEnv.current += (target - duckEnv.current) * (target > duckEnv.current ? 0.5 : 0.05);
+    g.bgm.gain.value = bgmBase.current * (1 - 0.6 * duckEnv.current); // com a fala, a música cai para ~40%
+  };
+  const loadBgmSrc = () => {
+    const a = bgmEl.current;
+    const c = bgmCfg.current;
+    if (a && c && a.dataset.id !== c.trackId) {
+      a.dataset.id = c.trackId;
+      a.src = `/api/bgm/${c.trackId}/file`;
+    }
+  };
+  useEffect(() => {
+    const a = new Audio();
+    a.preload = 'auto';
+    bgmEl.current = a;
+    return () => {
+      a.pause();
+      bgmEl.current = null;
+    };
+  }, []);
+  useEffect(() => {
+    totalRef.current = total;
+    const b = p?.bgm;
+    const tr = bgmTracks.find((x) => x.id === b?.trackId);
+    bgmCfg.current = b?.trackId && tr
+      ? { trackId: b.trackId, start: b.start || 0, length: b.length, loop: b.loop ?? true, fade: b.fade ?? 3, volume: Math.min(1, Math.max(0, (b.volume ?? 15) / 100)), duck: b.duck ?? true, dur: tr.duration > 0 ? tr.duration : Infinity }
+      : null;
+    loadBgmSrc();
+    syncBgm(time);
+  }, [p?.bgm, bgmTracks, total, time]);
+
   if (!p) return <p className="p-4 text-muted-foreground">Carregando…</p>;
   const shot = p.shots[sel];
   const item = items[sel];
@@ -610,6 +737,8 @@ export function VideoEditor({ id }: { id: string }) {
   const curView = viewIdx === 0 ? shot : shot?.extra?.[viewIdx - 1];
   const patchView = (ch: Partial<Shot>) =>
     viewIdx === 0 ? patch(ch) : edit((d) => (d.shots[sel].extra = d.shots[sel].extra?.map((v, j) => (j === viewIdx - 1 ? { ...v, ...ch } : v))));
+  // tecla + (rotate90): a mesma conta do botão ↻, aplicada na hora
+  rotateKey.current = () => patchView({ rotate: (((curView ?? shot).rotate ?? 0) + 90) % 360 });
   // muda SÓ a imagem que está passando, sem levar junto as vizinhas que mostram a mesma imagem
   const setView = (ch: Partial<Shot>) =>
     edit((d) => {
@@ -872,6 +1001,60 @@ export function VideoEditor({ id }: { id: string }) {
     return (e.clientX - r.left) / pps;
   };
 
+  // Música de fundo na linha do tempo: a faixa vai do início ao fim do trecho. Arraste a faixa para mudar o início;
+  // arraste a borda direita para esticar ou encurtar (solta-se a borda no fim do vídeo = até o fim, com repetição).
+  const bgmCur = p.bgm?.trackId ? p.bgm : undefined;
+  const bgmTitle = bgmTracks.find((t) => t.id === bgmCur?.trackId)?.title ?? 'Música';
+  const bgmSpan = (() => {
+    if (!bgmCur) return null;
+    const s = Math.min(Math.max(0, bgmCur.start || 0), total);
+    let e = bgmCur.length && bgmCur.length > 0 ? Math.min(total, s + bgmCur.length) : total;
+    if (!bgmCur.loop) {
+      const tr = bgmTracks.find((t) => t.id === bgmCur.trackId);
+      if (tr?.duration) e = Math.min(e, s + tr.duration);
+    }
+    return { start: s, end: Math.max(s, e) };
+  })();
+  const bgmDown = (mode: 'move' | 'end') => (e: React.PointerEvent) => {
+    if (!bgmSpan) return;
+    e.stopPropagation();
+    (e.currentTarget as Element).setPointerCapture(e.pointerId);
+    bgmOrigin.current = { mode, x: e.clientX, start: bgmSpan.start, end: bgmSpan.end };
+    setBgmDrag({ start: bgmSpan.start, end: bgmSpan.end });
+  };
+  const bgmMove = (e: React.PointerEvent) => {
+    const o = bgmOrigin.current;
+    if (!o) return;
+    const dt = (e.clientX - o.x) / pps;
+    if (o.mode === 'move') {
+      const len = o.end - o.start;
+      const start = Math.min(Math.max(0, o.start + dt), Math.max(0, total - 1));
+      setBgmDrag({ start, end: Math.min(total, start + len) });
+    } else {
+      setBgmDrag({ start: o.start, end: Math.min(total, Math.max(o.start + 1, o.end + dt)) });
+    }
+  };
+  const bgmUp = () => {
+    const o = bgmOrigin.current;
+    const d = bgmDrag;
+    bgmOrigin.current = null;
+    setBgmDrag(null);
+    if (!o || !d || !bgmCur) return;
+    const start = Math.round(d.start);
+    const len = Math.round(d.end - d.start);
+    edit((doc) => {
+      if (!doc.bgm) return;
+      doc.bgm.start = start;
+      if (o.mode === 'end') {
+        const toEnd = d.end >= total - 0.5;
+        doc.bgm.length = toEnd ? undefined : Math.max(1, len);
+        if (toEnd) doc.bgm.loop = true;
+      } else if (doc.bgm.length) {
+        doc.bgm.length = Math.max(1, Math.min(doc.bgm.length, Math.round(total - start)));
+      }
+    }, false);
+  };
+
   const narrDown = (e: React.PointerEvent) => {
     const t = timeAtX(e);
     const i = at(t);
@@ -898,7 +1081,7 @@ export function VideoEditor({ id }: { id: string }) {
 
   const runningJobs = jobs.filter((j) => j.status === 'running');
   const lastJob = runningJobs[runningJobs.length - 1] ?? [...jobs].sort((a, b) => (a.startedAt ?? 0) - (b.startedAt ?? 0))[jobs.length - 1];
-  const KIND: Record<string, string> = { render: 'Renderizando', polish: 'Polindo com IA', import: 'Importando', publish: 'Publicação', edit: 'Edição com IA', script: 'Roteiro', context: 'Resumos', shorts: 'Criando shorts', restyle: 'Aplicando seu estilo', audit: 'Auditoria do gestor', replicate: 'Replicando seus ajustes', model: 'Seu computador aprendendo e ajustando os recortes' };
+  const KIND: Record<string, string> = { render: 'Renderizando', polish: 'Polindo com IA', import: 'Importando', publish: 'Publicação', edit: 'Edição com IA', script: 'Roteiro', context: 'Resumos', read: 'Leitura das páginas', shorts: 'Criando shorts', restyle: 'Aplicando seu estilo', audit: 'Auditoria do gestor', replicate: 'Replicando seus ajustes', model: 'Seu computador aprendendo e ajustando os recortes' };
   const tabBtn = (t: Tab, label: string) => (
     <button className={`flex-1 rounded px-2 py-1 text-xs ${tab === t ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'}`} onClick={() => setTab(t)}>
       {label}
@@ -1055,6 +1238,13 @@ export function VideoEditor({ id }: { id: string }) {
           </button>
         </div>
       </div>
+      {/* som de fundo: música da biblioteca (links do YouTube CC), entra no render por cima do vídeo */}
+      <details className="rounded-lg border p-2 text-xs" open={!!p.bgm?.trackId}>
+        <summary className="cursor-pointer font-medium">🎵 Som de fundo {p.bgm?.trackId ? '(ligado)' : '(desligado: vídeo sem música)'}</summary>
+        <div className="mt-2">
+          <BgmPanel bgm={p.bgm} videoSeconds={p.lastRender?.duration} onChange={(b) => edit((d) => { d.bgm = b; }, false)} />
+        </div>
+      </details>
       {/* andamento do render/IA, bem visível */}
       {lastJob && (lastJob.status === 'running' || Date.now() - (lastJob.endedAt ?? 0) < 120_000) && (
         <div className={`rounded-lg border p-2 text-xs ${lastJob.status === 'error' ? 'border-destructive' : lastJob.status === 'done' ? 'border-emerald-500' : 'border-primary'}`}>
@@ -1126,7 +1316,8 @@ export function VideoEditor({ id }: { id: string }) {
                 <p className="text-[11px] text-muted-foreground">Acima: como a parte fica na tela (puxe as alças para esticar/aproximar). Abaixo: escolha o recorte na página.</p>
                 {pg && (
                   <div className="rounded border">
-                    <div className="flex items-center gap-1 border-b px-1 py-0.5 text-xs">
+                    {/* presa no topo do painel enquanto a página rola: o ✔ do vínculo fica sempre à vista */}
+                    <div className="sticky top-0 z-30 flex items-center gap-1 rounded-t border-b bg-card px-1 py-0.5 text-xs">
                       {/* vínculo com a vizinha: ✔ à esquerda = anterior, à direita = posterior (mesma regra de "Usar outra imagem aqui") */}
                       {([-1, 1] as const).map((d) => {
                         const n = neighbour(d);
@@ -1140,6 +1331,7 @@ export function VideoEditor({ id }: { id: string }) {
                       <button className="btn px-2 py-0" onClick={() => setPageZoom((z) => Math.min(12, +(z * 1.25).toFixed(2)))}>+</button>
                       <button className="btn px-2 py-0" onClick={() => setPageZoom(1)}>ajustar</button>
                       <button className="btn px-2 py-0" onClick={() => zoomToFocus((curView ?? shot).focus, pg)} title="Aproxima no recorte atual">no recorte</button>
+                      <button type="button" className="btn px-2 py-0 text-base" onClick={() => patchView({ rotate: (((curView ?? shot).rotate ?? 0) + 90) % 360 })} title={`Girar a imagem 90° (agora ${(curView ?? shot).rotate ?? 0}°)`} aria-label="Girar a imagem 90 graus">↻</button>
                     </div>
                     <div ref={pageBox} className="overflow-x-auto">
                       <FocusEditor onCommit={autoScroll} scroll={curView?.scroll ? { dir: curView.scroll, zoom: curView.zoom ?? 1, aspect: p.format === 'vertical' ? 9 / 16 : 16 / 9, onDir: () => setLinked({ scroll: curView.scroll === 'down' ? 'up' : 'down' }), onZoom: (zoom) => setLinked({ zoom }) } : undefined} src={pageUrl(p.id, pg)} width={pg.width} height={pg.height} focus={(curView ?? shot).focus} onChange={(focus) => { setAdjusting(true); patchView({ focus }); }} zoom={pageZoom} marks={marks.filter((m) => m.v.pageId === pg.id).map((m) => m.v.focus)} onMarkChange={(i, focus) => setMarks((all) => { const idx = all.map((m, g) => (m.v.pageId === pg.id ? g : -1)).filter((g) => g >= 0)[i]; return idx === undefined ? all : all.map((m, g) => (g === idx ? { ...m, v: { ...m.v, focus } } : m)); })} onMark={(focus) => setMarks((all) => [...all, { part: sel + 1, v: { pageId: pg.id, focus } as ShotView }])} />
@@ -1344,7 +1536,10 @@ export function VideoEditor({ id }: { id: string }) {
                     <div className="space-y-2 rounded border p-2 text-xs">
                       <p className="font-medium">✂ Modelo local de recorte</p>
                       <p className="text-muted-foreground">Ajusta os recortes da IA com o que aprendeu das suas correções. Roda no seu computador, sem gastar IA (é o passo 4 do estúdio). O que você ajustou à mão não muda.</p>
-                      <button className="btn-primary w-full justify-center" disabled={running || starting || !p.shots.length} onClick={() => { if (window.confirm(aiAll ? `Passar o modelo local nas ${p.shots.length} partes?` : `Passar o modelo local nas partes ${f} a ${t}?`)) start(aiAll ? { kind: 'model' } : { kind: 'model', from: f, to: t }); }}>
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" checked={touch} onChange={(e) => setTouch(e.target.checked)} /> Retoque final com IA (usa o limite do Claude; balões não contam)
+                      </label>
+                      <button className="btn-primary w-full justify-center" disabled={running || starting || !p.shots.length} onClick={() => { const n = aiAll ? p.shots.length : t - f + 1; if (window.confirm(`${aiAll ? `Passar o modelo local nas ${p.shots.length} partes` : `Passar o modelo local nas partes ${f} a ${t}`}?${touch ? ` O retoque com IA usa o limite do Claude (até cerca de ${Math.ceil(n / 4)} chamadas).` : ''}`)) start(aiAll ? { kind: 'model', touch } : { kind: 'model', from: f, to: t, touch }); }}>
                         {aiAll ? 'Ajustar o vídeo todo' : `Ajustar as partes ${f} a ${t}`}
                       </button>
                       <button className="btn w-full justify-center text-xs" disabled={running || starting} onClick={async () => {
@@ -1365,7 +1560,7 @@ export function VideoEditor({ id }: { id: string }) {
                       return (
                         <div className="space-y-2 rounded border border-primary/60 p-2 text-xs">
                           <p className="font-medium">⤵ Replicar meus ajustes no restante</p>
-                          <p className="text-muted-foreground">{rep.study === 'local' ? 'Seu computador aprende com as partes que você revisou (o que mudou e o que deixou como estava) e ajusta os recortes das seguintes. Não gasta IA.' : 'A IA estuda o que você fez nas partes que revisou e reedita as seguintes do mesmo jeito.'} As partes revisadas não mudam, nada é renderizado e dá para desfazer.</p>
+                          <p className="text-muted-foreground">{rep.study === 'local' ? `Seu computador aprende com as partes que você revisou (o que mudou e o que deixou como estava) e ajusta os recortes das seguintes. ${touch ? 'Depois a IA dá o retoque final.' : 'Não gasta IA.'}` : 'A IA estuda o que você fez nas partes que revisou e reedita as seguintes do mesmo jeito.'} As partes revisadas não mudam, nada é renderizado e dá para desfazer.</p>
                           <label className="flex items-center gap-2">
                             Fazer com
                             <select className="field py-0.5 text-xs" value={rep.study} onChange={(e) => setRep({ ...rep, study: e.target.value as 'local' | 'sonnet' | 'haiku' })}>
@@ -1381,12 +1576,17 @@ export function VideoEditor({ id }: { id: string }) {
                             <input className="field px-1 py-0.5 text-xs" style={{ width: 72 }} type="number" min={31} max={p.shots.length} value={rep.to || String(p.shots.length)} onChange={(e) => setRep({ ...rep, to: e.target.value })} />
                             <button className="btn px-2 py-0.5 text-xs" title="Aplicar até a última parte do projeto" onClick={() => setRep({ ...rep, to: '' })}>até o final</button>
                           </div>
+                          {rep.study === 'local' && (
+                            <label className="flex items-center gap-2">
+                              <input type="checkbox" checked={touch} onChange={(e) => setTouch(e.target.checked)} /> retoque final com IA
+                            </label>
+                          )}
                           {rep.study !== 'local' && (
                             <label className="flex items-center gap-2">
                               <input type="checkbox" checked={rep.scenes} onChange={(e) => setRep({ ...rep, scenes: e.target.checked })} /> repetir a imagem em falas seguidas da mesma cena
                             </label>
                           )}
-                          <button className="btn-primary w-full justify-center" disabled={running || starting || !valid} onClick={() => { if (window.confirm(`Estudar as partes 1 a ${upTo} e reeditar as partes ${upTo + 1} a ${end} (${end - upTo} partes)? ${rep.study === 'local' ? 'Roda no seu computador, sem gastar IA.' : 'Usa o limite do seu plano do Claude.'}`)) start({ kind: 'replicate', upTo, to: end, study: rep.study, scenes: rep.scenes }); }}>
+                          <button className="btn-primary w-full justify-center" disabled={running || starting || !valid} onClick={() => { if (window.confirm(`Estudar as partes 1 a ${upTo} e reeditar as partes ${upTo + 1} a ${end} (${end - upTo} partes)? ${rep.study !== 'local' ? 'Usa o limite do seu plano do Claude.' : touch ? `Seu computador enquadra e a IA retoca (até cerca de ${Math.ceil((end - upTo) / 4)} chamadas do limite do Claude).` : 'Roda no seu computador, sem gastar IA.'}`)) start({ kind: 'replicate', upTo, to: end, study: rep.study, scenes: rep.scenes, touch }); }}>
                             {valid ? `Seguir meus ajustes da parte ${upTo + 1} à ${end}` : 'Informe até que parte você revisou (30 ou mais)'}
                           </button>
                           <button className="btn w-full justify-center text-xs" disabled={running || starting} onClick={async () => {
@@ -1576,8 +1776,12 @@ export function VideoEditor({ id }: { id: string }) {
                   onPlay={() => {
                     setPlaying(true);
                     setAdjusting(false);
+                    attachVideoAudio();
                   }}
-                  onPause={() => setPlaying(false)}
+                  onPause={() => {
+                    setPlaying(false);
+                    bgmEl.current?.pause();
+                  }}
                   onSeeked={() => {
                     if (ownSeek.current) ownSeek.current = false;
                     else if (video.current?.paused) onVideoTick();
@@ -1759,17 +1963,23 @@ export function VideoEditor({ id }: { id: string }) {
           )}
         </div>
 
-        <div className="flex min-h-0 flex-1">
+        {/* altura mínima: sem ela o painel de cima espreme a linha do tempo e as trilhas somem */}
+        <div className="flex min-h-0 flex-1" style={{ minHeight: 24 + TRACK_H * 5 + 30 }}>
           <div className="shrink-0 border-r text-xs text-muted-foreground" style={{ width: LABEL_W }}>
             <div className="h-6 border-b" />
-            {['Vídeo', 'Narração', 'Cortes', 'Imagens'].map((l) => (
-              <div key={l} className="flex items-center border-b px-2" style={{ height: TRACK_H }}>
-                {l}
+            {['Vídeo', 'Narração', 'Cortes', 'Música', 'Imagens'].map((l) => (
+              <div key={l} className="flex items-center justify-between gap-1 border-b px-2" style={{ height: TRACK_H }}>
+                <span>{l}</span>
+                {l === 'Música' && bgmCur && (
+                  <button className="text-[10px] text-destructive underline" onClick={() => edit((d) => { if (d.bgm) d.bgm.trackId = undefined; }, false)} title="Tira a música deste vídeo (ela continua na biblioteca)">
+                    tirar
+                  </button>
+                )}
               </div>
             ))}
           </div>
-          <div ref={tl} className="relative min-w-0 flex-1 overflow-x-auto overflow-y-hidden" data-testid="timeline">
-            <div className="relative" style={{ width, height: 24 + TRACK_H * 4 }}>
+          <div ref={tl} className="relative min-w-0 flex-1 overflow-x-auto overflow-y-auto" style={{ minHeight: 24 + TRACK_H * 5 + 30 }} data-testid="timeline">
+            <div className="relative" style={{ width, height: 24 + TRACK_H * 5 }}>
               {/* régua */}
               <div className="absolute inset-x-0 top-0 h-6 cursor-pointer border-b" onPointerDown={(e) => seek(timeAtX(e))}>
                 {ticks.map((t) => (
@@ -1846,8 +2056,33 @@ export function VideoEditor({ id }: { id: string }) {
                       <div key={`w-${it.shot.id}`} className="pointer-events-none absolute bottom-0.5 h-1.5 rounded-sm bg-amber-400" style={{ left: it.start * pps, width: Math.max(2, it.dur * pps - 1) }} title="Palavra cortada no render" />
                     ))}
               </div>
-              {/* imagens (partes sem fala) */}
+              {/* música de fundo: faixa do início ao fim do trecho (arraste a faixa ou a borda direita) */}
               <div className="absolute inset-x-0 border-b" style={{ top: 24 + TRACK_H * 3, height: TRACK_H }}>
+                {!bgmCur && (
+                  <span className="absolute left-2 top-2 text-[11px] text-muted-foreground">Sem música neste vídeo. Escolha uma em 🎵 Som de fundo, acima da linha do tempo.</span>
+                )}
+                {bgmCur && bgmSpan && (() => {
+                  const sp = bgmDrag ?? bgmSpan;
+                  return (
+                    <div
+                      className="absolute top-0.5 flex h-[30px] cursor-grab touch-none select-none items-center overflow-hidden rounded-sm border border-emerald-300 bg-emerald-700/70 text-[10px] text-white"
+                      style={{ left: sp.start * pps, width: Math.max(8, (sp.end - sp.start) * pps) }}
+                      onPointerDown={bgmDown('move')}
+                      onPointerMove={bgmMove}
+                      onPointerUp={bgmUp}
+                      title={`${bgmTitle}: de ${sp.start.toFixed(0)} s a ${sp.end.toFixed(0)} s${bgmCur.loop ? ', repetindo' : ', sem repetir'}. Arraste para mover; arraste a borda direita para esticar.`}
+                    >
+                      <span className="truncate px-1">
+                        🎵 {bgmTitle} · {fmtClock(sp.start)} → {fmtClock(sp.end)}
+                        {!bgmCur.loop && ' (sem repetir)'}
+                      </span>
+                      <div className="absolute inset-y-0 right-0 w-2 cursor-ew-resize bg-emerald-300/80" onPointerDown={bgmDown('end')} />
+                    </div>
+                  );
+                })()}
+              </div>
+              {/* imagens (partes sem fala) */}
+              <div className="absolute inset-x-0 border-b" style={{ top: 24 + TRACK_H * 4, height: TRACK_H }}>
                 {vis
                   .filter((it) => !it.shot.text.trim())
                   .map((it) => (
@@ -1857,7 +2092,7 @@ export function VideoEditor({ id }: { id: string }) {
                   ))}
               </div>
               {/* playhead */}
-              <div className="pointer-events-none absolute top-0 w-0.5 bg-amber-400" style={{ left: time * pps, height: 24 + TRACK_H * 4 }}>
+              <div className="pointer-events-none absolute top-0 w-0.5 bg-amber-400" style={{ left: time * pps, height: 24 + TRACK_H * 5 }}>
                 <div className="absolute -left-1.5 -top-0.5 size-3.5 rounded-full bg-amber-400" />
               </div>
             </div>

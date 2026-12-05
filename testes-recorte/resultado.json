@@ -1,0 +1,979 @@
+{
+ "table": [
+  {
+   "k": "ai",
+   "perto": 4,
+   "media": 56
+  },
+  {
+   "k": "pc",
+   "perto": 17,
+   "media": 82
+  },
+  {
+   "k": "touch",
+   "perto": 20,
+   "media": 84
+  },
+  {
+   "k": "ok",
+   "perto": 16,
+   "media": 78
+  }
+ ],
+ "calls": {
+  "sonnet": 51
+ },
+ "results": [
+  {
+   "n": 1073,
+   "text": "A Princesa explicou que o Demônio comprou os ingredientes e que ela usou elementais para assar tudo, e o Loger rebateu, com ironia, que ser um elementalista genial deve ser bem conveniente.",
+   "ai": {
+    "x0": 0,
+    "y0": 0.2621231979030144,
+    "x1": 1,
+    "y1": 0.7270642201834863
+   },
+   "mine": {
+    "x0": 0,
+    "x1": 1,
+    "y0": 0.190694626474443,
+    "y1": 0.5343383355650979
+   },
+   "pc": {
+    "x0": 0.0007677078247070312,
+    "y0": 0.20455042287844033,
+    "x1": 0.9993915557861328,
+    "y1": 0.5649705239392202
+   },
+   "touch": {
+    "x0": 0.0007677078247070312,
+    "y0": 0.20455042287844033,
+    "x1": 0.9993915557861328,
+    "y1": 0.5649705239392202
+   },
+   "touchWhy": "A cena está completa: a Princesa com o chapéu inteiro, os elementais, os biscoitos e o Loger em primeiro plano, sem faixas vazias nem sobra relevante.",
+   "touched": false,
+   "ok": {
+    "x0": 0.0007677078247070312,
+    "y0": 0.20455042287844033,
+    "x1": 0.9993915557861328,
+    "y1": 0.5649705239392202
+   },
+   "okWhy": "Mostra a Princesa com a bandeja de biscoitos, os elementais atrás e o Loger em primeiro plano; enquadramento completo, sem sobra relevante.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1079,
+   "text": "A mulher da bandeja empurrou mais biscoitos para o elfo, que já não conseguia parar de comer.",
+   "ai": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 1,
+    "y1": 0.4136005256241787
+   },
+   "mine": {
+    "x0": 0,
+    "x1": 1,
+    "y0": 0.109560787961673,
+    "y1": 0.5491565500956496
+   },
+   "pc": {
+    "x0": 0.0006694793701171875,
+    "y0": 0.11454795807325888,
+    "x1": 1,
+    "y1": 0.6418886282440868
+   },
+   "touch": {
+    "x0": 0.001,
+    "y0": 0.062,
+    "x1": 1,
+    "y1": 0.582
+   },
+   "touchWhy": "Sobe o topo para não cortar o cabelo da mulher e encerra na borda do quadro, tirando a faixa branca embaixo.",
+   "touched": true,
+   "ok": {
+    "x0": 0.0006694793701171875,
+    "y0": 0.11454795807325888,
+    "x1": 1,
+    "y1": 0.6418886282440868
+   },
+   "okWhy": "Mostra a mulher com a bandeja de biscoitos e o personagem barbudo em êxtase, ambos inteiros no rosto, sem sobra relevante.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1105,
+   "text": "Um guerreiro me disse que a missão não tinha sido um fracasso total, e até quis voltar a ser herói.",
+   "ai": {
+    "x0": 0,
+    "y0": 0.29347988976397443,
+    "x1": 1,
+    "y1": 0.8305845686066613
+   },
+   "mine": {
+    "x0": 0,
+    "x1": 1,
+    "y0": 0.350822239624119,
+    "y1": 0.5682553622771895
+   },
+   "pc": {
+    "x0": 0.0013799667358398438,
+    "y0": 0.3081925716404758,
+    "x1": 0.9985952377319336,
+    "y1": 0.5836423002481291
+   },
+   "touch": {
+    "x0": 0.001,
+    "y0": 0.356,
+    "x1": 0.999,
+    "y1": 0.587
+   },
+   "touchWhy": "Remove a faixa cinza e a borda acima do quadro e inclui o restante da base, enquadrando só o rosto do guerreiro.",
+   "touched": true,
+   "ok": {
+    "x0": 0.0013799667358398438,
+    "y0": 0.3081925716404758,
+    "x1": 0.9985952377319336,
+    "y1": 0.5836423002481291
+   },
+   "okWhy": "Mostra o guerreiro que fala, com o rosto bem enquadrado. A faixa cinza no topo é pequena e tolerável.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1106,
+   "text": "Estendi a mão ao parceiro.",
+   "ai": {
+    "x0": 0.05,
+    "x1": 0.95,
+    "y0": 0.0731594988045156,
+    "y1": 0.4323525014376078
+   },
+   "mine": {
+    "x0": 0,
+    "y0": 0.1499346965985739,
+    "x1": 0.986895740032196,
+    "y1": 0.47774358821262297
+   },
+   "pc": {
+    "x0": 0,
+    "y0": 0.11101074972981376,
+    "x1": 0.997668445110321,
+    "y1": 0.48074433869326405
+   },
+   "touch": {
+    "x0": 0,
+    "y0": 0.11101074972981376,
+    "x1": 0.997668445110321,
+    "y1": 0.48074433869326405
+   },
+   "touchWhy": "Recorte já mostra o personagem com rosto inteiro, a mão estendida e o parceiro à direita, sem sobras nem faixas vazias.",
+   "touched": false,
+   "ok": {
+    "x0": 0,
+    "y0": 0.11101074972981376,
+    "x1": 0.997668445110321,
+    "y1": 0.48074433869326405
+   },
+   "okWhy": "Mostra o cavaleiro sorrindo com a mão estendida ao parceiro (figura à direita); rosto e gesto inteiros, sem sobras.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1111,
+   "text": "Depois pisei no subordinado que já estava caído no chão.",
+   "ai": {
+    "x0": 0.05,
+    "y0": 0.6978353888749056,
+    "x1": 0.95,
+    "y1": 0.9938333752831613
+   },
+   "mine": {
+    "x0": 0.0006723403930664062,
+    "y0": 0.5932525350986191,
+    "x1": 0.9989938735961914,
+    "y1": 0.9390560721090238
+   },
+   "pc": {
+    "x0": 0,
+    "y0": 0.6044110244148,
+    "x1": 0.978259265422821,
+    "y1": 0.9558797272212434
+   },
+   "touch": {
+    "x0": 0,
+    "y0": 0.6044110244148,
+    "x1": 0.978259265422821,
+    "y1": 0.9558797272212434
+   },
+   "touchWhy": "Mostra o homem de pé e o subordinado caído gritando, com rostos inteiros e sem sobras relevantes.",
+   "touched": false,
+   "ok": {
+    "x0": 0,
+    "y0": 0.6044110244148,
+    "x1": 0.978259265422821,
+    "y1": 0.9558797272212434
+   },
+   "okWhy": "Mostra o protagonista em pé e o subordinado caído gritando no chão, com os dois rostos inteiros e sem sobra relevante.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1113,
+   "text": "Eu só mandei que ele se levantasse logo.",
+   "ai": {
+    "x0": 0.05,
+    "y0": 0.3958255184642664,
+    "x1": 0.95,
+    "y1": 0.6911462184873949
+   },
+   "mine": {
+    "x0": 0,
+    "x1": 1,
+    "y0": 0.5101697562867062,
+    "y1": 0.8528500750802969
+   },
+   "pc": {
+    "x0": 0,
+    "y0": 0.5048637672343321,
+    "x1": 0.984545886516571,
+    "y1": 0.8896848972259443
+   },
+   "touch": {
+    "x0": 0,
+    "y0": 0.5048637672343321,
+    "x1": 0.984545886516571,
+    "y1": 0.8896848972259443
+   },
+   "touchWhy": "O recorte mostra o personagem caído e o que se afasta, inteiros e bem enquadrados, sem faixas vazias nem quadro vizinho.",
+   "touched": false,
+   "ok": {
+    "x0": 0,
+    "y0": 0.5048637672343321,
+    "x1": 0.984545886516571,
+    "y1": 0.8896848972259443
+   },
+   "okWhy": "Mostra o cavaleiro caído no chão e o mestre mandando-o se mexer, com ambos inteiros e bem enquadrados, sem sobra relevante.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1122,
+   "text": "Enquanto o Hillan discursava no pódio, diante da multidão e da imprensa, eu percebia que o que ele queria não era honra.",
+   "ai": {
+    "x0": 0.05,
+    "x1": 0.95,
+    "y0": 0.30374741200828154,
+    "y1": 0.6904759770335746
+   },
+   "mine": {
+    "x0": 0,
+    "y0": 0.24489930679755054,
+    "x1": 1,
+    "y1": 0.6819861422147093
+   },
+   "pc": {
+    "x0": 0.02256469801068306,
+    "y0": 0.23281995886944884,
+    "x1": 0.962298572063446,
+    "y1": 0.6727219903009867
+   },
+   "touch": {
+    "x0": 0.02256469801068306,
+    "y0": 0.23281995886944884,
+    "x1": 0.962298572063446,
+    "y1": 0.6727219903009867
+   },
+   "touchWhy": "Enquadra bem Hillan no pódio, o público ao lado, as câmeras da imprensa e o prédio, sem faixas vazias nem sobra de quadro vizinho.",
+   "touched": false,
+   "ok": {
+    "x0": 0.02256469801068306,
+    "y0": 0.23281995886944884,
+    "x1": 0.962298572063446,
+    "y1": 0.6727219903009867
+   },
+   "okWhy": "Hillan discursando no pódio, com os acompanhantes, a imprensa e o prédio em quadro; nenhum rosto cortado nem sobra relevante.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1128,
+   "text": "Do trono, eu ameacei mandar para a prisão subterrânea quem entrasse ali com tanta facilidade, mas a Loira só ofereceu doces e o elemental mandou eu experimentar antes de julgar.",
+   "ai": {
+    "x0": 0,
+    "y0": 0.2753737214791503,
+    "x1": 1,
+    "y1": 0.7317073170731707
+   },
+   "mine": {
+    "x0": 0,
+    "y0": 0.24438560717775423,
+    "x1": 1,
+    "y1": 0.6663502654258665
+   },
+   "pc": {
+    "x0": 0,
+    "y0": 0.2753737214791503,
+    "x1": 1,
+    "y1": 0.7317073170731707
+   },
+   "touch": {
+    "x0": 0,
+    "y0": 0.233,
+    "x1": 1,
+    "y1": 0.725
+   },
+   "touchWhy": "Sobe o topo para não cortar a cabeça do mordomo e encerra na borda do quadro, sem sobra branca embaixo.",
+   "touched": true,
+   "ok": {
+    "x0": 0,
+    "y0": 0.2753737214791503,
+    "x1": 1,
+    "y1": 0.7317073170731707
+   },
+   "okWhy": "Mostra o homem no trono, a loira e o elemental, como diz a fala. Só o mordomo ao fundo, secundário, fica com a cabeça cortada.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1145,
+   "text": "Um dos subordinados confessou que não tiveram escolha para sobreviver, e o elfo reagiu com fúria.",
+   "ai": {
+    "x0": 0.1,
+    "x1": 0.9666666666666667,
+    "y0": 0.03131988882425183,
+    "y1": 0.25643158974856184
+   },
+   "mine": {
+    "x0": 0.13799337149743898,
+    "x1": 0.9625,
+    "y0": 0.04209268989752788,
+    "y1": 0.24110538952818578
+   },
+   "pc": {
+    "x0": 0.1,
+    "x1": 0.9666666666666667,
+    "y0": 0.03131988882425183,
+    "y1": 0.25643158974856184
+   },
+   "touch": {
+    "x0": 0.125,
+    "y0": 0.032,
+    "x1": 0.963,
+    "y1": 0.263
+   },
+   "touchWhy": "Tira a faixa branca e a borda do quadro à esquerda e mostra um pouco mais do queixo e da barba embaixo.",
+   "touched": true,
+   "ok": {
+    "x0": 0.1,
+    "x1": 0.9666666666666667,
+    "y0": 0.03131988882425183,
+    "y1": 0.25643158974856184
+   },
+   "okWhy": "Mostra o subordinado chorando ao confessar, com o rosto inteiro e bem enquadrado, sem sobra relevante de outros quadros. A reação furiosa do elfo está no quadro de baixo, mas a confissão sustenta bem a fala.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1156,
+   "text": "Ele disse que ela ia levar uma facada nas costas dos colegas, mas o elfo logo mandou o Krutu tirar a mão do dinheiro.",
+   "ai": {
+    "x0": 0.19,
+    "y0": 0.6106020942408377,
+    "x1": 0.98,
+    "y1": 0.824770942408377
+   },
+   "mine": {
+    "x0": 0.19020479917526245,
+    "y0": 0.5962487467853644,
+    "x1": 0.9796862602233887,
+    "y1": 0.7709709433996252
+   },
+   "pc": {
+    "x0": 0.19017642736434937,
+    "y0": 0.5941137606521864,
+    "x1": 0.9798272848129272,
+    "y1": 0.7942059168406805
+   },
+   "touch": {
+    "x0": 0.19017642736434937,
+    "y0": 0.5941137606521864,
+    "x1": 0.9798272848129272,
+    "y1": 0.7942059168406805
+   },
+   "touchWhy": "O recorte pega o quadro inteiro, com o elfo, o Krutu e a mão sobre a moeda, sem cortar rostos nem incluir sobras.",
+   "touched": false,
+   "ok": {
+    "x0": 0.19017642736434937,
+    "y0": 0.5941137606521864,
+    "x1": 0.9798272848129272,
+    "y1": 0.7942059168406805
+   },
+   "okWhy": "Mostra o elfo e o Krutu rindo, com a mão dele sobre a moeda na mesa, que é o que a fala conta. Rostos inteiros e sem sobra relevante.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1176,
+   "text": "Os elfos aliados gritaram que eu tinha vindo sequestrar a princesa, e o Elmo partiu pra cima com a espada, enquanto o Elfo gritou que ninguém se preocupasse com ele.",
+   "ai": {
+    "x0": 0.071125,
+    "y0": 0.27622292993630576,
+    "x1": 0.97,
+    "y1": 0.6941592356687898
+   },
+   "mine": {
+    "x0": 0.0925,
+    "x1": 1,
+    "y0": 0.28334357813912614,
+    "y1": 0.6148031412194359
+   },
+   "pc": {
+    "x0": 0.07191798090934753,
+    "y0": 0.27689126069864645,
+    "x1": 0.9695041179656982,
+    "y1": 0.6290607583598726
+   },
+   "touch": {
+    "x0": 0.102,
+    "y0": 0.277,
+    "x1": 0.97,
+    "y1": 0.629
+   },
+   "touchWhy": "A cena está bem enquadrada; só aparei a faixa branca e a borda preta à esquerda.",
+   "touched": true,
+   "ok": {
+    "x0": 0.07191798090934753,
+    "y0": 0.27689126069864645,
+    "x1": 0.9695041179656982,
+    "y1": 0.6290607583598726
+   },
+   "okWhy": "O recorte mostra os cavaleiros de armadura atacando com a espada e a personagem loira de elmo gritando, o que bate com a fala. Os rostos estão inteiros e não há sobra relevante de outro quadro nem área vazia.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1178,
+   "text": "Aí os cavaleiros avançaram com as espadas erguidas e perguntaram por que o Demônio estava ali.",
+   "ai": {
+    "x0": 0.02,
+    "y0": 0.41729332156516624,
+    "x1": 0.98,
+    "y1": 0.6768520152986172
+   },
+   "mine": {
+    "x0": 0.00019431114196777344,
+    "y0": 0.11711757528886897,
+    "x1": 1,
+    "y1": 0.5067649253137521
+   },
+   "pc": {
+    "x0": 0.01864578202366829,
+    "y0": 0.34760044482110075,
+    "x1": 0.9795522689819336,
+    "y1": 0.5927176177269087
+   },
+   "touch": {
+    "x0": 0.019,
+    "y0": 0.367,
+    "x1": 0.98,
+    "y1": 0.616
+   },
+   "touchWhy": "Desce a borda inferior para mostrar melhor os dois cavaleiros de baixo, que estavam cortados, e reduz a sobra no topo mantendo as pontas das espadas.",
+   "touched": true,
+   "ok": {
+    "x0": 0.01864578202366829,
+    "y0": 0.34760044482110075,
+    "x1": 0.9795522689819336,
+    "y1": 0.5927176177269087
+   },
+   "okWhy": "Mostra os cavaleiros com as espadas erguidas, em enquadramento completo; só os dois da borda inferior aparecem parcialmente, sem prejudicar a cena.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1188,
+   "text": "Usei magia com a mão e avisei que terminaria rapidamente.",
+   "ai": {
+    "x0": 0,
+    "x1": 1,
+    "y0": 0.1885327991987982,
+    "y1": 0.4089734601902854
+   },
+   "mine": {
+    "x0": 0,
+    "y0": 0.12878019337313526,
+    "x1": 0.9998056888580322,
+    "y1": 0.3961829844579204
+   },
+   "pc": {
+    "x0": 0,
+    "y0": 0.13519962602098645,
+    "x1": 0.9999114871025085,
+    "y1": 0.402581883890365
+   },
+   "touch": {
+    "x0": 0,
+    "y0": 0.13519962602098645,
+    "x1": 0.9999114871025085,
+    "y1": 0.402581883890365
+   },
+   "touchWhy": "Rosto, chifre, mão e brilho da magia estão bem enquadrados, sem faixas vazias nem sobra de quadro vizinho.",
+   "touched": false,
+   "ok": {
+    "x0": 0,
+    "y0": 0.13519962602098645,
+    "x1": 0.9999114871025085,
+    "y1": 0.402581883890365
+   },
+   "okWhy": "Mostra o personagem com a mão erguida conjurando magia, rosto inteiro e sem sobras de outro quadro.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1200,
+   "text": "Um demônio de garras afiadas elogiou a aura de lâmina da princesa e, logo depois, atacou.",
+   "ai": {
+    "x0": 0.26666666666666666,
+    "x1": 1,
+    "y0": 0.4006979159110675,
+    "y1": 0.684962164099473
+   },
+   "mine": {
+    "x0": 0.024235039949417114,
+    "y0": 0.35510975629806374,
+    "x1": 1,
+    "y1": 0.6841557473198138
+   },
+   "pc": {
+    "x0": 0.0025065243244171143,
+    "y0": 0.3108203649804684,
+    "x1": 1,
+    "y1": 0.6899239898580793
+   },
+   "touch": {
+    "x0": 0.003,
+    "y0": 0.355,
+    "x1": 1,
+    "y1": 0.684
+   },
+   "touchWhy": "Reduz o vazio branco no topo e tira a linha preta da borda inferior, mantendo o rosto surpreso e suado e o cabelo inteiros.",
+   "touched": true,
+   "ok": {
+    "x0": 0.0025065243244171143,
+    "y0": 0.3108203649804684,
+    "x1": 1,
+    "y1": 0.6899239898580793
+   },
+   "okWhy": "É a única cena da página: a princesa, alvo do ataque, olha surpresa e suada. O rosto está inteiro e bem enquadrado, sem sobra de outro quadro. O demônio da fala não aparece nesta página.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1207,
+   "text": "Lá embaixo só havia destroços e cavaleiros estirados entre as ruínas, e ninguém parecia de pé.",
+   "ai": {
+    "x0": 0,
+    "x1": 1,
+    "y0": 0,
+    "y1": 0.4059192979437322
+   },
+   "mine": {
+    "x0": 0.0005871057510375977,
+    "y0": 0.18865206569808748,
+    "x1": 1,
+    "y1": 0.6441220591915917
+   },
+   "pc": {
+    "x0": 0.0007457733154296875,
+    "y0": 0.09315530763357135,
+    "x1": 0.9992885589599609,
+    "y1": 0.5342754196958616
+   },
+   "touch": {
+    "x0": 0.0007457733154296875,
+    "y0": 0.09315530763357135,
+    "x1": 0.9992885589599609,
+    "y1": 0.5342754196958616
+   },
+   "touchWhy": "O recorte já mostra os destroços, a cratera e os cavaleiros caídos por inteiro, sem faixas vazias, e combina com a fala.",
+   "touched": false,
+   "ok": {
+    "x0": 0.0007457733154296875,
+    "y0": 0.09315530763357135,
+    "x1": 0.9992885589599609,
+    "y1": 0.5342754196958616
+   },
+   "okWhy": "Mostra a vista aérea dos destroços e os cavaleiros estirados na cratera entre as ruínas, sem cortar figuras importantes nem pegar área vazia.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1212,
+   "text": "Ela era Kaede, a 9ª princesa imperial, e mandei que ficasse no 4º andar, porque estava ferida e, se for bem criada, podia ser útil.",
+   "ai": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 1,
+    "y1": 0.31975637609440427
+   },
+   "mine": {
+    "x0": 0.00057220458984375,
+    "y0": 0.2197155582784215,
+    "x1": 0.9984159469604492,
+    "y1": 0.5340301157363734
+   },
+   "pc": {
+    "x0": 0.0012149810791015625,
+    "y0": 0.19895695425917162,
+    "x1": 0.9996383190155029,
+    "y1": 0.6540784107918206
+   },
+   "touch": {
+    "x0": 0.001,
+    "y0": 0.235,
+    "x1": 1,
+    "y1": 0.56
+   },
+   "touchWhy": "Aproxima nos três personagens e na princesa caída, tirando a sobra de baixo ocupada pelo balão, sem cortar cabeças nem pés.",
+   "touched": true,
+   "ok": {
+    "x0": 0.0012149810791015625,
+    "y0": 0.19895695425917162,
+    "x1": 0.9996383190155029,
+    "y1": 0.6540784107918206
+   },
+   "okWhy": "Mostra o homem de capa, a garota de branco e a princesa ferida caída na palha, todos inteiros e bem enquadrados, sem sobra relevante de outro quadro.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1243,
+   "text": "Fui direto ao balcão e pedi o pó de Seniel.",
+   "ai": {
+    "x0": 0,
+    "y0": 0.2523364485981308,
+    "x1": 1,
+    "y1": 0.7354672897196262
+   },
+   "mine": {
+    "x0": 0,
+    "x1": 1,
+    "y0": 0.28521373510861947,
+    "y1": 0.7449194113524877
+   },
+   "pc": {
+    "x0": 0.0004916191101074219,
+    "y0": 0.29272316734813075,
+    "x1": 0.9994630813598633,
+    "y1": 0.686352132922021
+   },
+   "touch": {
+    "x0": 0.0004916191101074219,
+    "y0": 0.29272316734813075,
+    "x1": 0.9994630813598633,
+    "y1": 0.686352132922021
+   },
+   "touchWhy": "O recorte enquadra bem o protagonista no balcão e o lojista, sem cortar rostos nem pegar quadro vizinho ou faixas vazias.",
+   "touched": false,
+   "ok": {
+    "x0": 0.0004916191101074219,
+    "y0": 0.29272316734813075,
+    "x1": 0.9994630813598633,
+    "y1": 0.686352132922021
+   },
+   "okWhy": "Mostra o protagonista no balcão da loja pedindo o pó, com o lojista animado ao fundo; rostos inteiros e quadro completo, sem sobra relevante.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1253,
+   "text": "Mesmo assim, respirei fundo e entrei de novo na loja, onde o lojista me recebeu com entusiasmo.",
+   "ai": {
+    "x0": 0,
+    "y0": 0.2724002616088947,
+    "x1": 1,
+    "y1": 0.6005559189012426
+   },
+   "mine": {
+    "x0": 0,
+    "y0": 0.1729891557387988,
+    "x1": 0.9991164207458496,
+    "y1": 0.4455419276743522
+   },
+   "pc": {
+    "x0": 0.0003864765167236328,
+    "y0": 0.16138733049246748,
+    "x1": 0.9990825653076172,
+    "y1": 0.4419044324040335
+   },
+   "touch": {
+    "x0": 0.0003864765167236328,
+    "y0": 0.16138733049246748,
+    "x1": 0.9990825653076172,
+    "y1": 0.4419044324040335
+   },
+   "touchWhy": "Mostra o protagonista e o lojista entusiasmado, com rostos e mãos inteiros e sem sobra de quadro vizinho.",
+   "touched": false,
+   "ok": {
+    "x0": 0,
+    "y0": 0.79,
+    "x1": 1,
+    "y1": 0.955
+   },
+   "okWhy": "O recorte mostra o momento da raiva pela tentativa de golpe, assunto da fala anterior. Esta fala é sobre entrar de novo na loja, que aparece no quadro da porta com o sino tocando, mais abaixo. → O recorte mostra a porta da loja se abrindo com o sino tocando, o que corresponde à entrada na loja. Não há rostos cortados nem sobras relevantes.",
+   "okPath": "reprovado, refeito pelo computador e aprovado"
+  },
+  {
+   "n": 1259,
+   "text": "Foi então que o lojista perguntou se eu poderia ajudá-lo a encontrar alguém.",
+   "ai": {
+    "x0": 0,
+    "y0": 0.49636983476253527,
+    "x1": 1,
+    "y1": 0.749182472204055
+   },
+   "mine": {
+    "x0": 0,
+    "x1": 1,
+    "y0": 0.570335491465568,
+    "y1": 0.8875809299587993
+   },
+   "pc": {
+    "x0": 0.0017023086547851562,
+    "y0": 0.6101850328650525,
+    "x1": 0.9993982315063477,
+    "y1": 0.9635919103016686
+   },
+   "touch": {
+    "x0": 0.002,
+    "y0": 0.61,
+    "x1": 0.999,
+    "y1": 0.935
+   },
+   "touchWhy": "Remove a faixa branca vazia abaixo do quadro; o lojista e os personagens seguem bem enquadrados.",
+   "touched": true,
+   "ok": {
+    "x0": 0.0017023086547851562,
+    "y0": 0.6101850328650525,
+    "x1": 0.9993982315063477,
+    "y1": 0.9635919103016686
+   },
+   "okWhy": "Mostra o lojista, o cavaleiro de costas e o protagonista, como a fala pede, sem cortar rostos; a faixa branca embaixo é pequena.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1270,
+   "text": "A Louise pediu desculpas a um nobre, que apenas virou o rosto com expressão séria.",
+   "ai": {
+    "x0": 0.04,
+    "y0": 0.04076470588235294,
+    "x1": 0.9099999999999999,
+    "y1": 0.3693098495212039
+   },
+   "mine": {
+    "x0": 0.04,
+    "x1": 0.91,
+    "y0": 0.05709240729841083,
+    "y1": 0.37021777516185994
+   },
+   "pc": {
+    "x0": 0.04,
+    "y0": 0.04076470588235294,
+    "x1": 0.9099999999999999,
+    "y1": 0.3693098495212039
+   },
+   "touch": {
+    "x0": 0.04,
+    "y0": 0.04076470588235294,
+    "x1": 0.9099999999999999,
+    "y1": 0.3693098495212039
+   },
+   "touchWhy": "O recorte cobre o quadro inteiro, com os dois personagens bem enquadrados, sem sobras relevantes.",
+   "touched": false,
+   "ok": {
+    "x0": 0.04,
+    "y0": 0.04076470588235294,
+    "x1": 0.9099999999999999,
+    "y1": 0.3693098495212039
+   },
+   "okWhy": "O recorte pega o quadro inteiro com a Louise de elmo e o nobre de rosto virado com expressão séria, sem sobras relevantes nem rostos cortados.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1278,
+   "text": "Quando a poeira baixou, o vendedor reconheceu a Louise, a princesa punk de Werft, e entrou em pânico.",
+   "ai": {
+    "x0": 0,
+    "y0": 0.2824452435436417,
+    "x1": 1,
+    "y1": 0.7077476299444263
+   },
+   "mine": {
+    "x0": 0.0008916854858398438,
+    "y0": 0.43116914885906915,
+    "x1": 0.9996318817138672,
+    "y1": 0.7572139524252207
+   },
+   "pc": {
+    "x0": 0.000507354736328125,
+    "y0": 0.39940339980385753,
+    "x1": 0.9995887279510498,
+    "y1": 0.755303414361311
+   },
+   "touch": {
+    "x0": 0.000507354736328125,
+    "y0": 0.39940339980385753,
+    "x1": 0.9995887279510498,
+    "y1": 0.755303414361311
+   },
+   "touchWhy": "Rosto, gorro e mão trêmula do vendedor em pânico bem enquadrados, sem faixas vazias nem quadro vizinho; descer mais só traria a marca d'água.",
+   "touched": false,
+   "ok": {
+    "x0": 0.000507354736328125,
+    "y0": 0.39940339980385753,
+    "x1": 0.9995887279510498,
+    "y1": 0.755303414361311
+   },
+   "okWhy": "Mostra o vendedor em pânico, tremendo, com o rosto e a mão bem enquadrados, sem sobra relevante de outros quadros.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1291,
+   "text": "A Louise agarrou o lojista pela gola e disse que só tinha conseguido dar uma surra leve nele.",
+   "ai": {
+    "x0": 0,
+    "y0": 0.449820788530466,
+    "x1": 1,
+    "y1": 0.6917562724014337
+   },
+   "mine": {
+    "x0": 0.0020275115966796875,
+    "y0": 0.3799934007189876,
+    "x1": 0.9990410804748535,
+    "y1": 0.7327365386097856
+   },
+   "pc": {
+    "x0": 0.0006136894226074219,
+    "y0": 0.399089419927221,
+    "x1": 0.9997339248657227,
+    "y1": 0.7399937474172175
+   },
+   "touch": {
+    "x0": 0.0006136894226074219,
+    "y0": 0.399089419927221,
+    "x1": 0.9997339248657227,
+    "y1": 0.7399937474172175
+   },
+   "touchWhy": "O recorte já pega o quadro inteiro: o rosto furioso da Louise, o punho e o anão, sem faixas vazias nem sobras de quadro vizinho.",
+   "touched": false,
+   "ok": {
+    "x0": 0.0006136894226074219,
+    "y0": 0.399089419927221,
+    "x1": 0.9997339248657227,
+    "y1": 0.7399937474172175
+   },
+   "okWhy": "Mostra a princesa furiosa, rosto inteiro e punho cerrado, com o anão reagindo ao lado; enquadramento limpo, sem sobras relevantes.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1302,
+   "text": "Achei útil, então peguei o distintivo, mas logo o Cavaleiro me encarou na praça e mandou chamar o pai pedindo reforços.",
+   "ai": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 1,
+    "y1": 0.25357873210633947
+   },
+   "mine": {
+    "x0": 0,
+    "y0": 0.2108835345977985,
+    "x1": 0.9994339942932129,
+    "y1": 0.5311924406338816
+   },
+   "pc": {
+    "x0": 0.0014133453369140625,
+    "y0": 0.22362347853538375,
+    "x1": 0.9995865821838379,
+    "y1": 0.6477675936971494
+   },
+   "touch": {
+    "x0": 0.001,
+    "y0": 0.175,
+    "x1": 1,
+    "y1": 0.54
+   },
+   "touchWhy": "Sobe o recorte para mostrar o capacete e os cabelos inteiros e tira a faixa de baixo, que só tem balão e fundo.",
+   "touched": true,
+   "ok": {
+    "x0": 0.0014133453369140625,
+    "y0": 0.22362347853538375,
+    "x1": 0.9995865821838379,
+    "y1": 0.6477675936971494
+   },
+   "okWhy": "O recorte mostra a personagem de capacete, com o rosto inteiro e sorriso ameaçador, bem enquadrada. Sem quadro vizinho nem área vazia relevante.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1316,
+   "text": "Avisei o Gordon que precisava sair por um tempo e deixei a torre sob os cuidados dele.",
+   "ai": {
+    "x0": 0,
+    "y0": 0.004392477832992302,
+    "x1": 1,
+    "y1": 0.3294358374744227
+   },
+   "mine": {
+    "x0": 0,
+    "x1": 1,
+    "y0": 0.18481289529032147,
+    "y1": 0.4853801169590643
+   },
+   "pc": {
+    "x0": 0.00042557716369628906,
+    "y0": 0.13167397455403884,
+    "x1": 0.999485969543457,
+    "y1": 0.4570742740501597
+   },
+   "touch": {
+    "x0": 0.00042557716369628906,
+    "y0": 0.13167397455403884,
+    "x1": 0.999485969543457,
+    "y1": 0.4570742740501597
+   },
+   "touchWhy": "O personagem no telhado está inteiro e bem enquadrado, com céu e cenário suficientes, sem faixas vazias nem sobra de quadro vizinho.",
+   "touched": false,
+   "ok": {
+    "x0": 0.00042557716369628906,
+    "y0": 0.13167397455403884,
+    "x1": 0.999485969543457,
+    "y1": 0.4570742740501597
+   },
+   "okWhy": "Mostra o personagem de capa no telhado, inteiro, falando pela tela com o Gordon, como diz a fala; sem sobra relevante de outro quadro.",
+   "okPath": "aprovado de primeira"
+  },
+  {
+   "n": 1325,
+   "text": "Lá embaixo, o anão ficou encantado com aquela fornalha desconhecida e com o resfriador, que parecia uma criatura viva.",
+   "ai": {
+    "x0": 0,
+    "y0": 0.24070533248353515,
+    "x1": 1,
+    "y1": 0.5608667941363926
+   },
+   "mine": {
+    "x0": 0,
+    "y0": 0.24775576310880076,
+    "x1": 0.9996705055236816,
+    "y1": 0.4889897645418496
+   },
+   "pc": {
+    "x0": 0,
+    "y0": 0.24070533248353515,
+    "x1": 1,
+    "y1": 0.5608667941363926
+   },
+   "touch": {
+    "x0": 0,
+    "y0": 0.24070533248353515,
+    "x1": 1,
+    "y1": 0.5608667941363926
+   },
+   "touchWhy": "O recorte mostra o anão encantado por inteiro e o ambiente da forja com as figuras ao fundo, sem cortar rostos nem pegar o quadro vizinho.",
+   "touched": false,
+   "ok": {
+    "x0": 0,
+    "y0": 0.24070533248353515,
+    "x1": 1,
+    "y1": 0.5608667941363926
+   },
+   "okWhy": "Mostra o anão encantado na forja, com o salão, o resfriador/fornalha ao redor e as falas correspondentes; personagens inteiros, sem sobra relevante de outro quadro.",
+   "okPath": "aprovado de primeira"
+  }
+ ]
+}

@@ -6,6 +6,25 @@ escolhe e recorta os quadros, você ajusta no editor, e o app renderiza o MP4, o
 Depende do monorepo `../videos` (pacotes `@clipper/*` e `node_modules`): rode `npm install` lá. Não há `npm install`
 aqui (o disco D: é exFAT, sem symlinks).
 
+## Rodar em produção
+
+No PowerShell:
+
+    cd J:\proprio\clippermanga
+    npm run app        # compila (build) e sobe o servidor em http://localhost:3100
+
+Deixe a janela do terminal aberta: fechar a janela (ou Ctrl+C) derruba o app.
+
+Antes de compilar, pare o servidor que estiver rodando (o build não roda com a porta 3100 ocupada). Parar o servidor
+interrompe os renders e outros trabalhos em andamento.
+
+Em separado:
+    npm run app        # FAZ OS DOIS
+    npm run build      # só compila (pode levar mais de 10 minutos)
+    npm run start      # só sobe o último build
+
+## Desenvolvimento
+
     npm run dev        # http://localhost:3100
     npm run typecheck
     node ../videos/node_modules/tsx/dist/cli.mjs scripts/selftest.ts                 # testes locais, sem IA

@@ -8,13 +8,14 @@
 //   3. reserva paga — a não ser que { paidBackup: false } ou o limite MANGA_MAX_PAID_CALLS do job tenha sido atingido:
 //      nesse caso lança erro de limite e withQuotaWait espera os grátis voltarem.
 // OmniRoute fora do ar (servidor parado, chave recusada) é re-testado por tempo: a cada OMNIROUTE_RETEST_S (120 s).
-import { createLLM, type LLMProvider, type LLMRequest, type LLMUsage } from '@clipper/ai-providers';
+import { AntigravityProvider, createLLM, resolveAgyCli, type AntigravityEffort, type LLMProvider, type LLMRequest, type LLMUsage } from '@clipper/ai-providers';
 import { getAppSettings } from '@clipper/shared/server';
 import fs from 'node:fs';
 import path from 'node:path';
 import { studioDir } from './store';
 import { supervise } from './review';
 import { createOmniRouteLLM, fmtWait, omniConfigured, OmniRouteError } from './omniroute';
+import { getAiMode, markExhausted, markWorking, type AiProviderKey } from './ai-mode';
 
 export interface MangaLLMOptions {
   /** false = nunca usa reserva paga (Claude): sem modelo grátis, lança erro de limite (o job espera). Padrão: true. */
@@ -25,6 +26,8 @@ export interface MangaLLMOptions {
   backup?: () => LLMProvider | null;
   /** Portão do Claude do job (pergunta Sim/Não na tela). Sem ele, a reserva paga nunca é usada. */
   paidGate?: { allowed(): boolean; denied(): boolean; ask(): void };
+  /** Etapa que usa só o Antigravity (gerar roteiro e editar com IA): sem cota, espera; não usa o Claude do usuário. */
+  noClaude?: boolean;
 }
 
 const envNum = (k: string): number | undefined => {
@@ -52,8 +55,171 @@ function appProvider(): LLMProvider | null {
   }
 }
 
-/** Provedor do gestor (Opus via Claude do app), para revisões que não passam pelo OmniRoute. null = sem Claude configurado. */
-export const managerProvider = appProvider;
+/** Provedor do gestor: usa o Opus na CLI do Claude pessoal do usuário (sem gastar créditos terceiros do Antigravity). */
+function managerClaudeProvider(): LLMProvider | null {
+  // modo "só Google" (Claude sem limite): o gestor também roda no Gemini
+  if (getAiMode() === 'google-only' && isAntigravityEnabled() && resolveAgyCli()) {
+    return new AntigravityProvider(getGoogleTextModel(), 'high');
+  }
+  try {
+    const s = getAppSettings();
+    const cc = createLLM({ ...s, aiProvider: 'claude-code', claudeCodeModel: 'opus' }, 'select');
+    if (cc) return cc;
+  } catch {
+    /* tenta fallback */
+  }
+  const cli = resolveAgyCli();
+  if (isAntigravityEnabled() && cli) {
+    const model = process.env.MANGA_OPUS_MODEL || process.env.MANGA_ANTIGRAVITY_MANAGER_MODEL || 'claude-opus-5-5-medium';
+    const effort = (process.env.MANGA_ANTIGRAVITY_MANAGER_EFFORT as AntigravityEffort) || 'medium';
+    return new AntigravityProvider(model, effort);
+  }
+  return appProvider();
+}
+export const managerProvider = managerClaudeProvider;
+
+/** Verifica se o Antigravity está ativado: MANGA_ANTIGRAVITY=1 (ou 0 para desligar), AppSettings ou agy disponível. */
+export function isAntigravityEnabled(): boolean {
+  if (process.env.MANGA_ANTIGRAVITY === '0') return false;
+  if (process.env.MANGA_ANTIGRAVITY === '1') return true;
+  const s = getAppSettings();
+  if (s.mangaAntigravity !== undefined) return s.mangaAntigravity;
+  if (s.aiProvider === 'antigravity') return true;
+  return !!resolveAgyCli();
+}
+
+export function isAntigravityVisionPrimary(): boolean {
+  return isAntigravityEnabled() && !!resolveAgyCli() && process.env.MANGA_ANTIGRAVITY_AS_BACKUP !== '1';
+}
+
+export function getAntigravityModel(): string {
+  const fromSettings = getAppSettings().antigravityModel;
+  const cleanSettings = fromSettings && !/3\.8-flash|carbon/i.test(fromSettings) ? fromSettings : undefined;
+  return process.env.MANGA_ANTIGRAVITY_MODEL || cleanSettings || 'gemini-4-hydrogen-low';
+}
+
+/** Modelo Gemini para Leitura de Imagens / Visão (páginas de mangá/manhwa, recortes, OCR) */
+export function getAntigravityVisionModel(): string {
+  return process.env.MANGA_GEMINI_VISION_MODEL || process.env.MANGA_ANTIGRAVITY_VISION_MODEL || process.env.MANGA_ANTIGRAVITY_MODEL || 'gemini-4-hydrogen-low';
+}
+
+/** Modelo Gemini econômico reserva caso o modelo principal de visão esteja temporariamente indisponível no catálogo */
+export function getAntigravityVisionFallbackModel(): string {
+  return process.env.MANGA_GEMINI_VISION_FALLBACK_MODEL || 'gemini-4-neon-low';
+}
+
+const FLASH_RETRY_MS = 5 * 60_000;
+let flashUnavailableUntil = 0;
+let flashProbePromise: Promise<void> | null = null;
+
+export const isModelUnavailableError = (e: unknown) =>
+  /invalid model selection|is not recognized as a known model|model .* not found|unsupported model/i.test((e as Error)?.message ?? '');
+
+export interface SmartVisionProvider extends LLMProvider {
+  effort: AntigravityEffort;
+}
+
+/**
+ * Provedor de visão Gemini com tentativa rápida no modelo principal (gemini-3.8-flash-low):
+ * se ele não estiver no catálogo, cai imediatamente para o substituto econômico (gemini-4-carbon-low)
+ * e testa novamente o principal a cada 5 minutos. Se a API do Google falhar de verdade, propaga o erro para parar a operação.
+ */
+export function createAntigravityVisionProvider(): SmartVisionProvider | null {
+  if (!isAntigravityEnabled() || !resolveAgyCli()) return null;
+  const primary = new AntigravityProvider(getAntigravityVisionModel(), 'low');
+  const fallback = new AntigravityProvider(getAntigravityVisionFallbackModel(), 'low');
+  let active: AntigravityProvider = Date.now() < flashUnavailableUntil ? fallback : primary;
+  let notice: ((m: string) => void) | undefined;
+  const usage: LLMUsage = { calls: 0, inputTokens: 0, outputTokens: 0 };
+
+  const runTarget = async (target: AntigravityProvider, req: LLMRequest): Promise<string> => {
+    active = target;
+    const before = { ...target.usage };
+    const out = await target.complete(req);
+    usage.calls++;
+    addUsage(usage, target.usage, before);
+    return out;
+  };
+
+  return {
+    name: 'antigravity',
+    get model() { return active.model; },
+    get effort() { return active.effort; },
+    supportsImages: true,
+    maxPromptChars: 600_000,
+    free: true,
+    usage,
+    get onNotice() { return notice; },
+    set onNotice(fn) {
+      notice = fn;
+      primary.onNotice = fn;
+      fallback.onNotice = fn;
+    },
+    async complete(req: LLMRequest): Promise<string> {
+      const hasFallback = primary.model !== fallback.model;
+      if (!hasFallback) return runTarget(primary, req);
+
+      // Se outra chamada já está testando se o flash-low voltou, aguarda o resultado para não repetir probes à toa
+      if (flashProbePromise) await flashProbePromise.catch(() => {});
+
+      if (Date.now() >= flashUnavailableUntil) {
+        const wasDown = flashUnavailableUntil > 0;
+        let resolveProbe!: () => void;
+        flashProbePromise = new Promise<void>((r) => { resolveProbe = r; });
+        try {
+          const out = await runTarget(primary, req);
+          if (wasDown) {
+            flashUnavailableUntil = 0;
+            notice?.(`${primary.model} voltou ao catálogo; retomando o uso dele!`);
+          }
+          return out;
+        } catch (e) {
+          if (req.signal?.aborted) throw e;
+          if (isModelUnavailableError(e) || isQuotaError(e)) {
+            flashUnavailableUntil = Date.now() + FLASH_RETRY_MS;
+            const why = isQuotaError(e) ? 'cota/ritmo atingido' : 'indisponível no catálogo';
+            notice?.(`${primary.model} (${why}); alternando para ${fallback.model} por 5 min`);
+            resolveProbe();
+            flashProbePromise = null;
+            return await runTarget(fallback, req);
+          }
+          throw e;
+        } finally {
+          resolveProbe();
+          flashProbePromise = null;
+        }
+      }
+
+      return await runTarget(fallback, req);
+    },
+  };
+}
+
+/** Modelo Claude para Criação de Texto e Roteiro (narração do YouTube, diálogos, resumos) */
+export function getAntigravityTextModel(): string {
+  return process.env.MANGA_CLAUDE_TEXT_MODEL || process.env.MANGA_ANTIGRAVITY_TEXT_MODEL || 'claude-sonnet-5-5-medium';
+}
+
+/** Modelo Gemini equiparado ao Sonnet, usado para texto/roteiro quando o Claude está sem limite (modo "só Google"). */
+export function getGoogleTextModel(): string {
+  return process.env.MANGA_GOOGLE_TEXT_MODEL || getAntigravityModel();
+}
+
+/** Modelo do Gestor / Auditoria / Revisão (Opus) */
+export function getAntigravityManagerModel(): string {
+  return process.env.MANGA_OPUS_MODEL || process.env.MANGA_ANTIGRAVITY_MANAGER_MODEL || 'claude-opus-5-5-medium';
+}
+
+export function getAntigravityEffort(): AntigravityEffort {
+  return (process.env.MANGA_ANTIGRAVITY_EFFORT as AntigravityEffort) || getAppSettings().antigravityEffort || 'low';
+}
+
+function createAgyInstance(): AntigravityProvider | null {
+  if (!isAntigravityEnabled()) return null;
+  const cli = resolveAgyCli();
+  if (!cli) return null;
+  return new AntigravityProvider(getAntigravityModel(), getAntigravityEffort());
+}
 
 /** Erro de limite/cota do plano (Claude, OmniRoute, etc.): esperar resolve, trocar de página não. */
 export const isQuotaError = (e: unknown) => /limite|limit|quota|cota|429|rate|esgot|exhaust|usage/i.test((e as Error)?.message ?? '');
@@ -111,8 +277,8 @@ const forceClaudeFlag = () => {
 export type MangaLLM = LLMProvider & { readonly paidCalls: number };
 
 export function createMangaLLM(opts: MangaLLMOptions = {}): MangaLLM {
-  // revisão do gestor (Opus, só texto) sobre toda resposta, do OmniRoute ou do Haiku; reprovou = refaz (lib/review.ts)
-  return supervise(withQuotaWait(createRawLLM(opts)), () => appProvider());
+  // revisão do gestor (Opus, só texto) sobre toda resposta; reprovou = refaz (lib/review.ts)
+  return supervise(withQuotaWait(createRawLLM(opts)), () => managerProvider());
 }
 
 function addUsage(to: LLMUsage, from: LLMUsage, before: LLMUsage) {
@@ -123,16 +289,33 @@ function addUsage(to: LLMUsage, from: LLMUsage, before: LLMUsage) {
 function createRawLLM(opts: MangaLLMOptions): MangaLLM {
   const makeBackup = opts.backup ?? appProvider;
   const maxPaid = opts.maxPaidCalls ?? envNum('MANGA_MAX_PAID_CALLS');
-  if (!omniConfigured()) {
+  const cli = resolveAgyCli();
+  const agyEnabled = isAntigravityEnabled() && !!cli;
+
+  // Provedores Antigravity especializados por função:
+  // - Visão / Imagens: Gemini (flash-low com fallback automático para carbon-low e retry a cada 5 min)
+  // - Texto / Roteiro: Claude Sonnet (fallback para Claude Haiku do usuário se esgotar cota)
+  // - Gestor / Auditoria: Claude Opus (raciocínio profundo)
+  const agyVision = agyEnabled ? createAntigravityVisionProvider() : null;
+  const agyText = agyEnabled ? new AntigravityProvider(getAntigravityTextModel(), 'medium') : null;
+  const agyManager = agyEnabled ? new AntigravityProvider(getAntigravityManagerModel(), 'medium') : null;
+  const agy = agyVision ?? agyText;
+  let agyClaudeDownUntil = 0;
+
+  const omniActive = omniConfigured();
+  const agyActive = agy != null;
+
+  if (!omniActive && !agyActive) {
     const app = makeBackup();
-    if (!app) throw new Error('Configure o OmniRoute (.env) ou um provedor de IA no app de cortes');
+    if (!app) throw new Error('Configure o Antigravity, OmniRoute ou um provedor de IA no app de cortes');
     if (opts.paidBackup === false) throw new Error('OmniRoute não configurado e o provedor do app é pago (reserva paga desativada nesta etapa)');
-    if (!opts.paidGate?.allowed()) throw new Error('OmniRoute não configurado: o Claude fica travado para não gastar o seu plano');
+    if (!opts.paidGate?.allowed()) throw new Error('Nenhum modelo grátis configurado: libere a assinatura para prosseguir');
     return Object.assign(app, { paidCalls: 0 });
   }
-  const omni = createOmniRouteLLM();
+
+  const omni = omniActive ? createOmniRouteLLM() : null;
   let backup: LLMProvider | null | undefined;
-  let current: LLMProvider = omni;
+  let current: LLMProvider = agyActive && process.env.MANGA_ANTIGRAVITY_AS_BACKUP !== '1' ? agy : (omni ?? agy!);
   let downUntil = 0; // OmniRoute fora do ar: só re-testa depois disso
   let claudeUntil = 0; // reserva em uso: segue nela até aqui sem testar os grátis
   let paidCalls = 0;
@@ -140,7 +323,11 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
   const usage: LLMUsage = { calls: 0, inputTokens: 0, outputTokens: 0 };
   const time = (t: number) => new Date(t).toLocaleTimeString('pt-BR');
 
-  // pergunta na tela (uma vez por job) e espera a resposta; true = pode usar o Claude
+  if (agyVision) agyVision.onNotice = (m) => notice?.(m);
+  if (agyText) agyText.onNotice = (m) => notice?.(m);
+  if (agyManager) agyManager.onNotice = (m) => notice?.(m);
+
+  // pergunta na tela (uma vez por job) e espera a resposta; true = pode usar a cota da assinatura/pago
   const gateOpen = async (signal?: AbortSignal): Promise<boolean> => {
     const g = opts.paidGate;
     if (!g) return false;
@@ -152,12 +339,14 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
   };
 
   const useBackup = async (req: LLMRequest, reason: string, retryIn?: number): Promise<string> => {
+    if (opts.noClaude) {
+      throw new Error(`Cota do Antigravity esgotada; esta etapa não usa o seu Claude (${reason.slice(0, 160)})`);
+    }
     if (backup === undefined) {
       backup = makeBackup();
       if (backup) backup.onNotice = notice;
     }
     const b = backup;
-    // qualquer reserva fora do OmniRoute pede permissão — inclusive a assinatura (claude-code), que gasta a cota do plano
     const paid = !!b;
     const block = !b
       ? 'sem reserva: configure um provedor de IA no app de cortes'
@@ -170,16 +359,15 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
           : paid && maxPaid != null && paidCalls >= maxPaid
             ? `limite de ${maxPaid} chamada(s) paga(s) por job atingido (MANGA_MAX_PAID_CALLS)`
             : null;
-    // sem tela para perguntar (fora de um job): avisa na hora em vez de ficar esperando
     if (block === 'Claude travado' && !opts.paidGate) throw new Error(`${reason.slice(0, 160)} (OmniRoute fora do ar; o Claude fica travado para não gastar o seu plano)`);
     if (block === 'Claude travado') throw new Error(PAID_LOCKED);
     if (block || !b) {
-      // modelos grátis só esfriando: erro de LIMITE (withQuotaWait espera eles voltarem); servidor fora: erro comum
       if (retryIn != null) throw new Error(`Limite: modelos grátis esgotados por ora (o primeiro volta em ${fmtWait(retryIn)}); ${block}`);
       throw new Error(`${reason} (${block})`);
     }
-    const tag = paid ? ` — chamada PAGA ${paidCalls + 1}${maxPaid != null ? `/${maxPaid}` : ''} neste job` : '';
-    notice?.(`${current !== b ? 'Modelos grátis esgotados' : 'Ainda sem modelo grátis'} (${reason.slice(0, 220)}); usando a reserva ${b.name} (${req.tier === 'small' && b.name === 'claude-code' ? 'haiku' : req.tier === 'manager' && b.name === 'claude-code' ? 'opus' : b.model})${tag}`);
+    const tag = paid ? ` — chamada ${paidCalls + 1}${maxPaid != null ? `/${maxPaid}` : ''} neste job` : '';
+    const modelLabel = req.tier === 'small' && b.name === 'claude-code' ? 'haiku' : req.tier === 'manager' && b.name === 'claude-code' ? 'opus' : b.model;
+    notice?.(/^Claude pessoal/.test(reason) ? `${b.name} (${modelLabel})${tag}` : `${current !== b ? 'Plano secundário acionado' : 'Plano secundário'} (${reason.slice(0, 220)}); usando ${b.name} (${modelLabel})${tag}`);
     current = b;
     if (paid) paidCalls++;
     const before = { ...b.usage };
@@ -187,6 +375,62 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
     usage.calls++;
     addUsage(usage, b.usage, before);
     return out;
+  };
+
+  // Antigravity sem cota: tenta os modelos grátis do OmniRoute e só então o Claude (última opção, para economizar)
+  const lastResort = async (req: LLMRequest, reason: string): Promise<string> => {
+    // o gestor (regras de aprendizado) não vai para modelo grátis: reescreve as regras mal
+    if (!opts.noClaude && req.tier !== 'manager' && omni && Date.now() >= downUntil && process.env.MANGA_FORCE_CLAUDE !== '1' && !forceClaudeFlag()) {
+      try {
+        const before = { ...omni.usage };
+        const out = await omni.complete(req);
+        if (current !== omni) notice?.(`${reason}; usando os modelos grátis do OmniRoute`);
+        current = omni;
+        usage.calls++;
+        addUsage(usage, omni.usage, before);
+        return out;
+      } catch (e) {
+        if (req.signal?.aborted) throw e;
+        if (!(e instanceof OmniRouteError && e.retryInMs != null)) downUntil = Date.now() + RETEST_MS();
+        notice?.(`OmniRoute sem resposta (${(e as Error).message.slice(0, 160)}); indo para a última opção`);
+      }
+    }
+    return useBackup(req, reason);
+  };
+
+  const useAntigravityCall = async (target: AntigravityProvider | SmartVisionProvider, req: LLMRequest, roleLabel: string): Promise<string> => {
+    if (opts.paidBackup === false) throw new Error('Reserva da assinatura/paga desativada nesta etapa');
+    if (!(await gateOpen(req.signal))) {
+      if (!opts.paidGate) throw new Error('Antigravity travado: libere a assinatura no job para continuar');
+      throw new Error(PAID_LOCKED.replace('Claude', 'Antigravity'));
+    }
+    if (maxPaid != null && paidCalls >= maxPaid) {
+      throw new Error(`Limite de ${maxPaid} chamada(s) paga(s) por job atingido (MANGA_MAX_PAID_CALLS)`);
+    }
+    const tag = ` — chamada ${paidCalls + 1}${maxPaid != null ? `/${maxPaid}` : ''} neste job`;
+    notice?.(`${current !== target ? `Antigravity [${roleLabel}]` : 'Antigravity'} (${target.model}, effort: ${target.effort})${tag}`);
+    current = target;
+    paidCalls++;
+    const before = { ...target.usage };
+    const out = await target.complete(req);
+    usage.calls++;
+    addUsage(usage, target.usage, before);
+    return out;
+  };
+
+  let googleText: AntigravityProvider | undefined;
+  let googleManager: AntigravityProvider | undefined;
+
+  // avisa o header (vermelho) quando a IA bate no limite e tira o aviso quando ela volta a responder
+  const tracked = async <T,>(key: AiProviderKey, fn: () => Promise<T>): Promise<T> => {
+    try {
+      const out = await fn();
+      markWorking(key);
+      return out;
+    } catch (e) {
+      if (isQuotaError(e) && !/travado|libere|desativada/i.test((e as Error).message)) markExhausted(key);
+      throw e;
+    }
   };
 
   const p: MangaLLM = {
@@ -200,19 +444,68 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
     get onNotice() { return notice; },
     set onNotice(fn) {
       notice = fn;
-      omni.onNotice = fn;
+      if (omni) omni.onNotice = fn;
+      if (agyVision) agyVision.onNotice = fn;
+      if (agyText) agyText.onNotice = fn;
+      if (agyManager) agyManager.onNotice = fn;
       if (backup) backup.onNotice = fn;
     },
     async complete(req) {
+      const isVision = !!(req.images && req.images.length > 0);
+      const isManager = req.tier === 'manager';
+
+      // 1. Divisão especializada:
+      // - Visão (leitura em mosaico de 28 págs, validação visual, retoque): Antigravity Gemini Hydrogen (Low) -> fallback Neon (Low)
+      // - Gestor / Revisão (tier 'manager'): Claude pessoal do usuário -> Opus
+      // - Roteiro / Narração (texto sem tier): Claude pessoal do usuário -> Sonnet
+      // - Edição / Estilo / Contexto (texto com tier 'small'): Claude pessoal do usuário -> Haiku
+      const claudeCall = async (r: LLMRequest, roleModel: string) => {
+        if (backup === undefined) {
+          backup = createLLM({ ...getAppSettings(), aiProvider: 'claude-code', claudeCodeModel: 'sonnet' }, 'edit') ?? makeBackup();
+          if (backup) backup.onNotice = notice;
+        }
+        return backup ? tracked('claude', () => useBackup(r, `Claude pessoal (${roleModel})`)) : null;
+      };
+
+      // Modo escolhido no header (lib/ai-mode.ts): uma das duas assinaturas acabou e o usuário migrou tudo para a outra.
+      const mode = getAiMode();
+      if (mode === 'google-only' && agyActive) {
+        // Claude sem limite → Google faz tudo: imagens e tarefas leves no modelo de visão; roteiro/texto e gestor no Gemini equiparado ao Sonnet/Opus
+        const target = isVision || req.tier === 'small' ? agyVision : isManager ? (googleManager ??= new AntigravityProvider(getGoogleTextModel(), 'high')) : (googleText ??= new AntigravityProvider(getGoogleTextModel(), 'medium'));
+        if (target) {
+          if (target !== agyVision) target.onNotice = notice;
+          return await tracked('google', () => useAntigravityCall(target, req, isVision ? 'Visão Gemini' : 'Gemini (no lugar do Claude)'));
+        }
+      }
+      if (mode === 'claude-only') {
+        // Google sem limite → Claude faz tudo; a leitura de imagens vai no Haiku
+        const out = await claudeCall(isVision ? { ...req, tier: 'small' } : req, isVision || req.tier === 'small' ? 'haiku' : isManager ? 'opus' : 'sonnet');
+        if (out != null) return out;
+      }
+
+      // 1. Visão: Gemini no Antigravity
+      if (agyActive && process.env.MANGA_ANTIGRAVITY_AS_BACKUP !== '1' && isVision && agyVision) {
+        return await tracked('google', () => useAntigravityCall(agyVision, req, 'Visão Gemini'));
+      }
+
+      // 2. Tarefas de Texto, Roteiro (Sonnet), Edição (Haiku) e Gestor (Opus) vão direto para a CLI do Claude pessoal do usuário
+      if (!isVision) {
+        const out = await claudeCall(req, isManager ? 'opus' : req.tier === 'small' ? 'haiku' : 'sonnet');
+        if (out != null) return out;
+      }
+
+      // 3. O gestor caso ainda não atendido
+      if (req.tier === 'manager') {
+        return useBackup(req, 'gestor: tier manager');
+      }
+
+      // 3. Caso contrário, segue fluxo do OmniRoute com fallback
       for (let round = 0; ; round++) {
         let reason: string;
         let retryIn: number | undefined;
-        // teste de consumo: MANGA_FORCE_CLAUDE=1 no .env pula os grátis e vai direto ao Claude (ainda com a permissão do job)
-        // o gestor é sempre o Opus (Claude), mesmo quando o trabalho foi do OmniRoute
-        if (req.tier === 'manager') reason = 'gestor: sempre Opus';
-        else if (process.env.MANGA_FORCE_CLAUDE === '1' || forceClaudeFlag()) reason = 'teste: só Claude (MANGA_FORCE_CLAUDE=1)';
-        else if (Date.now() < claudeUntil) reason = 'Claude preferido por ora (os modelos grátis estão falhando)';
-        else if (Date.now() >= downUntil) {
+        if (process.env.MANGA_FORCE_CLAUDE === '1' || forceClaudeFlag()) reason = 'teste: só Claude (MANGA_FORCE_CLAUDE=1)';
+        else if (Date.now() < claudeUntil) reason = 'Reserva preferida por ora (os modelos grátis estão falhando)';
+        else if (omni && Date.now() >= downUntil) {
           try {
             const before = { ...omni.usage };
             const out = await omni.complete(req);
@@ -227,7 +520,6 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
             const oe = e instanceof OmniRouteError ? e : null;
             if (oe?.retryInMs != null) {
               retryIn = oe.retryInMs;
-              // o grátis mais próximo volta logo: vale esperar em vez de pagar
               if (retryIn <= WAIT_MAX_MS() && round < MAX_WAIT_ROUNDS) {
                 if (retryIn > 0) {
                   notice?.(`Modelos grátis em espera; ${oe.nextModel} volta em ${fmtWait(retryIn)} — esperando em vez de usar a reserva paga`);
@@ -240,9 +532,13 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
               notice?.(`OmniRoute indisponível (${reason.slice(0, 200)}); testo de novo às ${time(downUntil)}`);
             }
           }
-        } else reason = `OmniRoute indisponível; novo teste às ${time(downUntil)}`;
+        } else reason = omni ? `OmniRoute indisponível; novo teste às ${time(downUntil)}` : 'OmniRoute não configurado';
+
+        if (agyActive && agyVision) {
+          return useAntigravityCall(agyVision, req, isVision ? 'Visão Gemini' : 'Gemini');
+        }
         const out = await useBackup(req, reason, retryIn);
-        if (req.tier !== 'manager' && !/^teste:|^gestor:|^Claude preferido/.test(reason)) claudeUntil = Date.now() + STICKY_MS();
+        if (!/^teste:|^gestor:|^Reserva preferida/.test(reason)) claudeUntil = Date.now() + STICKY_MS();
         return out;
       }
     },

@@ -1,9 +1,10 @@
 // Testes locais sem IA e sem tocar em projetos/. Uso: node ../videos/node_modules/tsx/dist/cli.mjs scripts/selftest.ts
 import assert from 'node:assert/strict';
 import { baseOf, mergeShots, shotsDelta } from '../lib/shots-merge';
-import { syncHookShots, isHook } from '../lib/part-hooks';
+import { forgetRemovedHooks, syncHookShots, isHook } from '../lib/part-hooks';
 import { removeRepeats, replaceTexts } from '../lib/repeats';
 import type { Shot, StudioProject } from '../lib/types';
+import { durationWarnings, pageWeight, stitchRatio, totalWeight } from '../lib/page-weight';
 
 const shot = (id: string, y0 = 0, extra: Partial<Shot> = {}): Shot => ({ id, pageId: 'p1', duration: 3, focus: { x0: 0, y0, x1: 1, y1: y0 + 0.1 }, motion: 'zoom-in', text: `fala ${id}`, ...extra });
 let n = 0;
@@ -78,6 +79,20 @@ test('partes: texto do gancho editado na linha do tempo vale e volta para a part
   assert.equal(p.shots.filter(isHook).length, 1); // sem fechamento escrito: não cria
 });
 
+test('partes: gancho apagado ou esvaziado na tela não volta no render', () => {
+  const p = proj([shot('a'), shot('b')], { number: 1, intro: 'Esta é a parte 1.', outro: 'fim' });
+  syncHookShots(p);
+  const before = p.shots;
+  p.shots = p.shots.filter((s) => s.hook !== 'intro');
+  forgetRemovedHooks(p, before);
+  assert.equal(syncHookShots(p), false);
+  assert.deepEqual(p.shots.map((s) => s.id), ['a', 'b', 'hook-outro']);
+  p.shots[2].text = '';
+  syncHookShots(p);
+  syncHookShots(p);
+  assert.deepEqual(p.shots.map((s) => s.id), ['a', 'b']);
+});
+
 test('partes: sem número os ganchos saem; sem gancho escrito nada é criado', () => {
   const p = proj([shot('a'), shot('b')], { number: 2, intro: 'x', outro: 'y' });
   syncHookShots(p);
@@ -137,6 +152,45 @@ test('falas repetidas: a mesma fala com outra pontuação, junta ou separada, sa
   ]);
   removeRepeats(p);
   assert.deepEqual(p.shots.map((s) => s.text), ['Achei que tinha salvado outro mundo.', 'Mas a Terra virou um inferno.', 'Eu tomei um banho.']);
+});
+
+// peso das páginas: o tempo segue as imagens originais, não as tiras emendadas (regressão: capítulo de 11 imagens virou 4 páginas e encolheu o vídeo)
+test('página original de mangá vale 1 imagem; tira emendada vale as imagens que contém', () => {
+  assert.equal(Math.round(pageWeight({ width: 800, height: 1200 }) * 100) / 100, 1);
+  // os quatro pedaços do capítulo 46 da parte 2 (800 px de largura): ~10,4 imagens, não 4 páginas
+  const ch46 = [{ width: 800, height: 3236 }, { width: 800, height: 3336 }, { width: 800, height: 3642 }, { width: 800, height: 2458 }];
+  const w = totalWeight(ch46);
+  assert.ok(w > 10 && w < 11, `peso do capítulo: ${w}`);
+  assert.ok(stitchRatio(ch46) > 2.5);
+});
+
+test('página minúscula conta pelo menos meia imagem', () => {
+  assert.equal(pageWeight({ width: 800, height: 100 }), 0.5);
+});
+
+test('orçamento por imagem: capítulo emendado recebe o mesmo tempo que o original', () => {
+  const raw = Array.from({ length: 11 }, (_, i) => ({ id: `r${i}`, chapter: 'c', width: 800, height: 1200 }));
+  const strips = [
+    { id: 's1', chapter: 'c', width: 800, height: 3236 },
+    { id: 's2', chapter: 'c', width: 800, height: 3336 },
+    { id: 's3', chapter: 'c', width: 800, height: 3642 },
+    { id: 's4', chapter: 'c', width: 800, height: 2458 },
+  ];
+  const secPerImage = 7;
+  const total = (pages: { width: number; height: number }[]) => pages.reduce((n, pg) => n + secPerImage * pageWeight(pg), 0);
+  assert.ok(Math.abs(total(raw) - total(strips)) / total(raw) < 0.1, `raw ${total(raw)} strips ${total(strips)}`);
+});
+
+test('aviso quando capítulo com muitas imagens fica curto demais', () => {
+  const pages = [
+    { id: 'a', chapter: 'Capítulo 9', width: 800, height: 3236 },
+    { id: 'b', chapter: 'Capítulo 9', width: 800, height: 3336 },
+    { id: 'c', chapter: 'Capítulo 9', width: 800, height: 3642 },
+    { id: 'd', chapter: 'Capítulo 9', width: 800, height: 2458 },
+  ];
+  assert.equal(durationWarnings(pages, () => 2).length, 1); // ~10 imagens x 2 s = 21 s
+
+  assert.equal(durationWarnings(pages, () => 7).length, 0);
 });
 
 console.log(`\n${n} testes passaram`);

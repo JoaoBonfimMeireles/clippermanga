@@ -133,6 +133,8 @@ export interface StudioProject {
   shots: Shot[];
   /** Palavras cortadas do áudio no render (ex.: ["cara"]), sem gerar a voz de novo. */
   cutWords?: string[];
+  /** Som de fundo deste vídeo (música da biblioteca, ver lib/bgm.ts). Sem trackId = sem som de fundo. */
+  bgm?: { trackId?: string; volume: number; start: number; length?: number; loop: boolean; duck: boolean; fade: number };
   /** segments: onde cada parte começa no vídeo final (para a linha do tempo seguir o vídeo). */
   /** Material de publicação (etapa 3): thumbnail, título, descrição e tags para o YouTube. */
   publish?: PublishInfo;
@@ -252,7 +254,7 @@ export interface PublishInfo {
 
 export interface JobInfo {
   id: string;
-  kind: 'import' | 'script' | 'edit' | 'check' | 'render' | 'context' | 'polish' | 'publish' | 'subs' | 'shorts' | 'english' | 'restyle' | 'audit' | 'test' | 'hooks' | 'join' | 'replicate' | 'model' | 'youtube';
+  kind: 'import' | 'script' | 'edit' | 'check' | 'render' | 'context' | 'polish' | 'publish' | 'subs' | 'shorts' | 'english' | 'restyle' | 'audit' | 'test' | 'hooks' | 'join' | 'replicate' | 'model' | 'youtube' | 'read';
   projectId: string;
   status: 'running' | 'done' | 'error';
   progress: number;

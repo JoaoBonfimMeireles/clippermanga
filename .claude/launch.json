@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
+    { "name": "manga-prod", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start"], "port": 3100 },
     {
       "name": "manga",
       "runtimeExecutable": "npm",

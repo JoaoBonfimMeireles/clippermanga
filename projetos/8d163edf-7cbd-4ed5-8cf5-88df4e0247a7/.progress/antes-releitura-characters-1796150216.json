@@ -1,0 +1,34 @@
+[
+ {
+  "name": "Oscar",
+  "look": "Homem de cabelo escuro médio e olhar sério, chamado de Santo da Espada"
+ },
+ {
+  "name": "Mago",
+  "look": "Figura com manto conjurando círculo mágico"
+ },
+ {
+  "name": "Colega",
+  "look": "Homem jovem de cabelo claro espetado, companheiro de treino de Oscar"
+ },
+ {
+  "name": "Encapuzado",
+  "look": "Figuras vestindo mantos escuros com capuz cobrindo o rosto"
+ },
+ {
+  "name": "Pai de Oscar",
+  "look": "Homem adulto de cabelo escuro, expressão severa e roupas formais"
+ },
+ {
+  "name": "Mãe de Oscar",
+  "look": "Mulher de cabelos longos e claros, expressão gentil"
+ },
+ {
+  "name": "Isabelle",
+  "look": "Mulher de cabelo escuro preso em rabo de cavalo e uniforme da academia"
+ },
+ {
+  "name": "Candidato",
+  "look": "Jovem aluno de cabelo claro que comemora na arena"
+ }
+]

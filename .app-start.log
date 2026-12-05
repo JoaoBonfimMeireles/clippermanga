@@ -1,0 +1,9 @@
+
+> manga-video@0.1.0 start
+> node scripts/next.js start -p 3100
+
+▲ Next.js 16.4.6
+- Local:         http://localhost:3100
+- Network:       http://100.113.214.42:3100
+✓ Ready in 600ms
+✓ Running next.config.ts took 986ms

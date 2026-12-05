@@ -28,7 +28,7 @@ export function ClaudeUsageBadge() {
     `Claude (plano): 1 h = quanto da janela de 5 h foi gasto na última hora; 5 h = quanto da janela atual já foi usado${reset != null ? ` (renova em ${Math.floor(reset / 60)} h ${reset % 60} min)` : ''}; ` +
     `24 h = quanto do limite semanal foi gasto nas últimas 24 h (semana toda: ${fmt(u.sevenDay)}). Atualiza quando o app chama o Claude.`;
   return (
-    <div className="ml-4 flex items-center gap-3 rounded border px-2 py-0.5 text-xs text-muted-foreground" title={title}>
+    <div className="flex items-center gap-3 rounded border px-2 py-px text-xs leading-tight text-muted-foreground" title={title}>
       <span className="font-medium text-foreground">Claude</span>
       <span>
         1 h <b className={`tabular-nums ${tone(u.lastHour)}`}>{fmt(u.lastHour)}</b>

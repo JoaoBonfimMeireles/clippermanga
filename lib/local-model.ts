@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { QUALITY, cropMetrics } from './crop-quality';
+import { touchCrops, type TouchResult } from './crop-touch';
 import { readJsonRetry, writeJsonAtomic } from './json-file';
 import { bulkSaves, logFile } from './learning';
 import { lockedSet } from './lock';
@@ -24,7 +25,12 @@ type State = Record<string, Applied[]>;
 const stateFile = (id: string) => path.join(projectDir(id), '.progress', 'modelo-local.json');
 const readState = (id: string): State => (fs.existsSync(stateFile(id)) ? readJsonRetry<State>(stateFile(id)) : {});
 
-const sameRect = (a: Rect, b: Rect) => (['x0', 'y0', 'x1', 'y1'] as const).every((k) => Math.abs(a[k] - b[k]) < 0.002);
+/** Por parte já conferida no retoque com IA: o recorte e a fala daquele momento. */
+type Touched = Record<string, { focus: Rect; text: string }>;
+const touchedFile = (id: string) => path.join(projectDir(id), '.progress', 'retoque.json');
+const readTouched = (id: string): Touched => (fs.existsSync(touchedFile(id)) ? readJsonRetry<Touched>(touchedFile(id)) : {});
+
+const sameRect =(a: Rect, b: Rect) => (['x0', 'y0', 'x1', 'y1'] as const).every((k) => Math.abs(a[k] - b[k]) < 0.002);
 
 /** Caixa que a IA propôs, voltando pelas passagens do modelo local. */
 function aiFocus(list: Applied[] | undefined, focus: Rect): Rect {
@@ -120,7 +126,7 @@ function learnedText(l: Learned): string {
  * Passa as partes (todas ou o trecho) pelo modelo local. Não mexe no que o dono ajustou à mão nem em páginas protegidas.
  * Com `learnUpTo`, antes aprende com as partes 1 a learnUpTo, que o dono revisou: o que ele mudou e o que deixou como estava.
  */
-export async function applyLocalModel(projectId: string, ctx: JobCtx, opts: { from?: number; to?: number; learnUpTo?: number } = {}): Promise<string> {
+export async function applyLocalModel(projectId: string, ctx: JobCtx, opts: { from?: number; to?: number; learnUpTo?: number; touch?: boolean } = {}): Promise<string> {
   if (!localModelReady()) throw new Error(`Modelo local não encontrado em ${modelDir()}`);
   const p = readProject(projectId);
   if (!p) throw new Error('Projeto não encontrado');
@@ -129,14 +135,18 @@ export async function applyLocalModel(projectId: string, ctx: JobCtx, opts: { fr
   const manual = manualEdits(projectId);
   const state = readState(projectId);
   const from = opts.from ?? 1, to = opts.to ?? p.shots.length;
-  const row = (s: Shot, pg: StudioPage, before: Rect) => ({ projectId, shotId: s.id, pageId: pg.id, image: path.join(projectDir(projectId), pg.file), width: pg.width, height: pg.height, before });
+  // parte que já passou pelo retoque e continua igual: não gasta IA de novo nem perde o acabamento
+  const touched = readTouched(projectId);
+  const alreadyTouched = (s: Shot) => !!touched[s.id] && touched[s.id].text === s.text && sameRect(touched[s.id].focus, s.focus);
+  const row = (s: Shot, pg: StudioPage, before: Rect) =>({ projectId, shotId: s.id, pageId: pg.id, image: path.join(projectDir(projectId), pg.file), width: pg.width, height: pg.height, before });
   // tela cheia, rolagem, giro e capa seguem outra regra
   const usable = (s: Shot) => (s.rotate || s.scroll || s.fit === 'cover' || s.hook ? undefined : pages.get(s.pageId));
   const rows = p.shots.flatMap((s, i) => {
     const pg = usable(s), m = manual.get(s.id);
     if (i + 1 < from || i + 1 > to || !pg || locked.has(s.pageId) || (m && sameRect(m.to, s.focus))) return [];
-    // sem aprendizado novo, o que o modelo já ajustou fica; com aprendizado, é refeito a partir da caixa da IA
-    if (!opts.learnUpTo && (state[s.id] ?? []).some((a) => sameRect(a.after.focus, s.focus))) return [];
+    if (opts.touch && alreadyTouched(s)) return [];
+    // sem aprendizado novo, o que o modelo já ajustou fica (com retoque, só ganha o acabamento); com aprendizado, é refeito a partir da caixa da IA
+    if (!opts.learnUpTo && !opts.touch &&(state[s.id] ?? []).some((a) => sameRect(a.after.focus, s.focus))) return [];
     return [row(s, pg, aiFocus(state[s.id], s.focus))];
   });
   if (!rows.length) return 'Modelo local: nenhuma parte para ajustar';
@@ -161,7 +171,8 @@ export async function applyLocalModel(projectId: string, ctx: JobCtx, opts: { fr
   try {
     fs.writeFileSync(input, JSON.stringify({ train, apply: rows }), 'utf8');
     fs.rmSync(output, { force: true });
-    await runModel(input, output, ctx);
+    // com retoque, o computador ocupa a primeira metade da barra
+    await runModel(input, output, opts.touch ? { ...ctx, progress: (x, m) => ctx.progress(x * 0.5, m) } : ctx);
     result = JSON.parse(fs.readFileSync(output, 'utf8')) as typeof result;
   } finally {
     fs.rmSync(input, { force: true });
@@ -169,14 +180,49 @@ export async function applyLocalModel(projectId: string, ctx: JobCtx, opts: { fr
   }
   if (result.learning) ctx.log(learnedText(result.learning));
   const asked = new Set(rows.map((r) => r.shotId));
+  // caixa do computador; degenerada ou quase igual à atual não conta
+  const proposal = (id: string, was: Rect): Rect => {
+    const b = result.boxes[id];
+    // sem aprendizado novo, o retoque parte do que o modelo já tinha ajustado
+    if (!b || (!opts.learnUpTo && (state[id] ?? []).some((a) => sameRect(a.after.focus, was)))) return was;
+    return b.x1 - b.x0 < 0.05 || b.y1 - b.y0 < 0.01 || overlap(b, was) >= 0.9 ? was : b;
+  };
+  let touch: TouchResult | undefined;
+  if (opts.touch) {
+    // Opção 2: focar a IA nos recortes onde o modelo local alterou a caixa, recortes muito apertados ou com dúvidas marcadas
+    const allItems = rows.map((r) => {
+      const was = sent.get(r.shotId)!;
+      const box = proposal(r.shotId, was);
+      const changed = !sameRect(box, was);
+      const isNarrow = (box.x1 - box.x0) < 0.18 || (box.y1 - box.y0) < 0.10;
+      const isEdge = (box.x0 <= 0.02 || box.x1 >= 0.98) && isNarrow;
+      const hasDoubt = (p.doubts ?? []).some((d) => d.shotId === r.shotId);
+      const needsReview = changed || isNarrow || isEdge || hasDoubt;
+      return {
+        item: { shotId: r.shotId, part: p.shots.findIndex((s) => s.id === r.shotId) + 1, page: pages.get(r.pageId)!, box },
+        needsReview,
+      };
+    });
+    const items = allItems.filter((x) => x.needsReview).map((x) => x.item);
+    ctx.log(`Retoque com IA: ${items.length} recortes com alteração ou dúvida selecionados (de ${rows.length} totais)`);
+    if (items.length > 0) {
+      touch = await touchCrops(p, items, { ...ctx, progress: (x, m) => ctx.progress(0.5 + x * 0.49, m) });
+      ctx.log(touch.report);
+    }
+  }
   const at = new Date().toISOString();
   const done = new Set<string>();
   updateProject(projectId, (cur) => {
     const now = readState(projectId);
+    const seen = readTouched(projectId);
     for (const s of cur.shots) {
-      const box = result.boxes[s.id], was = sent.get(s.id), pg = pages.get(s.pageId);
-      // a parte mudou enquanto o modelo rodava, caixa degenerada ou quase igual à atual: fica como está
-      if (!asked.has(s.id) || !box || !was || !pg || !sameRect(s.focus, was) || box.x1 - box.x0 < 0.05 || box.y1 - box.y0 < 0.01 || overlap(box, was) >= 0.9) continue;
+      const was = sent.get(s.id), pg = pages.get(s.pageId);
+      // a parte mudou enquanto o modelo rodava: fica como está
+      if (!asked.has(s.id) || !was || !pg || !sameRect(s.focus, was)) continue;
+      const checked = touch?.boxes.get(s.id);
+      const box = checked ?? proposal(s.id, was);
+      if (checked) seen[s.id] = { focus: box, text: s.text };
+      if (sameRect(box, was)) continue;
       const before: View = { focus: s.focus, stretch: s.stretch, zoom: s.zoom, fit: s.fit };
       const after = fitView(box, pg, s, cur.format === 'horizontal');
       Object.assign(s, after);
@@ -185,9 +231,11 @@ export async function applyLocalModel(projectId: string, ctx: JobCtx, opts: { fr
     }
     // grava o histórico antes de o projeto ser salvo: sem ele o recorte novo não ficaria protegido nem teria como voltar
     writeJsonAtomic(stateFile(projectId), now);
+    if (touch) writeJsonAtomic(touchedFile(projectId), seen);
     syncDoubts(cur, done);
   });
-  const msg = `Modelo local: ${done.size} de ${rows.length} recortes ajustados (dá para desfazer na aba IA do editor)`;
+  const finish = touch ? ` · retoque com IA: ${touch.boxes.size} conferidos, ${touch.changed} retocados${touch.failed ? `, ${touch.failed} falharam` : ''}${touch.limit ? ' · o limite do Claude acabou antes do fim: rode de novo depois para retocar o resto' : ''}` : '';
+  const msg = `Modelo local: ${done.size} de ${rows.length} recortes ajustados (dá para desfazer na aba IA do editor)${finish}`;
   ctx.log(msg);
   return result.learning ? `${msg} · ${learnedText(result.learning)}` : msg;
 }

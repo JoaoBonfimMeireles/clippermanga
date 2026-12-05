@@ -1,3 +1,4 @@
+import { inheritFromPart } from '@/lib/chapter-limit';
 import { listCovers } from '@/lib/covers';
 import { projectJobs } from '@/lib/jobs';
 import { stepsDone } from '@/lib/stage';
@@ -68,7 +69,13 @@ export async function POST(req: Request) {
   const p = createProject(title?.trim() || 'Novo mangá');
   if (series?.trim()) {
     // parte nova dentro de uma obra: já nasce com o nome da série e o número da parte
+    // herda voz, contexto e link de importação da parte anterior (a de maior número antes desta)
+    const prev = listSummaries(summarize)
+      .filter((x) => x.id !== p.id && x.seriesKey === seriesKey({ title: p.title, series }) && (!part || x.part < part))
+      .sort((a, b) => b.part - a.part)[0];
+    const src = prev && peekProject(prev.id);
     return Response.json(updateProject(p.id, (cur) => {
+      if (src) Object.assign(cur, inheritFromPart(src));
       cur.series = series.trim();
       if (part && part > 0) cur.part = { number: Math.floor(part) };
     }));

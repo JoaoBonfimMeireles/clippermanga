@@ -379,16 +379,8 @@ export async function uploadToYoutube(projectId: string, req: UploadRequest, ctx
       try {
         await sendThumb(projectId, req.thumb, videoId, auth);
       } catch (e) {
-        note(`A thumbnail não foi aceita (${(e as Error).message.slice(0, 200)}). Canal sem verificação por telefone não pode usar thumbnail própria; dá para colocar pelo YouTube Studio.`);
+        note(`A thumbnail não foi aceita no vídeo longo de "${p.title}" (https://studio.youtube.com/video/${videoId}/edit) (${(e as Error).message.slice(0, 200)}). Canal sem verificação por telefone não pode usar thumbnail própria; dá para colocar pelo YouTube Studio.`);
       }
-    }
-  } else if (req.captions) {
-    // vídeo que já estava no canal: aproveita para declarar "sem promoção paga", que antes ia em branco
-    try {
-      const r = await fetch(`${API()}/youtube/v3/videos?part=paidProductPlacementDetails`, { method: 'PUT', headers: { authorization: await auth(), 'content-type': 'application/json' }, body: JSON.stringify({ id: videoId, paidProductPlacementDetails: { hasPaidProductPlacement: false } }) });
-      if (!r.ok) throw await apiError(r);
-    } catch (e) {
-      note(`Não consegui marcar "sem promoção paga": ${(e as Error).message.slice(0, 200)}`);
     }
   }
 
@@ -399,7 +391,7 @@ export async function uploadToYoutube(projectId: string, req: UploadRequest, ctx
       updateProject(projectId, (cur) => { if (cur.youtube?.videoId === videoId) cur.youtube.captions = true; });
       results.push('legenda enviada');
     } catch (e) {
-      note(`A legenda não foi aceita: ${(e as Error).message.slice(0, 200)}`);
+      note(`A legenda não foi aceita no vídeo longo de "${p.title}" (https://studio.youtube.com/video/${videoId}/edit): ${(e as Error).message.slice(0, 200)}`);
     }
   }
 
@@ -411,7 +403,7 @@ export async function uploadToYoutube(projectId: string, req: UploadRequest, ctx
     try {
       id = await sendVideo(file, videoBody(req, { title: r.title, description: shortDescription(r.description, link), tags: r.tags }, r.publishAt), sessionFile, auth, expire, ctx, track(`Enviando o short ${i + 1} de ${req.shorts.length}`));
     } catch (e) {
-      throw new Error(`Short ${i + 1} de ${req.shorts.length} parou: ${(e as Error).message} (já enviado: ${results.join(', ') || 'nada'}; enviar de novo continua daqui)`);
+      throw new Error(`Short ${i + 1} de ${req.shorts.length} ("${r.title}", projeto "${p.title}", arquivo ${rel}) parou: ${(e as Error).message} (já enviado: ${results.join(', ') || 'nada'}; enviar de novo continua daqui)`);
     }
     done += sizeOf(file);
     updateProject(projectId, (cur) => {

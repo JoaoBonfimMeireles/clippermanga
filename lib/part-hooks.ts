@@ -9,8 +9,18 @@ export const isHook = (s: Pick<Shot, 'hook'>) => !!s.hook;
 export const partNumber = (p: Pick<StudioProject, 'part'>) => (p.part && Number.isFinite(p.part.number) && p.part.number > 0 ? Math.floor(p.part.number) : 0);
 
 /**
+ * Gancho que o usuário apagou na tela (estava em `before`, não está mais em `p.shots`): esquece o texto guardado em `part`,
+ * senão `syncHookShots` (no render) recriaria a fala apagada. "Gerar ganchos" continua escrevendo um novo. Altera `p`.
+ */
+export function forgetRemovedHooks(p: StudioProject, before: Shot[]): void {
+  if (!p.part) return;
+  for (const s of before) if (s.hook && !p.shots.some((x) => x.hook === s.hook)) p.part[s.hook] = undefined;
+}
+
+/**
  * Deixa a linha do tempo de acordo com o gancho: abertura na frente e fechamento no fim, cada um com a imagem da primeira/última
  * parte da história. Se a parte do gancho já existe, o texto dela (talvez editado) manda e volta para `part`; se não, nasce de `part.intro/outro`.
+ * Fala apagada (texto vazio) limpa o texto guardado, para o gancho não renascer.
  * Sem número de parte, os ganchos saem. Altera `p` e devolve se mudou algo.
  */
 export function syncHookShots(p: StudioProject): boolean {
@@ -25,7 +35,10 @@ export function syncHookShots(p: StudioProject): boolean {
   const make = (kind: 'intro' | 'outro', at: Shot): Shot | null => {
     const cur = old(kind);
     const text = (cur ? cur.text : part[kind])?.trim() ?? '';
-    if (!text) return null;
+    if (!text) {
+      if (cur) part[kind] = undefined;
+      return null;
+    }
     part[kind] = text;
     const view = { pageId: at.pageId, focus: { ...at.focus }, fit: at.fit, rotate: at.rotate, stretch: at.stretch, zoom: at.zoom, motion: at.motion, bgBand: at.bgBand };
     return { ...(cur ?? {}), ...view, id: kind === 'intro' ? HOOK_INTRO_ID : HOOK_OUTRO_ID, hook: kind, duration: Math.max(3, Math.round((text.split(/\s+/).length / WPS) * 10) / 10), text, extra: undefined, audioCuts: cur?.text === text ? cur.audioCuts : undefined };

@@ -25438,7 +25438,7 @@
       "bgBand": "top"
     }
   ],
-  "updatedAt": "2026-11-25T11:44:39.277Z",
+  "updatedAt": "2026-12-04T18:35:00.753Z",
   "chapterContexts": {
     "Capítulo 1": "Acordei amarrado, sangrando do nariz, diante da temida Jiao, que me interrogou sobre meu nome e a Coca-Cola. Ofereci uma cenoura e uma parceria. Ela aceitou, com a pistola na minha cabeça. Que azar!",
     "Capítulo 2": "Negociei com Jiao: dez latas por mês e refeições incluídas. Ela me soltou. Estamos em Wang Hai, 2190, cidade tomada por monstros. Caí num planeta de outro universo, e a Montanha me espera.",
@@ -25959,7 +25959,7 @@
   "endSilence": 3,
   "endTalkPad": 0.8,
   "lastRender": {
-    "file": "D:\\trabalho\\manga\\projetos\\951ad47c-485a-4fce-88ff-18a385be2797\\videos\\I have a Mansion in the Post-Apocalyptic World_2026-11-16-00-22.mp4",
+    "file": "J:\\proprio\\clippermanga\\projetos\\951ad47c-485a-4fce-88ff-18a385be2797\\videos\\I have a Mansion in the Post-Apocalyptic World_2026-11-16-00-22.mp4",
     "at": "2026-11-16T00:27:07.510Z",
     "duration": 5635.454036,
     "segments": [
@@ -31512,5 +31512,9 @@
   ],
   "fullVideoUrl": "https://youtu.be/tM_Qb5bH8vs",
   "publishedAt": "2026-11-16T02:46:36.266Z",
-  "auto": true
+  "auto": true,
+  "part": {
+    "number": 1
+  },
+  "minMinutes": 0
 }

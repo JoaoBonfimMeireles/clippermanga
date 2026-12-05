@@ -30284,7 +30284,7 @@
     "sig": "d8f058c16b569fb4"
   },
   "createdAt": "2026-11-24T22:18:01.767Z",
-  "updatedAt": "2026-11-29T07:00:23.493Z",
+  "updatedAt": "2026-11-29T19:15:41.498Z",
   "subtitles": false,
   "targetMinutes": 0,
   "englishAudio": false,
@@ -31014,7 +31014,13 @@
       ],
       "file": "videos/shorts/short_2026-11-27-19-53_1_narrated.mp4",
       "duration": 28.8,
-      "at": "2026-11-27T19:54:23.745Z"
+      "at": "2026-11-27T19:54:23.745Z",
+      "youtube": {
+        "videoId": "q_Y41I1vmfI",
+        "publishAt": "2026-11-30T11:00:00.000Z",
+        "at": "2026-11-29T19:13:55.243Z",
+        "file": "videos/shorts/short_2026-11-27-19-53_1_narrated.mp4"
+      }
     },
     {
       "id": "9980687b",
@@ -31058,7 +31064,13 @@
       ],
       "file": "videos/shorts/short_2026-11-27-19-53_2_narrated.mp4",
       "duration": 23,
-      "at": "2026-11-27T19:55:24.109Z"
+      "at": "2026-11-27T19:55:24.109Z",
+      "youtube": {
+        "videoId": "HFbufAJ-65o",
+        "publishAt": "2026-11-30T15:00:00.000Z",
+        "at": "2026-11-29T19:13:58.381Z",
+        "file": "videos/shorts/short_2026-11-27-19-53_2_narrated.mp4"
+      }
     },
     {
       "id": "65886103",
@@ -31102,7 +31114,13 @@
       ],
       "file": "videos/shorts/short_2026-11-27-19-53_3_narrated.mp4",
       "duration": 24.1,
-      "at": "2026-11-27T19:56:28.593Z"
+      "at": "2026-11-27T19:56:28.593Z",
+      "youtube": {
+        "videoId": "IeZhptUtZqc",
+        "publishAt": "2026-11-30T18:00:00.000Z",
+        "at": "2026-11-29T19:14:01.929Z",
+        "file": "videos/shorts/short_2026-11-27-19-53_3_narrated.mp4"
+      }
     },
     {
       "id": "51fa680d",
@@ -31130,7 +31148,13 @@
       ],
       "file": "videos/shorts/short_2026-11-27-19-53_4_cut.mp4",
       "duration": 38.9,
-      "at": "2026-11-27T19:57:42.339Z"
+      "at": "2026-11-27T19:57:42.339Z",
+      "youtube": {
+        "videoId": "JWQQjRqRlBs",
+        "publishAt": "2026-11-30T21:30:00.000Z",
+        "at": "2026-11-29T19:14:05.562Z",
+        "file": "videos/shorts/short_2026-11-27-19-53_4_cut.mp4"
+      }
     },
     {
       "id": "e96137fd",
@@ -31158,7 +31182,13 @@
       ],
       "file": "videos/shorts/short_2026-11-27-19-53_5_cut.mp4",
       "duration": 32.9,
-      "at": "2026-11-27T19:58:47.513Z"
+      "at": "2026-11-27T19:58:47.513Z",
+      "youtube": {
+        "videoId": "bJxMr2j3EiA",
+        "publishAt": "2026-12-01T00:30:00.000Z",
+        "at": "2026-11-29T19:14:09.210Z",
+        "file": "videos/shorts/short_2026-11-27-19-53_5_cut.mp4"
+      }
     }
   ],
   "youtube": {
@@ -31166,6 +31196,9 @@
     "privacy": "private",
     "publishAt": "2026-12-31T00:00:00.000Z",
     "at": "2026-11-29T07:00:23.493Z",
-    "renderAt": "2026-11-27T01:49:55.458Z"
-  }
+    "renderAt": "2026-11-27T01:49:55.458Z",
+    "note": "Não consegui marcar \"sem promoção paga\": YouTube recusou (404): The video that you are trying to update cannot be found. Check the value of the id field in the request body to ensure that it is correct. · A legenda não foi aceita: YouTube recusou (404): The video identified by the videoId parameter could not be found."
+  },
+  "fullVideoUrl": "https://youtu.be/CGhuMe3jhH4",
+  "publishedAt": "2026-11-29T19:15:41.490Z"
 }

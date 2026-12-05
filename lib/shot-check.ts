@@ -19,7 +19,7 @@ import { projectDir, readProject, updateProject } from './store';
 import type { JobCtx } from './jobs';
 import type { Rect, Shot, StudioPage, StudioProject } from './types';
 
-const BATCH = 6;
+const BATCH = 16;
 const SYSTEM = `Você confere os recortes de um vídeo de resumo de mangá/webtoon. Recebe imagens numeradas (cada uma é o recorte mostrado na tela) e, para cada uma, a frase narrada enquanto ela aparece.
 Para cada imagem diga se ela serve:
 - "balloon": é só balão/caixa de texto/onomatopeia, sem desenho de personagem, cenário ou ação (um balão sobre o desenho de quem fala é ok);
@@ -74,10 +74,10 @@ export async function checkShots(projectId: string, ctx: JobCtx, range?: { from?
       try {
         const raw = await llm.complete({
           system: SYSTEM,
-          prompt: group.map((s, k) => `Imagem ${k + 1} — frase: "${(s.text || '(continua a frase anterior)').slice(0, 220)}"`).join('\n'),
+          prompt: group.map((s, k) => `IMAGEM ${k + 1} — frase: "${(s.text || '(continua a frase anterior)').slice(0, 220)}"`).join('\n'),
           images: imgs,
           tier: 'small',
-          maxTokens: 500,
+          maxTokens: 1200,
           temperature: 0.1,
           signal: ctx.signal,
         });

@@ -22,6 +22,8 @@ export interface JobCtx {
   signal?: AbortSignal;
   /** Portão da reserva paga (Claude): pergunta na tela "usar o Claude?" e guarda a resposta do job. */
   paid?: PaidGate;
+  /** Gerar roteiro e editar com IA: só Antigravity, sem a reserva do Claude. */
+  noClaude?: boolean;
   /** Pausa o job e espera a resposta do usuário na tela (POST kind 'resume'). */
   pause?: (info: JobPause) => Promise<JobAnswer>;
 }
@@ -135,8 +137,8 @@ function persist(projectId: string, now = false) {
   if (!pending.has(projectId)) pending.set(projectId, setTimeout(write, 1000));
 }
 
-/** Passos que o modo automático emenda (o render só passa para o inglês se o projeto pede). */
-const AUTO_NEXT: Record<string, string | undefined> = { script: 'edit', edit: 'check', check: 'model', model: 'render', render: 'english' };
+/** Passos que o modo automático emenda: não encadear check/model com render (desativado conforme solicitado). */
+const AUTO_NEXT: Record<string, string | undefined> = { script: 'edit', edit: 'check', check: 'model', model: undefined, render: undefined };
 
 /** Modo automático no servidor: o passo terminou bem e o projeto está com `auto` → pede o próximo pela própria rota (mesmas travas). */
 function chainNext(job: JobInfo, tries = 0): void {
@@ -201,6 +203,7 @@ export function startJob(kind: JobInfo['kind'], projectId: string, run: (ctx: Jo
       console.log(`[manga:${kind}] ${m}`);
     },
     signal: ac.signal,
+    noClaude: false,
     paid: {
       allowed: () => job.paid === 'yes',
       denied: () => job.paid === 'no',
