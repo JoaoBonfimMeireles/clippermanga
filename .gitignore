@@ -33,3 +33,6 @@ thumb-tests/
 !voice-samples/**
 !projetos/_voices/
 !projetos/_voices/**
+.env
+.history/
+.env
