@@ -24,7 +24,8 @@ import { needsPanelCrops } from '@/lib/crop-guard';
 import { jobLLM } from '@/lib/ai-meter';
 import { updateSeriesMemory } from '@/lib/series';
 import { generateChapterContexts, generateScript } from '@/lib/script';
-import { generateHooks, joinParts } from '@/lib/parts';
+import { generateHooks, joinParts, seriesParts } from '@/lib/parts';
+import { createJoinProject, reviewJoinSeams } from '@/lib/join-project';
 import { expandChapters, fillVar, hasVar, parseRange } from '@/lib/ranges';
 import { peekProject, projectDir, readProject, updateProject } from '@/lib/store';
 import { FULL } from '@/lib/types';
@@ -355,7 +356,19 @@ export async function POST(req: Request, { params }: Ctx) {
     if (projectJobs(id).some((j) => (j.kind === 'render' || j.kind === 'join') && j.status === 'running')) return new Response('Já tem um render ou junção rodando neste projeto: espere terminar.', { status: 409 });
     const ids = (body as { ids?: unknown }).ids;
     const chosen = Array.isArray(ids) ? ids.filter((x): x is string => typeof x === 'string') : undefined;
+    // mode 'project': cria o projeto de junção editável (padrão antigo: vídeo emendado pronto)
+    if ((body as { mode?: unknown }).mode === 'project') {
+      const me = readProject(id);
+      if (!me) return new Response('Projeto não encontrado', { status: 404 });
+      const list = chosen?.length ? chosen : seriesParts(me).map((x) => x.id);
+      return Response.json(startJob('join', id, (ctx) => createJoinProject(list, ctx)));
+    }
     return Response.json(startJob('join', id, (ctx, signal) => joinParts(id, ctx, signal, { ids: chosen })));
+  }
+  if ((body as { kind: string }).kind === 'seams') {
+    if (!readProject(id)?.joinOf) return new Response('Este projeto não é um projeto de junção', { status: 400 });
+    if (projectJobs(id).some((j) => (j.kind === 'render' || j.kind === 'seams') && j.status === 'running')) return new Response('Já tem um render ou revisão rodando neste projeto: espere terminar.', { status: 409 });
+    return Response.json(startJob('seams', id, (ctx) => reviewJoinSeams(id, ctx)));
   }
   if ((body as { kind: string }).kind === 'condense') return Response.json(startJob('script' as const, id, (ctx) => condenseScript(id, ctx)));
   if (body.kind === 'script')
@@ -387,7 +400,9 @@ export async function POST(req: Request, { params }: Ctx) {
   if (body.kind === 'render' && projectJobs(id).some((j) => j.kind === 'model' && j.status === 'running')) return new Response('O modelo local está ajustando os recortes deste projeto: espere terminar antes de renderizar.', { status: 409 });
   if (body.kind === 'render' && projectJobs(id).some((j) => j.kind === 'replicate' && j.status === 'running')) return new Response('Seus ajustes estão sendo replicados neste projeto: espere terminar antes de renderizar.', { status: 409 });
   // REGRA: a validação (passo 3) é obrigatória antes de qualquer render, venha o pedido do automático, do modal de dúvidas ou do editor
-  if (body.kind === 'render') {
+  // projeto de junção: as partes já passaram pela validação uma a uma, então a junção não exige o passo 3 de novo
+  const isJoin = !!readProject(id)?.joinOf;
+  if (body.kind === 'render' && !isJoin) {
     const done = (k: string) => Math.max(0, ...projectJobs(id).filter((j) => j.kind === k && j.status === 'done').map((j) => j.endedAt ?? 0));
     if (done('check') === 0 || done('check') < Math.max(done('edit'), done('script')))
       return new Response('Falta o passo 3 (Validar com IA): a validação é obrigatória antes de renderizar. Rode "3 · Validar (IA)" primeiro.', { status: 409 });
@@ -396,7 +411,8 @@ export async function POST(req: Request, { params }: Ctx) {
     return Response.json(
       startJob('render', id, async (ctx, signal) => {
         // rede de segurança: nenhum recorte abaixo do piso de tamanho entra no vídeo (zero exceções)
-        await enforceProject(id, ctx).catch((e) => ctx.log(`Piso de tamanho falhou: ${(e as Error).message.slice(0, 160)}`));
+        // junção: o piso de tamanho não mexe nos recortes (eles já foram ajustados à mão nas partes e são travados)
+        if (!readProject(id)?.joinOf) await enforceProject(id, ctx).catch((e) => ctx.log(`Piso de tamanho falhou: ${(e as Error).message.slice(0, 160)}`));
         const r = await renderProject(id, ctx, signal, { cacheOnly: !!body.cacheOnly });
         // aprende com as correções feitas no editor (nunca derruba o render)
         // placar que vale: medido no render, quando você já corrigiu à mão o que quis (sem IA)

@@ -73,7 +73,7 @@
  },
  {
   "name": "Martin",
-  "look": "homem careca de bigode grande, camisa escura com gola V, professor de forja"
+  "look": "homem careca de bigode grande, camisa escura com gola V"
  },
  {
   "name": "Noah",
@@ -82,5 +82,93 @@
  {
   "name": "Professor Martin",
   "look": "(aparência ainda não vista) mestre da forja. Mostrou que dá para criar qualquer coisa desenhando e tem um objeto que cria itens do nada."
+ },
+ {
+  "name": "Rei",
+  "look": "jovem de cabelo castanho avermelhado preso de lado, coroa e traje real"
+ },
+ {
+  "name": "Bepu",
+  "look": "homem-lagarto de pele esverdeada, chifres e armadura, Comandante General"
+ },
+ {
+  "name": "Angus",
+  "look": "homem de cabelo preto longo, armadura escura, expressão sinistra"
+ },
+ {
+  "name": "Modo",
+  "look": "garoto de cabelo tigelinha, óculos redondos e camisa clara"
+ },
+ {
+  "name": "Pai de Sophisas",
+  "look": "homem mais velho de cabelo longo branco, barba e roupa escura"
+ },
+ {
+  "name": "Dorona",
+  "look": "garota de cabelo longo castanho, chapéu de palha e biquíni"
+ },
+ {
+  "name": "Wadley",
+  "look": "garota de cabelo escuro curto e biquíni"
+ },
+ {
+  "name": "Guarda 1",
+  "look": "guarda de armadura clara e elmo"
+ },
+ {
+  "name": "Guarda 2",
+  "look": "guarda de armadura clara, elmo e bigode"
+ },
+ {
+  "name": "Guarda 3",
+  "look": "guarda de armadura clara, elmo e dente faltando"
+ },
+ {
+  "name": "Aluno",
+  "look": "jovem de cabelo escuro curto e casaco escuro no carro"
+ },
+ {
+  "name": "Yalu",
+  "look": "homem de cabelo castanho preso, capa escura com detalhes brancos, professor de refinaria"
+ },
+ {
+  "name": "Tols Busch",
+  "look": "homem sentado, sorridente, roupa escura e capa"
+ },
+ {
+  "name": "Tols Buno",
+  "look": "homem de braços cruzados, capa escura de gola alta"
+ },
+ {
+  "name": "Rennes",
+  "look": "homem de cabelo escuro, armadura escura, braços cruzados"
+ },
+ {
+  "name": "Buri",
+  "look": "nome dito nas páginas 9, 10 e 13; aparência não identificada com certeza"
+ },
+ {
+  "name": "Sato",
+  "look": "não aparece nestas páginas; líder da equipe Dragão Roxo"
+ },
+ {
+  "name": "Prisioneiro",
+  "look": "homem ferido, rosto ensanguentado, correntes, cabelo escuro"
+ },
+ {
+  "name": "Aisi",
+  "look": "mulher de cabelo claro, no grupo que vai à arena (pág. 6)"
+ },
+ {
+  "name": "Grupo de estudantes",
+  "look": "grupo de alunos com Martin (pág. 5-6)"
+ },
+ {
+  "name": "Tapa-olho",
+  "look": "(aparência ainda não vista) comandante de olho coberto que quis prender o narrador e o Professor (cap. 44)."
+ },
+ {
+  "name": "Regente",
+  "look": "(aparência ainda não vista) segundo o que o narrador ouviu, enfrentou o Rei Demônio na juventude (caps. 47-48)."
  }
 ]

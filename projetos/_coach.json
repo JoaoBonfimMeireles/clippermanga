@@ -2,12 +2,12 @@
   "edicao": {
     "kinds": {
       "cortado": {
-        "hits": 73,
-        "at": 1796478936146
+        "hits": 79,
+        "at": 1796675490539
       },
       "vazio": {
-        "hits": 4,
-        "at": 1796478936146
+        "hits": 5,
+        "at": 1796675490539
       }
     },
     "works": {
@@ -17,7 +17,7 @@
       },
       "": {
         "lessons": [],
-        "at": 1796457761048
+        "at": 1796675490539
       },
       "Kidnapped Dragons": {
         "lessons": [],
@@ -58,59 +58,59 @@
     },
     "global": {
       "lessons": [
-        "Evite recortes que terminem no meio do corpo de personagens ou criaturas; inclua a figura inteira ou abra o quadro até os pés.",
-        "Confirme que balões de fala não ficam partidos na lateral ou na base do recorte antes de escolher o quadro.",
-        "Ao escolher o quadro, prefira recortes em que o balão de fala inteiro e a cabeça da personagem apareçam sem serem cortados pela borda.",
-        "Evite quadros em que a figura principal esteja no limite inferior da página; escolha o trecho com o corpo completo.",
-        "Ao recortar quadros empilhados, inclua o quadro inteiro até a borda inferior para não partir personagens ao meio.",
-        "Não termine o recorte no meio de um balão de fala; expanda até o balão completo.",
-        "Ao escolher o recorte, nunca deixar balão, cabeça ou corpo encostado na borda; incluir a parte inferior das figuras com margem.",
-        "Quadros com balões nas laterais precisam de folga horizontal para o balão não ser cortado."
+        "Inclua o balão de fala inteiro e a cabeça dos personagens ao escolher o quadro; não escolha recortes que terminem no meio de uma figura.",
+        "Ao escolher o quadro, confirme que a figura principal (corpo e braços) não encosta na borda inferior do recorte; se encostar, prefira o recorte com a cena inteira.",
+        "Evite quadros em que a cabeça de um personagem fica cortada na borda inferior; prefira quadros com o rosto inteiro visível.",
+        "Evite fatias finas que mostram só ombro ou roupa de um personagem, com o resto em branco.",
+        "Evite recortes que terminem no meio de um personagem de corpo inteiro; prefira quadros em que a figura inteira caiba ou que mostrem só o busto.",
+        "Evite quadros em que personagens ou pés/corpo estão cortados pela borda direita ou inferior; prefira quadros com a figura inteira dentro do recorte.",
+        "Ao escolher recortes de página alta, confirme que todos os recortes da folha aparecem antes de avaliar; recortes ausentes precisam ser reenviados.",
+        "Em páginas altas, evite recortes de busto ou meio corpo que terminam na borda inferior; prefira quadros com a figura inteira ou expanda embaixo."
       ],
-      "at": 1796478936146
+      "at": 1796675490539
     }
   },
   "roteiro": {
     "kinds": {
       "portugues": {
-        "hits": 59,
-        "at": 1796477103224
+        "hits": 60,
+        "at": 1796674501872
       },
       "nome_generico": {
-        "hits": 61,
-        "at": 1796477103224
+        "hits": 64,
+        "at": 1796674501872
       },
       "so_descreve": {
         "hits": 38,
-        "at": 1796477103224
+        "at": 1796674501872
       },
       "contradicao": {
-        "hits": 95,
-        "at": 1796477103224
+        "hits": 100,
+        "at": 1796674501872
       },
       "continuidade": {
-        "hits": 43,
-        "at": 1796477103224
+        "hits": 45,
+        "at": 1796674501872
       },
       "grafia_nome": {
         "hits": 27,
-        "at": 1796477103224
+        "at": 1796674501872
       },
       "cortado": {
-        "hits": 48,
-        "at": 1796477103224
+        "hits": 50,
+        "at": 1796674501872
       }
     },
     "works": {
       "": {
         "lessons": [
-          "Jiang Churan se chama sempre 'Churan', nunca 'Jiang'. O próximo oponente de Yi depois do Shen é o primeiro lugar de outro distrito, não o Shen.",
-          "Sophisas é homem (cavaleiro de cabelo prateado), nunca 'cavaleira'; o Regente se chama só Torst.",
-          "Quem invocou Xiang foi a Suma Sacerdotisa, não a Isabella; o lugar onde estão é a mansão de Sophisas.",
-          "Bei (Yi Bei) é o disfarce de Isabella, não outra pessoa. Nunca escreva Bei e Isabella como duas personagens diferentes na mesma cena.",
-          "Nesta obra, Renée costuma usar capuz: uma figura encapuzada ao lado de Vera, corada ou pensando no 'senhor cavaleiro', é Renée, não a 'Encapuzada'."
+          "Eli é sempre tratado no masculino (o Eli, pelo Eli).",
+          "Xiang nunca teve magia; não escreva 'meus poderes' como algo que ele perdeu. Quem perdeu os poderes foi a Isabella.",
+          "Nunca identifique alguém pela aparência (tapa-olho, elmo, roupa). Use o nome ou um papel simples (subordinado, soldado, mensageiro). 'Cavaleiro de elmo' é só o aliado que luta ao nosso lado; o mensageiro dos nobres é 'um",
+          "Nesta obra, o Buri é o tio real do Rennes: quem pede desculpas ou recua é o Buri, diante do Rennes.",
+          "Xiang é forjador: o que ele faz é forja ou peça forjada, nunca 'falsificação'."
         ],
-        "at": 1796452387794
+        "at": 1796674501872
       },
       "Kidnapped Dragons": {
         "lessons": [
@@ -195,16 +195,16 @@
     },
     "global": {
       "lessons": [
-        "Ao narrar condições ou promessas, use o condicional de forma consistente ('se falhasse, perderia...') e não troque o tempo verbal no meio da frase.",
-        "Confira direções, lugares e números com o texto anterior antes de repetir (ex.: se a Torre Mágica foi para o sul, não escreva norte).",
-        "Na narração, fale dos personagens em terceira pessoa. Não fale direto com eles usando 'você', exceto dentro de uma fala claramente citada.",
-        "Não invente perigo ou suspense que o resumo não sustente, e o narrador nunca se apresenta pelo próprio nome ('Já eu, Vera').",
-        "Quando a ação muda de pessoa na mesma frase, repita o sujeito ('e eu quis saber') para não parecer que o outro personagem fez a ação.",
-        "Confira na descrição com quem o narrador fala em cada quadro; não atribua a fala ou a ação a outro personagem só porque ele é o mais conhecido da cena.",
-        "Não cite um lugar antes de o personagem chegar lá; confira em que cidade ou cena ele está em cada parte.",
-        "Termine sempre a frase e a parte: nunca entregue um texto que acaba no meio de uma palavra."
+        "Releia a frase e confira se os números e objetos batem com a frase anterior (uma caixa aberta não vira 'duas caixas').",
+        "Não use conectivos de tempo como 'Antes disso' ou 'Depois' quando a cena continua no mesmo momento; prefira 'E', 'Mas' ou 'Ainda'.",
+        "Nunca identifique alguém pela aparência (cabelo, roupa, corpo); use o nome da ficha ou, se ele não for conhecido, um papel neutro como 'um observador misterioso'.",
+        "Ao fazer piada ou comentário pessoal, ligue-o à frase anterior para não parecer solto.",
+        "Nunca identifique alguém por roupa ou cabelo ('de capa escura', 'de cabelo claro'); sem nome na ficha, use um papel simples como 'o mago inimigo' ou 'um dos inimigos' e repita o mesmo termo nas partes seguintes.",
+        "Quando a mesma cena aparecer de novo (recapitulação), descreva o fato do mesmo jeito que já foi contado e não mude a natureza do ataque, do objeto ou do personagem.",
+        "Depois de dizer quem é parente ou aliado de quem, mantenha essa relação igual nas partes seguintes e escreva frases que não deixem dúvida sobre quem fez o quê.",
+        "Não use ligações vagas como 'segundo aquela história' ou 'foi assim que tudo desmoronou' sem dizer o que aconteceu. Cada frase precisa contar um fato claro."
       ],
-      "at": 1796477103224
+      "at": 1796674501872
     }
   }
 }

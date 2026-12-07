@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { jobEta, type StudioProject } from '@/lib/types';
 
-const JOB_NAMES: Record<string, string> = { import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', read: 'Leitura das páginas', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês', restyle: 'Ajuste de estilo', audit: 'Auditoria do gestor', hooks: 'Ganchos da parte', join: 'Juntar partes', replicate: 'Replicar ajustes', model: 'Ajuste no computador', youtube: 'Envio ao YouTube' };
+const JOB_NAMES: Record<string, string> = { import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', read: 'Leitura das páginas', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês', restyle: 'Ajuste de estilo', audit: 'Auditoria do gestor', hooks: 'Ganchos da parte', join: 'Projeto de junção', seams: 'Revisão das emendas', replicate: 'Replicar ajustes', model: 'Ajuste no computador', youtube: 'Envio ao YouTube' };
 import type { ProjectSummary } from './api/projects/route';
 
 const DAY = 86_400_000;
@@ -87,11 +87,11 @@ export default function Home() {
     const items = g.items.filter((x) => sel.has(x.id)); // ordem do painel (número da parte; sem número, pela ordem em que aparecem)
     if (items.length < 2) return alert('Marque pelo menos duas partes desta obra.');
     const label = (x: ProjectSummary) => x.partLabel || (x.part ? `Parte ${x.part}` : x.title);
-    if (!confirm(`Juntar ${items.map(label).join(' + ')} num vídeo completo?
+    if (!confirm(`Criar um projeto de junção com ${items.map(label).join(' + ')}?
 
-Os ganchos das partes saem; a IA escreve só uma abertura e um fechamento novos (voz só deles). O resto reaproveita os vídeos já renderizados (cada parte precisa ter sido renderizada).`)) return;
+As imagens, cortes, narração e música de cada parte viram um projeto só, editável. A IA revisa a emenda entre as partes. Os shorts saem da última parte.`)) return;
     const last = items[items.length - 1];
-    const r = await fetch(`/api/projects/${last.id}/jobs`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'join', ids: items.map((x) => x.id) }) });
+    const r = await fetch(`/api/projects/${last.id}/jobs`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'join', mode: 'project', ids: items.map((x) => x.id) }) });
     if (!r.ok) return alert(await r.text());
     setSel(new Set());
     reload();
@@ -259,8 +259,8 @@ Criar mesmo assim?`);
                 </a>
               ))}
               {g.items.filter((x) => sel.has(x.id)).length >= 2 && (
-                <button className="rounded bg-sky-600 px-2 py-0.5 text-white hover:bg-sky-500" disabled={!!busy} onClick={() => join(g)} title="Junta as partes marcadas, em ordem, num vídeo completo (sem os ganchos; só a abertura e o fechamento novos usam voz)">
-                  🔗 Juntar {g.items.filter((x) => sel.has(x.id)).length} partes
+                <button className="rounded bg-sky-600 px-2 py-0.5 text-white hover:bg-sky-500" disabled={!!busy} onClick={() => join(g)} title="Cria um projeto editável com as partes marcadas, em ordem (imagens, cortes, narração e música juntos; a IA revisa cada emenda)">
+                  🔗 Projeto de junção ({g.items.filter((x) => sel.has(x.id)).length} partes)
                 </button>
               )}
               {!g.items.length && (

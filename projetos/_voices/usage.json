@@ -45,14 +45,14 @@
     "voice": "fish-animado-dark",
     "name": "Animado Dark",
     "provider": "fishaudio",
-    "requests": 70144,
-    "ok": 70063,
+    "requests": 71712,
+    "ok": 71631,
     "fail": 81,
     "quotaHits": 0,
-    "chars": 7985828,
-    "audioSec": 396656.85242239694,
-    "ms": 259190784,
-    "lastAt": "2026-12-05T14:56:05.589Z",
+    "chars": 8151432,
+    "audioSec": 404799.3669640708,
+    "ms": 263707683,
+    "lastAt": "2026-12-07T20:57:52.394Z",
     "days": {
       "2026-11-05": {
         "requests": 661,
@@ -211,10 +211,16 @@
         "fail": 1
       },
       "2026-12-05": {
-        "requests": 3398,
-        "chars": 309354,
-        "audioSec": 15344.728437500073,
+        "requests": 4699,
+        "chars": 448784,
+        "audioSec": 22202.79925000014,
         "fail": 2
+      },
+      "2026-12-07": {
+        "requests": 267,
+        "chars": 26174,
+        "audioSec": 1284.4437291666663,
+        "fail": 0
       }
     },
     "lastError": "fetch failed"

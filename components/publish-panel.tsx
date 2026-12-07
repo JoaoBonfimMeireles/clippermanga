@@ -121,9 +121,9 @@ export function PublishPanel({ project: p, running, beforeStart, onJob }: { proj
                 <Spinner /> {step === 'saving' ? 'Salvando suas edições…' : 'Escrevendo título, descrição e tags…'}
               </>
             ) : pub ? (
-              'Gerar título, descrição e tags de novo'
+              p.joinOf ? 'Gerar título, descrição, tags e minutagem de novo' : 'Gerar título, descrição e tags de novo'
             ) : (
-              'Gerar título, descrição e tags com IA'
+              p.joinOf ? 'Gerar título, descrição, tags e minutagem com IA' : 'Gerar título, descrição e tags com IA'
             )}
           </button>
           {step && <p className="text-xs text-muted-foreground">{step === 'saving' ? 'Primeiro o app salva suas edições do vídeo (em projeto grande leva um pouco).' : 'A IA está escrevendo; costuma levar de 10 a 40 segundos. Não precisa clicar de novo.'}</p>}

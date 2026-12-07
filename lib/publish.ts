@@ -17,6 +17,7 @@ import { omniBaseUrl, omniConfigured } from './omniroute';
 import { clearCheckpoint, loadCheckpoint, saveCheckpoint } from './checkpoint';
 import { projectDir, readProject, updateProject } from './store';
 import type { JobCtx } from './jobs';
+import { joinTimelineText } from './join-timeline';
 import type { PublishInfo, Rect, StudioProject } from './types';
 
 const W = 1280;
@@ -209,6 +210,11 @@ export async function generatePublish(projectId: string, input: PublishInput, ct
     if (!meta.description) throw new Error('A IA não devolveu a descrição; rode de novo');
     saveCheckpoint(projectId, cp, version, 'meta', meta);
   }
+  // projeto de junção: a linha do tempo (início, destaques e início de cada parte juntada) vai no fim da descrição
+  const timeline = p.joinOf ? await joinTimelineText(p, llm, ctx, signal) : '';
+  if (timeline) meta = { ...meta!, description: `${meta!.description.trim()}
+
+${timeline}` };
   updateProject(projectId, (cur) => {
     // [capítulos] no fim de cada título (o app acrescenta, a IA não): 1 capítulo = [1]; vários = [1-2]
     const tag = `${cur.part?.number ? ` - Parte ${cur.part.number}` : ''}${input.chapters?.trim() ? ` [${input.chapters.trim()}]` : ''}`;

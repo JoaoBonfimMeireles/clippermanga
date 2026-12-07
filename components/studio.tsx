@@ -31,7 +31,7 @@ const srtT = (t: number) => {
 /** Baixa o roteiro em inglês (txt) ou a legenda (srt, com os tempos do último render em português). */
 /** Nome do passo + posição na ordem 1 roteiro → 2 edição → 3 validação → 4 render. */
 const STEP_NO: Record<string, number> = { script: 1, edit: 2, check: 3, render: 4 };
-const JOB_NAMES: Record<string, string> = { test: 'Teste finalizado', import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', read: 'Leitura das páginas', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês' };
+const JOB_NAMES: Record<string, string> = { seams: 'Revisão das emendas', test: 'Teste finalizado', import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', read: 'Leitura das páginas', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês' };
 const jobLabel = (kind: string) => `${JOB_NAMES[kind] ?? kind}${STEP_NO[kind] ? ` (${STEP_NO[kind]}/4)` : ''}`;
 
 function dl(p: StudioProject, kind: 'txt' | 'srt') {
@@ -405,8 +405,8 @@ export function Studio({ id }: { id: string }) {
             <button className="btn" disabled={running || !p.shots.some((s) => !s.hook && s.text.trim())} onClick={() => start({ kind: 'hooks' })} title="A IA escreve (de novo) o gancho de abertura (parte N, resumo do que houve antes, link na descrição) e o de fechamento (o que vem na parte seguinte). Ficam no começo e no fim da linha do tempo e você pode editar o texto como qualquer fala.">
               🪝 Gerar ganchos
             </button>
-            <button className="btn" disabled={running} onClick={() => start({ kind: 'join' })} title="Emenda os vídeos já renderizados de todas as partes desta série (pela ordem do número), SEM os ganchos de abertura e fechamento, num vídeo completo só. Cada parte precisa ter sido renderizada.">
-              🔗 Juntar partes
+            <button className="btn" disabled={running} onClick={() => start({ kind: 'join', mode: 'project' })} title="Cria um projeto de junção com todas as partes desta série (pela ordem do número): as imagens, cortes, narração e música de cada parte juntos num projeto só, editável. A IA revisa a emenda entre as partes. Os shorts saem sempre da última parte.">
+              🔗 Criar projeto de junção
             </button>
             {p.joined && (
               <a className="text-sm text-sky-400 hover:underline" href={`/api/file?project=${id}&f=${encodeURIComponent(p.joined.file.replace(/\\/g, '/').split(`${id}/`).pop() ?? '')}`} target="_blank" rel="noreferrer" title={`${p.joined.labels?.join(' + ') ?? `Partes ${p.joined.parts.join(', ')}`} · gerado em ${new Date(p.joined.at).toLocaleString('pt-BR')}`}>
@@ -458,24 +458,33 @@ export function Studio({ id }: { id: string }) {
             <input type="checkbox" checked={!!p?.autoPaid} onChange={(e) => edit((d) => (d.autoPaid = e.target.checked))} />
             Usar o Claude se a OmniRoute acabar
           </label>
-          <button className={stepCls('script')} disabled={running || !p.pages.length} onClick={() => start({ kind: 'script' })} title="Passo 1: a IA lê as páginas, avalia a relevância de cada capítulo e escreve a história do vídeo (sem teto de duração): capítulo importante é destrinchado, enchimento é resumido.">
-            1 · Gerar roteiro (IA)
-          </button>
-          {/* ordem obrigatória: cada passo só libera depois do anterior */}
-          <button className={stepCls('edit', 'script')} disabled={running || !p.pages.length || !Object.keys(p.pageScript ?? {}).length} onClick={() => start({ kind: 'edit' })} title={!Object.keys(p.pageScript ?? {}).length ? 'Travado: faça o passo 1 (Gerar roteiro) antes' : 'Passo 2: a IA casa o roteiro com as imagens do capítulo e recorta cada cena inteira (balão quase nunca; nada ilegível ou espremido).'}>
-            2 · Editar com IA
-          </button>
-          <button className={stepCls('check', 'edit')} disabled={running || !p.shots.length || needsPanelCrops(p)} onClick={() => start({ kind: 'check' })} title={!p.shots.length ? 'Travado: faça o passo 2 (Editar com IA) antes' : 'Passo 3: uma IA leve confere se o texto bate com a imagem, se não é só balão e se a cena não ficou cortada ou pequena; troca o que estiver errado.'}>
-            3 · Validar (IA)
-          </button>
-          <button className={stepCls('model')} disabled={running || !p.shots.length || needsPanelCrops(p)} onClick={() => start({ kind: 'model' })} title={!p.shots.length ? 'Travado: faça o passo 2 (Editar com IA) antes' : 'Passo 4: seu computador ajusta os recortes com o que aprendeu das suas correções. Não gasta IA, não mexe no que você ajustou à mão e dá para desfazer na aba IA do editor. Pode rodar sozinho.'}>
-            4 · Ajustar no computador
-          </button>
+          {!p.joinOf && (
+            <>
+            <button className={stepCls('script')} disabled={running || !p.pages.length} onClick={() => start({ kind: 'script' })} title="Passo 1: a IA lê as páginas, avalia a relevância de cada capítulo e escreve a história do vídeo (sem teto de duração): capítulo importante é destrinchado, enchimento é resumido.">
+              1 · Gerar roteiro (IA)
+            </button>
+            {/* ordem obrigatória: cada passo só libera depois do anterior */}
+            <button className={stepCls('edit', 'script')} disabled={running || !p.pages.length || !Object.keys(p.pageScript ?? {}).length} onClick={() => start({ kind: 'edit' })} title={!Object.keys(p.pageScript ?? {}).length ? 'Travado: faça o passo 1 (Gerar roteiro) antes' : 'Passo 2: a IA casa o roteiro com as imagens do capítulo e recorta cada cena inteira (balão quase nunca; nada ilegível ou espremido).'}>
+              2 · Editar com IA
+            </button>
+            <button className={stepCls('check', 'edit')} disabled={running || !p.shots.length || needsPanelCrops(p)} onClick={() => start({ kind: 'check' })} title={!p.shots.length ? 'Travado: faça o passo 2 (Editar com IA) antes' : 'Passo 3: uma IA leve confere se o texto bate com a imagem, se não é só balão e se a cena não ficou cortada ou pequena; troca o que estiver errado.'}>
+              3 · Validar (IA)
+            </button>
+            <button className={stepCls('model')} disabled={running || !p.shots.length || needsPanelCrops(p)} onClick={() => start({ kind: 'model' })} title={!p.shots.length ? 'Travado: faça o passo 2 (Editar com IA) antes' : 'Passo 4: seu computador ajusta os recortes com o que aprendeu das suas correções. Não gasta IA, não mexe no que você ajustou à mão e dá para desfazer na aba IA do editor. Pode rodar sozinho.'}>
+              4 · Ajustar no computador
+            </button>
+            </>
+          )}
+          {p.joinOf && (
+            <button className="btn" disabled={running || !p.shots.length} onClick={() => start({ kind: 'seams' })} title="Revisa cada emenda entre as partes: a IA ajusta só as falas das pontas e tira o que repete. Não mexe em nenhuma imagem, e nada que você editou à mão.">
+              🔗 1 · Revisar emendas (IA)
+            </button>
+          )}
           <LastRenderInfo p={p} />
           <button
             className={stepDone('render') ? 'btn border-green-500 bg-green-600 text-white' : 'btn-primary'}
-            disabled={running || !p.shots.length || needsPanelCrops(p) || !Object.keys(p.pageScript ?? {}).length}
-            title={needsPanelCrops(p) ? 'Travado: faça o passo 2 (Editar com IA) antes' : !Object.keys(p.pageScript ?? {}).length ? 'Travado: faça o passo 1 (Gerar roteiro) antes' : 'Passo 5: renderiza o vídeo'}
+            disabled={running || !p.shots.length || (!p.joinOf && needsPanelCrops(p)) || (!p.joinOf && !Object.keys(p.pageScript ?? {}).length)}
+            title={p.joinOf ? 'Renderiza a junção como está (as partes já foram validadas e ajustadas uma a uma)' : needsPanelCrops(p) ? 'Travado: faça o passo 2 (Editar com IA) antes' : !Object.keys(p.pageScript ?? {}).length ? 'Travado: faça o passo 1 (Gerar roteiro) antes' : 'Passo 5: renderiza o vídeo'}
             onClick={() => start({ kind: 'render' })}
           >
             5 · Renderizar vídeo

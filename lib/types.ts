@@ -50,6 +50,8 @@ export interface Shot {
   newImage?: boolean;
   /** Mais imagens mostradas DURANTE a mesma fala, em sequência depois da principal (a voz não para; o tempo da parte é dividido entre elas). */
   extra?: ShotView[];
+  /** Projeto de junção: id do projeto da parte de onde esta imagem veio (lib/join-project.ts). Sem = criada dentro do próprio projeto de junção. */
+  src?: string;
 }
 
 /** Uma imagem na tela: página, recorte e câmera (sem fala). */
@@ -103,6 +105,8 @@ export interface StudioProject {
   partLabel?: string;
   /** Vídeo completo montado juntando todas as partes da série (sem os ganchos). Fica no projeto da última parte. */
   joined?: { file: string; at: string; duration: number; parts: number[]; /** projetos juntados, na ordem */ ids?: string[]; /** nomes das partes no painel */ labels?: string[] };
+  /** Projeto de junção: criado juntando estas partes (ids na ordem; a última é a mais recente, de onde saem os shorts). Edita-se como um projeto comum. */
+  joinOf?: { ids: string[]; labels: string[]; at: string; /** impressão digital de cada imagem como a junção a deixou (lib/join-project.ts): o que não bate foi editado à mão */ snap?: Record<string, string> };
   /** Duração-alvo do vídeo em minutos (máximo). Vazio = automático: sem teto, a IA decide pela relevância de cada capítulo. */
   targetMinutes?: number;
   /** Duração mínima do vídeo em minutos: a IA estica a história (mais detalhe, menos corte) para durar pelo menos isso. Vazio = sem mínimo. */
@@ -254,7 +258,7 @@ export interface PublishInfo {
 
 export interface JobInfo {
   id: string;
-  kind: 'import' | 'script' | 'edit' | 'check' | 'render' | 'context' | 'polish' | 'publish' | 'subs' | 'shorts' | 'english' | 'restyle' | 'audit' | 'test' | 'hooks' | 'join' | 'replicate' | 'model' | 'youtube' | 'read';
+  kind: 'import' | 'script' | 'edit' | 'check' | 'render' | 'context' | 'polish' | 'publish' | 'subs' | 'shorts' | 'english' | 'restyle' | 'audit' | 'test' | 'hooks' | 'join' | 'seams' | 'replicate' | 'model' | 'youtube' | 'read';
   projectId: string;
   status: 'running' | 'done' | 'error';
   progress: number;

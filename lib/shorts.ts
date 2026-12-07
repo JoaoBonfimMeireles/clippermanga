@@ -20,6 +20,7 @@ const toVertical = (s: Shot, p: StudioProject, aspect: number) => toVerticalPage
 import { runFfmpeg } from '@clipper/video-processing';
 import { audioDuration } from './media';
 import { renderUpToDate } from './sig';
+import { shortsScope } from './join-project';
 import type { JobCtx } from './jobs';
 import type { PlanItem, Rect, Shot, ShortInfo, ShortPart, StudioProject } from './types';
 
@@ -47,7 +48,7 @@ export async function generateShorts(projectId: string, ctx: JobCtx, signal: Abo
   if (!p.shots.length) throw new Error('A linha do tempo está vazia');
   if (!p.lastRender) throw new Error('Renderize o vídeo principal antes de criar os shorts');
   if (!renderUpToDate(p)) throw new Error('O vídeo tem edições que ainda não foram renderizadas: clique em "Renderizar vídeo" e depois crie os shorts (eles usam sempre a versão mais recente)');
-  const items = await planShorts(p, ctx, signal, count);
+  const items = await planShorts(shortsScope(p), ctx, signal, count); // projeto de junção: shorts só da última parte
   const narrated = items.filter((i) => i.mode === 'narrated').length;
   if (pauseForNarration && narrated) {
     updateProject(projectId, (cur) => (cur.shortsPlan = { at: new Date().toISOString(), items }));

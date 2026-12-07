@@ -243,6 +243,7 @@ export function VideoEditor({ id }: { id: string }) {
   const [spFrom, setSpFrom] = useState(0); // trecho para acelerar
   const [spTo, setSpTo] = useState(0);
   const [follow, setFollow] = useState(true);
+  const [tlTools, setTlTools] = useState(true); // sanfona: mostra/esconde filtro, cortes e velocidade
   const video = useRef<HTMLVideoElement>(null);
   const tl = useRef<HTMLDivElement>(null);
   const dirty = useRef(false);
@@ -1146,7 +1147,7 @@ export function VideoEditor({ id }: { id: string }) {
         }}
       />
     )}
-    <div className="flex h-[calc(100vh-4.5rem)] flex-col gap-2 text-sm" data-testid="video-editor">
+    <div className="flex min-h-[calc(100vh-4.5rem)] flex-col gap-2 text-sm" data-testid="video-editor">
       {/* barra de cima */}
       <div className="flex flex-wrap items-center gap-2">
         <a href={`/p/${id}`} className="btn">
@@ -1295,7 +1296,8 @@ export function VideoEditor({ id }: { id: string }) {
       )}
 
       {/* meio: ferramentas · prévia · vídeo final */}
-      <div className="grid min-h-0 flex-1 grid-cols-[460px_1fr] gap-2">
+      {/* área de edição (menu + imagem) = 1,5x o tamanho anterior; a linha do tempo abaixo tem altura pelo conteúdo */}
+      <div className="grid shrink-0 grid-cols-[460px_1fr] gap-2" style={{ height: 'min(calc((100vh - 4.5rem - 298px) * 1.5), 800px)' }}>
         <aside className="flex min-h-0 flex-col rounded-lg border bg-card p-2">
           <div className="mb-2 flex gap-1">
             {tabBtn('ia', '✨ IA')}
@@ -1840,8 +1842,11 @@ export function VideoEditor({ id }: { id: string }) {
       </div>
 
       {/* linha do tempo */}
-      <div className="flex h-[290px] shrink-0 flex-col rounded-lg border bg-card">
+      <div className="flex shrink-0 flex-col rounded-lg border bg-card">
         <div className="flex flex-wrap items-center gap-2 border-b px-2 py-1 text-xs">
+          <button className="btn px-1.5 py-0.5 text-xs" onClick={() => setTlTools((v) => !v)} title={tlTools ? 'Esconder filtro, cortes e velocidade' : 'Mostrar filtro, cortes e velocidade'}>
+            {tlTools ? '▾' : '▸'} Ferramentas
+          </button>
           <span className="font-medium">Linha do tempo</span>
           <span className="text-muted-foreground">{fmtClock(time, true)} / {fmtDuration(total)}</span>
           <span className="text-muted-foreground">· clique na régua para ir ao ponto · arraste sobre a fala para cortar um trecho · clique na fala para ver o texto</span>
@@ -1860,7 +1865,7 @@ export function VideoEditor({ id }: { id: string }) {
           <span>Zoom</span>
           <input type="range" min={0.5} max={80} step={0.5} value={pps} onChange={(e) => zoomTo(Number(e.target.value))} className="w-32" />
         </div>
-        <div className="flex flex-wrap items-center gap-2 border-b px-2 py-1 text-xs">
+        {tlTools && <div className="flex flex-wrap items-center gap-2 border-b px-2 py-1 text-xs">
           <span>Filtro por palavra:</span>
           <input
             className="field px-2 py-0.5 text-xs" style={{ width: 160 }}
@@ -1977,7 +1982,7 @@ export function VideoEditor({ id }: { id: string }) {
               </button>
             </span>
           )}
-        </div>
+        </div>}
 
         {/* altura mínima: sem ela o painel de cima espreme a linha do tempo e as trilhas somem */}
         <div className="flex min-h-0 flex-1" style={{ minHeight: 24 + TRACK_H * 5 + 30 }}>
@@ -2006,6 +2011,17 @@ export function VideoEditor({ id }: { id: string }) {
               </div>
               <div className="pointer-events-none absolute top-0 h-6 border-x border-sky-400 bg-sky-400/20" style={{ left: Math.min(aiFrom, aiTo) * pps, width: Math.max(2, Math.abs(aiTo - aiFrom) * pps) }} />
               {spTo !== spFrom && <div className="pointer-events-none absolute top-3 h-3 border-x border-amber-400 bg-amber-400/40" style={{ left: Math.min(spFrom, spTo) * pps, width: Math.max(2, Math.abs(spTo - spFrom) * pps) }} />}
+              {/* junção de partes: linha vermelha onde começa cada parte juntada (parte 2, parte 3...) */}
+              {p?.joinOf && items.map((it, k) => {
+                if (k === 0 || it.shot.src === items[k - 1].shot.src || !it.shot.src) return null;
+                const n = p.joinOf!.ids.indexOf(it.shot.src);
+                const label = p.joinOf!.labels[n] ?? `Parte ${n + 1}`;
+                return (
+                  <div key={`join-${it.shot.id}`} className="pointer-events-none absolute inset-y-0 z-20 w-0.5 bg-red-500" style={{ left: it.start * pps }} title={`Começa ${label} em ${fmtClock(it.start)}`}>
+                    <span className="absolute left-1 top-0 whitespace-nowrap rounded bg-red-600 px-1 text-[10px] font-semibold text-white">▶ {label} · {fmtClock(it.start)}</span>
+                  </div>
+                );
+              })}
               {/* vídeo / partes */}
               <div className="absolute inset-x-0 border-b" style={{ top: 24, height: TRACK_H }}>
                 {vis.map((it) => {

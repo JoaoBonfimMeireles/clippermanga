@@ -15,7 +15,7 @@
     ],
     "workers": {
       "claude-code/haiku": {
-        "calls": 14331,
+        "calls": 14425,
         "reviewed": 120,
         "redone": 72
       },
@@ -25,7 +25,7 @@
         "redone": 0
       },
       "antigravity/haiku": {
-        "calls": 906,
+        "calls": 943,
         "reviewed": 0,
         "redone": 0
       },
@@ -219,7 +219,7 @@
         ]
       }
     ],
-    "updatedAt": "2026-12-05T06:02:05.710Z"
+    "updatedAt": "2026-12-07T21:42:39.674Z"
   },
   "6d9f8ef9bd": {
     "label": "Você revisa descrições em texto de páginas de mangá (já lidas por outr",
@@ -254,18 +254,18 @@
         "redone": 0
       },
       "claude-code/haiku": {
-        "calls": 837,
+        "calls": 847,
         "reviewed": 0,
         "redone": 0
       },
       "antigravity/haiku": {
-        "calls": 20,
+        "calls": 35,
         "reviewed": 0,
         "redone": 0
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-05T13:12:09.073Z"
+    "updatedAt": "2026-12-07T20:10:15.337Z"
   },
   "a9216d5c4f": {
     "label": "Você é o protagonista desta história e narra o vídeo em primeira pesso",
@@ -277,7 +277,7 @@
         "redone": 0
       },
       "claude-code": {
-        "calls": 907,
+        "calls": 946,
         "reviewed": 0,
         "redone": 0
       },
@@ -297,13 +297,13 @@
         "redone": 0
       },
       "antigravity": {
-        "calls": 48,
+        "calls": 50,
         "reviewed": 0,
         "redone": 0
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-05T13:24:45.847Z"
+    "updatedAt": "2026-12-07T20:14:42.588Z"
   },
   "9e9bc46e3a": {
     "label": "Você mantém a MEMÓRIA de uma série de vídeos narrados de mangá (narrad",
@@ -315,7 +315,7 @@
         "redone": 0
       },
       "claude-code/haiku": {
-        "calls": 42,
+        "calls": 44,
         "reviewed": 0,
         "redone": 0
       },
@@ -326,134 +326,30 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-05T13:25:29.570Z"
+    "updatedAt": "2026-12-07T20:15:26.795Z"
   },
   "stage-roteiro": {
     "label": "Revisão final: roteiro",
     "lessons": [
-      "Em cenas de ação, conte o que o narrador fez ou sentiu; não liste só objetos e corpos do quadro.",
-      "Cada parte deve terminar com frase completa; não corte uma oração no meio para continuar na parte seguinte (ex.: 'Se falasse.' / 'Nunca mais teria voz.').",
-      "Confira direções, lugares e números com o texto anterior antes de repetir (ex.: se a Torre Mágica foi para o sul, não escreva norte).",
-      "Nesta obra, Renée costuma usar capuz: uma figura encapuzada ao lado de Vera, corada ou pensando no 'senhor cavaleiro', é Renée, não a 'Encapuzada'.",
-      "Mantenha um único tempo verbal (passado) em toda a narração. Nomeie quem fala ou age na primeira menção e apresente objetos novos (mensagens, cartas) antes de reagir a eles. Evite muletas como 'Resumi",
-      "Quando a ação muda de pessoa na mesma frase, repita o sujeito ('e eu quis saber') para não parecer que o outro personagem fez a ação.",
-      "Confira na descrição com quem o narrador fala em cada quadro; não atribua a fala ou a ação a outro personagem só porque ele é o mais conhecido da cena.",
-      "Não cite um lugar antes de o personagem chegar lá; confira em que cidade ou cena ele está em cada parte.",
-      "Termine sempre a frase e a parte: nunca entregue um texto que acaba no meio de uma palavra.",
-      "Mantenha tudo em português, sem palavras em inglês como 'maid'. Ao alternar entre a narração em 1ª pessoa e cenas de outros personagens, sinalize a troca de ponto de vista com uma frase de transição."
+      "Releia a frase e confira se os números e objetos batem com a frase anterior (uma caixa aberta não vira 'duas caixas').",
+      "Não use conectivos de tempo como 'Antes disso' ou 'Depois' quando a cena continua no mesmo momento; prefira 'E', 'Mas' ou 'Ainda'.",
+      "Nunca identifique alguém pela aparência (cabelo, roupa, corpo); use o nome da ficha ou, se ele não for conhecido, um papel neutro como 'um observador misterioso'.",
+      "Eli é sempre tratado no masculino (o Eli, pelo Eli).",
+      "Depois que um personagem é identificado pelo nome, use sempre o nome, não 'o Cavaleiro' ou 'o Professor'. Mantenha um padrão único de artigo antes de nomes e deixe claro o que acontece em cada transiç",
+      "Nunca identifique alguém por roupa ou cabelo ('de capa escura', 'de cabelo claro'); sem nome na ficha, use um papel simples como 'o mago inimigo' ou 'um dos inimigos' e repita o mesmo termo nas partes seguintes.",
+      "Nunca identifique alguém pela aparência (tapa-olho, elmo, roupa). Use o nome ou um papel simples (subordinado, soldado, mensageiro). 'Cavaleiro de elmo' é só o aliado que luta ao nosso lado; o mensageiro dos nobres é 'um soldado'.",
+      "Nesta obra, o Buri é o tio real do Rennes: quem pede desculpas ou recua é o Buri, diante do Rennes.",
+      "Não use ligações vagas como 'segundo aquela história' ou 'foi assim que tudo desmoronou' sem dizer o que aconteceu. Cada frase precisa contar um fato claro.",
+      "Sempre que um personagem já tiver nome, use o nome em vez de cargo ou descrição ('o Regente', 'o Cavaleiro de elmo'). Garanta também que todo pronome no início de uma página tenha referente claro."
     ],
     "workers": {
       "opus": {
-        "calls": 204,
-        "reviewed": 204,
-        "redone": 193
+        "calls": 214,
+        "reviewed": 214,
+        "redone": 201
       }
     },
     "recent": [
-      {
-        "at": "2026-12-05T03:18:04.086Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "contradicao"
-        ]
-      },
-      {
-        "at": "2026-12-05T03:20:16.238Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "contradicao"
-        ]
-      },
-      {
-        "at": "2026-12-05T03:23:06.099Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "contradicao",
-          "contradicao",
-          "contradicao",
-          "contradicao",
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-05T03:29:34.929Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "contradicao",
-          "grafia_nome",
-          "grafia_nome",
-          "grafia_nome"
-        ]
-      },
-      {
-        "at": "2026-12-05T03:30:26.860Z",
-        "worker": "opus",
-        "ok": true,
-        "issues": [
-          "Cap. 79, pág. 135: 'mandei a maid servir laranjas em lata' usa palavra em inglês. Deveria ser 'empregada' ou 'criada'.",
-          "Cap. 66, pág. 81: 'Prometi Sanya' é elíptico e confuso. Falta dizer o que foi prometido, por exemplo 'Prometi levá-la a Sanya'.",
-          "Cap. 69, pág. 95: 'encontrei a pirralha apagada' traz uma personagem só pelo apelido, sem nome. O espectador não sabe de quem se trata.",
-          "Cap. 82, págs. 147-148: o trecho é narrado do ponto de vista de 'o engenheiro', sem nome, e salta direto para 'Quem estava por trás daquele banquete era eu!'. A troca de narrador é brusca e sem transi",
-          "Cap. 52, págs. 27-28: na pág. 27 ela é 'uma mulher' e na seguinte já é 'a Shiyu', sem o momento em que o protagonista a reconhece. Além disso, 'prometendo só voltar para cobrar na semana seguinte' fic"
-        ]
-      },
-      {
-        "at": "2026-12-05T04:04:51.223Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "so_descreve"
-        ]
-      },
-      {
-        "at": "2026-12-05T04:06:40.314Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "portugues",
-          "grafia_nome",
-          "nome_generico",
-          "continuidade",
-          "portugues"
-        ]
-      },
-      {
-        "at": "2026-12-05T04:09:37.581Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "nome_generico",
-          "nome_generico",
-          "contradicao",
-          "cortado",
-          "portugues"
-        ]
-      },
-      {
-        "at": "2026-12-05T04:15:05.631Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "contradicao",
-          "contradicao"
-        ]
-      },
-      {
-        "at": "2026-12-05T04:16:00.904Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Tempo verbal inconsistente. Cap. 1 e 3 estão no presente ('Eu encaro a ameaça', 'percebo', 'a Suma segue com seu cajado'). Do cap. 6 em diante passa ao passado ('Eles concluíram', 'Respondi', 'fiquei ",
-          "Personagens genéricos onde caberia nome ou identificação melhor: 'Uma voz masculina avisa... e uma voz feminina ainda duvida' (cap. 1, pág. 33), 'o Cavaleiro de elmo' (cap. 19), 'o velho professor' e ",
-          "Referentes vagos sem antecedente claro: 'Algumas alunas acharam aqueles dois uns animais' (cap. 19, pág. 281; quais dois?) e 'A professora de magia quis decidir aquilo numa luta' (cap. 21, pág. 311; d",
-          "Transição abrupta no cap. 16, pág. 218→219: sai do exercício contra a estátua e cai em 'precisei jurar que só tinha feito uma amiga', sem contexto de quem é a amiga nem por que Isabella cobrou.",
-          "Frase confusa no cap. 19: 'a Tribo Demônio chama a Força de Força Mágica, e o copo de Poço da Magia'. 'Força de Força' fica truncado de ler; melhor 'o que chamam de Força, a Tribo Demônio chama de For"
-        ]
-      },
       {
         "at": "2026-12-05T06:07:34.068Z",
         "worker": "opus",
@@ -552,9 +448,108 @@
           "Cap. 49, pág. 15: a mulher que aborda o protagonista aparece só como 'ela' e 'a moça'. Se tiver nome na obra, usar ao menos uma vez.",
           "Rótulos 'Cap�tulo' (caps. 72 a 82) mostram problema de codificação. Conferir se isso chega ao texto final."
         ]
+      },
+      {
+        "at": "2026-12-05T19:50:57.263Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "nome_generico"
+        ]
+      },
+      {
+        "at": "2026-12-05T19:51:31.821Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "continuidade"
+        ]
+      },
+      {
+        "at": "2026-12-05T19:53:19.379Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "outro"
+        ]
+      },
+      {
+        "at": "2026-12-05T19:56:03.204Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "continuidade",
+          "contradicao"
+        ]
+      },
+      {
+        "at": "2026-12-05T19:56:58.843Z",
+        "worker": "opus",
+        "ok": true,
+        "issues": [
+          "Personagem recorrente chamado por rótulo genérico em vez do nome. Na pág. 211 o cavaleiro de armadura e elmo é identificado como Agil, mas depois aparece como 'O Cavaleiro completou' (pág. 263) e 'o C",
+          "Professor nomeado de forma oscilante: 'o Mike admitiu' e 'mandou o professor calar a boca' (pág. 263), depois 'o Professor quis saber' (pág. 461) com maiúscula, como se fosse nome próprio. Não fica cl",
+          "Artigo antes de nomes usado de forma irregular: 'a Suma', 'o Sophisas', 'a Isabella' em vários trechos, mas 'Guro não encontrou o rei', 'Sophisas precisou ficar' (pág. 412-413) e 'Martin ignorou' (pág",
+          "Transição confusa entre páginas: na pág. 161 Elena está 'parada na porta' e logo em seguida 'Lá no quarto, o clima entre a gente esquentou de repente' (pág. 162). Não fica claro se houve mudança de ce",
+          "Abertura com metalinguagem desnecessária, 'Esta é a parte 1 da minha história', e descrição vaga logo depois: 'levo um susto enorme na beira do desfiladeiro' não diz o que causou o susto (pág. 2)."
+        ]
+      },
+      {
+        "at": "2026-12-07T20:11:02.391Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "contradicao",
+          "nome_generico",
+          "nome_generico",
+          "nome_generico",
+          "nome_generico"
+        ]
+      },
+      {
+        "at": "2026-12-07T20:12:03.314Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "nome_generico",
+          "nome_generico",
+          "contradicao",
+          "contradicao"
+        ]
+      },
+      {
+        "at": "2026-12-07T20:13:03.684Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "portugues",
+          "contradicao"
+        ]
+      },
+      {
+        "at": "2026-12-07T20:15:01.874Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "contradicao"
+        ]
+      },
+      {
+        "at": "2026-12-07T20:15:51.907Z",
+        "worker": "opus",
+        "ok": true,
+        "issues": [
+          "Cap. 46, pág. 702-703: o trecho cita 'o Torst' e depois 'o Regente ainda provocou' sem deixar claro que são a mesma pessoa. Se for o Torst, use o nome; se não for, explique de onde o Regente surgiu.",
+          "Cap. 32, pág. 467: 'Só que ele nem entendeu o que eu disse' tem o 'ele' sem referente claro no início do trecho.",
+          "Cap. 43, pág. 644: 'o Cavaleiro de elmo' é uma descrição genérica. Se o personagem já tem nome na obra, use o nome. A virada para pág. 645 ('Só que o comandante dos guardas jurou...') também liga mal ",
+          "Cap. 14, pág. 192: 'Pronto, eu estava ferrado, porque vinha um porém' ficou confuso. Não fica claro por que a Isabella querer provar a comida é um problema.",
+          "Cap. 23, pág. 344-345: 'curioso' se repete em frases seguidas ('fiquei curioso' / 'Curioso, fui conferir')."
+        ]
       }
     ],
-    "updatedAt": "2026-12-05T13:25:55.649Z"
+    "updatedAt": "2026-12-07T20:15:51.907Z"
   },
   "73c4b62ef1": {
     "label": "Você é editor de vídeo de um canal brasileiro de resumos narrados de m",
@@ -566,7 +561,7 @@
         "redone": 0
       },
       "claude-code/haiku": {
-        "calls": 4353,
+        "calls": 4403,
         "reviewed": 0,
         "redone": 0
       },
@@ -577,7 +572,7 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-05T13:53:42.592Z"
+    "updatedAt": "2026-12-07T20:31:00.666Z"
   },
   "d8a18df68b": {
     "label": "Você escolhe os recortes de imagem de um vídeo de resumo de manhwa/web",
@@ -600,61 +595,25 @@
   "stage-leitura": {
     "label": "Revisão final: leitura das páginas",
     "lessons": [
-      "Use sempre o nome real do personagem (deduzido pelo contexto e por capítulos anteriores), com grafia única para a obra inteira. Só use 'não identificado' quando for de fato impossível identificar. Nun",
-      "Sempre use o nome do personagem quando ele já foi apresentado (Bjorn, Ainar, Erwen, Tersia etc.) e confira a ficha: Ainar é bárbara, Erwen é elfa. Traduza para o português toda fala e onomatopeia, e n",
-      "Toda fala deve ter dono nomeado: use o nome do personagem já estabelecido na obra, não 'não identificada', 'Nobre' ou 'Cabeça'. Narração só para caixas de narração. Se a descrição menciona uma fala ou",
       "Personagem sem nome conhecido deve ser escrito como descrição em português natural, com artigo e minúscula ('o pai de Oscar', 'um aluno'), e nunca como rótulo-nome. Quando o personagem recebe nome na ",
       "Padronize o plural ('os Goblins') e use artigo antes de criaturas e títulos ('o Hobgoblin', 'um touro'). Escreva o nome próprio quando o personagem tiver um.",
       "Use sempre o mesmo nome próprio para o mesmo personagem e não reaproveite apelidos como 'Loiro' para pessoas diferentes. Quando o nome for desconhecido, crie um rótulo descritivo único e mantenha-o. N",
       "Antes de atribuir uma fala, confira quem está fisicamente na cena e a continuidade com a página anterior. Mantenha um nome fixo por personagem (diferencie claramente nomes parecidos como Yao e Yao-Yao",
       "Sempre atribua cada fala a um personagem nomeado assim que ele for identificado, e use o mesmo nome até o fim. Não use 'Ele/Ela/Protagonista'. Distinga pensamento de personagem de narração. Não repita",
       "Mantenha uma grafia única para cada nome em toda a obra (Vera, Trevo, Renée) e traduza os honoríficos de forma consistente (Sir/Lord → Cavaleiro/Senhor). Sempre que o contexto permitir identificar que",
-      "Use sempre o nome do personagem já identificado na obra e nunca escreva rótulos como 'figurante' ou descrições físicas dentro do texto das falas. Atribua cada fala a quem realmente fala, traduza pelo "
+      "Use sempre o nome do personagem já identificado na obra e nunca escreva rótulos como 'figurante' ou descrições físicas dentro do texto das falas. Atribua cada fala a quem realmente fala, traduza pelo ",
+      "Depois que um personagem tem nome conhecido, use sempre esse nome. Nunca use cargo ou função ('Professor', 'Aluno', 'guarda', '1') como se fosse nome, e mantenha o mesmo rótulo na descrição e nas fala",
+      "Personagem que já recebeu nome deve manter esse nome em todos os capítulos. Nunca use função ('Professor', 'Aluno') ou número ('1') como nome de locutor. Personagem recorrente sem nome deve ter um rót",
+      "Sempre que um personagem recorrente aparecer, use o nome próprio (o mesmo em toda a obra, conferindo legendas de apresentação). Nunca use 'Ele/Ela/Figura/Protagonista' como falante quando a identidade"
     ],
     "workers": {
       "opus": {
-        "calls": 53,
-        "reviewed": 53,
-        "redone": 51
+        "calls": 56,
+        "reviewed": 56,
+        "redone": 54
       }
     },
     "recent": [
-      {
-        "at": "2026-11-25T04:45:40.362Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Nome do protagonista inconsistente: Cap.4 'Lin reage com preocupação', Cap.30 'Lin corre com adaga… pontos de abate' (é a mecânica de Yilin, cf. Cap.32 pág.901) e Cap.25 'Lin… provoca Yilin dizendo qu",
-          "Cap.8 pág.100: o sujeito está trocado. 'Yilin fere a mulher… Ela percebe a farsa', mas pela fala é Yilin quem percebe que ela finge estar morta.",
-          "Personagens genéricos em excesso: 'homem de cabelo bagunçado' (Cap.20), 'homem de armadura' (Cap.21), 'homem musculoso' e 'voz não identificada' (Cap.24), 'mulher ferida' (Cap.8), 'figura não identifi",
-          "Termos em inglês e rótulo usado como nome: Cap.16 'Apóstolo e o grupo… cercados por Conqueror e os Disasters… cruzando a lâmina com uma Conqueror'. O Cap.1 já traduz 'Desastres Naturais', o que gera i",
-          "Cap.32 pág.901: números do placar errados. 888.088/1.000.000 dá 88,8088%, não '88,0888%'."
-        ]
-      },
-      {
-        "at": "2026-11-25T09:16:33.133Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Apelidos descritivos no lugar de nomes, e inconsistentes entre capítulos: 'Encapuzada' (cap. 2-3) vira 'Moça-capuz' (cap. 9, 14). Também aparecem 'Sorridente', 'Irritado', 'Homem de boina', 'Loiro-jab",
-          "Muitas falas sem dono ou atribuídas a 'Figura': 'Figura e Figura observam o cão' (cap. 6), 'Figura-balão' (cap. 16), duas 'Fala fora do quadro' no cap. 19, 'Fala não identificada' no cap. 12.",
-          "Possível nome trocado ou inventado: no cap. 20, Adrian oferece o aparelho 'a Joo-heon', quando o médico/protagonista em todo o resto é Ohjin. O mesmo trecho se contradiz: a descrição diz 'dizendo que ",
-          "Nome de animal inconsistente no cap. 16: a descrição diz 'Cupido empina e relincha', mas as falas chamam o animal de 'Unicórnio' e 'Lulu'.",
-          "Detalhe inventado no cap. 12, pág. 605: 'sua vida acabe junto com o voo dos peixes'. As falas falam da última folha caindo, não de peixes."
-        ]
-      },
-      {
-        "at": "2026-11-25T09:24:38.911Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "'Dame' é tratado como uma personagem separada, mas é o título de Noel ('Daaame Noel!!', pág. 106). Em 'Girl e Dame se encaram' (pág. 106), 'como amiga de Dame' (pág. 80) e 'Dame exige explicação' (pág",
-          "Rótulos genéricos recorrentes no lugar de nomes: 'Girl' (págs. 80, 106, 211), 'Figura' (págs. 185, 369, 475, 554, 606), 'Loira' (págs. 448, 580), 'Careca', 'Barbudo', 'Ajoelhada', 'Sentado', 'Homem de",
-          "Pág. 211: 'fica com o Noel e o Sentado' troca o gênero de Noel e usa 'Sentado' como se fosse personagem.",
-          "Pág. 159: 'com folhas no cabelo, de Boca.' é um trecho sem sentido, provavelmente de leitura corrompida.",
-          "Pág. 527: 'Lionheart enquanto conversam sobre Aiden…' é uma frase sem verbo principal, quebrada no início."
-        ]
-      },
       {
         "at": "2026-11-25T09:27:05.750Z",
         "worker": "opus",
@@ -856,16 +815,52 @@
           "Codificação quebrada a partir do Cap. 71: 'Cap�tulo 71', 'Cap�tulo 72' até o 84.",
           "Nome inconsistente: 'Yao' no Cap. 66 e 'Yao-Yao' no Cap. 71, sem deixar claro se é a mesma pessoa."
         ]
+      },
+      {
+        "at": "2026-12-05T20:29:58.703Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "'Professor' vira nome próprio da metade para o fim, apesar de o professor ser chamado de 'professor Mike' no cap. 16 (pág. 227): 'Xiang pede ajuda para resgatar Professor' (pág. 557), 'confronta Yalu ",
+          "Rótulos genéricos no lugar de nome: 'Aluno: Ahhh! Xiang, presta atenção...' (pág. 557); falante '1:' (pág. 532); 'Figurante de faixa na testa', 'Figurante de cabelo escuro' (pág. 280); 'Um homem de ol",
+          "Falantes provavelmente trocados na pág. 152 (cap. 12): Xiang diz a Isabella 'Você é um cara legal', e Isabella diz 'Com certeza você vai reencontrar seu ir…'. As falas parecem dirigidas a outra pessoa",
+          "Nome inconsistente no mesmo trecho (pág. 127): a descrição diz 'O homem de capa com gola de pele recusa', mas a fala é atribuída a 'Torst'.",
+          "Título da monarca inconsistente: na pág. 127 é 'Mulher coroada' e 'Alteza'; na pág. 381, 'Torst pede a palavra ao Rei' mas diz 'Vossa Alteza'. Não fica claro se é rei, rainha ou princesa."
+        ]
+      },
+      {
+        "at": "2026-12-05T20:41:07.224Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Rótulo genérico usado como nome: 'Xiang pede ajuda para resgatar Professor', 'confronta Yalu na frente de Professor', 'reconhecem que Professor é professor da academia' (cap. 36-39). Nos caps. 16-17 o",
+          "Locutor genérico ou quebrado: 'Aluno: Ahhh! Xiang, presta atenção…' (cap. 38) e '1: Ele é um professor da academia…' (cap. 36). O rótulo '1' é um defeito claro.",
+          "Monarca inconsistente: no cap. 9 é 'Mulher coroada' tratada por 'Alteza'. No cap. 26 'Torst… pede a palavra ao Rei'. É preciso definir se é rainha, princesa ou rei, e com que nome.",
+          "Personagens recorrentes nunca identificados: o 'Cavaleiro de elmo' aparece nos caps. 4, 7, 16, 19 e 22 sem nome. No cap. 9, Torst é descrito como 'homem de capa com gola de pele' na ação mas nomeado n",
+          "Provável troca de locutor no cap. 12: Isabella diz 'Mas não vou deixar isso me derrubar!' e Xiang responde 'Você é um cara legal'. Depois Isabella fala 'vai reencontrar seu ir…'. As falas parecem inve"
+        ]
+      },
+      {
+        "at": "2026-12-07T20:39:45.825Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Personagem da forja tratado como se 'Professor' fosse o nome: 'Professor, professor de forja, aparece de braços cruzados' e 'Legenda: Professor de forja Ashtone Professor' (cap. 23). Depois vêm 'encon",
+          "Falantes rotulados como 'Ele'/'Ela', o que é inútil para o roteiro: cap. 44 tem quatro falas de 'Ele' ditas por pessoas diferentes ('Não ouvimos nada' / 'Venham conosco' / 'Recuem!' / 'Ah!'), e o cap.",
+          "Descrições genéricas no lugar de nomes conhecidos: 'Protagonista' em vez de Xiang (cap. 1). 'Homem barbudo de capa com gola de pele' (cap. 3), que no cap. 9 é o Torst. Também 'Figura de cabelo pratead",
+          "Fala atribuída ao falante errado no cap. 48: o texto diz 'Uma personagem comenta que o outro é bem atraente', mas a fala está como 'Narração: Ele é mesmo bem bonito...'.",
+          "Codificação quebrada a partir do cap. 42: 'Cap�tulo 42', 'Cap�tulo 44', 'Cap�tulo 46', 'Cap�tulo 48'."
+        ]
       }
     ],
-    "updatedAt": "2026-12-05T14:15:45.717Z"
+    "updatedAt": "2026-12-07T20:39:45.825Z"
   },
   "687aac4053": {
     "label": "Você confere os recortes de um vídeo de resumo de mangá/webtoon. Receb",
     "lessons": [],
     "workers": {
       "claude-code/haiku": {
-        "calls": 12846,
+        "calls": 12912,
         "reviewed": 0,
         "redone": 0
       },
@@ -881,14 +876,14 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-05T14:25:24.912Z"
+    "updatedAt": "2026-12-07T20:43:59.705Z"
   },
   "b1d24372b0": {
     "label": "Você escolhe a imagem certa para uma frase narrada de um vídeo de mang",
     "lessons": [],
     "workers": {
       "claude-code/haiku": {
-        "calls": 411,
+        "calls": 413,
         "reviewed": 0,
         "redone": 0
       },
@@ -904,14 +899,14 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-05T14:21:00.874Z"
+    "updatedAt": "2026-12-07T20:42:30.226Z"
   },
   "161d1fb8b8": {
     "label": "Você cria o material de publicação de um vídeo do YouTube que resume/n",
     "lessons": [],
     "workers": {
       "claude-code": {
-        "calls": 31,
+        "calls": 33,
         "reviewed": 0,
         "redone": 0
       },
@@ -927,14 +922,14 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-05T02:52:38.071Z"
+    "updatedAt": "2026-12-06T02:37:12.835Z"
   },
   "ce933839b3": {
     "label": "Você é o Diretor de Shorts de um canal de YouTube que narra mangás/man",
     "lessons": [],
     "workers": {
       "claude-code/haiku": {
-        "calls": 20,
+        "calls": 21,
         "reviewed": 0,
         "redone": 0
       },
@@ -950,7 +945,7 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-05T02:46:34.371Z"
+    "updatedAt": "2026-12-05T16:37:54.801Z"
   },
   "visual-short": {
     "label": "Revisão visual dos shorts (quadros)",
@@ -1225,7 +1220,7 @@
     "lessons": [],
     "workers": {
       "claude-code": {
-        "calls": 31,
+        "calls": 37,
         "reviewed": 0,
         "redone": 0
       },
@@ -1241,14 +1236,14 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-05T14:15:21.994Z"
+    "updatedAt": "2026-12-07T20:39:23.894Z"
   },
   "f0ce5b70be": {
     "label": "Você escolhe a imagem de cada fala de um vídeo de resumo de manhwa/web",
     "lessons": [],
     "workers": {
       "claude-code/haiku": {
-        "calls": 29625,
+        "calls": 30201,
         "reviewed": 0,
         "redone": 0
       },
@@ -1264,7 +1259,7 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-05T14:05:32.665Z"
+    "updatedAt": "2026-12-07T20:35:30.889Z"
   },
   "55b2e9c024": {
     "label": "Você encurta a narração de um vídeo de resumo de mangá/manhwa, em port",
@@ -1287,95 +1282,25 @@
   "edit-crops": {
     "label": "Conferência dos recortes durante a edição",
     "lessons": [
-      "Evite recortes em que balões de fala ou textos de legenda são cortados na borda lateral do quadro.",
-      "Ao escolher o recorte, inclua a faixa completa do quadro: nunca termine a borda no meio de cabeça, cabelo ou balão.",
-      "Evite recortes que terminem no meio da cabeça ou do corpo da figura principal; abra o quadro até a silhueta completa aparecer.",
-      "Evite quadros em que o corpo, a cabeça ou um efeito sonoro encosta na borda do recorte; prefira o quadro com margem livre ao redor.",
-      "Evite quadros em que personagens ou balões são cortados na borda inferior; prefira quadros com a figura e o balão inteiros.",
-      "Deixe uma margem de sarjeta antes de rostos e cabeças que encostam na borda lateral do recorte.",
-      "Evite recortes que cortem balões de fala ou rostos na borda superior ou inferior; prefira quadros com a cabeça e o balão inteiros.",
       "Evite quadros em que personagens, mãos ou objetos encostam na borda inferior ou superior; prefira quadros com a figura inteira dentro do recorte.",
       "Evite recortes que terminem no meio do corpo de personagens ou criaturas; inclua a figura inteira ou abra o quadro até os pés.",
-      "Ao recortar quadros empilhados, inclua o quadro inteiro até a borda inferior para não partir personagens ao meio."
+      "Ao recortar quadros empilhados, inclua o quadro inteiro até a borda inferior para não partir personagens ao meio.",
+      "Evite recortes em que a cabeça ou o cabelo do personagem encosta na borda superior; prefira quadros com a cabeça inteira.",
+      "Ao escolher quadros, evite recortes cuja borda superior corte balão, cabeça ou elmo; prefira quadros com margem acima do personagem.",
+      "Não escolha recortes que cortem cabeças no topo, corpos na base ou personagens na borda lateral; amplie o quadro até a figura inteira aparecer.",
+      "Evite recortes que cortem a cabeça ou o cabelo da personagem na borda superior do quadro.",
+      "Evite quadros em que a cabeça de um personagem fica cortada na borda inferior; prefira quadros com o rosto inteiro visível.",
+      "Evite recortes que terminem no meio de um personagem de corpo inteiro; prefira quadros em que a figura inteira caiba ou que mostrem só o busto.",
+      "Evite quadros em que personagens ou pés/corpo estão cortados pela borda direita ou inferior; prefira quadros com a figura inteira dentro do recorte."
     ],
     "workers": {
       "opus": {
-        "calls": 129,
-        "reviewed": 129,
-        "redone": 121
+        "calls": 137,
+        "reviewed": 137,
+        "redone": 127
       }
     },
     "recent": [
-      {
-        "at": "2026-12-02T16:24:02.437Z",
-        "worker": "opus",
-        "ok": true,
-        "issues": []
-      },
-      {
-        "at": "2026-12-02T16:25:48.981Z",
-        "worker": "opus",
-        "ok": true,
-        "issues": []
-      },
-      {
-        "at": "2026-12-04T14:51:55.863Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado",
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-04T14:53:00.936Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado",
-          "cortado",
-          "cortado",
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-04T15:35:48.350Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado",
-          "cortado",
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-04T21:34:36.588Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado",
-          "cortado",
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-04T21:43:13.695Z",
-        "worker": "opus",
-        "ok": true,
-        "issues": []
-      },
-      {
-        "at": "2026-12-04T22:25:36.191Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado",
-          "cortado",
-          "cortado",
-          "vazio",
-          "vazio"
-        ]
-      },
       {
         "at": "2026-12-04T22:59:36.112Z",
         "worker": "opus",
@@ -1496,29 +1421,106 @@
           "cortado",
           "cortado"
         ]
+      },
+      {
+        "at": "2026-12-05T20:00:44.857Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado"
+        ]
+      },
+      {
+        "at": "2026-12-05T20:04:44.828Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "cortado",
+          "cortado",
+          "cortado"
+        ]
+      },
+      {
+        "at": "2026-12-05T20:19:56.945Z",
+        "worker": "opus",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "at": "2026-12-05T20:31:20.473Z",
+        "worker": "opus",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "at": "2026-12-05T20:31:41.656Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "cortado",
+          "cortado",
+          "cortado",
+          "vazio"
+        ]
+      },
+      {
+        "at": "2026-12-07T20:18:30.767Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "cortado",
+          "cortado"
+        ]
+      },
+      {
+        "at": "2026-12-07T20:20:50.881Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado"
+        ]
+      },
+      {
+        "at": "2026-12-07T20:31:30.542Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "cortado",
+          "cortado",
+          "cortado"
+        ]
       }
     ],
-    "updatedAt": "2026-12-05T13:55:36.157Z"
+    "updatedAt": "2026-12-07T20:31:30.542Z"
   },
   "14d3bc15eb": {
     "label": "Um vídeo narrado de mangá vai CONTINUAR com novos capítulos. Recebe as",
     "lessons": [],
     "workers": {
       "claude-code/haiku": {
+        "calls": 2,
+        "reviewed": 0,
+        "redone": 0
+      },
+      "antigravity/haiku": {
         "calls": 1,
         "reviewed": 0,
         "redone": 0
       }
     },
     "recent": [],
-    "updatedAt": "2026-11-18T15:21:17.934Z"
+    "updatedAt": "2026-12-07T20:10:17.862Z"
   },
   "265a4777fe": {
     "label": "Você confere o enquadramento dos recortes de um vídeo de resumo de man",
     "lessons": [],
     "workers": {
       "claude-code/haiku": {
-        "calls": 1493,
+        "calls": 1642,
         "reviewed": 0,
         "redone": 0
       },
@@ -1534,7 +1536,7 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-05T14:14:55.187Z"
+    "updatedAt": "2026-12-07T20:39:00.324Z"
   },
   "2d0a24cf10": {
     "label": "Você revisa a emenda entre a ABERTURA de um vídeo narrado e as primeir",
@@ -1546,7 +1548,7 @@
         "redone": 0
       },
       "claude-code": {
-        "calls": 14,
+        "calls": 20,
         "reviewed": 0,
         "redone": 0
       },
@@ -1557,7 +1559,7 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-05T14:15:26.336Z"
+    "updatedAt": "2026-12-07T20:39:28.057Z"
   },
   "40b97c4aae": {
     "label": "Responda somente em JSON.",
@@ -1571,5 +1573,36 @@
     },
     "recent": [],
     "updatedAt": "2026-11-30T17:28:57.264Z"
+  },
+  "b1f2ecff4f": {
+    "label": "Você é o revisor de CONTINUIDADE de um vídeo narrado de mangá, em prim",
+    "lessons": [],
+    "workers": {
+      "antigravity": {
+        "calls": 1,
+        "reviewed": 0,
+        "redone": 0
+      },
+      "claude-code": {
+        "calls": 4,
+        "reviewed": 0,
+        "redone": 0
+      }
+    },
+    "recent": [],
+    "updatedAt": "2026-12-05T22:44:47.414Z"
+  },
+  "1808c76718": {
+    "label": "Você escreve textos curtíssimos para a descrição de um vídeo do YouTub",
+    "lessons": [],
+    "workers": {
+      "claude-code": {
+        "calls": 1,
+        "reviewed": 0,
+        "redone": 0
+      }
+    },
+    "recent": [],
+    "updatedAt": "2026-12-06T02:37:15.829Z"
   }
 }
