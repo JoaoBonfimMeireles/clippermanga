@@ -13,7 +13,83 @@ import { stripWords } from './wordcut';
 import type { JobCtx } from './jobs';
 import type { StudioProject } from './types';
 
-const srtTime = (t: number) => {
+// ---- Legenda vertical (Shorts): .ass com pulsos de 2 a 4 palavras, micro-pop, destaque amarelo, manchete no topo
+// e selo de "link abaixo". Zona segura: a legenda fica acima dos botões do YouTube (MarginV 490 em 1080x1920).
+const ORPHAN = /^(de|do|da|dos|das|em|no|na|nos|nas|o|a|os|as|um|uma|que|se|e|ao|à|pro|pra|com|por|para)$/i;
+const assTime = (t: number) => {
+  const cs = Math.max(0, Math.round(t * 100));
+  return `${Math.floor(cs / 360000)}:${String(Math.floor(cs / 6000) % 60).padStart(2, '0')}:${String(Math.floor(cs / 100) % 60).padStart(2, '0')}.${String(cs % 100).padStart(2, '0')}`;
+};
+const assText = (s: string) => s.replace(/[{}\\]/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** Pulsos de 2 a 4 palavras (máx. ~22 caracteres), quebrando em pontuação; artigo/preposição nunca fica sozinho no fim. */
+export function shortPulses(text: string): string[][] {
+  const words = text.split(/\s+/).filter(Boolean);
+  const out: string[][] = [];
+  let cur: string[] = [];
+  for (const w of words) {
+    const endsSentence = cur.length >= 2 && /[.!?…,;:]$/.test(cur[cur.length - 1]);
+    if (cur.length && (cur.length >= 4 || cur.join(' ').length + 1 + w.length > 22 || endsSentence)) {
+      out.push(cur);
+      cur = [];
+    }
+    cur.push(w);
+  }
+  if (cur.length) out.push(cur);
+  for (let i = 0; i < out.length - 1; i++) {
+    const last = out[i][out[i].length - 1].replace(/[.,!?…;:]+$/, '');
+    if (out[i].length > 1 && ORPHAN.test(last)) out[i + 1].unshift(out[i].pop()!);
+  }
+  return out;
+}
+
+/** Palavra de impacto (número, exclamação ou caixa alta de 3+ letras): recebe a cor de destaque, no máximo uma por pulso. */
+const impactWord = (w: string) => /\d/.test(w) || /!/.test(w) || /^[\p{Lu}]{3,}[!?.,]*$/u.test(w);
+
+export function assForVertical(subText: string, duration: number, opts: { bannerText?: string; bannerDur?: number; ctaBadge?: boolean; avoidBottomBand?: boolean } = {}): string {
+  const subMarginV = opts.avoidBottomBand ? 620 : 490;
+  const lines: string[] = [];
+  const dur = Math.max(0.1, duration);
+  if (subText.trim()) {
+    const pulses = shortPulses(assText(subText));
+    const wt = (p: string[]) => p.reduce((a, w) => a + w.replace(/[^\p{L}\d]/gu, '').length + 1 + (/[,;:]$/.test(w) ? 3 : /[.!?…]$/.test(w) ? 6 : 0), 0);
+    const total = pulses.reduce((a, p) => a + wt(p), 0) || 1;
+    let t = 0;
+    for (const pulse of pulses) {
+      const d = (wt(pulse) / total) * dur;
+      const hi = pulse.findIndex(impactWord);
+      const body = pulse.map((w, k) => (k === hi ? `{\\c&H0026E5FF&}${w}{\\c&H00FFFFFF&}` : w)).join(' ');
+      lines.push(`Dialogue: 1,${assTime(t)},${assTime(t + d)},ShortSub,,0,0,0,,{\\fad(35,0)\\fscx92\\fscy92\\t(0,85,\\fscx105\\fscy105)\\t(85,150,\\fscx100\\fscy100)}${body}`);
+      t += d;
+    }
+  }
+  if (opts.bannerText?.trim()) {
+    const bd = Math.min(opts.bannerDur ?? 2.8, dur);
+    lines.push(`Dialogue: 2,${assTime(0)},${assTime(bd)},HookBanner,,0,0,0,,{\\fad(0,250)}${assText(opts.bannerText).toUpperCase()}`);
+  }
+  if (opts.ctaBadge) {
+    lines.push(`Dialogue: 3,${assTime(0)},${assTime(dur)},CtaBadge,,0,0,0,,{\\an4\\pos(380,1440)\\t(0,400,\\fscx110\\fscy110)\\t(400,800,\\fscx100\\fscy100)}▼ VÍDEO COMPLETO NO LINK ABAIXO`);
+  }
+  return `[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortSub,Arial Black,64,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,2,2,70,70,${subMarginV},1
+Style: HookBanner,Arial Black,56,&H00FFFFFF,&H000000FF,&H00000000,&HC0000000,-1,0,0,0,100,100,0,0,3,8,0,8,60,60,155,1
+Style: CtaBadge,Arial Black,40,&H0026E5FF,&H000000FF,&H00000000,&HC0000000,-1,0,0,0,100,100,0,0,3,6,0,4,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+${lines.join('\n')}
+`;
+}
+
+const srtTime =(t: number) => {
   const ms = Math.max(0, Math.round(t * 1000));
   return `${String(Math.floor(ms / 3600000)).padStart(2, '0')}:${String(Math.floor(ms / 60000) % 60).padStart(2, '0')}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`;
 };

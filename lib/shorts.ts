@@ -29,14 +29,28 @@ import type { PlanItem, Rect, Shot, ShortInfo, ShortPart, StudioProject } from '
 const durations = durationsOf;
 /** Silêncio no fim de cada short do Diretor (s): a última imagem fica parada, sem som; não conta nos 20-40 s. */
 const SHORT_END_SILENCE = 2;
-/** Chamada falada no fim de TODO short, antes do silêncio final: leva para o vídeo completo (o vídeo de referência, no link). */
-const SHORT_CTA = 'Quer saber o que acontece depois? Toca no link aqui embaixo e assiste o vídeo completo!';
+/**
+ * Micro-CTAs (1,4–1,9 s) faladas no fim de TODO short, antes do silêncio final. Curtas para não derrubar o
+ * "% visualizada": a cauda vira 1 frase curta + selo visual "▼ VÍDEO COMPLETO NO LINK ABAIXO". São 4 frases fixas:
+ * o TTS sintetiza cada uma uma vez e reaproveita (cache de voz). Escolha pelo id do short (determinística).
+ */
+const SHORT_CTAS = [
+  'A continuação tá no link aqui embaixo!',
+  'O vídeo completo já tá no link aqui!',
+  'Toca no link aqui embaixo pra ver o resto!',
+  'Assiste a história completa no link aqui!',
+];
+const ctaFor = (itemId: string) => SHORT_CTAS[[...itemId].reduce((a, c) => a + c.charCodeAt(0), 0) % SHORT_CTAS.length];
 
-/** Acrescenta a chamada como última fala, sobre a última imagem. Na "minha voz" (microfone) não há gravação para ela: fica sem. */
-function withCta(p: StudioProject, shots: Shot[], last: Shot, aspect: number, frame?: Rect): Shot[] {
-  if (p.narration === 'mic' || !shots.length) return shots;
+/**
+ * Acrescenta a micro-CTA como última fala, sobre a última imagem (com o selo do link). Na "minha voz" (microfone)
+ * não há gravação para ela: o selo vai só na última imagem.
+ */
+function withCta(p: StudioProject, shots: Shot[], last: Shot, aspect: number, frame: Rect | undefined, cta: string): Shot[] {
+  if (!shots.length) return shots;
+  if (p.narration === 'mic') return shots.map((s, k) => (k === shots.length - 1 ? { ...s, shortBadge: true } : s));
   const still = toVertical({ ...last, scroll: undefined, extra: undefined }, p, aspect, frame); // sem rolar de novo na chamada
-  return [...shots, { ...still, id: `${last.id}~cta`, text: SHORT_CTA, hook: undefined, audioCuts: undefined, speed: undefined, motion: 'zoom-in', duration: estimateSpeechSeconds(SHORT_CTA) }];
+  return [...shots, { ...still, id: `${last.id}~cta`, text: cta, hook: undefined, audioCuts: undefined, speed: undefined, motion: 'zoom-in', duration: estimateSpeechSeconds(cta), shortBadge: true }];
 }
 
 /**
@@ -98,15 +112,23 @@ async function renderPlan(projectId: string, items: PlanItem[], ctx: JobCtx, sig
     const partShots = it.parts.map((pt) => p.shots[idx.get(pt.shot)!]);
     const { frames, extra } = computeVerticalFrames(p, it.parts.map((pt, j) => ({ shot: partShots[j], secs: partSeconds(dur[idx.get(pt.shot)!], pt.text), others: partShots.filter((_, q) => q !== j) })));
     const renderParts = async (parts: ShortPart[], tag: string) => {
-      const slice = parts.map((pt, j) => {
+      const slice0 = parts.map((pt, j) => {
         const s0 = p.shots[idx.get(pt.shot)!];
         const s = extra[s0.id] && !s0.extra?.length ? { ...s0, extra: extra[s0.id] } : s0;
         const v = toVertical(s, p, w / h, frames[s0.id]);
         // narração nova: texto novo, sem os cortes da voz antiga; id próprio para o cache não confundir com o vídeo longo
         return pt.text ? { ...v, id: `${s0.id}~${it.id}~${j}`, text: pt.text, audioCuts: undefined, speed: undefined, duration: Math.max(1.2, estimateSpeechSeconds(pt.text)) } : v;
       });
+      // gancho falado (cold open) antes da 1ª fala de um corte que começa sem contexto: imagem do clímax + voz curta
+      const hookBase = it.mode === 'cut' && it.hookText?.trim() && p.narration === 'voice' ? p.shots[idx.get(it.hookShot && parts.some((pt) => pt.shot === it.hookShot) ? it.hookShot : parts[0].shot)!] : null;
+      const hook: Shot[] = hookBase
+        ? [{ ...toVertical(hookBase, p, w / h, frames[hookBase.id]), id: `${hookBase.id}~${it.id}~hook`, text: it.hookText!.trim(), audioCuts: undefined, speed: undefined, hook: undefined, extra: undefined, motion: 'zoom-in', duration: Math.max(1.3, estimateSpeechSeconds(it.hookText!)) }]
+        : [];
+      const slice = [...hook, ...slice0];
+      // manchete do topo nos primeiros 2,8 s (só ganha a 1ª imagem do short)
+      if (it.bannerText && slice.length) slice[0] = { ...slice[0], shortBanner: it.bannerText };
       const lastShot = p.shots[idx.get(parts[parts.length - 1].shot)!];
-      const shots = withCta(p, slice, lastShot, w / h, frames[lastShot.id]);
+      const shots = withCta(p, slice, lastShot, w / h, frames[lastShot.id], ctaFor(it.id));
       const variant: StudioProject = { ...p, format: 'vertical', shots, endSilence: SHORT_END_SILENCE };
       const name = `short_${stamp}_${k + 1}_${it.mode}${tag}`;
       return renderProject(projectId, { ...ctx, progress: (x, m) => ctx.progress(lo + x * span, `Short ${k + 1}/${items.length}: ${m ?? ''}`) }, signal, { extra: { project: variant, outDir, name, tail: true } });
@@ -142,7 +164,7 @@ async function renderPlan(projectId: string, items: PlanItem[], ctx: JobCtx, sig
     const first = Math.min(...at), last = Math.max(...at);
     const real = Math.round(((await audioDuration(file)) || it.parts.reduce((a, pt) => a + partSeconds(dur[idx.get(pt.shot)!], pt.text), 0) + SHORT_END_SILENCE) * 10) / 10;
     // os 2 s finais de silêncio e a chamada não entram na conta de 20-45 s
-    const content = real - SHORT_END_SILENCE - (p.narration === 'mic' ? 0 : estimateSpeechSeconds(SHORT_CTA));
+    const content = real - SHORT_END_SILENCE - (p.narration === 'mic' ? 0 : estimateSpeechSeconds(ctaFor(it.id)));
     if (content > HARD_MAX_S) ctx.log(`⚠ "${it.title}" ficou com ${Math.round(content)} s de conteúdo (passou de ${HARD_MAX_S} s)`);
     const contiguous = it.mode === 'cut' && at.every((x, i) => i === 0 || x === at[i - 1] + 1);
     const savedFrames = Object.fromEntries(it.parts.map((pt) => p.shots[idx.get(pt.shot)!].id).filter((id) => frames[id]).map((id) => [id, frames[id]]));
@@ -200,7 +222,7 @@ export async function renderOneShort(projectId: string, shortId: string, from: n
   const name = `short_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}_${from + 1}-${to + 1}`;
   ctx.log(`Short "${sh.title}": partes ${from + 1}–${to + 1} (${Math.round(total)} s)`);
   const file = await renderProject(projectId, ctx, signal, {
-    extra: { project: { ...p, format: 'vertical', endSilence: SHORT_END_SILENCE, shots: withCta(p, keep.map((i) => toVerticalPages(p.shots[i], p.pages, w / h, frames[p.shots[i].id])), p.shots[keep[keep.length - 1]], w / h) }, outDir, name, tail: true },
+    extra: { project: { ...p, format: 'vertical', endSilence: SHORT_END_SILENCE, shots: withCta(p, keep.map((i) => toVerticalPages(p.shots[i], p.pages, w / h, frames[p.shots[i].id])), p.shots[keep[keep.length - 1]], w / h, undefined, ctaFor(sh.id)).map((s, k) => (k === 0 && sh.bannerText ? { ...s, shortBanner: sh.bannerText } : s)) }, outDir, name, tail: true },
   });
   // pedaços cortados em segundos: tira do vídeo e do áudio do short já renderizado
   let finalDur = (await audioDuration(file)) || total;

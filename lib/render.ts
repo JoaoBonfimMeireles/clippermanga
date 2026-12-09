@@ -26,6 +26,7 @@ import { cleanSpeechText } from './speech-text';
 import { removeRepeats, replaceTexts } from './repeats';
 import { findRetold } from './retell';
 import { mixBackground } from './bgm';
+import { assForVertical } from './subs';
 
 const FPS = 30;
 
@@ -268,7 +269,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
     const mine = p.narration === 'mic' ? await processedRecording(p.id, shot.id) : null;
     const audioSig = [pre?.file, mine?.file].filter((f): f is string => !!f && fs.existsSync(f)).map(fileHash).join(',') // mesmo sha1 do conteúdo, mas lembrado entre renders;
     const segKey = createHash('sha1')
-      .update(JSON.stringify({ v: 3, ...(isLast ? { endPad } : {}), ...([...cont].some(([k]) => k.startsWith(`${i}:`)) ? { cont: [...cont].filter(([k]) => k.startsWith(`${i}:`)) } : {}), ...(gains.get(shot.id) ? { gain: gains.get(shot.id) } : {}), W, H, sub: !!p.subtitles, nar: p.narration, voice: p.voice, page: [pg.file, pg.width, pg.height], audioSig, cut: hasCutWord(shot.text, cutWords) ? cutWords : [], s: { ...shot, id: undefined, kind: undefined, impact: undefined, newImage: undefined } }))
+      .update(JSON.stringify({ v: 3, ...(isLast ? { endPad } : {}), ...(p.format === 'vertical' ? { vAss: 1, pn: (shot.impact ?? 5) >= 8 ? 1 : 0 } : {}),...([...cont].some(([k]) => k.startsWith(`${i}:`)) ? { cont: [...cont].filter(([k]) => k.startsWith(`${i}:`)) } : {}), ...(gains.get(shot.id) ? { gain: gains.get(shot.id) } : {}), W, H, sub: !!p.subtitles, nar: p.narration, voice: p.voice, page: [pg.file, pg.width, pg.height], audioSig, cut: hasCutWord(shot.text, cutWords) ? cutWords : [], s: { ...shot, id: undefined, kind: undefined, impact: undefined, newImage: undefined } }))
       .digest('hex')
       .slice(0, 24);
     const cachedSeg = path.join(segCache, `${segKey}.mp4`);
@@ -401,7 +402,12 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
     };
     let vf = prepared.map((x, k) => `[${k}:v]${camOf(x)},format=yuv420p,setsar=1[p${k}]`).join(';') + `;${prepared.map((_, k) => `[p${k}]`).join('')}concat=n=${prepared.length}:v=1:a=0`;
     const subText = cutWords.length ? stripWords(shot.text, cutWords) : shot.text;
-    if (p.subtitles && subText.trim()) {
+    if (p.format === 'vertical' && (p.subtitles || shot.shortBanner || shot.shortBadge)) {
+      // short vertical: legenda .ass (2-4 palavras, zona segura), manchete do topo e selo do link. Só este ramo muda o vertical.
+      const sub = p.subtitles ? subText : '';
+      fs.writeFileSync(path.join(work, `sub_${n}.ass`), assForVertical(sub, D, { bannerText: shot.shortBanner, bannerDur: 2.8, ctaBadge: !!shot.shortBadge }), 'utf8');
+      vf += `,ass=sub_${n}.ass`;
+    } else if (p.subtitles && subText.trim()) {
       fs.writeFileSync(path.join(work, `sub_${n}.srt`), srtFor(subText, D), 'utf8');
       const style = `FontName=Arial,FontSize=${p.format === 'vertical' ? 13 : 20},Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,MarginV=${p.format === 'vertical' ? 60 : 28}`;
       vf += `,subtitles=sub_${n}.srt:force_style='${style}'`;
