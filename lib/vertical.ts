@@ -18,6 +18,9 @@ export function toVertical(s: Shot, pages: StudioPage[], aspect: number, frame?:
     ({ stretch, zoom } = autoFill(ef.w, ef.h, aspect));
     stretch = Math.min(stretch, 1.15);
     zoom = autoFill(ef.w * stretch, ef.h, aspect).zoom;
+    // piso de presença: quadro largo encaixado ocupa pouca altura da tela (miniatura); aproxima até 1,28x para ~44%
+    const occ = (aspect * ef.h) / (ef.w * stretch);
+    if (occ * zoom < 0.44) zoom = Math.min(1.28, Math.max(zoom, 0.44 / occ));
   }
   const extra = s.extra?.map((v) => ({ ...v, scroll: undefined, fit: 'contain' as const, stretch: 1, zoom: 1, motion: v.motion === 'pan' ? ('zoom-in' as const) : v.motion }));
   return { ...s, scroll: undefined, focus, fit: 'contain', stretch, zoom, motion: s.motion === 'pan' ? 'zoom-in' : s.motion, newImage: undefined, extra };

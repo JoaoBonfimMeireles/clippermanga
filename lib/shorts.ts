@@ -10,13 +10,14 @@ import { extractJson } from '@clipper/editing-planner';
 import { createMangaLLM } from './llm';
 import { exemplosPrompt } from './exemplos';
 import { durationsOf, HARD_MAX_S, MIN_S, partSeconds, planShorts } from './shorts-director';
+import { computeVerticalFrames } from './vertical-framing';
 import { reviewShortVisual } from './visual-review';
 import { estimateSpeechSeconds } from './voice';
 import { projectDir, readProject, updateProject } from './store';
 import { autoFill, cropPx, effSize } from './camera';
 import { renderProject } from './render';
 import { toVertical as toVerticalPages } from './vertical';
-const toVertical = (s: Shot, p: StudioProject, aspect: number) => toVerticalPages(s, p.pages, aspect);
+const toVertical = (s: Shot, p: StudioProject, aspect: number, frame?: Rect) => toVerticalPages(s, p.pages, aspect, frame);
 import { runFfmpeg } from '@clipper/video-processing';
 import { audioDuration } from './media';
 import { renderUpToDate } from './sig';
@@ -32,9 +33,9 @@ const SHORT_END_SILENCE = 2;
 const SHORT_CTA = 'Quer saber o que acontece depois? Toca no link aqui embaixo e assiste o vídeo completo!';
 
 /** Acrescenta a chamada como última fala, sobre a última imagem. Na "minha voz" (microfone) não há gravação para ela: fica sem. */
-function withCta(p: StudioProject, shots: Shot[], last: Shot, aspect: number): Shot[] {
+function withCta(p: StudioProject, shots: Shot[], last: Shot, aspect: number, frame?: Rect): Shot[] {
   if (p.narration === 'mic' || !shots.length) return shots;
-  const still = toVertical({ ...last, scroll: undefined, extra: undefined }, p, aspect); // sem rolar de novo na chamada
+  const still = toVertical({ ...last, scroll: undefined, extra: undefined }, p, aspect, frame); // sem rolar de novo na chamada
   return [...shots, { ...still, id: `${last.id}~cta`, text: SHORT_CTA, hook: undefined, audioCuts: undefined, speed: undefined, motion: 'zoom-in', duration: estimateSpeechSeconds(SHORT_CTA) }];
 }
 
@@ -93,14 +94,19 @@ async function renderPlan(projectId: string, items: PlanItem[], ctx: JobCtx, sig
     let it = it0;
     const lo = 0.05 + (k / items.length) * 0.95, span = 0.95 / items.length;
     ctx.log(`Short ${k + 1}/${items.length} (${it.mode === 'narrated' ? 'narração nova' : 'corte'}): ${it.title}`);
+    // enquadramento 9:16 das tiras altas (lib/vertical-framing.ts) e imagem extra das falas longas; calculado uma vez por short
+    const partShots = it.parts.map((pt) => p.shots[idx.get(pt.shot)!]);
+    const { frames, extra } = computeVerticalFrames(p, it.parts.map((pt, j) => ({ shot: partShots[j], secs: partSeconds(dur[idx.get(pt.shot)!], pt.text), others: partShots.filter((_, q) => q !== j) })));
     const renderParts = async (parts: ShortPart[], tag: string) => {
       const slice = parts.map((pt, j) => {
-        const s = p.shots[idx.get(pt.shot)!];
-        const v = toVertical(s, p, w / h);
+        const s0 = p.shots[idx.get(pt.shot)!];
+        const s = extra[s0.id] && !s0.extra?.length ? { ...s0, extra: extra[s0.id] } : s0;
+        const v = toVertical(s, p, w / h, frames[s0.id]);
         // narração nova: texto novo, sem os cortes da voz antiga; id próprio para o cache não confundir com o vídeo longo
-        return pt.text ? { ...v, id: `${s.id}~${it.id}~${j}`, text: pt.text, audioCuts: undefined, speed: undefined, duration: Math.max(1.2, estimateSpeechSeconds(pt.text)) } : v;
+        return pt.text ? { ...v, id: `${s0.id}~${it.id}~${j}`, text: pt.text, audioCuts: undefined, speed: undefined, duration: Math.max(1.2, estimateSpeechSeconds(pt.text)) } : v;
       });
-      const shots = withCta(p, slice, p.shots[idx.get(parts[parts.length - 1].shot)!], w / h);
+      const lastShot = p.shots[idx.get(parts[parts.length - 1].shot)!];
+      const shots = withCta(p, slice, lastShot, w / h, frames[lastShot.id]);
       const variant: StudioProject = { ...p, format: 'vertical', shots, endSilence: SHORT_END_SILENCE };
       const name = `short_${stamp}_${k + 1}_${it.mode}${tag}`;
       return renderProject(projectId, { ...ctx, progress: (x, m) => ctx.progress(lo + x * span, `Short ${k + 1}/${items.length}: ${m ?? ''}`) }, signal, { extra: { project: variant, outDir, name, tail: true } });
@@ -139,6 +145,7 @@ async function renderPlan(projectId: string, items: PlanItem[], ctx: JobCtx, sig
     const content = real - SHORT_END_SILENCE - (p.narration === 'mic' ? 0 : estimateSpeechSeconds(SHORT_CTA));
     if (content > HARD_MAX_S) ctx.log(`⚠ "${it.title}" ficou com ${Math.round(content)} s de conteúdo (passou de ${HARD_MAX_S} s)`);
     const contiguous = it.mode === 'cut' && at.every((x, i) => i === 0 || x === at[i - 1] + 1);
+    const savedFrames = Object.fromEntries(it.parts.map((pt) => p.shots[idx.get(pt.shot)!].id).filter((id) => frames[id]).map((id) => [id, frames[id]]));
     out.push({
       id: randomUUID().slice(0, 8),
       from: first,
@@ -146,6 +153,9 @@ async function renderPlan(projectId: string, items: PlanItem[], ctx: JobCtx, sig
       fromId: p.shots[first].id,
       toId: p.shots[last].id,
       ...(contiguous ? {} : { mode: it.mode, parts: it.parts }),
+      ...(Object.keys(savedFrames).length ? { frames: savedFrames } : {}),
+      ...(it.hookText ? { hookText: it.hookText } : {}),
+      ...(it.bannerText ? { bannerText: it.bannerText } : {}),
       title: it.title,
       summary: it.summary,
       description: it.description,
