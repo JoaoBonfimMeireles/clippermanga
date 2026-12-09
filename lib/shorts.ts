@@ -50,9 +50,11 @@ export async function generateShorts(projectId: string, ctx: JobCtx, signal: Abo
   if (!renderUpToDate(p)) throw new Error('O vídeo tem edições que ainda não foram renderizadas: clique em "Renderizar vídeo" e depois crie os shorts (eles usam sempre a versão mais recente)');
   const items = await planShorts(shortsScope(p), ctx, signal, count); // projeto de junção: shorts só da última parte
   const narrated = items.filter((i) => i.mode === 'narrated').length;
-  if (pauseForNarration && narrated) {
+  // gancho falado também gasta voz (TTS): entra na pausa para aprovação, junto das narrações novas
+  const withVoice = items.filter((i) => i.mode === 'narrated' || i.hookText).length;
+  if (pauseForNarration && withVoice) {
     updateProject(projectId, (cur) => (cur.shortsPlan = { at: new Date().toISOString(), items }));
-    return `Plano pronto: ${items.length} short(s), ${narrated} com narração nova. Revise e aprove para gerar a voz`;
+    return `Plano pronto: ${items.length} short(s), ${narrated} com narração nova${withVoice > narrated ? ` e ${withVoice - narrated} com gancho falado` : ''}. Revise e aprove para gerar a voz`;
   }
   return renderPlan(projectId, items, ctx, signal);
 }

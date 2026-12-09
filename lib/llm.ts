@@ -89,7 +89,8 @@ export function isAntigravityEnabled(): boolean {
 }
 
 export function isAntigravityVisionPrimary(): boolean {
-  return isAntigravityEnabled() && !!resolveAgyCli() && process.env.MANGA_ANTIGRAVITY_AS_BACKUP !== '1';
+  // modo "Só Claude": nunca manda o mosaico de páginas ao Antigravity/Haiku, mesmo com o Antigravity ligado
+  return getAiMode() !== 'claude-only' && isAntigravityEnabled() && !!resolveAgyCli() && process.env.MANGA_ANTIGRAVITY_AS_BACKUP !== '1';
 }
 
 export function getAntigravityModel(): string {

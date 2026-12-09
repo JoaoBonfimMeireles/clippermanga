@@ -11,6 +11,7 @@ import { loadCheckpoint, saveCheckpoint } from './checkpoint';
 import { exemplosPrompt } from './exemplos';
 import { skillsPrompt } from './skills';
 import { estimateSpeechSeconds } from './voice';
+import { hookScores } from './hook-energy';
 import type { JobCtx } from './jobs';
 import type { PlanItem, ShortPart, StudioProject } from './types';
 
@@ -22,7 +23,7 @@ export const MAX_NARRATED_PER_5 = 3;
 const SYSTEM = `Você é o Diretor de Shorts de um canal de YouTube que narra mangás/manhwas em português do Brasil.
 Recebe a história inteira em formato compacto: uma parte (imagem + fala) por linha, "índice | segundos | impacto 1-10 | fala".
 Planeje {N} shorts verticais, os melhores possíveis. Responda SÓ JSON:
-{"shorts":[{"mode":"cut"|"narrated","parts":[{"from":a,"to":b} | {"i":n,"text":"narração nova desta imagem"}],"title":string,"summary":string,"description":string,"tags":string[],"why":string}]}
+{"shorts":[{"mode":"cut"|"narrated","parts":[{"from":a,"to":b} | {"i":n,"text":"narração nova desta imagem"}],"bannerText":string,"hookText":string,"hookShot":n,"title":string,"summary":string,"description":string,"tags":string[],"why":string}]}
 Regras:
 - Duração de cada short: {MIN} a {TARGET} segundos; pode estourar até {HARD} no máximo, nunca mais. Some os segundos das partes (em "narrated", ~150 palavras por minuto). O app NÃO corta nem estica short: o que ficar fora de {MIN}-{HARD} s é descartado, então escolha o trecho já com o tamanho certo.
 - Todo short termina numa frase completa e num ponto natural (impacto, virada ou suspense), nunca no meio de uma cena ou de uma fala.
@@ -33,10 +34,17 @@ Regras:
 - title: até 70 caracteres, termine com #shorts, MUITO chamativo, foque o gancho de interesse da obra (poder, dinheiro, harém, vingança, sobrevivência, monstros...), 1-2 palavras em MAIÚSCULAS, fiel à história.
 - summary: 1 frase do que acontece (para o dono do canal). why: 1 frase com o motivo do formato escolhido.
 - description: 2 a 3 frases curtas em pt-BR (gancho + convite para ver o vídeo completo no canal) e no fim 3 a 5 hashtags incluindo #shorts.
-- tags: 10 a 15 tags curtas sem "#".`;
+- tags: 10 a 15 tags curtas sem "#".
+- bannerText: OBRIGATÓRIO em todo short. 3 a 6 palavras em MAIÚSCULAS (máx. 38 caracteres), focadas na dor ou na curiosidade da cena (ex.: "EXPULSO DO CLÃ NO NÍVEL 1?!"), sem "#", sem emojis, sem repetir as primeiras palavras da fala. Aparece no topo da tela nos primeiros 2,8 s.
+- hookText (só "cut"): se a primeira fala do trecho abre com conectivo que depende do contexto ("Só que", "Mas", "Então", "Nisso", "Foi aí que", pronome sem sujeito claro), escreva um gancho falado de 6 a 12 palavras em português do Brasil que apresente o conflito e emende na fala original. Se a fala já abre sozinha com impacto, omita hookText.
+- hookShot (só com hookText): índice de uma imagem do próprio short que seja o clímax; ela aparece durante o gancho.`;
 
 type RawPart = { from?: unknown; to?: unknown; i?: unknown; text?: unknown };
-type RawShort = { mode?: unknown; parts?: RawPart[]; title?: unknown; summary?: unknown; description?: unknown; tags?: unknown; why?: unknown };
+type RawShort = { mode?: unknown; parts?: RawPart[]; title?: unknown; summary?: unknown; description?: unknown; tags?: unknown; why?: unknown; hookText?: unknown; hookShot?: unknown; bannerText?: unknown };
+/** Gancho falado de abertura (cold open): só em trecho "cut" com voz do vídeo, quando a 1ª fala abre sem contexto. */
+export const HOOK_MAX_WORDS = 12;
+/** Conectivos que dependem da fala anterior: o trecho precisa de um gancho próprio. */
+export const CONECTIVO_RE = /^(só que|mas |porém|então|nisso|foi aí|aí |enquanto isso|depois disso)\b/i;
 
 /** Duração de cada parte: a real do último render; partes novas usam a pedida. */
 export function durationsOf(p: StudioProject): number[] {
@@ -86,8 +94,12 @@ export function normalizePlan(p: StudioProject, raw: RawShort[], log: (m: string
       continue;
     }
     const secs = (list: typeof parts) => list.reduce((a, x) => a + partSeconds(dur[x.i], x.text), 0);
+    // gancho falado (cold open): só em corte com a voz do vídeo; "minha voz" e modo sem voz não têm como falar o gancho
+    const hookWords = !narrated && p.narration === 'voice' ? clip(r.hookText, 200).split(' ').slice(0, HOOK_MAX_WORDS).join(' ') : '';
+    const hookIdx = hookWords ? (parts.some((x) => x.i === Number(r.hookShot)) ? Number(r.hookShot) : parts[0]?.i) : undefined;
+    const bannerText = clip(r.bannerText, 60).toUpperCase().slice(0, 38).trim() || undefined;
     // nunca corta um short para caber (ficaria com final seco): fora de 20-45 s, descarta e a IA planeja outro
-    const total = secs(parts);
+    const total = secs(parts) + (hookWords ? estimateSpeechSeconds(hookWords) + 0.2 : 0);
     if (total < MIN_S - 1 || total > HARD_MAX_S) {
       reject(title, `${Math.round(total)} s fica fora de ${MIN_S}-${HARD_MAX_S} s`);
       continue;
@@ -107,6 +119,8 @@ export function normalizePlan(p: StudioProject, raw: RawShort[], log: (m: string
       tags: tagsOf(r.tags),
       why: clip(r.why, 300),
       parts: parts.map((x): ShortPart => ({ shot: p.shots[x.i].id, ...(narrated ? { text: x.text } : {}) })),
+      ...(hookWords && hookIdx !== undefined ? { hookText: hookWords, hookShot: p.shots[hookIdx].id } : {}),
+      ...(bannerText ? { bannerText } : {}),
     });
   }
   // no máximo 3 narrados (voz é o recurso caro); os que passam do limite são descartados, não viram corte
@@ -162,12 +176,28 @@ export async function planShorts(p: StudioProject, ctx: JobCtx, signal: AbortSig
   const dur = durationsOf(p);
   const total = dur.reduce((a, b) => a + b, 0);
   const n = Math.max(1, Math.min(count, Math.floor(total / MIN_S)));
-  const lines = p.shots.map((s, i) => `${i} | ${dur[i].toFixed(1)} | ${s.impact ?? 5} | ${s.text.replace(/\s+/g, ' ').trim().slice(0, 120) || '(sem fala)'}`);
+  // energia da voz na abertura de cada parte (H:1..10) e divisórias de capítulo; [CONECTIVO] = fala que depende do contexto
+  const scores = await hookScores(p, signal);
+  const pageOf = new Map(p.pages.map((pg) => [pg.id, pg]));
+  const lines: string[] = [];
+  let chap = '';
+  p.shots.forEach((s, i) => {
+    const pg = pageOf.get(s.pageId);
+    if (pg?.chapter && pg.chapter !== chap) {
+      chap = pg.chapter;
+      const cx = p.chapterContexts?.[chap]?.replace(/\s+/g, ' ').trim().slice(0, 90);
+      lines.push(`=== CAPÍTULO ${chap}${cx ? `: ${cx}` : ''} ===`);
+    }
+    const txt = s.text.replace(/\s+/g, ' ').trim().slice(0, 120) || '(sem fala)';
+    // [V+]: página em tira alta, dá para expandir o quadro na vertical (lib/vertical-framing.ts)
+    const flags = `${CONECTIVO_RE.test(txt) ? ' [CONECTIVO]' : ''}${pg && pg.height / pg.width >= 1.8 ? ' [V+]' : ''}`;
+    lines.push(`${i} | ${dur[i].toFixed(1)} | ${s.impact ?? 5} | H:${scores[i]}${flags} | ${txt}`);
+  });
   const system = SYSTEM.replace('{N}', String(n)).replace('{MIN}', String(MIN_S)).replace('{TARGET}', String(TARGET_MAX_S)).replace('{HARD}', String(HARD_MAX_S)).replace('{MAXNAR}', String(MAX_NARRATED_PER_5)) + skillsPrompt('diretor');
   const examples = exemplosPrompt();
   const timeline = lines.join('\n');
-  const base = `${examples}Obra: ${p.series || p.title}\n\nLinha do tempo:\n${timeline}`;
-  const version = createHash('sha1').update(`v3|${n}|${system}|${examples}|${timeline}`).digest('hex').slice(0, 12);
+  const base = `${examples}Obra: ${p.series || p.title}\n\nLinha do tempo (H = energia da voz na abertura, 1-10; [CONECTIVO] = começa dependendo da fala anterior; [V+] = tira alta, enquadra na vertical):\n${timeline}`;
+  const version = createHash('sha1').update(`v4|${n}|${system}|${examples}|${timeline}`).digest('hex').slice(0, 12);
   const saved = loadCheckpoint<RawShort[]>(p.id, 'shorts', version);
   let rawAll = saved.get('plan');
   const cached = !!rawAll;
@@ -194,7 +224,8 @@ export async function planShorts(p: StudioProject, ctx: JobCtx, signal: AbortSig
     // sem nenhum, tenta de novo com o dobro de espaço
     let more: RawShort[] = [];
     for (let t = 1; t <= 2; t++) {
-      const out = await llm.complete({ system: system.replace(`Planeje ${n} shorts`, `Planeje ${attempt === 1 ? n : need} shorts`), prompt: base + redo, maxTokens: 8000 * t, temperature: 0.6 + attempt * 0.05, tier: 'small', signal } /* Haiku cria; o Opus revisa o texto (lib/review.ts) */);
+      // sem tier: o planejamento é uma chamada só e decide o que mais importa (trecho, viradas, final); usa o modelo forte
+      const out = await llm.complete({ system: system.replace(`Planeje ${n} shorts`, `Planeje ${attempt === 1 ? n : need} shorts`), prompt: base + redo, maxTokens: 8000 * t, temperature: 0.6 + attempt * 0.05, signal });
       try {
         more = ((extractJson(out) as { shorts?: RawShort[] }).shorts ?? []).slice(0, need + 2);
         break;

@@ -98,6 +98,11 @@ export const DEFAULT_SKILLS: Record<Agent, SkillDef[]> = {
       body: 'Cada short tem de 20 a 40 segundos; passar disso só até 45, nunca mais. Os 2 primeiros segundos são o gancho: ação, revelação, pergunta ou frase de impacto. Termine num ponto de impacto ou suspense, sem encerrar a história.',
     },
     {
+      id: 'gancho-de-abertura',
+      title: 'Gancho de abertura e energia',
+      body: 'Cada linha traz H:1-10 (energia da voz nos primeiros 2,5 s da parte). Prefira H:7 ou mais na abertura. [CONECTIVO] = a fala começa dependendo da anterior ("Só que...", "Mas..."): ou comece o short uma parte antes, ou preencha "hookText" com um gancho de 6 a 12 palavras que apresente o conflito (só em corte, com a voz do vídeo). [V+] = tira alta: dá para enquadrar o quadro na vertical com força. "bannerText" é obrigatório em todo short: a manchete da tela nos primeiros 2,8 s.',
+    },
+    {
       id: 'comeco-meio-fim',
       title: 'Começo, meio e fim',
       body: 'Todo short faz sentido sozinho: quem nunca viu o vídeo entende quem é o personagem, o que está em jogo e o que acontece. Prefira trechos com arco completo (situação, virada, consequência) a um pedaço solto de luta.',

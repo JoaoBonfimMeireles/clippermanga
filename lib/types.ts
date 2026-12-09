@@ -52,6 +52,9 @@ export interface Shot {
   extra?: ShotView[];
   /** Projeto de junção: id do projeto da parte de onde esta imagem veio (lib/join-project.ts). Sem = criada dentro do próprio projeto de junção. */
   src?: string;
+  /** Só do render de short vertical (lib/shorts.ts): manchete no topo desta parte (primeiros 2,8 s) e selo de "link do vídeo completo". */
+  shortBanner?: string;
+  shortBadge?: boolean;
 }
 
 /** Uma imagem na tela: página, recorte e câmera (sem fala). */
@@ -200,6 +203,12 @@ export interface PlanItem {
   /** Por que a IA escolheu esse formato (aparece na tela de aprovação). */
   why: string;
   parts: ShortPart[];
+  /** Gancho falado de abertura (cold open, 6–12 palavras) antes da 1ª fala de um corte que começa sem contexto. */
+  hookText?: string;
+  /** Id da parte mostrada durante o gancho (clímax do próprio short; padrão = 1ª parte). */
+  hookShot?: string;
+  /** Manchete visual no topo nos primeiros 2,8 s (3–6 palavras em MAIÚSCULAS, máx. 38 caracteres). */
+  bannerText?: string;
 }
 export interface ShortsPlan {
   at: string;
@@ -232,6 +241,9 @@ export interface ShortInfo {
   file: string;
   duration: number;
   at: string;
+  /** Gancho falado e manchete do plano (ver PlanItem). */
+  hookText?: string;
+  bannerText?: string;
   /** Envio deste short ao YouTube (file = o arquivo que foi enviado). */
   youtube?: { videoId: string; publishAt?: string; at: string; file: string };
 }
