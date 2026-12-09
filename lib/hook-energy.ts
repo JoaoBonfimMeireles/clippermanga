@@ -79,3 +79,42 @@ export async function hookScores(p: StudioProject, signal?: AbortSignal): Promis
     fs.rmSync(raw, { force: true });
   }
 }
+
+/**
+ * Instante (s) do pico de voz de um áudio, para o punch-in dos shorts: a janela de 0,2 s de maior RMS entre o início e
+ * maxT. Null se não houver pico que se destaque (RMS < 2x a média) ou o áudio não puder ser lido.
+ */
+export async function speechPeakAt(wav: string, maxT: number, signal?: AbortSignal): Promise<number | null> {
+  const raw = `${wav}.s16le`;
+  try {
+    await runFfmpeg(['-y', '-i', wav, '-vn', '-ac', '1', '-ar', String(RATE), '-f', 's16le', raw], { signal });
+    const buf = fs.readFileSync(raw);
+    const n = Math.floor(buf.byteLength / 2);
+    const pcm = new Int16Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + n * 2));
+    const win = Math.round(0.2 * RATE);
+    const lim = Math.min(n, Math.floor(maxT * RATE));
+    const step = Math.round(0.05 * RATE);
+    let best = -1;
+    let bestAt: number | null = null;
+    let sum = 0;
+    let cnt = 0;
+    for (let s = 0; s + win <= lim; s += step) {
+      let acc = 0;
+      for (let k = 0; k < win; k++) acc += pcm[s + k] * pcm[s + k];
+      const r = Math.sqrt(acc / win);
+      sum += r;
+      cnt++;
+      if (r > best) {
+        best = r;
+        bestAt = (s + win / 2) / RATE;
+      }
+    }
+    if (!cnt || best < 1500 || best < 2 * (sum / cnt)) return null;
+    return bestAt;
+  } catch (e) {
+    if (signal?.aborted) throw e;
+    return null;
+  } finally {
+    fs.rmSync(raw, { force: true });
+  }
+}

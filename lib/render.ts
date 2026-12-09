@@ -27,6 +27,15 @@ import { removeRepeats, replaceTexts } from './repeats';
 import { findRetold } from './retell';
 import { mixBackground } from './bgm';
 import { assForVertical } from './subs';
+import { speechPeakAt } from './hook-energy';
+
+/** Envelope do punch-in: sobe em 0,25 s, sustenta até t0+1,55 s e cai até t0+2,10 s (smoothstep). Expressão do zoompan. */
+function punchEnvelope(t0: number): string {
+  const sm = (u: string) => `(${u}*${u}*(3-2*${u}))`;
+  const up = `max(0,min(1,(on/${FPS}-${t0.toFixed(3)})/0.25))`;
+  const down = `max(0,min(1,(${(t0 + 2.1).toFixed(3)}-on/${FPS})/0.55))`;
+  return `min(${sm(up)},${sm(down)})`;
+}
 
 const FPS = 30;
 
@@ -253,6 +262,9 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
   // imagem reaproveitada em partes seguidas: o zoom é um movimento só, dividido entre elas (lib/camera.ts)
   // no scroll dividido entre partes conta o tempo real da fala (voz já gerada, com a velocidade da parte)
   const cont = continuityMap(p.shots, (s) => { const d = narrated.get(s.id)?.dur; return d ? d / Math.min(4, Math.max(0.25, s.speed ?? 1)) : s.duration; });
+  // punch-in (short vertical): contagem por render; cada parte decide ao chegar no áudio
+  let punches = 0;
+  let lastPunchAt = -2;
   const renderShot = async (shot: (typeof p.shots)[number], i: number): Promise<SegOut> => {
     if (signal?.aborted) throw new Error('cancelado');
     const pg = pageById.get(shot.pageId);
@@ -380,10 +392,20 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
     const fixGain = gains.get(shot.id);
     if (!mine && fixGain && fs.existsSync(wav)) await polishSpeech(wav, work, n, fixGain, signal);
     const audioIn = fs.existsSync(wav) ? ['-i', wav] : ['-f', 'lavfi', '-t', D.toFixed(3), '-i', 'anullsrc=r=48000:cl=stereo'];
+    // punch-in: no short vertical, numa parte de impacto (>= 8), 1 imagem só, sem pan; no máximo 2 por short e nunca em partes seguidas
+    let punchT: number | undefined;
+    if (p.format === 'vertical' && prepared.length === 1 && !prepared[0].pan && (shot.impact ?? 5) >= 8 && i - lastPunchAt > 1 && punches < 2 && fs.existsSync(wav) && D > 3) {
+      const at = await speechPeakAt(wav, D - 0.6, signal);
+      if (at !== null && at >= 0.3) {
+        punchT = Math.max(0, at - 0.15);
+        punches++;
+        lastPunchAt = i;
+      }
+    }
 
     // 3) Câmera, com a mesma suavização da prévia (lib/camera.ts); com várias imagens, o tempo é dividido entre elas
     const Dk = D / prepared.length;
-    const camOf = ({ pan, vpg, v, adj, motion }: (typeof prepared)[number]) => {
+    const camOf = ({ pan, vpg, v, adj, motion }: (typeof prepared)[number], punchT?: number) => {
       const N = Math.max(2, Math.round(Dk * FPS));
       const e = `(min(on/${N - 1},1)*min(on/${N - 1},1)*(3-2*min(on/${N - 1},1)))`;
       if (pan) {
@@ -398,9 +420,17 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
       const b = frameAt(v.focus, motion, v.fit, vpg.width, vpg.height, W / H, 1, adj).cam;
       // imagem reaproveitada: a suavização já está no movimento todo (frameAt com span), então dentro da fatia a passagem é linear
       const lerp = (u: number, w: number) => `(${u.toFixed(5)}+${(w - u).toFixed(5)}*${adj.span ? `min(on/${N - 1},1)` : e})`;
+      if (punchT !== undefined) {
+        // punch-in (só short vertical, parte de impacto): zoom +11% em subida rápida (0,25 s), sustentado e queda suave (0,55 s);
+        // o recorte anda junto para o foco continuar centrado (sem borda preta)
+        const env = punchEnvelope(punchT);
+        const f = `(1+0.11*${env})`;
+        const wz = lerp(a.w, b.w);
+        return `zoompan=z='${f}/${wz}':x='(${lerp(a.x, b.x)}+${wz}*(1-1/${f})/2)*iw':y='(${lerp(a.y, b.y)}+${wz}*(1-1/${f})/2)*ih':d=1:s=${W}x${H}:fps=${FPS}`;
+      }
       return `zoompan=z='1/${lerp(a.w, b.w)}':x='${lerp(a.x, b.x)}*iw':y='${lerp(a.y, b.y)}*ih':d=1:s=${W}x${H}:fps=${FPS}`;
     };
-    let vf = prepared.map((x, k) => `[${k}:v]${camOf(x)},format=yuv420p,setsar=1[p${k}]`).join(';') + `;${prepared.map((_, k) => `[p${k}]`).join('')}concat=n=${prepared.length}:v=1:a=0`;
+    let vf = prepared.map((x, k) => `[${k}:v]${camOf(x, k === 0 ? punchT : undefined)},format=yuv420p,setsar=1[p${k}]`).join(';') + `;${prepared.map((_, k) => `[p${k}]`).join('')}concat=n=${prepared.length}:v=1:a=0`;
     const subText = cutWords.length ? stripWords(shot.text, cutWords) : shot.text;
     if (p.format === 'vertical' && (p.subtitles || shot.shortBanner || shot.shortBadge)) {
       // short vertical: legenda .ass (2-4 palavras, zona segura), manchete do topo e selo do link. Só este ramo muda o vertical.
