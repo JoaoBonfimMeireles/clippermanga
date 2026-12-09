@@ -1,0 +1,166 @@
+{
+ "sig": "be2be20aa8b4883b",
+ "at": "2026-12-08T23:26:43.393Z",
+ "protagonist": {
+  "name": "Zhou Yi",
+  "short": "Yi",
+  "aliases": [
+   "Zhou",
+   "sênior Zhou",
+   "calouro Zhou",
+   "Júnior Yi",
+   "Irmão Yi",
+   "senhor Yi"
+  ],
+  "identities": [
+   {
+    "name": "Zhou Yi",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Qing",
+   "to": "Chui",
+   "de": 205,
+   "ate": 227
+  },
+  {
+   "from": "Qing",
+   "to": "Qing Lian",
+   "de": 280,
+   "ate": 463
+  },
+  {
+   "from": "freira de véu",
+   "to": "Chui",
+   "de": 214,
+   "ate": 216
+  },
+  {
+   "from": "homem de cabelo flamejante",
+   "to": "Shen",
+   "de": 671,
+   "ate": 671
+  },
+  {
+   "from": "Cria",
+   "to": "Ourimas",
+   "de": 445,
+   "ate": 507
+  },
+  {
+   "from": "Wen Bing",
+   "to": "Bing"
+  },
+  {
+   "from": "Secretário",
+   "to": "Bing",
+   "de": 238,
+   "ate": 254
+  },
+  {
+   "from": "mulher de cabelo claro",
+   "to": "Sun",
+   "de": 243,
+   "ate": 245
+  },
+  {
+   "from": "Jiang",
+   "to": "Jiang Fei Fei",
+   "de": 138,
+   "ate": 138
+  },
+  {
+   "from": "Mei Er Mei",
+   "to": "Mei Er",
+   "de": 248,
+   "ate": 248
+  },
+  {
+   "from": "Zhou Huang",
+   "to": "Chou"
+  },
+  {
+   "from": "Júnior Yi",
+   "to": "Zhou Yi"
+  },
+  {
+   "from": "Irmão Yi",
+   "to": "Zhou Yi"
+  },
+  {
+   "from": "Ran",
+   "to": "Jiang Churan"
+  },
+  {
+   "from": "Chu Ran",
+   "to": "Jiang Churan"
+  },
+  {
+   "from": "Churan",
+   "to": "Jiang Churan"
+  },
+  {
+   "from": "Mei Er Mei",
+   "to": "Mei Er"
+  },
+  {
+   "from": "Qing",
+   "to": "Qing Lian"
+  },
+  {
+   "from": "Irmã Qing",
+   "to": "Qing Lian"
+  },
+  {
+   "from": "Diretor Heng",
+   "to": "Heng"
+  },
+  {
+   "from": "Cria Demoníaca",
+   "to": "Ourimas"
+  },
+  {
+   "from": "Li Bing",
+   "to": "Bing"
+  },
+  {
+   "from": "Wangang",
+   "to": "Liang"
+  },
+  {
+   "from": "Yun",
+   "to": "Zhou Yun"
+  },
+  {
+   "from": "Dong Qi",
+   "to": "Rong"
+  },
+  {
+   "from": "Fei Fei",
+   "to": "Jiang Fei Fei"
+  },
+  {
+   "from": "Zhou Huang",
+   "to": "Chou"
+  },
+  {
+   "from": "Yang",
+   "to": "Senador"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Mei Er Mei",
+   "to": "Mei Er",
+   "de": 248,
+   "ate": 248
+  },
+  {
+   "name": "Zhou Huang",
+   "to": "Chou"
+  }
+ ]
+}

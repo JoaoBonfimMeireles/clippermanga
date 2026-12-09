@@ -1,0 +1,502 @@
+{
+ "sig": "3ca14f8d09ab79c8",
+ "at": "2026-12-08T23:32:49.163Z",
+ "protagonist": {
+  "name": "Lin Zichen",
+  "short": "Zichen",
+  "aliases": [
+   "Chenchen",
+   "Xiaochen",
+   "Xiao Chen",
+   "Xiao",
+   "Chen",
+   "Protagonista",
+   "o protagonista",
+   "Zichen (pensamento)",
+   "Zichen (provável)",
+   "Xiao (pensamento)",
+   "Protagonista (pensa)",
+   "Xiaochen (pensa)",
+   "Shaoxuan",
+   "Shaoxuan (pensamento)",
+   "Pensamento de Shaoxuan",
+   "Júnior Zichen"
+  ],
+  "identities": [
+   {
+    "name": "Lin Zichen",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Protagonista",
+   "to": "Zichen"
+  },
+  {
+   "from": "o protagonista",
+   "to": "Zichen"
+  },
+  {
+   "from": "Chenchen",
+   "to": "Zichen"
+  },
+  {
+   "from": "Xiao",
+   "to": "Zichen"
+  },
+  {
+   "from": "Xiao (pensamento)",
+   "to": "Zichen"
+  },
+  {
+   "from": "Chen",
+   "to": "Zichen"
+  },
+  {
+   "from": "Xiaochen",
+   "to": "Zichen"
+  },
+  {
+   "from": "Xiaochen (pensa)",
+   "to": "Zichen"
+  },
+  {
+   "from": "Zichen (pensamento)",
+   "to": "Zichen"
+  },
+  {
+   "from": "Zichen (provável)",
+   "to": "Zichen"
+  },
+  {
+   "from": "Protagonista (pensa)",
+   "to": "Zichen"
+  },
+  {
+   "from": "Shaoxuan",
+   "to": "Zichen",
+   "de": 249,
+   "ate": 1042
+  },
+  {
+   "from": "Shaoxuan (pensamento)",
+   "to": "Zichen",
+   "de": 858,
+   "ate": 885
+  },
+  {
+   "from": "Pensamento de Shaoxuan",
+   "to": "Zichen",
+   "de": 1026,
+   "ate": 1026
+  },
+  {
+   "from": "Hanhan",
+   "to": "Qinghan"
+  },
+  {
+   "from": "Hanhana",
+   "to": "Qinghan"
+  },
+  {
+   "from": "Hanhán",
+   "to": "Qinghan"
+  },
+  {
+   "from": "Hanh-han",
+   "to": "Qinghan"
+  },
+  {
+   "from": "Hanhan (provável)",
+   "to": "Qinghan"
+  },
+  {
+   "from": "Qinghan (pensamento)",
+   "to": "Qinghan"
+  },
+  {
+   "from": "Maria-chiquinha",
+   "to": "Qinghan",
+   "de": 872,
+   "ate": 1450
+  },
+  {
+   "from": "Shen",
+   "to": "Qinghan",
+   "de": 53,
+   "ate": 1589
+  },
+  {
+   "from": "Shen (pensamento)",
+   "to": "Qinghan",
+   "de": 1074,
+   "ate": 1589
+  },
+  {
+   "from": "Loira",
+   "to": "Qinghan",
+   "de": 882,
+   "ate": 885
+  },
+  {
+   "from": "Shen",
+   "to": "Yansheng",
+   "de": 20,
+   "ate": 21
+  },
+  {
+   "from": "Zhang",
+   "to": "Wanxin"
+  },
+  {
+   "from": "Mãe",
+   "to": "Wanxin",
+   "de": 240,
+   "ate": 608
+  },
+  {
+   "from": "de Zichen",
+   "to": "Wanxin",
+   "de": 18,
+   "ate": 18
+  },
+  {
+   "from": "Esposa",
+   "to": "Meng",
+   "de": 860,
+   "ate": 953
+  },
+  {
+   "from": "Marido",
+   "to": "Jianye",
+   "de": 860,
+   "ate": 953
+  },
+  {
+   "from": "Ye",
+   "to": "Jianye",
+   "de": 1263,
+   "ate": 1263
+  },
+  {
+   "from": "Xin",
+   "to": "Chuxin"
+  },
+  {
+   "from": "Yuanfeng (provável)",
+   "to": "Yuanfeng"
+  },
+  {
+   "from": "Feng",
+   "to": "Yuanfeng",
+   "de": 529,
+   "ate": 530
+  },
+  {
+   "from": "Barbudo",
+   "to": "Chuanwu",
+   "de": 1139,
+   "ate": 1140
+  },
+  {
+   "from": "Yuan",
+   "to": "Dongzhi",
+   "de": 969,
+   "ate": 1581
+  },
+  {
+   "from": "Chifruda",
+   "to": "Dongzhi"
+  },
+  {
+   "from": "Mulher de chifres",
+   "to": "Dongzhi",
+   "de": 968,
+   "ate": 1059
+  },
+  {
+   "from": "de Dongzhi (fora do quadro)",
+   "to": "Dongzhi",
+   "de": 1084,
+   "ate": 1085
+  },
+  {
+   "from": "Song",
+   "to": "Yuyan",
+   "de": 1443,
+   "ate": 1444
+  },
+  {
+   "from": "Zhou",
+   "to": "Xuehong",
+   "de": 1502,
+   "ate": 1503
+  },
+  {
+   "from": "Coach",
+   "to": "Guo",
+   "de": 169,
+   "ate": 171
+  },
+  {
+   "from": "Treinador",
+   "to": "Guo",
+   "de": 269,
+   "ate": 351
+  },
+  {
+   "from": "Cai",
+   "to": "Yuanfei"
+  },
+  {
+   "from": "Huoguang (pensamento)",
+   "to": "Huoguang"
+  },
+  {
+   "from": "Chen Zichen",
+   "to": "Zichen"
+  },
+  {
+   "from": "Xiao Chen",
+   "to": "Zichen"
+  },
+  {
+   "from": "Xiao Lizi",
+   "to": "Zichen"
+  },
+  {
+   "from": "Yan Shaoxuan",
+   "to": "Zichen",
+   "de": 249,
+   "ate": 1042
+  },
+  {
+   "from": "Chen Feng",
+   "to": "Yuanfeng"
+  },
+  {
+   "from": "Chenchen",
+   "to": "Zichen"
+  },
+  {
+   "from": "Xiaochen",
+   "to": "Zichen"
+  },
+  {
+   "from": "Xiao Chen",
+   "to": "Zichen"
+  },
+  {
+   "from": "Xiao",
+   "to": "Zichen"
+  },
+  {
+   "from": "Chen",
+   "to": "Zichen"
+  },
+  {
+   "from": "Shaoxuan",
+   "to": "Zichen"
+  },
+  {
+   "from": "Júnior Zichen",
+   "to": "Zichen"
+  },
+  {
+   "from": "Qinghan",
+   "to": "Shen Qinghan"
+  },
+  {
+   "from": "Hanhan",
+   "to": "Shen Qinghan"
+  },
+  {
+   "from": "Hanhana",
+   "to": "Shen Qinghan"
+  },
+  {
+   "from": "Hanhán",
+   "to": "Shen Qinghan"
+  },
+  {
+   "from": "Hanh-han",
+   "to": "Shen Qinghan"
+  },
+  {
+   "from": "Hanhang",
+   "to": "Shen Qinghan"
+  },
+  {
+   "from": "Maria-chiquinha",
+   "to": "Shen Qinghan"
+  },
+  {
+   "from": "Heyu",
+   "to": "Yu"
+  },
+  {
+   "from": "Xin",
+   "to": "Chuxin"
+  },
+  {
+   "from": "Dongzhi",
+   "to": "Yuan"
+  },
+  {
+   "from": "Diretora Yuan",
+   "to": "Yuan"
+  },
+  {
+   "from": "Vice-diretora Yuan",
+   "to": "Yuan"
+  },
+  {
+   "from": "Chifruda",
+   "to": "Yuan"
+  },
+  {
+   "from": "Donzela-dragão",
+   "to": "Yuan"
+  },
+  {
+   "from": "Deus-Rato",
+   "to": "Deus"
+  },
+  {
+   "from": "Wanxin",
+   "to": "Zhang Wanxin"
+  },
+  {
+   "from": "Guo",
+   "to": "Yanling"
+  },
+  {
+   "from": "Coach Guo",
+   "to": "Yanling"
+  },
+  {
+   "from": "Treinador Guo",
+   "to": "Yanling"
+  },
+  {
+   "from": "Técnico Guo",
+   "to": "Yanling"
+  },
+  {
+   "from": "Professor Guo",
+   "to": "Yanling"
+  },
+  {
+   "from": "Coach",
+   "to": "Yanling"
+  },
+  {
+   "from": "Treinador",
+   "to": "Yanling"
+  },
+  {
+   "from": "Jianye",
+   "to": "Shen Jianye"
+  },
+  {
+   "from": "Tio Ye",
+   "to": "Shen Jianye"
+  },
+  {
+   "from": "Marido",
+   "to": "Shen Jianye"
+  },
+  {
+   "from": "Feng",
+   "to": "Yuanfeng"
+  },
+  {
+   "from": "Irmão Feng",
+   "to": "Yuanfeng"
+  },
+  {
+   "from": "Professor Han",
+   "to": "Yuanfeng"
+  },
+  {
+   "from": "Yuyan",
+   "to": "Song"
+  },
+  {
+   "from": "Kai",
+   "to": "Zhang Kai"
+  },
+  {
+   "from": "Tia Meng",
+   "to": "Meng"
+  },
+  {
+   "from": "Esposa",
+   "to": "Meng"
+  },
+  {
+   "from": "Cai",
+   "to": "Yuanfei"
+  },
+  {
+   "from": "Ah Xing",
+   "to": "Tianxing"
+  },
+  {
+   "from": "Bei",
+   "to": "Cheng"
+  },
+  {
+   "from": "Irmão Suo",
+   "to": "Yisuo"
+  },
+  {
+   "from": "Xuehong",
+   "to": "Zhou"
+  },
+  {
+   "from": "Strawberry",
+   "to": "Miss"
+  },
+  {
+   "from": "Pequeno Li",
+   "to": "Shutong"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Joo-heon",
+   "to": "",
+   "de": 273,
+   "ate": 349
+  },
+  {
+   "name": "Chen Zichen",
+   "to": "Zichen"
+  },
+  {
+   "name": "Xiao Chen",
+   "to": "Zichen"
+  },
+  {
+   "name": "Xiao Lizi",
+   "to": "Zichen"
+  },
+  {
+   "name": "Yan Shaoxuan",
+   "to": "Zichen",
+   "de": 249,
+   "ate": 1042
+  },
+  {
+   "name": "Chen Feng",
+   "to": "Yuanfeng"
+  },
+  {
+   "name": "Chen Wuxing",
+   "to": ""
+  }
+ ]
+}

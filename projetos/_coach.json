@@ -2,12 +2,12 @@
   "edicao": {
     "kinds": {
       "cortado": {
-        "hits": 79,
-        "at": 1796675490539
+        "hits": 92,
+        "at": 1796726785910
       },
       "vazio": {
-        "hits": 5,
-        "at": 1796675490539
+        "hits": 6,
+        "at": 1796726785910
       }
     },
     "works": {
@@ -17,7 +17,7 @@
       },
       "": {
         "lessons": [],
-        "at": 1796675490539
+        "at": 1796726785910
       },
       "Kidnapped Dragons": {
         "lessons": [],
@@ -58,59 +58,59 @@
     },
     "global": {
       "lessons": [
-        "Inclua o balão de fala inteiro e a cabeça dos personagens ao escolher o quadro; não escolha recortes que terminem no meio de uma figura.",
-        "Ao escolher o quadro, confirme que a figura principal (corpo e braços) não encosta na borda inferior do recorte; se encostar, prefira o recorte com a cena inteira.",
-        "Evite quadros em que a cabeça de um personagem fica cortada na borda inferior; prefira quadros com o rosto inteiro visível.",
-        "Evite fatias finas que mostram só ombro ou roupa de um personagem, com o resto em branco.",
-        "Evite recortes que terminem no meio de um personagem de corpo inteiro; prefira quadros em que a figura inteira caiba ou que mostrem só o busto.",
-        "Evite quadros em que personagens ou pés/corpo estão cortados pela borda direita ou inferior; prefira quadros com a figura inteira dentro do recorte.",
-        "Ao escolher recortes de página alta, confirme que todos os recortes da folha aparecem antes de avaliar; recortes ausentes precisam ser reenviados.",
-        "Em páginas altas, evite recortes de busto ou meio corpo que terminam na borda inferior; prefira quadros com a figura inteira ou expanda embaixo."
+        "Ao escolher quadros, evite recortes que terminem no meio de um balão de fala; inclua o balão inteiro.",
+        "Quando a cabeça ou o corpo de um personagem estiver na borda do quadro, expanda o recorte para incluir a figura completa antes de aceitá-lo.",
+        "Evite quadros em que a cabeça ou o corpo do personagem encosta na borda inferior do recorte; prefira quadros com a figura inteira visível.",
+        "Ao escolher quadros, verifique se o balão de fala está completo e não cortado na borda superior ou inferior.",
+        "Evite quadros em que personagem, criatura ou arma seja cortado na borda; prefira o quadro com a figura inteira ou o rosto completo.",
+        "Quando o balão de fala ou o SFX estiver na borda, inclua o elemento inteiro no recorte.",
+        "Evite recortes que cortam a cabeça ou o topo do personagem na borda superior; prefira quadros com a cabeça inteira.",
+        "Não aceite recortes em que balão ou legenda fica partido na borda inferior; escolha quadros com o texto completo."
       ],
-      "at": 1796675490539
+      "at": 1796726785910
     }
   },
   "roteiro": {
     "kinds": {
       "portugues": {
-        "hits": 60,
-        "at": 1796674501872
+        "hits": 62,
+        "at": 1796720425385
       },
       "nome_generico": {
-        "hits": 64,
-        "at": 1796674501872
+        "hits": 68,
+        "at": 1796720425385
       },
       "so_descreve": {
-        "hits": 38,
-        "at": 1796674501872
+        "hits": 40,
+        "at": 1796720425385
       },
       "contradicao": {
-        "hits": 100,
-        "at": 1796674501872
+        "hits": 107,
+        "at": 1796720425385
       },
       "continuidade": {
-        "hits": 45,
-        "at": 1796674501872
+        "hits": 51,
+        "at": 1796720425385
       },
       "grafia_nome": {
-        "hits": 27,
-        "at": 1796674501872
+        "hits": 32,
+        "at": 1796720425385
       },
       "cortado": {
-        "hits": 50,
-        "at": 1796674501872
+        "hits": 51,
+        "at": 1796720425385
       }
     },
     "works": {
       "": {
         "lessons": [
-          "Eli é sempre tratado no masculino (o Eli, pelo Eli).",
-          "Xiang nunca teve magia; não escreva 'meus poderes' como algo que ele perdeu. Quem perdeu os poderes foi a Isabella.",
-          "Nunca identifique alguém pela aparência (tapa-olho, elmo, roupa). Use o nome ou um papel simples (subordinado, soldado, mensageiro). 'Cavaleiro de elmo' é só o aliado que luta ao nosso lado; o mensageiro dos nobres é 'um",
-          "Nesta obra, o Buri é o tio real do Rennes: quem pede desculpas ou recua é o Buri, diante do Rennes.",
-          "Xiang é forjador: o que ele faz é forja ou peça forjada, nunca 'falsificação'."
+          "O presente do Yangcheol só se revela como cavalinho de carrossel na porta do quarto; antes disso chame apenas de 'presente'.",
+          "Quando houver duas mães ou dois pais (vida atual e vida antiga), sempre diferencie: 'minha mãe' é Jung Heesun; os pais de Hyunwoo são 'minha mãe de antes' ou 'meu pai daquela vida'.",
+          "O narrador é o protagonista (Hyunwoo no corpo de Dojun); nunca cite 'o Hyunwoo' como outra pessoa. Quem acompanha Dojun nos negócios é o Sehyeon, e o bilionário de óculos da lanchonete é o Martin.",
+          "Nesta obra, Gaon já é caçador nível 2 desde o capítulo 11. O objeto de velocidade se chama 'Coração de Corrente Veloz' e as criaturas blindadas de chifre são bicórnios.",
+          "Os espinhos e tentáculos escuros são da Fornalha Negra (a bainha). A Heukro é a lâmina na mão do Gaon: escreva 'a Heukro' e nunca 'a Espada'."
         ],
-        "at": 1796674501872
+        "at": 1796720425385
       },
       "Kidnapped Dragons": {
         "lessons": [
@@ -158,8 +158,8 @@
       },
       "Solo Swordmaster completo": {
         "lessons": [
-          "Limon é homem e foi ele, não o narrador Joo-heon, quem recebeu o confinamento disciplinar. Use sempre o masculino para Limon e não atribua ao narrador falas, ameaças ou parentes que são de outros personagens.",
-          "Limon é quem trai e ameaça Na-kyeong com a espada. A percepção de 'já vi isso' e da regressão é sempre do próprio Joo-heon (eu).",
+          "Limon é o protagonista e narrador (eu), homem; foi ele quem recebeu o confinamento disciplinar. Use sempre o masculino para Limon e não atribua a ele falas, ameaças ou parentes que são de outros personagens.",
+          "A percepção de 'já vi isso' e da regressão é sempre do próprio Limon (eu). O nome Joo-heon não existe nesta obra.",
           "Limon é sempre o mesmo personagem (cabelo claro, sobretudo) e nunca é o Cavaleiro de armadura de elmo com chifres; não troque um pelo outro."
         ],
         "at": 1795748175854
@@ -195,16 +195,16 @@
     },
     "global": {
       "lessons": [
-        "Releia a frase e confira se os números e objetos batem com a frase anterior (uma caixa aberta não vira 'duas caixas').",
-        "Não use conectivos de tempo como 'Antes disso' ou 'Depois' quando a cena continua no mesmo momento; prefira 'E', 'Mas' ou 'Ainda'.",
-        "Nunca identifique alguém pela aparência (cabelo, roupa, corpo); use o nome da ficha ou, se ele não for conhecido, um papel neutro como 'um observador misterioso'.",
-        "Ao fazer piada ou comentário pessoal, ligue-o à frase anterior para não parecer solto.",
-        "Nunca identifique alguém por roupa ou cabelo ('de capa escura', 'de cabelo claro'); sem nome na ficha, use um papel simples como 'o mago inimigo' ou 'um dos inimigos' e repita o mesmo termo nas partes seguintes.",
-        "Quando a mesma cena aparecer de novo (recapitulação), descreva o fato do mesmo jeito que já foi contado e não mude a natureza do ataque, do objeto ou do personagem.",
-        "Depois de dizer quem é parente ou aliado de quem, mantenha essa relação igual nas partes seguintes e escreva frases que não deixem dúvida sobre quem fez o quê.",
-        "Não use ligações vagas como 'segundo aquela história' ou 'foi assim que tudo desmoronou' sem dizer o que aconteceu. Cada frase precisa contar um fato claro."
+        "Não transforme posição de quadro ('de costas', 'em close') em ação da história, e não emende duas frases com vírgula; use ponto.",
+        "Quando a ficha e a descrição do quadro discordarem, siga o que o enredo já contou e use o nome do personagem, nunca um apelido como 'o bilionário'.",
+        "Mantenha o mesmo papel para a mesma pessoa em toda a cena: se ela foi apresentada como 'meu colega', não passe a chamá-la de 'veterano' depois.",
+        "Não feche uma fala com descrição do desenho (ex.: 'a moeda parecia rolar pela mesa'); conte a reação ou o resultado da cena.",
+        "Não repita uma pergunta ou fala que já foi contada no trecho anterior. Se ela aparece de novo no início de capítulo, resuma em outras palavras ou avance a história.",
+        "Acompanhe onde está cada objeto importante (arma, item) de uma parte para a outra: se ele ficou cravado ou largado, não o coloque na mão do narrador sem contar que ele o pegou de volta.",
+        "Quando o quadro mostra o protagonista com roupa ou acessório (coroa, armadura), ele continua sendo 'eu'. Nunca o descreva como 'um jovem de...'. Mantenha também o mesmo nome para objetos e a grafia 'carma' em todo o text",
+        "Rótulos da ficha que são só a espécie (ex.: 'Monstro' para lobo) não entram em nomes de tribos, roupas ou objetos. Use a palavra real: lobo, pele de lobo, tribo Lobo Vermelho."
       ],
-      "at": 1796674501872
+      "at": 1796720425385
     }
   }
 }

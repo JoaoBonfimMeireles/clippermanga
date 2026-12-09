@@ -1,0 +1,94 @@
+{
+ "sig": "d38c8c431e1abcf9",
+ "at": "2026-12-08T23:41:56.822Z",
+ "protagonist": {
+  "name": "Seo Jio",
+  "short": "Jio",
+  "aliases": [
+   "Jio",
+   "Jio (pensamento)",
+   "Retrato",
+   "Homem do retrato"
+  ],
+  "identities": [
+   {
+    "name": "Seo Jio",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Jio (pensamento)",
+   "to": "Jio"
+  },
+  {
+   "from": "Retrato",
+   "to": "Jio",
+   "de": 240,
+   "ate": 427
+  },
+  {
+   "from": "Homem do retrato",
+   "to": "Jio",
+   "de": 52,
+   "ate": 250
+  },
+  {
+   "from": "Capuz",
+   "to": "Jio",
+   "de": 161,
+   "ate": 161
+  },
+  {
+   "from": "Observador",
+   "to": "Seong-un",
+   "de": 242,
+   "ate": 242
+  },
+  {
+   "from": "Suado",
+   "to": "Seong-un",
+   "de": 243,
+   "ate": 244
+  },
+  {
+   "from": "Homem de Cabelo",
+   "to": "Bisabeol",
+   "de": 369,
+   "ate": 369
+  },
+  {
+   "from": "Sorridente",
+   "to": "Bisabeol",
+   "de": 386,
+   "ate": 386
+  },
+  {
+   "from": "Seo Joo-heon",
+   "to": "Jio"
+  },
+  {
+   "from": "Retrato",
+   "to": "Jio"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": "Jio"
+  },
+  {
+   "name": "Cheong-un",
+   "to": "",
+   "de": 407,
+   "ate": 408
+  },
+  {
+   "name": "Seong-eun",
+   "to": "",
+   "de": 397,
+   "ate": 426
+  }
+ ]
+}

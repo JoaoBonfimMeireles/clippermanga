@@ -1,0 +1,86 @@
+[
+ {
+  "name": "Oscar",
+  "look": "homem de cabelo escuro médio, capa com gola de pele, armadura, espadachim"
+ },
+ {
+  "name": "Discípulo",
+  "look": "jovem de cabelo escuro curto, olhos redondos, colete sobre camisa"
+ },
+ {
+  "name": "Pai de Oscar",
+  "look": "homem de cabelo escuro curto, expressão severa, capa escura"
+ },
+ {
+  "name": "Maga",
+  "look": "mulher de cabelo castanho trançado, óculos e chapéu de bruxa"
+ },
+ {
+  "name": "Isabelle",
+  "look": "mulher de cabelo escuro longo preso, roupa branca e preta, carrega cajado"
+ },
+ {
+  "name": "Golem",
+  "look": "autômato humanoide claro com juntas escuras que serve chá"
+ },
+ {
+  "name": "Bryan",
+  "look": "silhueta de espadachim com capa de gola de pele e armadura"
+ },
+ {
+  "name": "Mãe de Oscar",
+  "look": "mulher grávida de cabelo longo claro, vestido branco, sorriso gentil"
+ },
+ {
+  "name": "Zazan",
+  "look": "jovem nobre de cabelo claro liso, uniforme claro com capa curta nos ombros"
+ },
+ {
+  "name": "Aluno",
+  "look": "jovens estudantes de uniforme da academia"
+ },
+ {
+  "name": "Examinadora",
+  "look": "mulher de cabelo claro preso, óculos, uniforme escuro e cajado"
+ },
+ {
+  "name": "Balsamis",
+  "look": "homem idoso de barba clara, chapéu de bruxo, manto escuro com símbolo circular no peito e cajado"
+ },
+ {
+  "name": "Lily",
+  "look": "nome revelado da Maga: Lily Lowell, cabelo castanho trançado e óculos"
+ },
+ {
+  "name": "Ruth",
+  "look": "nome revelado da Examinadora: Ruth, cabelo claro preso, óculos e uniforme escuro"
+ },
+ {
+  "name": "Levin",
+  "look": "jovem alto de cabelo castanho espetado, expressão arrogante e uniforme da academia"
+ },
+ {
+  "name": "Vendedor",
+  "look": "homem sorridente de bigode, colete e camisa social"
+ },
+ {
+  "name": "Ferreiro",
+  "look": "homem musculoso de barba curta, cabelo escuro curto, avental e luvas, trabalha com faca"
+ },
+ {
+  "name": "Eamon",
+  "look": "homem de cabelo claro e escuro, expressão séria, casaco escuro"
+ },
+ {
+  "name": "Ariel",
+  "look": "Princesa Imperial, jovem de cabelo claro longo com enfeite e vestido elegante"
+ },
+ {
+  "name": "Irmão de Zazan",
+  "look": "homem de cabelo claro liso e uniforme nobre claro, irmão de Zazan"
+ },
+ {
+  "name": "Pai",
+  "look": "(aparência ainda não vista) mestre da espada de Eisen. Proibiu a magia, tentou prender Oscar à espada, foi derrotado com um clarão mágico "
+ }
+]

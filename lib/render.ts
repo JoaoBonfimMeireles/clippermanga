@@ -23,7 +23,8 @@ import { syncProjectHooks } from './parts';
 import { mapPool, renderConcurrency, serial } from './pool';
 import { planSpeechGains, polishSpeech } from './speech-polish';
 import { cleanSpeechText } from './speech-text';
-import { removeRepeats } from './repeats';
+import { removeRepeats, replaceTexts } from './repeats';
+import { findRetold } from './retell';
 import { mixBackground } from './bgm';
 
 const FPS = 30;
@@ -180,6 +181,14 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
     if (twice.length) {
       ctx.log(`${twice.length} fala(s) repetida(s) tiradas antes da voz: ${twice.slice(0, 5).map((r) => `"${r.text}"`).join(', ')}`);
       updateProject(projectId, (cur) => void removeRepeats(cur));
+    }
+    // trava de recontagem: fala que repete, com outras palavras, uma fala distante já dita
+    const retold = findRetold(p.shots.map((s) => ({ id: s.id, text: s.text || '' })));
+    if (retold.length) {
+      const drop = new Map(retold.map((r) => [r.id, '']));
+      ctx.log(`${retold.length} fala(s) recontada(s) tiradas antes da voz: ${retold.slice(0, 5).map((r) => `"${r.text.slice(0, 70)}"`).join(', ')}`);
+      replaceTexts(p, drop);
+      updateProject(projectId, (cur) => replaceTexts(cur, drop));
     }
   }
   const { w: W, h: H } = MANGA_SIZES[p.format];

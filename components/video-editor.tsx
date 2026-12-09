@@ -10,7 +10,7 @@ import { needsScroll } from '@/lib/camera';
 import { codeOf, commandOf, keyOf } from '@/lib/hotkeys';
 import { CropStep, FocusEditor } from './focus-editor';
 import { BgmPanel } from './bgm-panel';
-import { CropThumb, DoubtsModal, useQueuedDoubts } from './doubts-modal';
+import { CropThumb, useQueuedDoubts } from './doubts-modal';
 import { DictateButton } from './learn-helpers';
 import { LearnQuestions } from './learn-questions';
 import { fmtClock, fmtDuration } from '@/lib/duration';
@@ -85,8 +85,6 @@ export function VideoEditor({ id }: { id: string }) {
   const [aiPrompt, setAiPrompt] = useState('');
   // zoom da página do mangá (escolha do recorte): Ctrl + rolagem aproxima onde está o mouse
   const [pageZoom, setPageZoom] = useState(1);
-  // dúvidas da IA sobre recortes (lib/restyle.ts): abre sozinho quando chegam dúvidas novas
-  const [doubtsOpen, setDoubtsOpen] = useState(false);
   // cenas marcadas (ficam guardadas neste navegador, por projeto): dá para reusar em qualquer outra parte
   type Mark = { part: number; v: ShotView };
   const [marks, setMarks] = useState<Mark[]>([]);
@@ -106,10 +104,6 @@ export function VideoEditor({ id }: { id: string }) {
   const rotateKey = useRef<() => void>(() => {}); // tecla +: gira a imagem 90°
   const beforeScroll = useRef(new Map<string, Partial<Shot>>()); // como a imagem estava antes do scroll
   const autoOn = useRef(new Set<string>()); // imagens em que o scroll foi ligado sozinho (recorte alto)
-  const doubtKey = (p?.doubts ?? []).map((d) => d.id).join(',');
-  useEffect(() => {
-    if (doubtKey) setDoubtsOpen(true);
-  }, [doubtKey]);
   // aprendizado: regras que a IA tirou das suas correções e perguntas dela
   const [learn, setLearn] = useState<Learning | null>(null);
   const [newRule, setNewRule] = useState('');
@@ -827,7 +821,7 @@ export function VideoEditor({ id }: { id: string }) {
   };
   arrowKey.current = (dir) => {
     const n = neighbour(dir);
-    if (n && !doubtsOpen) pickNeighbour(n.v);
+    if (n) pickNeighbour(n.v);
   };
   // a página e o recorte mostrados à esquerda são os da imagem que está na tela (pode ser a 2ª da mesma fala)
   const pg = curView && pageById.get(curView.pageId ?? shot.pageId);
@@ -1098,7 +1092,6 @@ export function VideoEditor({ id }: { id: string }) {
     </label>
   );
 
-  const doubts = p.doubts ?? [];
   return (
     <div className="space-y-3">
     {dq.queued && (
@@ -1124,40 +1117,12 @@ export function VideoEditor({ id }: { id: string }) {
         </div>
       );
     })()}
-    {doubtsOpen && doubts.length > 0 && (
-      <DoubtsModal
-        p={p}
-        busy={running}
-        onClose={() => setDoubtsOpen(false)}
-        onQueue={dq.queue}
-        onGoTo={(part, link) => {
-          if (link) edit((d) => {
-            // a parte da dúvida passa a repetir a imagem da anterior (é a opção escolhida)
-            const j = d.shots.findIndex((x) => x.id === link), pv = d.shots[part - 1];
-            if (j >= 0 && pv) Object.assign(d.shots[j], { pageId: pv.pageId, focus: pv.focus, stretch: pv.stretch, zoom: pv.zoom, rotate: pv.rotate });
-          });
-          setDoubtsOpen(false); keepAdjusting.current = part - 1 !== sel; setAdjusting(true); setTab('parte'); goTo(part - 1); setJumpTick((n) => n + 1); }}
-        onDone={(shots, render) => {
-          syncBase(shots);
-          history.current = [...history.current.slice(-99), p.shots];
-          dirty.current = false;
-          setP({ ...p, shots, doubts: [] });
-          setDoubtsOpen(false);
-          if (render) start({ kind: 'render', cacheOnly: true });
-        }}
-      />
-    )}
     <div className="flex min-h-[calc(100vh-4.5rem)] flex-col gap-2 text-sm" data-testid="video-editor">
       {/* barra de cima */}
       <div className="flex flex-wrap items-center gap-2">
         <a href={`/p/${id}`} className="btn">
           ← Estúdio
         </a>
-        {doubts.length > 0 && (
-          <button className="btn border-amber-400 text-amber-300" onClick={() => setDoubtsOpen(true)}>
-            ❓ Dúvidas da IA ({doubts.length})
-          </button>
-        )}
         <h1 className="font-semibold">{p.title} · Editor de vídeo</h1>
         <span className="text-xs text-muted-foreground">
           {p.shots.length} partes · {fmtDuration(total)}

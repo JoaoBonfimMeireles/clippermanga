@@ -1,0 +1,41 @@
+{
+ "sig": "c997da2e4ca8b2c2",
+ "at": "2026-12-08T23:25:02.041Z",
+ "protagonist": {
+  "name": "Hyunmin Oh",
+  "short": "Hyunmin",
+  "aliases": [
+   "Gerente Oh",
+   "Oh",
+   "lorde",
+   "meu lorde",
+   "Senhor",
+   "lorde dos goblins"
+  ],
+  "identities": [
+   {
+    "name": "Hyunmin Oh",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Filhote de lobo",
+   "to": "Gaebul",
+   "de": 445,
+   "ate": 885
+  },
+  {
+   "from": "mulher de cabelo comprido",
+   "to": "Mina",
+   "de": 815,
+   "ate": 815
+  },
+  {
+   "from": "Gerente Oh",
+   "to": "Hyunmin"
+  }
+ ],
+ "wrong": []
+}

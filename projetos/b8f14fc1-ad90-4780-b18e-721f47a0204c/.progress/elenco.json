@@ -1,0 +1,210 @@
+{
+ "sig": "da0d09ab5b0d1699",
+ "at": "2026-12-08T23:37:17.899Z",
+ "protagonist": {
+  "name": "Lee Tae-gyu",
+  "short": "Tae-gyu",
+  "aliases": [
+   "Taegyu",
+   "Tae-gyu",
+   "Lee Tae-gyu",
+   "Protagonista",
+   "número 85",
+   "No. 85",
+   "Tae-gyu (provável)",
+   "Tae-gyu (ambíguo)"
+  ],
+  "identities": [
+   {
+    "name": "Lee Tae-gyu",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Protagonista",
+   "to": "Tae-gyu"
+  },
+  {
+   "from": "Tae-gyu (provável)",
+   "to": "Tae-gyu"
+  },
+  {
+   "from": "Tae-gyu (ambíguo)",
+   "to": "Tae-gyu"
+  },
+  {
+   "from": "Tio",
+   "to": "In-ho",
+   "de": 99,
+   "ate": 243
+  },
+  {
+   "from": "Kwak",
+   "to": "In-ho",
+   "de": 106,
+   "ate": 467
+  },
+  {
+   "from": "Chul-geun",
+   "to": "Cheol-geun"
+  },
+  {
+   "from": "PD",
+   "to": "Cheol-geun",
+   "de": 396,
+   "ate": 584
+  },
+  {
+   "from": "Rapaz Irritado",
+   "to": "Yoon-seop",
+   "de": 439,
+   "ate": 439
+  },
+  {
+   "from": "Joo-hyuk",
+   "to": "Ju-hyeok"
+  },
+  {
+   "from": "Ju-hyeok (pensamento)",
+   "to": "Ju-hyeok"
+  },
+  {
+   "from": "Noivo",
+   "to": "Chun-sik",
+   "de": 127,
+   "ate": 161
+  },
+  {
+   "from": "Kwang-seon",
+   "to": "Gwang-seon"
+  },
+  {
+   "from": "Kwang-woo",
+   "to": "Gwang-woo"
+  },
+  {
+   "from": "Mulher de blazer",
+   "to": "Yoon-ju",
+   "de": 771,
+   "ate": 772
+  },
+  {
+   "from": "Mulher de bob",
+   "to": "Yoon-ju",
+   "de": 766,
+   "ate": 773
+  },
+  {
+   "from": "Kim Tae-gyu",
+   "to": "Tae-gyu"
+  },
+  {
+   "from": "Yoon-seop",
+   "to": "Do Yoon-seop"
+  },
+  {
+   "from": "Yoonseop",
+   "to": "Do Yoon-seop"
+  },
+  {
+   "from": "In-ho",
+   "to": "Kwak In-ho"
+  },
+  {
+   "from": "Gwak In-ho",
+   "to": "Kwak In-ho"
+  },
+  {
+   "from": "Inho",
+   "to": "Kwak In-ho"
+  },
+  {
+   "from": "Ji Chul-geun",
+   "to": "Cheol-geun"
+  },
+  {
+   "from": "Chul-geun",
+   "to": "Cheol-geun"
+  },
+  {
+   "from": "Ji PD",
+   "to": "Cheol-geun"
+  },
+  {
+   "from": "Chun-sik",
+   "to": "Kwak Chun-sik"
+  },
+  {
+   "from": "Han Joo-hyuk",
+   "to": "Ju-hyeok"
+  },
+  {
+   "from": "Joo-hyuk",
+   "to": "Ju-hyeok"
+  },
+  {
+   "from": "Hwan-i",
+   "to": "Hwan"
+  },
+  {
+   "from": "Kim Kwang-woo",
+   "to": "Gwang-woo"
+  },
+  {
+   "from": "Kwang-woo",
+   "to": "Gwang-woo"
+  },
+  {
+   "from": "Oh Daebak",
+   "to": "Dae-bak"
+  },
+  {
+   "from": "Gwang-seon",
+   "to": "Do Gwang-seon"
+  },
+  {
+   "from": "Do Kwang-seon",
+   "to": "Do Gwang-seon"
+  },
+  {
+   "from": "Kwang-seon",
+   "to": "Do Gwang-seon"
+  },
+  {
+   "from": "Yonghu",
+   "to": "Jang"
+  },
+  {
+   "from": "Seong-cheol",
+   "to": "Choi"
+  },
+  {
+   "from": "In-guk",
+   "to": "Hwang"
+  },
+  {
+   "from": "Kang-hyeok",
+   "to": "Kang"
+  },
+  {
+   "from": "Il-soo",
+   "to": "Jung Il-soo"
+  },
+  {
+   "from": "In-gyu",
+   "to": "Jung In-gyu"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Kim Tae-gyu",
+   "to": "Tae-gyu"
+  },
+  {
+   "name": "Coal",
+   "to": ""
+  }
+ ]
+}

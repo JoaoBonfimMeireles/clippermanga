@@ -1,0 +1,130 @@
+{
+ "sig": "cb9dec6c6f5ed575",
+ "at": "2026-12-08T23:44:39.203Z",
+ "protagonist": {
+  "name": "Chan-seok",
+  "short": "Chan-seok",
+  "aliases": [
+   "Chanseok",
+   "Sr. Chan-seok",
+   "Caçador Chan-seok",
+   "Candidato Chan-seok"
+  ],
+  "identities": [
+   {
+    "name": "Chan-seok",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Garoto",
+   "to": "Yoon-seong",
+   "de": 7,
+   "ate": 59
+  },
+  {
+   "from": "Candy",
+   "to": "Candy"
+  },
+  {
+   "from": "Yoon-seok",
+   "to": "Yoon-seong"
+  },
+  {
+   "from": "Park Park",
+   "to": "Park"
+  },
+  {
+   "from": "Byun Byun",
+   "to": "Byun"
+  },
+  {
+   "from": "Sr. Chan-seok",
+   "to": "Chan-seok"
+  },
+  {
+   "from": "Candidato Chan-seok",
+   "to": "Chan-seok"
+  },
+  {
+   "from": "See-eun",
+   "to": "Se-eun"
+  },
+  {
+   "from": "Srta. Se-eun",
+   "to": "Se-eun"
+  },
+  {
+   "from": "Sanga",
+   "to": "Sang-ah"
+  },
+  {
+   "from": "Han Sang",
+   "to": "Sang-ah"
+  },
+  {
+   "from": "Sang",
+   "to": "Sang-ah"
+  },
+  {
+   "from": "Min-jae",
+   "to": "Min-je"
+  },
+  {
+   "from": "Kim Min-jae",
+   "to": "Min-je"
+  },
+  {
+   "from": "Seong-hyeon",
+   "to": "Yoon"
+  },
+  {
+   "from": "Geon",
+   "to": "Park"
+  },
+  {
+   "from": "Prefeito",
+   "to": "Park"
+  },
+  {
+   "from": "Ji-hyeon",
+   "to": "Ji-hyun"
+  },
+  {
+   "from": "Kim Jihyeon",
+   "to": "Ji-hyun"
+  },
+  {
+   "from": "Lee Hayoon",
+   "to": "Ha-yun"
+  },
+  {
+   "from": "Yoon-seok",
+   "to": "Yoon-seong"
+  },
+  {
+   "from": "Oficial Lee",
+   "to": "Pil-je"
+  },
+  {
+   "from": "Dr. Seo Gyun-woo",
+   "to": "Gyun-woo"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Yoon-seok",
+   "to": "Yoon-seong"
+  },
+  {
+   "name": "Park Park",
+   "to": "Park"
+  },
+  {
+   "name": "Byun Byun",
+   "to": "Byun"
+  }
+ ]
+}

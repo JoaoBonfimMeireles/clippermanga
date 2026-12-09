@@ -1,0 +1,225 @@
+{
+ "sig": "f21c8ae9693e643f",
+ "at": "2026-12-08T23:23:09.212Z",
+ "protagonist": {
+  "name": "Shu Koga",
+  "short": "Shu",
+  "aliases": [
+   "Shuu Kouga",
+   "Shuu",
+   "Shu Kouga",
+   "Protagonista",
+   "protagonista",
+   "o protagonista",
+   "O protagonista",
+   "Assassino de Lâminas Mágicas",
+   "Mageblade Slayer",
+   "Lâmina nº 101"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "Protagonista",
+   "to": "Shu",
+   "de": 14,
+   "ate": 96
+  },
+  {
+   "from": "protagonista",
+   "to": "Shu",
+   "de": 45,
+   "ate": 96
+  },
+  {
+   "from": "o protagonista",
+   "to": "Shu",
+   "de": 28,
+   "ate": 82
+  },
+  {
+   "from": "O protagonista",
+   "to": "Shu",
+   "de": 56,
+   "ate": 82
+  },
+  {
+   "from": "Ragoh",
+   "to": "Rego"
+  },
+  {
+   "from": "Homem de tatuagens",
+   "to": "Rego",
+   "de": 143,
+   "ate": 146
+  },
+  {
+   "from": "Glen (possível)",
+   "to": "Glen",
+   "de": 633,
+   "ate": 633
+  },
+  {
+   "from": "Homem da poltrona",
+   "to": "Glen",
+   "de": 375,
+   "ate": 376
+  },
+  {
+   "from": "homem da poltrona",
+   "to": "Glen",
+   "de": 375,
+   "ate": 376
+  },
+  {
+   "from": "Melisande (pensamento)",
+   "to": "Melisande"
+  },
+  {
+   "from": "Homem de armadura prateada",
+   "to": "Keel",
+   "de": 175,
+   "ate": 178
+  },
+  {
+   "from": "Homem de cabelo castanho espetado",
+   "to": "David",
+   "de": 30,
+   "ate": 41
+  },
+  {
+   "from": "Homem de cabelo espetado",
+   "to": "David",
+   "de": 44,
+   "ate": 48
+  },
+  {
+   "from": "homem de cabelo espetado",
+   "to": "David",
+   "de": 44,
+   "ate": 48
+  },
+  {
+   "from": "Homem de sorriso largo",
+   "to": "David",
+   "de": 76,
+   "ate": 78
+  },
+  {
+   "from": "Homem barbudo",
+   "to": "Randolph",
+   "de": 393,
+   "ate": 401
+  },
+  {
+   "from": "homem barbudo",
+   "to": "Randolph",
+   "de": 393,
+   "ate": 401
+  },
+  {
+   "from": "homem barbudo (pensamento)",
+   "to": "Randolph",
+   "de": 401,
+   "ate": 401
+  },
+  {
+   "from": "Figura de cabelo castanho escuro",
+   "to": "Rita",
+   "de": 655,
+   "ate": 655
+  },
+  {
+   "from": "Mulher de cabelo chanfrado",
+   "to": "Rita",
+   "de": 447,
+   "ate": 449
+  },
+  {
+   "from": "mulher de cabelo chanfrado",
+   "to": "Rita",
+   "de": 447,
+   "ate": 449
+  },
+  {
+   "from": "Homem de ombros largos",
+   "to": "Helge",
+   "de": 498,
+   "ate": 499
+  },
+  {
+   "from": "Silhueta",
+   "to": "Helge",
+   "de": 457,
+   "ate": 457
+  },
+  {
+   "from": "Homem de sobretudo escuro",
+   "to": "Nahtar",
+   "de": 197,
+   "ate": 197
+  },
+  {
+   "from": "figura de olho brilhante",
+   "to": "Kiriya",
+   "de": 303,
+   "ate": 303
+  },
+  {
+   "from": "Homem ensanguentado de cabelo claro",
+   "to": "Simeon",
+   "de": 245,
+   "ate": 257
+  },
+  {
+   "from": "homem ensanguentado de cabelo claro",
+   "to": "Simeon",
+   "de": 245,
+   "ate": 257
+  },
+  {
+   "from": "Homem de cabelo claro",
+   "to": "Simeon",
+   "de": 226,
+   "ate": 257
+  },
+  {
+   "from": "Shu",
+   "to": "Koga"
+  },
+  {
+   "from": "Shuu Kouga",
+   "to": "Koga"
+  },
+  {
+   "from": "Shuu",
+   "to": "Koga"
+  },
+  {
+   "from": "Shu Kouga",
+   "to": "Koga"
+  },
+  {
+   "from": "Mageblade Slayer",
+   "to": "Koga"
+  },
+  {
+   "from": "Mestre Alfred",
+   "to": "Alfred"
+  },
+  {
+   "from": "Ragoh",
+   "to": "Rego"
+  },
+  {
+   "from": "Morte Vermelha",
+   "to": "Simeon"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Namutal",
+   "to": ""
+  }
+ ]
+}

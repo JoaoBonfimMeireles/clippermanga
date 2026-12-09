@@ -1,0 +1,108 @@
+{
+ "sig": "1de591d37c203615",
+ "at": "2026-12-08T23:21:59.032Z",
+ "protagonist": {
+  "name": "Lee Jin-woo",
+  "short": "Jin-woo",
+  "aliases": [
+   "Lee Jinwoo",
+   "Jinwoo",
+   "Kim Jin-woo",
+   "Príncipe",
+   "Arquimago Imortal",
+   "Mestre da Torre dos Magos",
+   "Senhor de Rainsord",
+   "Presidente",
+   "CEO da FS Games",
+   "Deus da Criação"
+  ],
+  "identities": [
+   {
+    "name": "Lee Jin-woo",
+    "from": 1
+   },
+   {
+    "name": "Príncipe",
+    "from": 234
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Príncipe",
+   "to": "Jin-woo"
+  },
+  {
+   "from": "Santa",
+   "to": "Airi"
+  },
+  {
+   "from": "Vovô",
+   "to": "Avô"
+  },
+  {
+   "from": "garota-gato",
+   "to": "Mia",
+   "de": 953,
+   "ate": 961
+  },
+  {
+   "from": "Jogadora",
+   "to": "Haebyul",
+   "de": 295,
+   "ate": 304
+  },
+  {
+   "from": "Haebel",
+   "to": "Haebyul",
+   "de": 295,
+   "ate": 304
+  },
+  {
+   "from": "Haebel",
+   "to": "Haebyul"
+  },
+  {
+   "from": "Lee Jinwoo",
+   "to": "Jin-woo"
+  },
+  {
+   "from": "Kim Jin-woo",
+   "to": "Jin-woo"
+  },
+  {
+   "from": "Arquimago Imortal",
+   "to": "Jin-woo"
+  },
+  {
+   "from": "Haebyeol",
+   "to": "Haebyul"
+  },
+  {
+   "from": "Haebel",
+   "to": "Haebyul"
+  },
+  {
+   "from": "Grande Rei Demônio",
+   "to": "Helbi"
+  },
+  {
+   "from": "Vovô",
+   "to": "Avô"
+  },
+  {
+   "from": "Santa",
+   "to": "Airi"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Príncipe Leon",
+   "to": ""
+  },
+  {
+   "name": "Haebel",
+   "to": "Haebyul"
+  }
+ ]
+}

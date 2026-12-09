@@ -1,0 +1,161 @@
+{
+ "sig": "22d08e8ce3e61bdf",
+ "at": "2026-12-08T23:25:36.746Z",
+ "protagonist": {
+  "name": "Zeke Eldragon",
+  "short": "Zeke",
+  "aliases": [
+   "Zeke",
+   "Gilphas",
+   "Gilphas Eldragon",
+   "Zeke (pensamento)",
+   "Zeke (provável)",
+   "Bebê"
+  ],
+  "identities": [
+   {
+    "name": "Gilphas Eldragon",
+    "from": 1
+   },
+   {
+    "name": "Zeke Eldragon",
+    "from": 26
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Gilphas",
+   "to": "Zeke"
+  },
+  {
+   "from": "Zeke (pensamento)",
+   "to": "Zeke"
+  },
+  {
+   "from": "Zeke (provável)",
+   "to": "Zeke"
+  },
+  {
+   "from": "Bebê",
+   "to": "Zeke",
+   "de": 42,
+   "ate": 58
+  },
+  {
+   "from": "Laika",
+   "to": "Lika"
+  },
+  {
+   "from": "Laika (provável)",
+   "to": "Lika"
+  },
+  {
+   "from": "Garota do coque",
+   "to": "Lika",
+   "de": 224,
+   "ate": 225
+  },
+  {
+   "from": "Fala sem rabicho claro",
+   "to": "Lika",
+   "de": 225,
+   "ate": 225
+  },
+  {
+   "from": "Garota de rabo",
+   "to": "Lika",
+   "de": 336,
+   "ate": 394
+  },
+  {
+   "from": "Falante fora do quadro",
+   "to": "Lika",
+   "de": 346,
+   "ate": 346
+  },
+  {
+   "from": "Rangis (provável)",
+   "to": "Rangis"
+  },
+  {
+   "from": "Freyja",
+   "to": "Freya"
+  },
+  {
+   "from": "Freya (pensamento)",
+   "to": "Freya"
+  },
+  {
+   "from": "Examinadora",
+   "to": "Freya",
+   "de": 360,
+   "ate": 402
+  },
+  {
+   "from": "Eldragon",
+   "to": "Balza",
+   "de": 190,
+   "ate": 321
+  },
+  {
+   "from": "Homem de cabelo claro",
+   "to": "Balza",
+   "de": 528,
+   "ate": 536
+  },
+  {
+   "from": "Escudeiro",
+   "to": "Raymond"
+  },
+  {
+   "from": "Filho",
+   "to": "Gilliam",
+   "de": 11,
+   "ate": 11
+  },
+  {
+   "from": "Garota de bob",
+   "to": "Levias",
+   "de": 610,
+   "ate": 611
+  },
+  {
+   "from": "Typona",
+   "to": "Typhona"
+  },
+  {
+   "from": "Gilphas",
+   "to": "Zeke"
+  },
+  {
+   "from": "Gilphas Eldragon",
+   "to": "Zeke"
+  },
+  {
+   "from": "Laika",
+   "to": "Lika"
+  },
+  {
+   "from": "Lady Laika",
+   "to": "Lika"
+  },
+  {
+   "from": "Lika Eldragon",
+   "to": "Lika"
+  },
+  {
+   "from": "Freyja",
+   "to": "Freya"
+  },
+  {
+   "from": "Mestre Balza",
+   "to": "Balza"
+  },
+  {
+   "from": "Typona",
+   "to": "Typhona"
+  }
+ ],
+ "wrong": []
+}

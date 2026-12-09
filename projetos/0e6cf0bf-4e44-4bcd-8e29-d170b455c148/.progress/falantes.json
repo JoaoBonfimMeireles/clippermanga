@@ -1,0 +1,55 @@
+{
+ "sig": "964a265ebcd954d0",
+ "at": "2026-12-09T05:30:51.800Z",
+ "vagas": 429,
+ "changed": [
+  {
+   "page": 31,
+   "from": "Figura de cabelo espetado",
+   "to": "Xiang Ye",
+   "conf": 4
+  },
+  {
+   "page": 31,
+   "from": "Figura de cabelo espetado",
+   "to": "Xiang Ye",
+   "conf": 4
+  },
+  {
+   "page": 69,
+   "from": "Ela",
+   "to": "Isabella",
+   "conf": 4
+  },
+  {
+   "page": 242,
+   "from": "Ela",
+   "to": "Isabella",
+   "conf": 4
+  },
+  {
+   "page": 666,
+   "from": "Ela",
+   "to": "Isabella",
+   "conf": 4
+  },
+  {
+   "page": 688,
+   "from": "Ela",
+   "to": "Isabella",
+   "conf": 4
+  },
+  {
+   "page": 703,
+   "from": "Ela",
+   "to": "Isabella",
+   "conf": 4
+  },
+  {
+   "page": 714,
+   "from": "Ele",
+   "to": "Xiang Ye",
+   "conf": 4
+  }
+ ]
+}

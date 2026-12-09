@@ -1,0 +1,258 @@
+[
+  {
+    "name": "Yoon Gaon",
+    "look": "",
+    "aliases": [
+      "Gaon",
+      "Yun Gaon",
+      "Gaon Yun",
+      "Ga-on",
+      "Yoon Ga-on",
+      "Sr. Ga-on",
+      "Gaon (pensamento)",
+      "Gaon pensando",
+      "Gaon (pensa)"
+    ],
+    "protagonist": true,
+    "identities": [
+      {
+        "name": "Yoon Gaon",
+        "from": 1
+      }
+    ],
+    "short": "Gaon"
+  },
+  {
+    "name": "Heukro",
+    "look": "espada demoníaca de aura roxa com joia vermelha, ganha olho vermelho",
+    "aliases": [
+      "Espada",
+      "Espada Demoníaca",
+      "Chuva de Sangue",
+      "Figura Espada"
+    ]
+  },
+  {
+    "name": "Chung-hwa",
+    "look": "mulher de cabelo castanho preso em rabo, terno escuro, carteira de identificação",
+    "aliases": [
+      "Agente Chung-hwa"
+    ]
+  },
+  {
+    "name": "Joon-sik",
+    "look": "homem de cabelo castanho espetado, barba curta, capa escura",
+    "aliases": [
+      "Joonsik"
+    ]
+  },
+  {
+    "name": "Tae-shik",
+    "look": "ferreiro barbudo, cabelo castanho espetado, avental de couro",
+    "aliases": [
+      "Taeshik"
+    ]
+  },
+  {
+    "name": "Ha Yuri",
+    "look": "homem de cabelo claro penteado, casaco branco, sorriso largo",
+    "aliases": [
+      "Yuri"
+    ]
+  },
+  {
+    "name": "Lagarto",
+    "look": "homem-lagarto de pele escamada, cauda longa, armadura de couro"
+  },
+  {
+    "name": "Park Do-kyung",
+    "look": "homem de cabelo penteado para trás, óculos, terno escuro ou colete tático",
+    "aliases": [
+      "Do-kyung",
+      "Park Pokyung",
+      "Pokyung",
+      "Capitão Park"
+    ]
+  },
+  {
+    "name": "Sarah",
+    "look": "elfa de capa e capuz, cabelo branco-prateado, roupa escura decotada"
+  },
+  {
+    "name": "Bicórnio",
+    "look": "criatura com chifre, corpo blindado, cauda longa"
+  },
+  {
+    "name": "Danbi",
+    "look": "espírito d'água de cabelo fluido e olhos grandes",
+    "aliases": [
+      "d'água",
+      "Espírito d'água"
+    ]
+  },
+  {
+    "name": "Ogro",
+    "look": "criatura de chifres, bastão de espinhos"
+  },
+  {
+    "name": "Joo Hyung-bae",
+    "look": "homem de capuz e máscara de gás, cabelo escondido",
+    "aliases": [
+      "Hyung-bae"
+    ]
+  },
+  {
+    "name": "Kang",
+    "look": "homem de óculos escuros, jaqueta escura, braço enfaixado, barba curta",
+    "aliases": [
+      "Agente Kang"
+    ]
+  },
+  {
+    "name": "Assaltante",
+    "look": "máscara preta, casaco cinza, espada"
+  },
+  {
+    "name": "Cloud",
+    "look": "cachorro branco felpudo"
+  },
+  {
+    "name": "Toupeira",
+    "look": "criatura de mina, pelo escuro, focinho longo, garras grandes"
+  },
+  {
+    "name": "Jo Ang-gi",
+    "look": "coronel militar que acusa Gaon de esfaquear seus soldados",
+    "aliases": [
+      "Ang-gi",
+      "Coronel",
+      "Coronel Jo Ang-gi"
+    ]
+  },
+  {
+    "name": "Xamã-lagarto",
+    "look": "lagarto de manto com capuz e cajado com crânio"
+  },
+  {
+    "name": "Caranguejo-pântano",
+    "look": "caranguejo enorme de carapaça escura com garras grandes"
+  },
+  {
+    "name": "Unicórnio",
+    "look": "cavalo branco com chifre espiralado, pelagem clara"
+  },
+  {
+    "name": "Park Bok-rye",
+    "look": "idosa de cabelo cacheado grisalho, expressão aflita",
+    "aliases": [
+      "Bok-rye",
+      "Vovó Park",
+      "Park"
+    ]
+  },
+  {
+    "name": "Caixa",
+    "look": "cabelo castanho comprido, suéter bege, atrás do balcão da loja"
+  },
+  {
+    "name": "Pata-mãe",
+    "look": "pata grande de penas marrons, bico laranja, com filhotes"
+  },
+  {
+    "name": "Lagarto-chefe",
+    "look": "lagarto blindado de armadura prateada, emerge da água com brilho"
+  },
+  {
+    "name": "Min Dohyun",
+    "look": "cabelo escuro penteado, uniforme tático escuro, bastão longo",
+    "aliases": [
+      "Dohyun"
+    ]
+  },
+  {
+    "name": "Wonhyo",
+    "look": "monge de robe claro, sentado, ao lado de um crânio"
+  },
+  {
+    "name": "Oh Kyungtae",
+    "look": "idoso de cabelo grisalho, óculos, colete escuro, mão sobre pasta",
+    "aliases": [
+      "Kyungtae"
+    ]
+  },
+  {
+    "name": "Fornalha Negra",
+    "look": "bainha preta com ornamentos prateados, ganha olhos",
+    "aliases": [
+      "Fornalha"
+    ]
+  },
+  {
+    "name": "Baek",
+    "look": "cabo desaparecido",
+    "aliases": [
+      "Cabo Baek"
+    ]
+  },
+  {
+    "name": "Tae-jin",
+    "look": "caçador ferido em missão"
+  },
+  {
+    "name": "Entrevistador",
+    "look": "homem de óculos, cabelo grisalho, atrás de mesa"
+  },
+  {
+    "name": "Kazakiel",
+    "look": "elfa-guia"
+  },
+  {
+    "name": "Hyun-soo",
+    "look": "criança de cabelo castanho curto, abraçada pela mãe"
+  },
+  {
+    "name": "Oh Sang-gi",
+    "look": "caçador citado pelos colegas",
+    "aliases": [
+      "Sang-gi"
+    ]
+  },
+  {
+    "name": "Manho",
+    "look": "comandante de companhia, uniforme camuflado, cabelo curto"
+  },
+  {
+    "name": "Gerente",
+    "look": "homem gordo de terno, sorriso largo, faz joinha"
+  },
+  {
+    "name": "Ju Yangwoo",
+    "look": "tenente de uniforme camuflado, cabelo curto, expressão espantada",
+    "aliases": [
+      "Yangwoo"
+    ]
+  },
+  {
+    "name": "Manager Kim",
+    "look": "gerente citado",
+    "aliases": [
+      "Kim"
+    ]
+  },
+  {
+    "name": "Vulkan",
+    "look": "orc de tranças, presas enormes, colar de dentes, machado, capa de pele de lobo"
+  },
+  {
+    "name": "Jungho",
+    "look": "homem de terno escuro, cabelo penteado, sorriso largo"
+  },
+  {
+    "name": "Jinsung",
+    "look": "cabo citado no texto"
+  },
+  {
+    "name": "Min-soo",
+    "look": "caçador de cabelo escuro, camisa"
+  }
+]

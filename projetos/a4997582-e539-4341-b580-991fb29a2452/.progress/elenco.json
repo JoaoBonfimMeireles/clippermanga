@@ -1,0 +1,97 @@
+{
+ "sig": "ae4fc4ce561bd121",
+ "at": "2026-12-08T23:39:31.428Z",
+ "protagonist": {
+  "name": "Lin Yuan",
+  "short": "Yuan",
+  "aliases": [
+   "Yuan",
+   "Sr. Yuan",
+   "Espadachim",
+   "Espadachim de lâmina branca",
+   "Protagonista",
+   "o protagonista",
+   "Jovem-moletom"
+  ],
+  "identities": [
+   {
+    "name": "Lin Yuan",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Espadachim",
+   "to": "Yuan"
+  },
+  {
+   "from": "Espadachim (pensamento)",
+   "to": "Yuan",
+   "de": 75,
+   "ate": 75
+  },
+  {
+   "from": "Protagonista",
+   "to": "Yuan"
+  },
+  {
+   "from": "o protagonista",
+   "to": "Yuan",
+   "de": 188,
+   "ate": 189
+  },
+  {
+   "from": "Jovem-moletom",
+   "to": "Yuan",
+   "de": 435,
+   "ate": 498
+  },
+  {
+   "from": "Figura-sobretudo",
+   "to": "Yuan",
+   "de": 265,
+   "ate": 431
+  },
+  {
+   "from": "Comandante",
+   "to": "Feilong",
+   "de": 297,
+   "ate": 297
+  },
+  {
+   "from": "Envenenado",
+   "to": "Doug",
+   "de": 507,
+   "ate": 507
+  },
+  {
+   "from": "Sr. Yuan",
+   "to": "Yuan"
+  },
+  {
+   "from": "Feilong",
+   "to": "Huang"
+  },
+  {
+   "from": "Xiao Tan",
+   "to": "Tan"
+  },
+  {
+   "from": "Tan Tan",
+   "to": "Tan"
+  },
+  {
+   "from": "Xiao",
+   "to": "Tan"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Joo-heon",
+   "to": "",
+   "de": 200,
+   "ate": 209
+  }
+ ]
+}

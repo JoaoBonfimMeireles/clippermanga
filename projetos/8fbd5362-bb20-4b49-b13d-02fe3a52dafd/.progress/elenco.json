@@ -1,0 +1,99 @@
+{
+ "sig": "384d5386bdb108ac",
+ "at": "2026-12-08T23:24:04.206Z",
+ "protagonist": {
+  "name": "Seo Joo-heon",
+  "short": "Joo-heon",
+  "aliases": [
+   "Joo-heon",
+   "Seo Joo-Heon",
+   "Joo-heon (pensamento)",
+   "Abusador de Relíquias",
+   "Rei dos Saqueadores"
+  ],
+  "identities": [
+   {
+    "name": "Seo Joo-heon",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Joo-heon (pensamento)",
+   "to": "Joo-heon"
+  },
+  {
+   "from": "Kwon",
+   "to": "Tae-joon",
+   "de": 172,
+   "ate": 283
+  },
+  {
+   "from": "Yoojaeha",
+   "to": "Jae-ha"
+  },
+  {
+   "from": "Irene Horton",
+   "to": "Irene"
+  },
+  {
+   "from": "James Horton",
+   "to": "James"
+  },
+  {
+   "from": "Seo Joo-Heon",
+   "to": "Joo-heon"
+  },
+  {
+   "from": "Yoojaeha",
+   "to": "Jae-ha"
+  },
+  {
+   "from": "Yoo Jae-Ha",
+   "to": "Jae-ha"
+  },
+  {
+   "from": "Irene Horton",
+   "to": "Irene"
+  },
+  {
+   "from": "Tae-joon",
+   "to": "Kwon"
+  },
+  {
+   "from": "CEO Kwon",
+   "to": "Kwon"
+  },
+  {
+   "from": "Kwon Tae-Joon",
+   "to": "Kwon"
+  },
+  {
+   "from": "Si-woo",
+   "to": "Yoon"
+  },
+  {
+   "from": "Sr. Yoon Si-woo",
+   "to": "Yoon"
+  },
+  {
+   "from": "Jim",
+   "to": "Evans"
+  },
+  {
+   "from": "James Horton",
+   "to": "James"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Irene Horton",
+   "to": "Irene"
+  },
+  {
+   "name": "James Horton",
+   "to": "James"
+  }
+ ]
+}

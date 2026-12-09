@@ -1,0 +1,157 @@
+{
+ "sig": "fd302e8792f93237",
+ "at": "2026-12-08T23:31:30.752Z",
+ "protagonist": {
+  "name": "Aiden Kellermaine",
+  "short": "Aiden",
+  "aliases": [
+   "Aiden",
+   "Protagonista",
+   "Kellermaine",
+   "ladrãozinho de beco",
+   "vigarista de beco"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "Protagonista",
+   "to": "Aiden",
+   "de": 325,
+   "ate": 552
+  },
+  {
+   "from": "Dame",
+   "to": "Noel"
+  },
+  {
+   "from": "Dama",
+   "to": "Noel"
+  },
+  {
+   "from": "Lionheart",
+   "to": "Noel"
+  },
+  {
+   "from": "Noiva",
+   "to": "Noel",
+   "de": 62,
+   "ate": 98
+  },
+  {
+   "from": "Fala fora do quadro",
+   "to": "Noel",
+   "de": 232,
+   "ate": 232
+  },
+  {
+   "from": "Encapuzado",
+   "to": "Geil",
+   "de": 82,
+   "ate": 88
+  },
+  {
+   "from": "Sombra",
+   "to": "Geil",
+   "de": 88,
+   "ate": 88
+  },
+  {
+   "from": "Príncipe",
+   "to": "Daniel",
+   "de": 165,
+   "ate": 214
+  },
+  {
+   "from": "Cabelo",
+   "to": "Daniel",
+   "de": 181,
+   "ate": 181
+  },
+  {
+   "from": "Imperador",
+   "to": "Lionel",
+   "de": 282,
+   "ate": 306
+  },
+  {
+   "from": "Majestade",
+   "to": "Lionel",
+   "de": 314,
+   "ate": 320
+  },
+  {
+   "from": "Loira",
+   "to": "Lionel",
+   "de": 313,
+   "ate": 320
+  },
+  {
+   "from": "Musculoso",
+   "to": "Dunadan",
+   "de": 321,
+   "ate": 539
+  },
+  {
+   "from": "Katya",
+   "to": "Katia"
+  },
+  {
+   "from": "Kellermaine",
+   "to": "Aiden"
+  },
+  {
+   "from": "Noel Astria",
+   "to": "Noel"
+  },
+  {
+   "from": "Dame",
+   "to": "Noel"
+  },
+  {
+   "from": "Dame Noel",
+   "to": "Noel"
+  },
+  {
+   "from": "Lionheart",
+   "to": "Noel"
+  },
+  {
+   "from": "Lady Lionheart",
+   "to": "Noel"
+  },
+  {
+   "from": "Lionheart Noel",
+   "to": "Noel"
+  },
+  {
+   "from": "Dame Stella",
+   "to": "Stella"
+  },
+  {
+   "from": "Musculoso",
+   "to": "Dunadan"
+  },
+  {
+   "from": "Musculoso Barbudo",
+   "to": "Dunadan"
+  },
+  {
+   "from": "Katya",
+   "to": "Katia"
+  },
+  {
+   "from": "Imperador",
+   "to": "Lionel"
+  },
+  {
+   "from": "Majestade",
+   "to": "Lionel"
+  },
+  {
+   "from": "Príncipe Daniel",
+   "to": "Daniel"
+  }
+ ],
+ "wrong": []
+}

@@ -1,0 +1,138 @@
+{
+ "sig": "d4d1a97c6153e60b",
+ "at": "2026-12-08T23:21:35.777Z",
+ "protagonist": {
+  "name": "Jin Dojun",
+  "short": "Dojun",
+  "aliases": [
+   "Yoon Hyunwoo",
+   "Hyunwoo",
+   "Chefe Yoon",
+   "Kim Dojun",
+   "Dojun (pensamento)",
+   "Dojun (pensando)",
+   "Dojun (reação)",
+   "Jin Dojun (protagonista)",
+   "protagonista",
+   "Protagonista",
+   "o protagonista"
+  ],
+  "identities": [
+   {
+    "name": "Yoon Hyunwoo",
+    "from": 1
+   },
+   {
+    "name": "Jin Dojun",
+    "from": 40
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Hyunwoo",
+   "to": "Dojun"
+  },
+  {
+   "from": "Hyunwoo (pensamento)",
+   "to": "Dojun"
+  },
+  {
+   "from": "Dojun (pensamento)",
+   "to": "Dojun"
+  },
+  {
+   "from": "Dojun (pensando)",
+   "to": "Dojun"
+  },
+  {
+   "from": "Dojun (reação)",
+   "to": "Dojun"
+  },
+  {
+   "from": "Jin Dojun (protagonista)",
+   "to": "Dojun"
+  },
+  {
+   "from": "protagonista",
+   "to": "Dojun"
+  },
+  {
+   "from": "Protagonista",
+   "to": "Dojun"
+  },
+  {
+   "from": "o protagonista",
+   "to": "Dojun"
+  },
+  {
+   "from": "Yangcheol (pensamento)",
+   "to": "Yangcheol"
+  },
+  {
+   "from": "Pai",
+   "to": "Yoongi",
+   "de": 379,
+   "ate": 671
+  },
+  {
+   "from": "Sehyeon",
+   "to": "Sehyun"
+  },
+  {
+   "from": "Yeongji",
+   "to": "Yeongki"
+  },
+  {
+   "from": "Younggi",
+   "to": "Yeongki"
+  },
+  {
+   "from": "Rapaz de gola alta",
+   "to": "Howard",
+   "de": 504,
+   "ate": 517
+  },
+  {
+   "from": "Yoon Hyunwoo",
+   "to": "Dojun"
+  },
+  {
+   "from": "Hyunwoo",
+   "to": "Dojun"
+  },
+  {
+   "from": "Kim Dojun",
+   "to": "Dojun"
+  },
+  {
+   "from": "Vovô Yangcheol",
+   "to": "Yangcheol"
+  },
+  {
+   "from": "Chairman",
+   "to": "Yangcheol"
+  },
+  {
+   "from": "Yeongji",
+   "to": "Yeongki"
+  },
+  {
+   "from": "Younggi",
+   "to": "Yeongki"
+  },
+  {
+   "from": "Sehyeon",
+   "to": "Sehyun"
+  },
+  {
+   "from": "Sehyun Sehyeon",
+   "to": "Sehyun"
+  },
+  {
+   "from": "Choi Seobang",
+   "to": "Choi"
+  }
+ ],
+ "wrong": []
+}

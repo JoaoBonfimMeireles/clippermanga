@@ -1,0 +1,169 @@
+[
+  {
+    "name": "Jin Dojun",
+    "look": "menino de terno e gravata-borboleta, cinto de segurança; é o protagonista no corpo infantil",
+    "aliases": [
+      "Dojun",
+      "Yoon Hyunwoo",
+      "Hyunwoo",
+      "Chefe Yoon",
+      "Kim Dojun",
+      "Dojun (pensamento)",
+      "Dojun (pensando)",
+      "Dojun (reação)",
+      "Jin Dojun (protagonista)",
+      "protagonista",
+      "Protagonista",
+      "o protagonista"
+    ],
+    "protagonist": true,
+    "identities": [
+      {
+        "name": "Yoon Hyunwoo",
+        "from": 1
+      },
+      {
+        "name": "Jin Dojun",
+        "from": 40
+      }
+    ],
+    "short": "Dojun"
+  },
+  {
+    "name": "Jin Yangcheol",
+    "look": "idoso de cabelo grisalho penteado, terno escuro, rosto severo ou sorriso largo",
+    "aliases": [
+      "Yangcheol",
+      "Vovô Yangcheol",
+      "Presidente",
+      "Chairman"
+    ]
+  },
+  {
+    "name": "Lee Hakjae",
+    "look": "homem de óculos, terno escuro, cabelo penteado, chefe da secretaria",
+    "aliases": [
+      "Hakjae",
+      "Chefe Hakjae"
+    ]
+  },
+  {
+    "name": "Jin Yoongi",
+    "look": "pai de Dojun, filho mais novo; cineasta, terno, cabelo penteado",
+    "aliases": [
+      "Yoongi",
+      "Pai"
+    ]
+  },
+  {
+    "name": "Jin Yeongki",
+    "look": "homem de terno escuro, cabelo penteado, sentado em poltrona; vice-presidente",
+    "aliases": [
+      "Yeongki",
+      "Yeongji",
+      "Younggi"
+    ]
+  },
+  {
+    "name": "Martin Bell",
+    "look": "homem de terno escuro, cabelo penteado, sorriso largo",
+    "aliases": [
+      "Martin"
+    ]
+  },
+  {
+    "name": "Youngjun",
+    "look": "homem de terno escuro, cabelo penteado, sentado no sofá"
+  },
+  {
+    "name": "Kangjun",
+    "look": "menino primo de Dojun, chora com perna machucada",
+    "aliases": [
+      "Kang-jun"
+    ]
+  },
+  {
+    "name": "Cunhada",
+    "look": "mulher de cabelo preso, blusa cinza, tom áspero"
+  },
+  {
+    "name": "Kim",
+    "look": "homem de casaco xadrez, cabelo castanho curto",
+    "aliases": [
+      "gerente assistente Kim"
+    ]
+  },
+  {
+    "name": "Oh Sehyun",
+    "look": "homem de terno escuro, cabelo penteado, sorridente; investidor, amigo do pai",
+    "aliases": [
+      "Sehyun",
+      "Sehyeon",
+      "Sehyun Sehyeon"
+    ]
+  },
+  {
+    "name": "James",
+    "look": "homem de terno escuro, cabelo penteado"
+  },
+  {
+    "name": "Jong-cheol",
+    "look": "presidente da Soonyang Constructions; óculos de aro, cabelo preto liso, terno"
+  },
+  {
+    "name": "Sangjun",
+    "look": "menino de cabelo curto, uniforme escolar"
+  },
+  {
+    "name": "Howard Jean",
+    "look": "rapaz de gola alta preta e jaqueta, cabelo castanho penteado",
+    "aliases": [
+      "Howard"
+    ]
+  },
+  {
+    "name": "Jungcheol",
+    "look": "homem mais velho, cabelo grisalho ralo, terno escuro, rosto severo"
+  },
+  {
+    "name": "Hye-Kyung",
+    "look": "cabelo castanho-avermelhado ondulado até os ombros, casaco xadrez losango"
+  },
+  {
+    "name": "Choi",
+    "look": "genro da família Jin; close furioso",
+    "aliases": [
+      "Choi Seobang"
+    ]
+  },
+  {
+    "name": "Li",
+    "look": "citada, não aparece"
+  },
+  {
+    "name": "Dae",
+    "look": "presidente do estado, nome citado, aparência não mostrada"
+  },
+  {
+    "name": "Jin Kyungjun",
+    "look": "irmão de Dojun; aparência não mostrada",
+    "aliases": [
+      "Kyungjun"
+    ]
+  },
+  {
+    "name": "Hyunji",
+    "look": "filha do casal da loja; não aparece"
+  },
+  {
+    "name": "Hong",
+    "look": "citado, aparência não mostrada",
+    "aliases": [
+      "Presidente Hong"
+    ]
+  },
+  {
+    "name": "Daehyun",
+    "look": "(aparência ainda não vista) rival da Soonyang; alvo da isca da mídia (cap. 18)."
+  }
+]

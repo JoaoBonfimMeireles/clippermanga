@@ -1,0 +1,69 @@
+{
+ "sig": "3e4cdf4438689e10",
+ "at": "2026-12-08T23:27:39.471Z",
+ "protagonist": {
+  "name": "Oscar",
+  "short": "Oscar",
+  "aliases": [
+   "Santo da Espada",
+   "eu, Oscar"
+  ],
+  "identities": [
+   {
+    "name": "Oscar",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Examinadora",
+   "to": "Ruth",
+   "de": 231,
+   "ate": 310
+  },
+  {
+   "from": "Mulher de óculos",
+   "to": "Ruth",
+   "de": 218,
+   "ate": 227
+  },
+  {
+   "from": "Homem de tapa-olho",
+   "to": "Eamon",
+   "de": 408,
+   "ate": 575
+  },
+  {
+   "from": "Maga",
+   "to": "Isabelle",
+   "de": 58,
+   "ate": 75
+  },
+  {
+   "from": "Maga",
+   "to": "Lily",
+   "de": 280,
+   "ate": 302
+  },
+  {
+   "from": "Alguém",
+   "to": "Isabelle",
+   "de": 65,
+   "ate": 65
+  },
+  {
+   "from": "Lowell",
+   "to": "Lily"
+  },
+  {
+   "from": "Guilocis",
+   "to": "Zazan"
+  },
+  {
+   "from": "Princesa Imperial",
+   "to": "Ariel"
+  }
+ ],
+ "wrong": []
+}

@@ -1,0 +1,251 @@
+{
+ "sig": "c2fd9e79480f21d6",
+ "at": "2026-12-08T23:36:38.237Z",
+ "protagonist": {
+  "name": "Limon Aspelder",
+  "short": "Limon",
+  "aliases": [
+   "Espada Enferrujada",
+   "Rusted Sword",
+   "Rusted",
+   "Sword",
+   "Sword Lord",
+   "Lorde",
+   "Senhor da Espada",
+   "Soberano da Espada",
+   "líder de equipe",
+   "líder do T-Team",
+   "Joo-heon",
+   "Figura-do-cabelo-claro",
+   "Espadachim"
+  ],
+  "identities": [
+   {
+    "name": "Limon Aspelder",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Joo-heon",
+   "to": "Limon"
+  },
+  {
+   "from": "Figura-do-cabelo-claro",
+   "to": "Limon",
+   "de": 414,
+   "ate": 752
+  },
+  {
+   "from": "Sword",
+   "to": "Limon",
+   "de": 183,
+   "ate": 364
+  },
+  {
+   "from": "Lorde",
+   "to": "Limon",
+   "de": 277,
+   "ate": 530
+  },
+  {
+   "from": "Espadachim",
+   "to": "Limon",
+   "de": 67,
+   "ate": 172
+  },
+  {
+   "from": "Sorridente",
+   "to": "Limon",
+   "de": 504,
+   "ate": 580
+  },
+  {
+   "from": "Coque",
+   "to": "Qingwei",
+   "de": 165,
+   "ate": 165
+  },
+  {
+   "from": "Dama-do-dragao",
+   "to": "Qingwei",
+   "de": 504,
+   "ate": 665
+  },
+  {
+   "from": "Moça-do-grampo",
+   "to": "Qingwei",
+   "de": 458,
+   "ate": 751
+  },
+  {
+   "from": "Princesa-dragão",
+   "to": "Qingwei",
+   "de": 129,
+   "ate": 171
+  },
+  {
+   "from": "Princesa",
+   "to": "Qingwei",
+   "de": 207,
+   "ate": 478
+  },
+  {
+   "from": "Mulher-do-coque",
+   "to": "Qingwei",
+   "de": 199,
+   "ate": 464
+  },
+  {
+   "from": "Mulher de vestido escuro",
+   "to": "Qingwei",
+   "de": 183,
+   "ate": 205
+  },
+  {
+   "from": "Mulher-de-vestido-escuro",
+   "to": "Qingwei",
+   "de": 190,
+   "ate": 190
+  },
+  {
+   "from": "Mulher de bob",
+   "to": "Na-gyeong",
+   "de": 106,
+   "ate": 136
+  },
+  {
+   "from": "Mulher-bob",
+   "to": "Na-gyeong",
+   "de": 141,
+   "ate": 260
+  },
+  {
+   "from": "Mulher-de-bob",
+   "to": "Na-gyeong",
+   "de": 240,
+   "ate": 277
+  },
+  {
+   "from": "Jeong-su",
+   "to": "Jeong-soo"
+  },
+  {
+   "from": "Olhos-brilhantes",
+   "to": "Yong-chan",
+   "de": 160,
+   "ate": 306
+  },
+  {
+   "from": "Atacante-escuro",
+   "to": "Yong-chan",
+   "de": 271,
+   "ate": 400
+  },
+  {
+   "from": "Figura-sem-camisa",
+   "to": "Cheon-gi",
+   "de": 634,
+   "ate": 702
+  },
+  {
+   "from": "Figura-iluminada",
+   "to": "Cheon-gi",
+   "de": 635,
+   "ate": 657
+  },
+  {
+   "from": "Park",
+   "to": "Hyeon-gun",
+   "de": 731,
+   "ate": 743
+  },
+  {
+   "from": "Joo-heon",
+   "to": "Limon",
+   "de": 12,
+   "ate": 692
+  },
+  {
+   "from": "Raon Ascler",
+   "to": "Limon"
+  },
+  {
+   "from": "Espada Enferrujada",
+   "to": "Limon"
+  },
+  {
+   "from": "Rusted Sword",
+   "to": "Limon"
+  },
+  {
+   "from": "Rusted",
+   "to": "Limon"
+  },
+  {
+   "from": "Sword",
+   "to": "Limon"
+  },
+  {
+   "from": "Sword Lord",
+   "to": "Limon"
+  },
+  {
+   "from": "Joo-heon",
+   "to": "Limon"
+  },
+  {
+   "from": "Princesa-dragão",
+   "to": "Qingwei"
+  },
+  {
+   "from": "Coque",
+   "to": "Qingwei"
+  },
+  {
+   "from": "Soberano Infinito",
+   "to": "Cheon-gi"
+  },
+  {
+   "from": "Na-kyeong",
+   "to": "Na-gyeong"
+  },
+  {
+   "from": "Nakyeong",
+   "to": "Na-gyeong"
+  },
+  {
+   "from": "Jeong-su",
+   "to": "Jeong-soo"
+  },
+  {
+   "from": "Kang Jeong-su",
+   "to": "Jeong-soo"
+  },
+  {
+   "from": "Olhos-brilhantes",
+   "to": "Yong-chan"
+  },
+  {
+   "from": "Atacante-escuro",
+   "to": "Yong-chan"
+  },
+  {
+   "from": "Hyeon-gun",
+   "to": "Park"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Joo-heon",
+   "to": "Limon",
+   "de": 12,
+   "ate": 692
+  },
+  {
+   "name": "Raon Ascler",
+   "to": "Limon"
+  }
+ ]
+}

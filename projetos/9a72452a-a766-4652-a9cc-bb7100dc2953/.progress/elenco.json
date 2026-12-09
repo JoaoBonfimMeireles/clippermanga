@@ -1,0 +1,47 @@
+{
+ "sig": "7e3ce6facdaa8019",
+ "at": "2026-12-08T23:30:13.643Z",
+ "protagonist": {
+  "name": "Hansu Lee",
+  "short": "Hansu",
+  "aliases": [
+   "Bjorn",
+   "Bjorn Yandel",
+   "Bjorn, filho de Yandel",
+   "o protagonista"
+  ],
+  "identities": [
+   {
+    "name": "Hansu Lee",
+    "from": 1
+   },
+   {
+    "name": "Bjorn, filho de Yandel",
+    "from": 27
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "o protagonista",
+   "to": "Hansu",
+   "de": 1,
+   "ate": 74
+  },
+  {
+   "from": "Elfa",
+   "to": "Erwen",
+   "de": 436,
+   "ate": 898
+  },
+  {
+   "from": "Bjorn",
+   "to": "Hansu"
+  },
+  {
+   "from": "Bjorn Yandel",
+   "to": "Hansu"
+  }
+ ],
+ "wrong": []
+}

@@ -1,0 +1,121 @@
+{
+ "sig": "5583c38c60897e30",
+ "at": "2026-12-08T23:38:04.310Z",
+ "protagonist": {
+  "name": "Bai Chen",
+  "short": "Chen",
+  "aliases": [
+   "Chen",
+   "Bai Chen",
+   "Protagonista",
+   "Chen (pensamento)",
+   "Irmão Chen"
+  ],
+  "identities": [
+   {
+    "name": "Bai Chen",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Protagonista",
+   "to": "Chen",
+   "de": 294,
+   "ate": 567
+  },
+  {
+   "from": "Chen (pensamento)",
+   "to": "Chen",
+   "de": 408,
+   "ate": 577
+  },
+  {
+   "from": "Mago",
+   "to": "Yang",
+   "de": 218,
+   "ate": 218
+  },
+  {
+   "from": "Senhor",
+   "to": "Sasha",
+   "de": 314,
+   "ate": 340
+  },
+  {
+   "from": "Qin",
+   "to": "Mingfei",
+   "de": 575,
+   "ate": 577
+  },
+  {
+   "from": "Wang",
+   "to": "Yufei"
+  },
+  {
+   "from": "Guerreiro de Cabelo",
+   "to": "Yufei",
+   "de": 290,
+   "ate": 380
+  },
+  {
+   "from": "Anjo",
+   "to": "Reign",
+   "de": 371,
+   "ate": 372
+  },
+  {
+   "from": "Irmão Chen",
+   "to": "Chen"
+  },
+  {
+   "from": "Arquiduque Demônio Sasha",
+   "to": "Sasha"
+  },
+  {
+   "from": "Qin",
+   "to": "Mingfei"
+  },
+  {
+   "from": "Yufei",
+   "to": "Wang"
+  },
+  {
+   "from": "Tianyu",
+   "to": "Zheng Tianyu"
+  },
+  {
+   "from": "Rayne",
+   "to": "Reign"
+  },
+  {
+   "from": "Xiaofang",
+   "to": "Zhang"
+  },
+  {
+   "from": "Meredia",
+   "to": "Meridia"
+  },
+  {
+   "from": "Lady Meridia",
+   "to": "Meridia"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Joo-heon",
+   "to": "",
+   "de": 202,
+   "ate": 481
+  },
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Jooheon",
+   "to": ""
+  }
+ ]
+}

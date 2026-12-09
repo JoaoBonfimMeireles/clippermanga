@@ -1,0 +1,132 @@
+{
+ "sig": "010d26a11b86a308",
+ "at": "2026-12-08T23:24:51.983Z",
+ "protagonist": {
+  "name": "Vera",
+  "short": "Vera",
+  "aliases": [
+   "Bera",
+   "Rei da Sarjeta",
+   "Protagonista",
+   "o protagonista",
+   "O protagonista",
+   "Protagonista (pensamento)",
+   "Vera (pensamento)",
+   "Vera (provável)"
+  ],
+  "identities": [
+   {
+    "name": "Vera",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Protagonista",
+   "to": "Vera"
+  },
+  {
+   "from": "o protagonista",
+   "to": "Vera"
+  },
+  {
+   "from": "O protagonista",
+   "to": "Vera"
+  },
+  {
+   "from": "Protagonista (pensamento)",
+   "to": "Vera"
+  },
+  {
+   "from": "Vera (pensamento)",
+   "to": "Vera"
+  },
+  {
+   "from": "Vera (provável)",
+   "to": "Vera",
+   "de": 675,
+   "ate": 682
+  },
+  {
+   "from": "Figura à direita",
+   "to": "Vera",
+   "de": 687,
+   "ate": 687
+  },
+  {
+   "from": "Renée (pensamento)",
+   "to": "Renee"
+  },
+  {
+   "from": "Mulher da porta",
+   "to": "Renee",
+   "de": 578,
+   "ate": 578
+  },
+  {
+   "from": "Vargo (pensamento)",
+   "to": "Vargo"
+  },
+  {
+   "from": "Trevo",
+   "to": "Trevor"
+  },
+  {
+   "from": "Trebo",
+   "to": "Trevor"
+  },
+  {
+   "from": "Idosa",
+   "to": "Theresa",
+   "de": 1244,
+   "ate": 1289
+  },
+  {
+   "from": "Deus dos Juramentos",
+   "to": "Lushan"
+  },
+  {
+   "from": "Bargo",
+   "to": "Vargo"
+  },
+  {
+   "from": "Bera",
+   "to": "Vera"
+  },
+  {
+   "from": "René",
+   "to": "Renée"
+  },
+  {
+   "from": "Santa",
+   "to": "Renée"
+  },
+  {
+   "from": "Bargo",
+   "to": "Vargo"
+  },
+  {
+   "from": "Trevo",
+   "to": "Trevor"
+  },
+  {
+   "from": "Trebo",
+   "to": "Trevor"
+  },
+  {
+   "from": "Aisha Dragonov",
+   "to": "Aisha"
+  },
+  {
+   "from": "Terisa",
+   "to": "Theresa"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Bargo",
+   "to": "Vargo"
+  }
+ ]
+}

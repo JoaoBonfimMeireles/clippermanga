@@ -1,0 +1,260 @@
+{
+ "sig": "e6901fdc364d37c4",
+ "at": "2026-12-08T23:26:01.261Z",
+ "protagonist": {
+  "name": "Jiang Chen",
+  "short": "Jiang",
+  "aliases": [
+   "Jiang Chen",
+   "Chefe Jiang",
+   "Boss Jiang",
+   "Sr. Jiang",
+   "Irmão Jiang",
+   "Protagonista",
+   "Rapaz",
+   "Rapaz de moletom vermelho"
+  ],
+  "identities": [
+   {
+    "name": "Jiang Chen",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Protagonista",
+   "to": "Jiang",
+   "de": 38,
+   "ate": 292
+  },
+  {
+   "from": "Rapaz",
+   "to": "Jiang",
+   "de": 58,
+   "ate": 305
+  },
+  {
+   "from": "Rapaz de moletom vermelho",
+   "to": "Jiang",
+   "de": 59,
+   "ate": 220
+  },
+  {
+   "from": "Protagonista (moletom vermelho)",
+   "to": "Jiang",
+   "de": 43,
+   "ate": 196
+  },
+  {
+   "from": "Protagonista (jovem de moletom vermelho)",
+   "to": "Jiang",
+   "de": 30,
+   "ate": 48
+  },
+  {
+   "from": "Protagonista de moletom vermelho",
+   "to": "Jiang",
+   "de": 61,
+   "ate": 215
+  },
+  {
+   "from": "Protagonista de cabelo castanho",
+   "to": "Jiang",
+   "de": 237,
+   "ate": 240
+  },
+  {
+   "from": "Rapaz de cabelo castanho",
+   "to": "Jiang",
+   "de": 281,
+   "ate": 305
+  },
+  {
+   "from": "Homem de cabelo castanho",
+   "to": "Jiang",
+   "de": 251,
+   "ate": 275
+  },
+  {
+   "from": "Homem",
+   "to": "Jiang",
+   "de": 146,
+   "ate": 146
+  },
+  {
+   "from": "Homem",
+   "to": "Jiang",
+   "de": 251,
+   "ate": 275
+  },
+  {
+   "from": "Jiang (pensamento)",
+   "to": "Jiang"
+  },
+  {
+   "from": "Rapaz (pensamento)",
+   "to": "Jiang",
+   "de": 78,
+   "ate": 182
+  },
+  {
+   "from": "Chefe Jiang",
+   "to": "Jiang"
+  },
+  {
+   "from": "Boss Jiang",
+   "to": "Jiang"
+  },
+  {
+   "from": "Filho",
+   "to": "Jiang",
+   "de": 33,
+   "ate": 33
+  },
+  {
+   "from": "Jovem de moletom vermelho (Jiang)",
+   "to": "Jiang",
+   "de": 33,
+   "ate": 33
+  },
+  {
+   "from": "Garoto de moletom vermelho",
+   "to": "Jiang",
+   "de": 177,
+   "ate": 179
+  },
+  {
+   "from": "Rapaz de capuz vermelho",
+   "to": "Jiang",
+   "de": 166,
+   "ate": 170
+  },
+  {
+   "from": "Mulher loira",
+   "to": "Jiao",
+   "de": 59,
+   "ate": 305
+  },
+  {
+   "from": "Loira",
+   "to": "Jiao",
+   "de": 63,
+   "ate": 305
+  },
+  {
+   "from": "Loira de jaqueta preta",
+   "to": "Jiao",
+   "de": 99,
+   "ate": 136
+  },
+  {
+   "from": "Mulher loira de jaqueta preta",
+   "to": "Jiao",
+   "de": 78,
+   "ate": 82
+  },
+  {
+   "from": "Mulher loira de roupão rosa",
+   "to": "Jiao",
+   "de": 236,
+   "ate": 240
+  },
+  {
+   "from": "Mulher",
+   "to": "Jiao",
+   "de": 57,
+   "ate": 233
+  },
+  {
+   "from": "Jiao Jiao",
+   "to": "Jiao"
+  },
+  {
+   "from": "Jiao (provável)",
+   "to": "Jiao",
+   "de": 324,
+   "ate": 366
+  },
+  {
+   "from": "Garota loira",
+   "to": "Jiao",
+   "de": 132,
+   "ate": 135
+  },
+  {
+   "from": "Garota",
+   "to": "Jiao",
+   "de": 131,
+   "ate": 135
+  },
+  {
+   "from": "Garota",
+   "to": "Yao-Yao",
+   "de": 262,
+   "ate": 284
+  },
+  {
+   "from": "Jiayu",
+   "to": "Yao-Yao",
+   "de": 276,
+   "ate": 280
+  },
+  {
+   "from": "Garota de cabelo prateado",
+   "to": "Yao-Yao",
+   "de": 262,
+   "ate": 285
+  },
+  {
+   "from": "Garota de cabelo azul",
+   "to": "Yao-Yao",
+   "de": 268,
+   "ate": 269
+  },
+  {
+   "from": "Homem invasor",
+   "to": "Lei",
+   "de": 199,
+   "ate": 200
+  },
+  {
+   "from": "Homem",
+   "to": "Lei",
+   "de": 200,
+   "ate": 200
+  },
+  {
+   "from": "Gerente",
+   "to": "Liu",
+   "de": 439,
+   "ate": 448
+  },
+  {
+   "from": "Boss Jiang",
+   "to": "Jiang"
+  },
+  {
+   "from": "Sr. Jiang",
+   "to": "Jiang"
+  },
+  {
+   "from": "Irmão Jiang",
+   "to": "Jiang"
+  },
+  {
+   "from": "Jiao Jiao",
+   "to": "Jiao"
+  },
+  {
+   "from": "Jiayu",
+   "to": "Yao-Yao"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  }
+ ]
+}

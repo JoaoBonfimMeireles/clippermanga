@@ -1,0 +1,163 @@
+{
+ "sig": "c54d9c5fbca23022",
+ "at": "2026-12-08T23:44:06.598Z",
+ "protagonist": {
+  "name": "Berge Deyas",
+  "short": "Berge",
+  "aliases": [
+   "Berge",
+   "Berze",
+   "Berze Deyas",
+   "Berge Deias",
+   "Demônio",
+   "Rei Demônio",
+   "Demon King",
+   "Lorde Berge",
+   "Demônio das Chamas"
+  ],
+  "identities": [
+   {
+    "name": "Berge Deyas",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Killen",
+   "to": "Hillen"
+  },
+  {
+   "from": "Ornada",
+   "to": "Ernan"
+  },
+  {
+   "from": "Loira",
+   "to": "Ernan",
+   "de": 204,
+   "ate": 926
+  },
+  {
+   "from": "Princesa Anã",
+   "to": "Luise"
+  },
+  {
+   "from": "Líder",
+   "to": "Krutu",
+   "de": 588,
+   "ate": 591
+  },
+  {
+   "from": "Vendedor",
+   "to": "Jetoson",
+   "de": 1006,
+   "ate": 1037
+  },
+  {
+   "from": "Berze",
+   "to": "Berge"
+  },
+  {
+   "from": "Berze Deyas",
+   "to": "Berge"
+  },
+  {
+   "from": "Berge Deias",
+   "to": "Berge"
+  },
+  {
+   "from": "Demon King",
+   "to": "Berge"
+  },
+  {
+   "from": "Hillen Cargill",
+   "to": "Hillen"
+  },
+  {
+   "from": "Hillan",
+   "to": "Hillen"
+  },
+  {
+   "from": "Hillan Kargil",
+   "to": "Hillen"
+  },
+  {
+   "from": "Hilen Kagil",
+   "to": "Hillen"
+  },
+  {
+   "from": "Killen",
+   "to": "Hillen"
+  },
+  {
+   "from": "Ornada",
+   "to": "Ernan"
+  },
+  {
+   "from": "Louise",
+   "to": "Luise"
+  },
+  {
+   "from": "Louise Werft",
+   "to": "Luise"
+  },
+  {
+   "from": "Princesa Anã",
+   "to": "Luise"
+  },
+  {
+   "from": "Roger Fridri",
+   "to": "Roger"
+  },
+  {
+   "from": "Loger",
+   "to": "Roger"
+  },
+  {
+   "from": "Loger Fridrich",
+   "to": "Roger"
+  },
+  {
+   "from": "Draxen Doloof",
+   "to": "Draxen"
+  },
+  {
+   "from": "Draxon",
+   "to": "Draxen"
+  },
+  {
+   "from": "Kaede Zespine",
+   "to": "Kaede"
+  },
+  {
+   "from": "Chifrudo",
+   "to": "Elmo Chifrudo"
+  },
+  {
+   "from": "Espetado",
+   "to": "Fugitivo Espetado"
+  },
+  {
+   "from": "Jason Kokmundo",
+   "to": "Jason"
+  },
+  {
+   "from": "Jayson",
+   "to": "Jason"
+  },
+  {
+   "from": "Arquiduque Arkaine",
+   "to": "Arkaine"
+  },
+  {
+   "from": "Ceniel",
+   "to": "Seniel"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Berje",
+   "to": ""
+  }
+ ]
+}

@@ -1,0 +1,658 @@
+[
+ {
+  "name": "Ohjin",
+  "look": "cabelo castanho escuro espetado, jaqueta escura, colete sobre camisa clara, rosto assustado, protagonista veterinário"
+ },
+ {
+  "name": "Catlus",
+  "look": "morcego-da-fruta pequeno e magro, sem energia, de asas e rosto franzido"
+ },
+ {
+  "name": "Colar brilhante",
+  "look": "colar de corrente com pingente oval de asa de morcego, brilha"
+ },
+ {
+  "name": "Candidato de capuz",
+  "look": "capuz escuro, sentado de costas na fila de cadeiras"
+ },
+ {
+  "name": "Selena",
+  "look": "Assistente de capuz, séria, usa magia; sai sem licença durante exame."
+ },
+ {
+  "name": "Ppojjak",
+  "look": "Lagarto redondo cinza de olhos grandes, mascote de Ohjin que vira salamandra"
+ },
+ {
+  "name": "Dono do cão",
+  "look": "cabelo castanho-escuro curto, suéter cinza listrado de gola, expressão cansada, mão no ouvido"
+ },
+ {
+  "name": "Cão",
+  "look": "cão salsicha de pelagem escura, pata dianteira enfaixada, coleira"
+ },
+ {
+  "name": "Salamandra",
+  "look": "criatura redonda escura, olhos brancos grandes, boca dentada, solta fogo"
+ },
+ {
+  "name": "Aldeões",
+  "look": "grupo de aldeões com roupas simples e sacolas, reunidos na porta de casa de enxaimel"
+ },
+ {
+  "name": "Animal ferido",
+  "look": "animal peludo cinza, pata dianteira com espinho, grita de dor"
+ },
+ {
+  "name": "Chyuchyu",
+  "look": "Cão branco felpudo, ferido e exausto; também chamado Max"
+ },
+ {
+  "name": "Assistente",
+  "look": "cabelo claro encaracolado, rosto suado, colete escuro com colarinho"
+ },
+ {
+  "name": "Cabeça espetada",
+  "look": "cabelo espetado no topo, cortada embaixo do quadro, fala de fora de cena"
+ },
+ {
+  "name": "Jake",
+  "look": "morador isolado longe da vila, mora com cachorro; ainda não aparece"
+ },
+ {
+  "name": "Soldado de cabelo claro",
+  "look": "cabelo claro espetado, gola alta, capa escura, segura fuzil, olhar sério"
+ },
+ {
+  "name": "Soldados",
+  "look": "três soldados de capa branca com rifles, de costas, visto de cima"
+ },
+ {
+  "name": "Mandrágora",
+  "look": "planta em vaso, folhas largas, rosto carrancudo"
+ },
+ {
+  "name": "Pingping",
+  "look": "criatura branca tipo hamster, cresceu de forma anormal"
+ },
+ {
+  "name": "Barão Doyle",
+  "look": "dono do lobo; não aparece nestas páginas, citado em fala"
+ },
+ {
+  "name": "Lobo de Doyle",
+  "look": "lobo escuro, olho brilhante, presas, coleira de espinhos"
+ },
+ {
+  "name": "Filhote ferido",
+  "look": "criatura clara deitada, marcas de garras no flanco, gemendo"
+ },
+ {
+  "name": "Guarda Central",
+  "look": "homem de armadura e capa escura, cabelo escuro, braço estendido à porta"
+ },
+ {
+  "name": "Magma",
+  "look": "lobo sanguefang de 11 meses, presas longas, gosta de batata-doce"
+ },
+ {
+  "name": "Monstro",
+  "look": "criatura felina escura, espinhos no pelo, estrela branca na testa, presas"
+ },
+ {
+  "name": "Nobre do lenço",
+  "look": "cabelo escuro penteado para trás, barba por fazer, lenço branco no pescoço"
+ },
+ {
+  "name": "Gato da almofada",
+  "look": "gato preto e branco deitado numa almofada clara sobre a mesa"
+ },
+ {
+  "name": "Gato-estrela",
+  "look": "criatura felina escura, espinhos no pelo, estrela branca na testa, patas brancas"
+ },
+ {
+  "name": "Sunja",
+  "look": "gato escuro com chifre, forma antiga de leão ao fundo, sentado"
+ },
+ {
+  "name": "Paciente",
+  "look": "cabelo castanho espetado, olhos fechados, envolto em névoa mágica"
+ },
+ {
+  "name": "Doyle",
+  "look": "Barão que chega à clínica acompanhado de dois homens, Seguidor e Garoto."
+ },
+ {
+  "name": "Mago louco",
+  "look": "cabelo escuro desgrenhado, olhos arregalados com óculos, hastes com hélices, vórtice escuro"
+ },
+ {
+  "name": "Elfo conjurador",
+  "look": "cabelo branco longo, orelhas pontudas, adorno dourado na testa, cajado, túnica branca"
+ },
+ {
+  "name": "Kalian",
+  "look": "cabelo branco longo, orelhas pontudas, adorno dourado na testa; elfo conjurador de cajado"
+ },
+ {
+  "name": "Elfa",
+  "look": "cabelo branco longo, orelhas pontudas, tiara, vestido claro sem mangas, sorriso de olhos fechados"
+ },
+ {
+  "name": "Lumi",
+  "look": "Peixe-voador idoso, deitado em almofada, perdeu a capacidade de voar"
+ },
+ {
+  "name": "Peixe-voador",
+  "look": "criatura redonda clara, olhos grandes, nadadeiras, flutua no ar"
+ },
+ {
+  "name": "Grupo olhando o céu",
+  "look": "três ou quatro pessoas de capa e roupas simples, sorrindo e olhando para cima"
+ },
+ {
+  "name": "Planta",
+  "look": "planta de folhas largas no topo, rosto zangado ou chorando, vaso"
+ },
+ {
+  "name": "Bloobs",
+  "look": "criaturas redondas claras com manchas escuras, olhos fechados, em bando flutuando"
+ },
+ {
+  "name": "Aetherion",
+  "look": "Ordem citada em balão; aparência não mostrada"
+ },
+ {
+  "name": "Bloob",
+  "look": "criatura branca de manchas escuras, multiplica-se em enxame, se diz sagrada"
+ },
+ {
+  "name": "Adrian",
+  "look": "cabelo claro encaracolado, jaleco branco, colarinho de renda"
+ },
+ {
+  "name": "Marianne",
+  "look": "cabelo castanho-claro preso em penteado, ombros nus, vestido escuro estampado, sentada no sofá"
+ },
+ {
+  "name": "Unicórnio",
+  "look": "criatura branca de chifre longo, em ilustração"
+ },
+ {
+  "name": "Cupido",
+  "look": "unicórnio branco, crina ondulada, chifre em espiral, suado, boca aberta"
+ },
+ {
+  "name": "Lulu",
+  "look": "Personagem citado na página 431 junto de Panda e Ppojjak; aparência não descrita."
+ },
+ {
+  "name": "Joo-heon",
+  "look": "cabelo castanho escuro espetado, colete escuro sobre camisa clara, sorriso largo, suado"
+ },
+ {
+  "name": "Shamir",
+  "look": "hidra gêmea de escamas cinza-claras, duas cabeças, paciente do hospital"
+ },
+ {
+  "name": "Serpente",
+  "look": "serpente gigante escamosa, presas afiadas, língua bifurcada, enrolada no protagonista"
+ },
+ {
+  "name": "Nobre",
+  "look": "boina escura, casaco com gola de pele, gravata-borboleta, bigode, suado"
+ },
+ {
+  "name": "Interlocutor",
+  "look": "Cabelo claro preso em rabo de cavalo, veste terno escuro."
+ },
+ {
+  "name": "Pio",
+  "look": "sorri de mãos juntas ao lado de Ohjin, explica a recuperação dos nervos"
+ },
+ {
+  "name": "Aldeão",
+  "look": "cabelo escuro cacheado, rosto suado, sorriso tenso"
+ },
+ {
+  "name": "Nobre do espelho",
+  "look": "cabelo claro longo ondulado, capa escura, segura frasco ou espelho brilhante"
+ },
+ {
+  "name": "Gato branco",
+  "look": "gato felpudo branco de orelhas pontudas, cara emburrada, no colo de Ohjin"
+ },
+ {
+  "name": "Ciúme",
+  "look": "figura chibi de cabelo claro em chamas, agachada, cara irritada, atrás de Joo-heon"
+ },
+ {
+  "name": "Lobinha",
+  "look": "criatura clara de focinho de lobo, gola de marinheiro, orelhas pontudas"
+ },
+ {
+  "name": "Julian",
+  "look": "Lobo Fenrir de pelagem branca felpuda, laço de gravata, 12 anos"
+ },
+ {
+  "name": "Pop",
+  "look": "criatura voadora animada que surge perto de Ohjin"
+ },
+ {
+  "name": "Dona do Pop",
+  "look": "cabelo castanho-claro cacheado, faixa na cabeça, sorriso de olhos fechados, xale vermelho"
+ },
+ {
+  "name": "Tir",
+  "look": "suado e sério, observa a destruição do hospital"
+ },
+ {
+  "name": "Gato",
+  "look": "gato felpudo branco de orelhas pontudas, no colo de Joo-heon"
+ },
+ {
+  "name": "Tutor do lobo",
+  "look": "cabelo castanho-escuro longo solto, camisa clara, suado, boca aberta"
+ },
+ {
+  "name": "Lobo do tutor",
+  "look": "lobo castanho-escuro com laço no pescoço, presas, rosnado"
+ },
+ {
+  "name": "Pato",
+  "look": "criatura branca de bico, olhos pequenos, no colo do Homem de boina"
+ },
+ {
+  "name": "Baronesa Claiz",
+  "look": "citada em fala; não aparece nestas páginas"
+ },
+ {
+  "name": "Príncipe Theo",
+  "look": "citado em rumor; não aparece nestas páginas"
+ },
+ {
+  "name": "Claiz",
+  "look": "Coque, leque, gola de pele, corada e suada; protagonista do capítulo, que busca a reserva da planta"
+ },
+ {
+  "name": "Bando",
+  "look": "aves brancas com crista e penas laterais, em bando, como Pop"
+ },
+ {
+  "name": "Dama da flor",
+  "look": "cabelo preso em coque com flor branca, costas viradas, ombros nus, vestido claro"
+ },
+ {
+  "name": "Dama morena",
+  "look": "cabelo escuro longo, franja reta, sorriso de olhos fechados, prendedor no cabelo, vestido claro, segura bandeja"
+ },
+ {
+  "name": "Chamberlain",
+  "look": "homem de monóculo, bigode fino, cabelo escuro penteado para trás, jabô e casaco escuro"
+ },
+ {
+  "name": "Laura",
+  "look": "citada por Claiz; não aparece nestas páginas"
+ },
+ {
+  "name": "Visitante de botas",
+  "look": "botas pretas e calça escura; visto só até os pés"
+ },
+ {
+  "name": "Convidado",
+  "look": "cabelo claro ondulado, estetoscópio, mãos juntas, sorrindo; diz ter médico não oficial pago"
+ },
+ {
+  "name": "Nobre do jabô",
+  "look": "cabelo claro ondulado penteado, jabô branco, paletó escuro, sorriso largo"
+ },
+ {
+  "name": "Louis Vuitton",
+  "look": "cabelo claro longo, máscara dourada, capuz escuro de gola alta; pode ser Elfa"
+ },
+ {
+  "name": "Chanel",
+  "look": "cabelo escuro, óculos, mãos juntas no queixo, terno escuro com corrente"
+ },
+ {
+  "name": "Mago",
+  "look": "cabelo escuro desgrenhado, óculos, sorriso de canto, dedo erguido"
+ },
+ {
+  "name": "Vendedor",
+  "look": "cabelo escuro, óculos, capa escura com corrente no peito, luva branca"
+ },
+ {
+  "name": "Galinha-de-fogo",
+  "look": "ave gigante cinza, crista pontuda de penas, olhos brancos fixos"
+ },
+ {
+  "name": "Pintinho",
+  "look": "pintinho cinza redondo de olhos semicerrados, em pilha de grãos"
+ },
+ {
+  "name": "Criada",
+  "look": "cabelo castanho-avermelhado preso em trança, sardas, capa com laço, avental"
+ },
+ {
+  "name": "Cavalo",
+  "look": "cavalo branco de crina ondulada, cabresto, orelhas pontudas"
+ },
+ {
+  "name": "Herdeiro",
+  "look": "cabelo claro penteado para trás, perfil afiado, olhar de canto, sério"
+ },
+ {
+  "name": "Galinha",
+  "look": "ave grande cinza e branca, crista espetada, olhos fechados, deitada e doente"
+ },
+ {
+  "name": "Seguidor",
+  "look": "cabelo escuro curto, colarinho branco, rosto suado de olhos fechados, segura pepino"
+ },
+ {
+  "name": "Filhote no pano",
+  "look": "criatura serpentiforme clara enrolada em pano, com rosto arredondado"
+ },
+ {
+  "name": "Cheep",
+  "look": "criatura branca, fofa e redonda, cabeça pequena com tufo, deitada, tosse e dorme muito"
+ },
+ {
+  "name": "Poof",
+  "look": "criatura branca fofa, irmão mais velho de Cheep, põe ovos"
+ },
+ {
+  "name": "Elizabeth",
+  "look": "criatura branca enorme, gravata-borboleta, rosto suado, orelhas longas"
+ },
+ {
+  "name": "Tartaruga",
+  "look": "tartaruguinha marrom-escura, abatida, no chão"
+ },
+ {
+  "name": "Mordomo",
+  "look": "óculos redondos, cabelo escuro penteado, gravata-borboleta, casaco escuro"
+ },
+ {
+  "name": "Dono",
+  "look": "cabelo castanho-escuro curto, suéter cinza listrado de gola, sorriso largo"
+ },
+ {
+  "name": "Mir",
+  "look": "cão felpudo claro de orelhas caídas, cara tímida, classificação Shamon dog"
+ },
+ {
+  "name": "Silva",
+  "look": "cão de pelagem escura, orelhas pontudas, classificação Draco dog, esperto"
+ },
+ {
+  "name": "Seonja",
+  "look": "gato escuro de espinhos, estrela branca na testa, patas brancas, sino no colar"
+ },
+ {
+  "name": "Mandol",
+  "look": "planta de folhas largas em vaso, rosto carrancudo, expressiva e assustada"
+ },
+ {
+  "name": "Nobre da boina",
+  "look": "boina escura, bigode e cavanhaque, casaco com gola de pele, gravata-borboleta, suado"
+ },
+ {
+  "name": "Lobos",
+  "look": "dois lobos escuros latindo, bocas abertas, pelagem eriçada"
+ },
+ {
+  "name": "Careca",
+  "look": "careca, cicatriz de pontos no pescoço, cara fechada, camisa escura"
+ },
+ {
+  "name": "Cirurgião",
+  "look": "cabelo escuro, rosto pálido, gola escura, visto de perfil com máscara"
+ },
+ {
+  "name": "Oficial do tricórnio",
+  "look": "homem de tricórnio escuro, jabô branco, casaco escuro, bigode, cabelo preso atrás"
+ },
+ {
+  "name": "Barão",
+  "look": "boina escura, bigode, brinco, casaco escuro com gola e jabô branco, suado (é o Nobre da boina da ficha)"
+ },
+ {
+  "name": "Assistente mascarado",
+  "look": "careca, máscara de tecido, faixa na cabeça, avental com babado, sem nome revelado"
+ },
+ {
+  "name": "Rabo de cavalo",
+  "look": "cabelo escuro preso em rabo de cavalo, terno escuro, de costas"
+ },
+ {
+  "name": "Nobre da gravata",
+  "look": "cabelo escuro penteado para trás, gravata-borboleta, suado, colarinho escuro"
+ },
+ {
+  "name": "Angela",
+  "look": "retrato emoldurado de criatura lobo, gola de babado, capa escura"
+ },
+ {
+  "name": "Voz fora de cena",
+  "look": "fala de fora do quadro, sem aparência mostrada"
+ },
+ {
+  "name": "Nobre-barba",
+  "look": "cabelo escuro, barba por fazer, roupa escura de gola, boca aberta falando"
+ },
+ {
+  "name": "Voz não identificada",
+  "look": "voz fora do quadro, balão de suspiro, figura listrada no canto"
+ },
+ {
+  "name": "Panda",
+  "look": "criatura tipo panda gorda, folha na boca, olhos semicerrados, pelagem branca e preta"
+ },
+ {
+  "name": "Cachorro",
+  "look": "cão cinza-claro de orelhas longas, deitado no chão, inconsciente"
+ },
+ {
+  "name": "Garotinho",
+  "look": "cabelo castanho-claro arrepiado, capuz ou boné, sorriso de olhos fechados, punho erguido"
+ },
+ {
+  "name": "Bela sem pernas",
+  "look": "cabelo loiro longo ondulado, de costas, sentada na grama, vestido escuro"
+ },
+ {
+  "name": "Gatinho",
+  "look": "gatinho escuro preso em rede de corda, miado, na árvore"
+ },
+ {
+  "name": "Grisalho",
+  "look": "cabelo claro/grisalho, camisa escura, visto de cima, sem rosto aparente"
+ },
+ {
+  "name": "Raposa",
+  "look": "Lobo branco felpudo, pata dianteira enfaixada, brilho ao redor, traumatizado"
+ },
+ {
+  "name": "Barbudo",
+  "look": "cabelo claro penteado para trás, barba por fazer, gravata e colete escuro, suado"
+ },
+ {
+  "name": "Lobo branco",
+  "look": "lobo branco felpudo, cicatriz na testa, olhar afiado"
+ },
+ {
+  "name": "Caçador da faixa",
+  "look": "cabelo escuro, faixa na cabeça, sorriso largo, segura mosquete"
+ },
+ {
+  "name": "Caçador da cicatriz",
+  "look": "cabelo castanho-avermelhado, cicatriz na bochecha, sorriso, segura mosquete"
+ },
+ {
+  "name": "Filhotinho branco",
+  "look": "criatura branca de orelhas pontudas, olhos grandes brilhantes"
+ },
+ {
+  "name": "Filhote do pano",
+  "look": "criatura clara serpentiforme enrolada em pano, rosto arredondado, orelhas pequenas"
+ },
+ {
+  "name": "Lobo escuro",
+  "look": "lobo escuro, olho brilhante, presas, coleira de espinhos"
+ },
+ {
+  "name": "Filhote listrado",
+  "look": "criatura clara listrada, cauda longa, orelhas pequenas, deitada sobre a Raposa"
+ },
+ {
+  "name": "Gato da luva",
+  "look": "gato cinza-claro de orelhas pontudas, carrega luva na boca"
+ },
+ {
+  "name": "Raposa-mãe",
+  "look": "raposa branca gigante, cauda longa em leque, rosto sereno"
+ },
+ {
+  "name": "Filhote-gato",
+  "look": "gatinho cinza claro de orelhas pontudas, cauda erguida, pequeno"
+ },
+ {
+  "name": "Gato preto",
+  "look": "gato preto de patas brancas, estrela branca na testa, desenho infantil"
+ },
+ {
+  "name": "Gato-preto",
+  "look": "gato preto de patas brancas, estrela branca na testa, desenho chibi infantil"
+ },
+ {
+  "name": "Elfo",
+  "look": "cabelo branco longo, tiara, túnica branca, orelhas pontudas"
+ },
+ {
+  "name": "Sabelsia",
+  "look": "serpente clara de corpo escamado, cabeça no chão, solta veneno quando perturbada"
+ },
+ {
+  "name": "Elfo branco",
+  "look": "cabelo claro, orelhas pontudas, adorno dourado na testa, sorriso pequeno"
+ },
+ {
+  "name": "Cajado cristalino",
+  "look": "cajado prateado com cristal brilhante no topo e ornamentos em espiral"
+ },
+ {
+  "name": "Elfo da tiara",
+  "look": "cabelo claro longo, orelhas pontudas, tiara dourada na testa, peitoral de armadura"
+ },
+ {
+  "name": "Elfo do cajado",
+  "look": "cabelo claro longo, adorno dourado na testa, orelhas pontudas, sorriso de olhos fechados, gotinha de suor"
+ },
+ {
+  "name": "Face snake",
+  "look": "cobra escura com padrões parecidos com rosto humano"
+ },
+ {
+  "name": "Elfo sorridente",
+  "look": "cabelo escuro curto, orelhas pontudas, colar com corrente, sorriso malicioso"
+ },
+ {
+  "name": "Leão-chifrudo",
+  "look": "leão de juba grande, chifre longo na testa, presas à mostra, olhar para baixo"
+ },
+ {
+  "name": "Monoceros",
+  "look": "criatura branca enorme, chifre longo e focinho grande, lendária"
+ },
+ {
+  "name": "Leão pálido",
+  "look": "leão de rosto claro, juba clara, presas, olhar sério"
+ },
+ {
+  "name": "Leão da esquerda",
+  "look": "juba escura, chifre branco, boca aberta lambendo"
+ },
+ {
+  "name": "Leão do topo",
+  "look": "chifre branco no alto, olhos fechados, atrás de Ohjin"
+ },
+ {
+  "name": "Leão da direita",
+  "look": "juba clara, chifre, presas, lambendo a orelha de Ohjin"
+ },
+ {
+  "name": "Elfo suado",
+  "look": "cabelo escuro, orelhas pontudas, colar com corrente, suado, lágrimas no rosto"
+ },
+ {
+  "name": "Coelhinho branco",
+  "look": "coelhinho branco pequeno de orelhas longas, grudado em outra pessoa"
+ },
+ {
+  "name": "Baronesa",
+  "look": "mulher de lenço escuro na cabeça, casaco escuro, perfil à esquerda"
+ },
+ {
+  "name": "Coelho",
+  "look": "coelho branco de orelhas longas, coleira com plaquinha"
+ },
+ {
+  "name": "Nobre sério",
+  "look": "cabelo escuro penteado para trás, sobrancelhas franzidas, rosto sério em sombra"
+ },
+ {
+  "name": "Funcionários curvados",
+  "look": "dois curvados de costas, cabelo escuro, um com trança, roupa escura"
+ },
+ {
+  "name": "Seo Joo-heon",
+  "look": "de bandana, colega veterinário de Ohjin, expressivo, às vezes suado e aflito"
+ },
+ {
+  "name": "Tutor",
+  "look": "suado e irritado, obedece ordem de destruição e ameaça a Criada"
+ },
+ {
+  "name": "Marianne Astrud",
+  "look": "jovem nobre de cabelo claro, ombro nu, cara de raiva, punhos cerrados"
+ },
+ {
+  "name": "Louis",
+  "look": "segura lista de itens, pede ervas e sementes a Adrian, usa capa"
+ },
+ {
+  "name": "Kalian Celestain",
+  "look": "elfo de cabelo branco longo, manto branco, adorno dourado na testa, segura cajado de cristal"
+ },
+ {
+  "name": "Carol",
+  "look": "Coelho fêmea, número 12 na gaiola, 3 meses"
+ },
+ {
+  "name": "Taylor",
+  "look": "Coelho macho, número 13 na gaiola, 3 meses"
+ },
+ {
+  "name": "Assistente careca",
+  "look": "careca, avental com babado, boca aberta gritando, rosto assustado"
+ },
+ {
+  "name": "Ser lendário",
+  "look": "cabelo longo trançado, coroa de flores, visto de costas, cercado de luz e flores"
+ },
+ {
+  "name": "Pet",
+  "look": "criatura branca fofa, faixa na cabeça, brilha e flutua"
+ },
+ {
+  "name": "Capa escura",
+  "look": "figura de capa escura, visto de lado, em movimento no clarão, rosto não visível"
+ },
+ {
+  "name": "Baron Doyle",
+  "look": "homem de cabelo castanho penteado para trás, barba curta, colarinho de jabô branco, sorriso"
+ }
+]

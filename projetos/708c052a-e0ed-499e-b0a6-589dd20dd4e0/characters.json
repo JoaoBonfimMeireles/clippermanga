@@ -1,1042 +1,190 @@
 [
- {
-  "name": "Aiden",
-  "look": "golpista de becos, camisa e gravata, suando; olhos brancos ao usar a técnica"
- },
- {
-  "name": "Pai",
-  "look": "Homem mais velho, usa óculos redondos e tem bigode."
- },
- {
-  "name": "Girl",
-  "look": "cavaleira amiga de Dame, cabelo claro, capa branca, julga Aiden"
- },
- {
-  "name": "Noel",
-  "look": "dono da janela do sistema 'Noel Astria Seamus'; aparência não mostrada"
- },
- {
-  "name": "Criança",
-  "look": "Criança de cabelo curto preso em um rabo de cavalo lateral."
- },
- {
-  "name": "Dame Noel",
-  "look": "Mulher de cabelos longos escuros, usa uniforme militar de cavaleira."
- },
- {
-  "name": "Noel Astria Simers",
-  "look": "Nome completo da Girl, jovem de cabelo claro preso em rabo de cavalo."
- },
- {
-  "name": "Stella",
-  "look": "Cavaleira com espada brilhante e runas, frequentemente associada a Lionheart"
- },
- {
-  "name": "Figura de cabelo escuro",
-  "look": "cabelo escuro longo, de costas, laço escuro no ombro, sentada à esquerda"
- },
- {
-  "name": "Noiva",
-  "look": "véu branco, vestido com laço grande, buquê; cabelo castanho-avermelhado, ambígua"
- },
- {
-  "name": "Noivo",
-  "look": "rosto oculto por um '?', terno escuro, gravata-borboleta, cabelo escuro"
- },
- {
-  "name": "Figura de capa escura",
-  "look": "capa escura longa, saltando com punho cerrado, em meio a efeitos sonoros"
- },
- {
-  "name": "Geil",
-  "look": "Cabelo escuro, capa escura longa, arma grande nas costas, olhar fechado"
- },
- {
-  "name": "Encapuzado",
-  "look": "capa escura com capuz, de pé perto das caixas, rosto oculto"
- },
- {
-  "name": "Figura sorridente",
-  "look": "cabelo escuro bagunçado, sorriso largo, olho brilhante, sob chuva"
- },
- {
-  "name": "Sombra",
-  "look": "criatura escura de olho branco brilhante, boca com dentes, garras; sem rosto completo"
- },
- {
-  "name": "Silhueta",
-  "look": "cabelo escuro, de costas, sob chuva, marca brilhante no ombro (identidade ambígua)"
- },
- {
-  "name": "Figura chibi de cabelo escuro",
-  "look": "versão chibi de cabelo escuro, rindo de olhos fechados, ao lado de Dame"
- },
- {
-  "name": "Figura de perfil",
-  "look": "cabelo escuro longo, perfil de rosto, boca fechada, capa clara com borda branca"
- },
- {
-  "name": "Loiro sorridente",
-  "look": "cabelo claro curto, sorriso de lado, ombro nu com pele de capa"
- },
- {
-  "name": "Cavaleira de cabelo curto",
-  "look": "cabelo claro curto tipo bob, ombreiras brancas, gola alta escura, expressão séria"
- },
- {
-  "name": "Figura de rosto na sombra",
-  "look": "cabelo claro penteado para trás, rosto na sombra, mão no pescoço, fundo escuro"
- },
- {
-  "name": "Figura de baixo",
-  "look": "cabeça escura de perfil, visível só na base do quadro"
- },
- {
-  "name": "Mensageiro",
-  "look": "Homem de lança e armadura, capa, gritando de boca aberta."
- },
- {
-  "name": "Figura de capa",
-  "look": "capa escura longa, de corpo inteiro, passando perto da bolsa"
- },
- {
-  "name": "Figura escura",
-  "look": "cabelo escuro, roupa escura, de costas na borda direita"
- },
- {
-  "name": "Guerreira de cabelo escuro",
-  "look": "cabelo escuro esvoaçante, roupa escura, em combate sob chuva, lança golpe"
- },
- {
-  "name": "Lutador de capa",
-  "look": "capa escura, braço estendido, em combate sob chuva com a Guerreira"
- },
- {
-  "name": "Figura de botas",
-  "look": "botas pretas altas, capa escura, pisando com raios no chão"
- },
- {
-  "name": "Figura de branco",
-  "look": "Roupa branca, mão estendida em meio a linhas de velocidade"
- },
- {
-  "name": "Figura de armadura",
-  "look": "armadura escura com ombreira, capa longa, de lado"
- },
- {
-  "name": "Boca aberta",
-  "look": "Close de boca aberta, suor na testa, cabelo castanho-avermelhado"
- },
- {
-  "name": "Vulto riscado",
-  "look": "Cabelo escuro riscado, roupa clara com laço no peito, cena de memória"
- },
- {
-  "name": "Vulto riscado da direita",
-  "look": "Cabelo escuro riscado, braço estendido, cena de memória"
- },
- {
-  "name": "Cabeça da frente",
-  "look": "cabeça clara de costas, primeiro plano inferior"
- },
- {
-  "name": "Capa Escura",
-  "look": "capa escura longa, de costas, ocupa a borda direita"
- },
- {
-  "name": "Daniel",
-  "look": "sétimo príncipe, loiro, capa de pele, sorriso de lado"
- },
- {
-  "name": "Figura alada",
-  "look": "cabelo claro longo, chifres, asas negras, diante da catedral"
- },
- {
-  "name": "Figura de armadura sagrada",
-  "look": "armadura escura com cruz no peitoral, mãos blindadas segurando espada"
- },
- {
-  "name": "Figura de capa ao fundo",
-  "look": "alta, cabelo claro longo, capa escura, ao fundo"
- },
- {
-  "name": "Empregada-chefe",
-  "look": "coque claro, faixa branca na cabeça, uniforme de empregada, grita ordens"
- },
- {
-  "name": "Empregada de tranças",
-  "look": "cabelo claro em tranças, peito volumoso, uniforme escuro com avental branco"
- },
- {
-  "name": "Empregada de coque",
-  "look": "coque claro, uniforme escuro, avental branco, corre de lado"
- },
- {
-  "name": "Empregada de rabo longo",
-  "look": "cabelo claro longo em rabo de cavalo, uniforme escuro, corre"
- },
- {
-  "name": "Empregada de laço",
-  "look": "laço branco grande nas costas, cabelo claro, corre inclinada"
- },
- {
-  "name": "Figura de cabelo claro comprido",
-  "look": "cabelo claro longo, de costas, sobre telhado com colunas"
- },
- {
-  "name": "Figura de pé",
-  "look": "pernas e saia escura, em pé ao lado da mulher caída"
- },
- {
-  "name": "Cabelo Claro",
-  "look": "cabelo claro espetado com mechas, primeiro plano, de lado"
- },
- {
-  "name": "Cavaleiro",
-  "look": "cabelo claro curto, armadura escura com ombreira, dentes cerrados"
- },
- {
-  "name": "Encapuzada",
-  "look": "capa escura, capuz, parada no meio do beco"
- },
- {
-  "name": "Armadura",
-  "look": "armadura escura com visor, de perfil, sem rosto visível"
- },
- {
-  "name": "Guarda-costas",
-  "look": "cabelo escuro, sobretudo longo escuro com ombreira, cachecol, de pé no salão"
- },
- {
-  "name": "Príncipe",
-  "look": "cabelo escuro bagunçado e espetado, sorriso largo, olhar brilhante; chamado de Alteza"
- },
- {
-  "name": "Barbudo",
-  "look": "barba curta, cabelo longo claro preso, rosto de perfil"
- },
- {
-  "name": "Dono das botas",
-  "look": "botas pretas e calça escura; só pés e canela visíveis"
- },
- {
-  "name": "Lester",
-  "look": "combatente do Reino Sagrado, suado, leal ao príncipe Daniel"
- },
- {
-  "name": "Figura de cabelo claro",
-  "look": "cabelo claro longo ondulado, de perfil, sobre rua de pedra"
- },
- {
-  "name": "Figura caída",
-  "look": "corpo caído no chão, sob lâmina de energia"
- },
- {
-  "name": "Figura escura no alto",
-  "look": "Figura escura cortada no topo do quadro, fala 'O quê...?'"
- },
- {
-  "name": "Lutador Ferido",
-  "look": "cabelo claro com mechas escuras, sangue no nariz, dentes cerrados, grita"
- },
- {
-  "name": "Lutador de Punho",
-  "look": "roupa escura, punho cerrado estendido, olhar brilhante"
- },
- {
-  "name": "Figura agachada",
-  "look": "agachada no chão de pedra, roupa escura, cabeça baixa sob lampião"
- },
- {
-  "name": "Figura sentada",
-  "look": "cabelo escuro, cabeça baixa, sentada em primeiro plano, mão no rosto"
- },
- {
-  "name": "Chibi",
-  "look": "cabelo claro com orelhas de gato, franja, debruçada na mesa"
- },
- {
-  "name": "Figura de braço estendido",
-  "look": "braço estendido com pulseira à direita, visível só de lado, roupa escura"
- },
- {
-  "name": "Garoto de cabelo escuro",
-  "look": "cabelo escuro curto, camisa clara com suspensórios, de perfil, olhar espantado"
- },
- {
-  "name": "Figura pálida",
-  "look": "figura pálida em sombra escura, sem rosto visível, efeito de impacto"
- },
- {
-  "name": "Figura escura alta",
-  "look": "cabelo escuro, braços erguidos, no topo do quadro"
- },
- {
-  "name": "Sentado",
-  "look": "cabelo escuro, sentado no chão do beco, cabeça baixa, mão no rosto"
- },
- {
-  "name": "Sorridente de cabelo claro",
-  "look": "cabelo claro longo cobrindo um olho, sorriso com dentes, capa escura com cruz no peito"
- },
- {
-  "name": "Lutadora de cabelo claro",
-  "look": "cabelo claro com mechas escuras, dentes cerrados, de perfil, expressão raivosa"
- },
- {
-  "name": "Figura encapuzada",
-  "look": "capa escura com capuz, de pé diante de porta iluminada, cabeça baixa"
- },
- {
-  "name": "Prisioneiro",
-  "look": "cabelo claro desgrenhado, casaco escuro com gola de pele, algemado"
- },
- {
-  "name": "Katia",
-  "look": "cabelo castanho-escuro longo, quepe e casaco militar escuro"
- },
- {
-  "name": "Entidade encapuzada",
-  "look": "capuz e manto escuros, olhos brancos brilhantes, silhueta com chifres ou asas sombrias"
- },
- {
-  "name": "Figura deitada",
-  "look": "cabelo claro, deitada de olhos fechados, enfeite no cabelo"
- },
- {
-  "name": "Figura de gola",
-  "look": "gola alta escura e pontuda, mãos juntas no queixo; identidade não clara"
- },
- {
-  "name": "Figura sombria",
-  "look": "figura de capa escura atrás de Dame, rosto oculto na sombra"
- },
- {
-  "name": "Sorridente escuro",
-  "look": "cabelo escuro penteado para trás, sorriso de lado, dedo no queixo, fundo escuro"
- },
- {
-  "name": "Majestade",
-  "look": "cabelo claro longo, perfil, expressão irritada ou suspirando"
- },
- {
-  "name": "Algemada",
-  "look": "cabelo claro comprido, sentada no chão, braços cruzados, tornozelo acorrentado, olhos fechados"
- },
- {
-  "name": "Loiro Longo",
-  "look": "cabelo claro longo, sobrancelhas franzidas, suspira de boca aberta, objeto fino no canto inferior"
- },
- {
-  "name": "Imperador",
-  "look": "Jovem imperador de cabelo comprido, ar cansado, sentado no trono"
- },
- {
-  "name": "Figura de gravata",
-  "look": "cabelo escuro longo, gravata, uniforme escuro, garrafa de vinho, leve sorriso"
- },
- {
-  "name": "Figura de capa do alto",
-  "look": "capa escura, parte superior do quadro, sem rosto visível"
- },
- {
-  "name": "Figura de uniforme",
-  "look": "uniforme escuro com listras brancas, rosto fora do quadro"
- },
- {
-  "name": "Sorridente claro",
-  "look": "cabelo claro longo cobrindo um olho, sorriso com dentes afiados, chifres"
- },
- {
-  "name": "Barbudo de colar",
-  "look": "cabelo castanho longo, barba, colar de correntes, ombro nu"
- },
- {
-  "name": "Cabelo prateado",
-  "look": "cabelo prateado muito longo, rosto na sombra, fala em balão"
- },
- {
-  "name": "Carregador de caixa",
-  "look": "capa escura com capuz, de costas, carrega caixa de madeira"
- },
- {
-  "name": "Companheiro de capa",
-  "look": "capa escura longa, de costas, ao lado do carregador"
- },
- {
-  "name": "Loira de cabelo longo",
-  "look": "cabelo claro longo, sorriso de lado, capa escura, dedos erguidos segurando objeto fino"
- },
- {
-  "name": "Figura escura à direita",
-  "look": "cabelo escuro longo, roupa escura, de costas na borda direita do quadro"
- },
- {
-  "name": "Dunadan",
-  "look": "barbudo, cabelo castanho comprido com pena, peito nu com faixas, faixa cobrindo os olhos, esferas de luz no peito"
- },
- {
-  "name": "Musculoso de cabelo comprido",
-  "look": "cabelo castanho escuro comprido, peito nu com faixas, olhos brilhantes, à esquerda"
- },
- {
-  "name": "Musculoso de cabelo curto",
-  "look": "cabelo escuro curto, peito nu com faixas, olhos brilhantes, expressão tensa"
- },
- {
-  "name": "Torso Nu",
-  "look": "cabelo escuro preso em rabo, torso nu, faixas e ataduras nos braços, de costas"
- },
- {
-  "name": "Guerreiros",
-  "look": "cinco homens musculosos de armadura leve, de costas, caminhando"
- },
- {
-  "name": "Criatura",
-  "look": "criatura com chifres atrás dos guerreiros"
- },
- {
-  "name": "Lutador de cabelo escuro",
-  "look": "cabelo escuro, olhos brilhantes, dentes cerrados, em primeiro plano com anéis brilhantes"
- },
- {
-  "name": "Cabeça Baixa",
-  "look": "cabelo escuro, capa escura com padrão, de perfil, cabeça baixa, canto inferior direito"
- },
- {
-  "name": "Jaqueta Listrada",
-  "look": "jaqueta escura com listras, em pé à direita, na sombra"
- },
- {
-  "name": "Cabelo Branco",
-  "look": "cabelo branco espetado, capa escura longa, no alto à direita"
- },
- {
-  "name": "Voadora",
-  "look": "cabelo escuro longo esvoaçante, roupa escura, no ar entre os combatentes"
- },
- {
-  "name": "Caído",
-  "look": "corpo caído no chão de pedra, roupa escura, braço estendido"
- },
- {
-  "name": "Figura de cabelo claro encoberta",
-  "look": "cabelo claro comprido cobrindo o rosto, de frente, em close"
- },
- {
-  "name": "Guarda de capa",
-  "look": "armadura escura, capa longa, rosto oculto, à esquerda"
- },
- {
-  "name": "Lutador sem camisa",
-  "look": "torso nu, calça escura rasgada, cabelo castanho bagunçado, mão na cabeça"
- },
- {
-  "name": "Jovem de armadura",
-  "look": "cabelo claro-avermelhado, armadura clara, segura lança, à direita"
- },
- {
-  "name": "Vultos de costas",
-  "look": "duas silhuetas escuras de costas em primeiro plano"
- },
- {
-  "name": "Guerreiros ao fundo",
-  "look": "guerreiros de armadura e capa diante da tenda branca"
- },
- {
-  "name": "Dama de terno",
-  "look": "cabelo escuro longo, terno escuro com gravata, bebe vinho, expressão séria"
- },
- {
-  "name": "Musculoso longo",
-  "look": "cabelo escuro comprido, peito nu com faixas, grita de boca aberta, dentes cerrados"
- },
- {
-  "name": "Plateia",
-  "look": "grupo de figuras pequenas de roupa escura, na arena à direita"
- },
- {
-  "name": "Acompanhante",
-  "look": "cabelo escuro longo liso, jaqueta escura com gola, expressão séria"
- },
- {
-  "name": "Musculoso comprido",
-  "look": "cabelo castanho escuro comprido, peito nu com faixas, grita de boca aberta"
- },
- {
-  "name": "Musculoso curto",
-  "look": "cabelo escuro curto, peito nu com faixas, expressão tensa"
- },
- {
-  "name": "Lutador de cabelo claro",
-  "look": "cabelo claro, caído entre destroços, de costas"
- },
- {
-  "name": "Figura de costas",
-  "look": "figura grande escura de costas, borda direita do quadro"
- },
- {
-  "name": "Figura energizada",
-  "look": "cabelo escuro bagunçado, rosto manchado, olho brilhante, dentes à mostra, raios de energia"
- },
- {
-  "name": "Sorridente suado",
-  "look": "cabelo claro espetado com mechas escuras, sorriso com dentes, suor, energia nas mãos"
- },
- {
-  "name": "Figura de mão luminosa",
-  "look": "mão e braço estendidos, esfera de luz brilhante, sem rosto visível"
- },
- {
-  "name": "Alester",
-  "look": "Primeiro Príncipe do Reino Sagrado de Kreiven; aparência não identificada nestas imagens"
- },
- {
-  "name": "Dama Prateada",
-  "look": "cabelo prateado muito longo, capa escura, de costas"
- },
- {
-  "name": "Dama Chibi",
-  "look": "versão chibi de cabelo claro, franja, olhar severo"
- },
- {
-  "name": "Loiro Apontador",
-  "look": "cabelo loiro, aponta com dedo, boca aberta"
- },
- {
-  "name": "Loira Atrás",
-  "look": "cabelo claro preso, mão na cabeça, suor, grita"
- },
- {
-  "name": "Deitada",
-  "look": "cabelo claro, roupa clara manchada de sangue, deitada no chão"
- },
- {
-  "name": "Ferido de capa",
-  "look": "cabelo escuro bagunçado, rosto e capa cobertos de manchas escuras, cabeça baixa"
- },
- {
-  "name": "Figura alta de capa",
-  "look": "cabelo claro, capa longa escura, de pé diante de porta, cabeça baixa"
- },
- {
-  "name": "Ajoelhada",
-  "look": "cabelo claro, ajoelhada no chão de biblioteca, capa escura"
- },
- {
-  "name": "Falante",
-  "look": "cabeça cortada no alto, capa escura, fala de partida para o Império"
- },
- {
-  "name": "Jovem de cabelo claro",
-  "look": "cabelo claro, uniforme escuro com gola, olhar de lado, sério"
- },
- {
-  "name": "Figura ferida",
-  "look": "braço sujo de sangue apoiado no chão, sem rosto visível"
- },
- {
-  "name": "Figura fora de quadro",
-  "look": "voz sem rosto visível, fora do quadro, fala sobre Aiden"
- },
- {
-  "name": "Figura de cabelo claro e escuro",
-  "look": "cabelo claro com mechas escuras, rosto sério de frente, olhos brilhando"
- },
- {
-  "name": "Figura de cinto",
-  "look": "cabelo escuro bagunçado, cinto largo, cortada no topo do quadro"
- },
- {
-  "name": "Figura da asa",
-  "look": "cabelo escuro, roupa escura, borda direita, traço de asa sombria"
- },
- {
-  "name": "Lionel XIII",
-  "look": "Imperador, cabelo claro comprido, olhar afiado, mão no queixo"
- },
- {
-  "name": "Figura de cabelo cinza",
-  "look": "cabelo cinza, só a cabeça aparece embaixo do quadro"
- },
- {
-  "name": "Sorridente da chuva",
-  "look": "cabelo castanho bagunçado, sorriso largo, roupa escura, sob chuva"
- },
- {
-  "name": "Corredor de capa",
-  "look": "capa escura longa, dentes cerrados, correndo em alta velocidade"
- },
- {
-  "name": "Vulto de capa atrás",
-  "look": "figura de capa escura atrás do corredor, rosto oculto"
- },
- {
-  "name": "Figura de dentes cerrados",
-  "look": "cabelo escuro, dentes cerrados, suor, cenho franzido, close no rosto"
- },
- {
-  "name": "Vulto fora de quadro",
-  "look": "voz sem rosto visível, fora do quadro"
- },
- {
-  "name": "Careca",
-  "look": "careca, barba curta, cicatriz na testa, jaqueta escura, bandagem na mão"
- },
- {
-  "name": "Sobretudo",
-  "look": "sobretudo escuro longo, de pé perto da arma caída"
- },
- {
-  "name": "Visitante",
-  "look": "capa escura longa, cabelo escuro, rosto pálido; entra com lanterna"
- },
- {
-  "name": "Vendedor",
-  "look": "voz fora de quadro, sem rosto visível, dono da máscara à venda"
- },
- {
-  "name": "Cliente",
-  "look": "homem barbudo, cabelo castanho-claro penteado para trás, camisa escura, segura papel"
- },
- {
-  "name": "Figuras do grupo",
-  "look": "cinco figuras de roupa escura no beco, uma de braços cruzados"
- },
- {
-  "name": "Sorridente de jaqueta",
-  "look": "cabelo escuro bagunçado, sorriso largo com dentes, jaqueta escura, sob chuva"
- },
- {
-  "name": "Figura de luva branca",
-  "look": "mão branca enluvada no canto inferior direito, fala de ajuda"
- },
- {
-  "name": "Vulto da esquerda",
-  "look": "cabelo escuro, boca aberta gritando, jaqueta escura, à esquerda"
- },
- {
-  "name": "Ruivo",
-  "look": "cabelo ruivo, mãos na cabeça, reage em pânico ao confronto"
- },
- {
-  "name": "Figura da mão",
-  "look": "mão pálida agarrando capa escura, sem rosto visível"
- },
- {
-  "name": "Figura de capa clara",
-  "look": "casaco ou capa clara longa, chamas brancas em volta, ao lado de capa escura"
- },
- {
-  "name": "Dama Escura",
-  "look": "cabelo castanho-escuro longo, casaco militar escuro de gola alta, expressão séria"
- },
- {
-  "name": "Figura de cabelo curto",
-  "look": "cabelo claro curto, de costas, na frente do balcão"
- },
- {
-  "name": "Figura de sobretudo claro",
-  "look": "sobretudo claro longo, caminhando sobre tapete estampado"
- },
- {
-  "name": "Sorridente",
-  "look": "cabelo escuro bagunçado, sorriso largo, roupa escura, sob chuva"
- },
- {
-  "name": "Dama Loira",
-  "look": "cabelo claro, jaqueta de gola alta, sentada à mesa, mão no queixo"
- },
- {
-  "name": "Atendente",
-  "look": "cabelo claro preso com laço, presas à mostra, atrás do balcão de armas"
- },
- {
-  "name": "Vendedor da loja",
-  "look": "cabelo castanho preso em rabo de cavalo, bigode, colete escuro, grita"
- },
- {
-  "name": "Loira das flores",
-  "look": "cabelo claro longo com flor branca, sorriso de olhos fechados, às vezes em versão chibi"
- },
- {
-  "name": "Branco",
-  "look": "cabelo claro, casaco branco com gola, brilho de energia no peito"
- },
- {
-  "name": "Figura de cabelo claro com laço",
-  "look": "cabelo claro com laço, gola escura, segura revólver; pode ser Katia"
- },
- {
-  "name": "Figura de casaco manchado",
-  "look": "casaco longo manchado de sangue, sapatos com laço, segura pistola, em chamas"
- },
- {
-  "name": "Figura de cabelo longo",
-  "look": "cabelo escuro longo, à esquerda, reagindo tensa"
- },
- {
-  "name": "Figura suada",
-  "look": "rosto suado, roupa escura, à direita, reagindo"
- },
- {
-  "name": "Dentes cerrados",
-  "look": "cabelo castanho bagunçado, suor, dentes cerrados, cenho franzido"
- },
- {
-  "name": "Loira da cicatriz",
-  "look": "cabelo claro bagunçado, cicatriz no olho, casaco branco ensanguentado"
- },
- {
-  "name": "Figura de botas pretas",
-  "look": "botas pretas altas, visíveis só em silhueta"
- },
- {
-  "name": "Figura não identificada",
-  "look": "figura borrada atrás das lâminas brancas, sem rosto nítido"
- },
- {
-  "name": "Figura escura de capa",
-  "look": "cabelo escuro, capa escura, mão no rosto, sob luz intensa"
- },
- {
-  "name": "Figura ensanguentada",
-  "look": "cabelo escuro bagunçado, manchas de sangue no rosto, olho brilhante, dentes cerrados"
- },
- {
-  "name": "Serpente",
-  "look": "serpente escamosa, olhos brancos brilhantes, presas longas"
- },
- {
-  "name": "Sorridente escura",
-  "look": "cabelo escuro bagunçado, sorriso largo com dentes, olhos brancos brilhantes, roupa escura"
- },
- {
-  "name": "Criatura de olho de fenda",
-  "look": "olho gigante de pupila em fenda, cercado de espinhos, em fundo escuro"
- },
- {
-  "name": "Noel Astria",
-  "look": "cabelo claro preso em rabo de cavalo, grita, segura pistola com energia"
- },
- {
-  "name": "Mão escura",
-  "look": "mão de manga escura pinçando ou apertando objeto, sem rosto visível"
- },
- {
-  "name": "Capa Clara",
-  "look": "capa ou casaco clara longa, chamas brancas em volta, luz branca intensa"
- },
- {
-  "name": "Mão Garras",
-  "look": "mão pálida estendida e mão com garras, sem rosto visível"
- },
- {
-  "name": "Vulto fora do quadro",
-  "look": "voz sem rosto visível, fora do quadro"
- },
- {
-  "name": "Katya",
-  "look": "cabelo claro com franja, sorriso aberto com presa, casaco claro"
- },
- {
-  "name": "Vulto de capa",
-  "look": "capa escura longa, de costas, rosto oculto, símbolos brilhando"
- },
- {
-  "name": "Figura de revólver",
-  "look": "braço de manga escura segurando revólver com luz branca; pode ser Noel"
- },
- {
-  "name": "Figura de camisa",
-  "look": "camisa clara de gola aberta, gravata, boca entreaberta, só o torso"
- },
- {
-  "name": "Figura de faixa",
-  "look": "cabelo escuro espetado preso com faixa, de costas, cercado de chamas"
- },
- {
-  "name": "Dama da espada",
-  "look": "cabelo escuro longo esvoaçante, capa escura, segura espada"
- },
- {
-  "name": "Dama da capa",
-  "look": "cabelo claro, capa escura, flor no cabelo, dedo nos lábios, de costas"
- },
- {
-  "name": "Lutador Longo",
-  "look": "cabelo castanho longo bagunçado, torso nu com faixas, calça rasgada, mão no rosto"
- },
- {
-  "name": "Soldados",
-  "look": "armadura clara com elmo, escudos com rebites, em fila"
- },
- {
-  "name": "Figura pendurada",
-  "look": "figura presa por cordas a bloco de pedra, canto inferior esquerdo"
- },
- {
-  "name": "Cabeça de cabelo espetado",
-  "look": "cabelo espetado, visto do alto da cabeça, sem rosto visível"
- },
- {
-  "name": "Mão misteriosa",
-  "look": "mão de manga escura pinçando pequeno objeto brilhante; sem rosto visível"
- },
- {
-  "name": "Voz fora de quadro",
-  "look": "voz sem rosto visível, fora do quadro, fala 'Boa tentativa'"
- },
- {
-  "name": "Musculoso Barbudo",
-  "look": "cabelo castanho comprido, barba, peito nu com tatuagens e colar de dentes, ri de boca aberta"
- },
- {
-  "name": "Figura de capa de pele",
-  "look": "capa escura com gola de pele, sob luz fraca"
- },
- {
-  "name": "Castanha",
-  "look": "cabelo castanho longo preso com grampo, de costas, segurando copo"
- },
- {
-  "name": "Voz fora do quadro",
-  "look": "voz sem rosto visível, fora do quadro, faz perguntas sobre o poder dármico"
- },
- {
-  "name": "Barbudo tribal",
-  "look": "barba espetada, colares com presas, rosto marcado, segura copo com canudo"
- },
- {
-  "name": "Mão",
-  "look": "mão pálida com manga escura, sem rosto visível, bate copo na mesa"
- },
- {
-  "name": "Figura de mão",
-  "look": "mão de manga escura pinçando objeto brilhante, sem rosto visível"
- },
- {
-  "name": "Agachado",
-  "look": "encapuzado agachado no chão de pedra, cabeça baixa"
- },
- {
-  "name": "Botas pretas",
-  "look": "botas pretas altas, visíveis só em silhueta, fala sobre Noel"
- },
- {
-  "name": "Musculoso tenso",
-  "look": "cabelo escuro curto, peito nu com faixas, expressão tensa, apoiado em flexão"
- },
- {
-  "name": "Barbudo da aura",
-  "look": "cabelo preso em coque, barba, torso nu, cercado de aura clara, aparência de estátua"
- },
- {
-  "name": "Dama",
-  "look": "cabelo escuro longo, terno escuro com gravata, bebe vinho, expressão séria"
- },
- {
-  "name": "Capitão",
-  "look": "cabelo castanho preso, rosto sério, escudo com rebites"
- },
- {
-  "name": "Soldado de escudo",
-  "look": "armadura clara, escudo redondo claro, elmo"
- },
- {
-  "name": "Ferido caído",
-  "look": "roupa clara, deitado no chão, socorrido por outros"
- },
- {
-  "name": "Cavaleira",
-  "look": "rabo de cavalo castanho-avermelhado, uniforme escuro com botões; é Lady Lionheart"
- },
- {
-  "name": "Figura escura do alto",
-  "look": "figura escura cortada no topo, braço erguido, fala ameaçadora"
- },
- {
-  "name": "Escudeiro da esquerda",
-  "look": "cabelo castanho curto, armadura escura, escudo, cara séria"
- },
- {
-  "name": "Escudeiro da direita",
-  "look": "cabelo escuro bagunçado com rabo baixo, armadura escura, escudo, suado e tenso"
- },
- {
-  "name": "Sorridente de perfil",
-  "look": "cabelo escuro longo penteado para o lado, sorriso de lado com dentes, rosto de perfil"
- },
- {
-  "name": "Figura olhar intenso",
-  "look": "cabelo escuro bagunçado, mão na cabeça, olhar fixo e intenso, lâmina acima"
- },
- {
-  "name": "Gato chibi",
-  "look": "gato chibi cinza, orelhas arredondadas, expressão de canto, patinha erguida"
- },
- {
-  "name": "Tigre chibi",
-  "look": "tigre chibi de boca aberta gritando, presas, olhar arregalado"
- },
- {
-  "name": "Garoto",
-  "look": "cabelo castanho bagunçado, roupa vermelha e escura, expressão tensa"
- },
- {
-  "name": "Loira do halo",
-  "look": "cabelo loiro curto, halo dourado acima da cabeça, expressão irritada"
- },
- {
-  "name": "Chifruda",
-  "look": "cabelo claro com chifres curvos, vestido com avental, expressão séria"
- },
- {
-  "name": "Figura de saia escura",
-  "look": "cabelo escuro, saia ou short escuro, tira na coxa, cinto; visível só da cintura para baixo"
- },
- {
-  "name": "Olhar Intenso",
-  "look": "cabelo escuro bagunçado, olhar fixo e cortante, rosto de perfil"
- },
- {
-  "name": "Amarrado",
-  "look": "cabelo escuro, camisa clara com gravata, cordas no tronco, cabeça baixa"
- },
- {
-  "name": "Figura de botas com laço",
-  "look": "botas pretas altas com laço, casaco escuro, visível só nas pernas"
- },
- {
-  "name": "Tigre",
-  "look": "tigre de cara furiosa, boca aberta mostrando os dentes"
- },
- {
-  "name": "Raposa",
-  "look": "criatura felpuda parecida com raposa, orelhas grandes, pata erguida"
- },
- {
-  "name": "Dama Sorridente",
-  "look": "cabelo bagunçado cobrindo os olhos, sorriso largo, jaqueta escura de gola alta"
- },
- {
-  "name": "Cabeça de costas",
-  "look": "cabelo espetado visto de trás, sem rosto, fundo escuro"
- },
- {
-  "name": "Loira Gritando",
-  "look": "cabelo claro bagunçado, olhos brancos, boca aberta gritando, em chamas"
- },
- {
-  "name": "Casaco manchado",
-  "look": "pernas com meia de renda, sapatos com laço, casaco escuro manchado de sangue"
- },
- {
-  "name": "Figura de armadura listrada",
-  "look": "armadura escura com listras diagonais claras, sob luz fraca"
- },
- {
-  "name": "Dama Espada",
-  "look": "cabelo escuro longo esvoaçante, capa escura, espada brilhante"
- },
- {
-  "name": "Voz não identificada",
-  "look": "voz sem rosto visível, fora do quadro, fala 'Ei, senhor'"
- },
- {
-  "name": "Gritador",
-  "look": "cabelo escuro preso em rabo de cavalo, camisa escura com X no peito, boca aberta gritando"
- },
- {
-  "name": "Figura de cabelo escuro longo",
-  "look": "cabelo escuro longo, capa escura, lâminas brancas de energia"
- },
- {
-  "name": "Figura borrada de lâminas",
-  "look": "figura borrada atrás de lâminas brancas, sem rosto nítido"
- },
- {
-  "name": "Saltador",
-  "look": "cabelo escuro comprido, corpo em salto, cercado de clarões e lâminas"
- },
- {
-  "name": "Espadachim",
-  "look": "cabelo claro espetado, orelhas felinas, cruza espada com a Capa"
- },
- {
-  "name": "Figura voadora",
-  "look": "cabelo claro longo esvoaçante, braços abertos, em meio a pedras"
- },
- {
-  "name": "Figura de capa rasgada",
-  "look": "capa escura rasgada, cabelo claro, cercada de esferas de luz branca"
- },
- {
-  "name": "Lady Lionheart",
-  "look": "rabo de cavalo castanho-avermelhado, uniforme escuro com botões, cavaleira"
- },
- {
-  "name": "Figura de braço erguido",
-  "look": "roupa escura, braço erguido soltando faíscas, sob chuva"
- },
- {
-  "name": "Figura de casaco",
-  "look": "casaco escuro longo com botões, de costas"
- },
- {
-  "name": "Figura de cabelo escuro voando",
-  "look": "cabelo escuro longo esvoaçante, capa escura, no ar"
- },
- {
-  "name": "Atirador",
-  "look": "mão pálida com manga escura, segura revólver com luz branca; pode ser Noel"
- },
- {
-  "name": "Jurador",
-  "look": "cabelo claro espetado, cercado de raios brancos, fala o juramento sob a narração"
- },
- {
-  "name": "Loira de energia",
-  "look": "cabelo claro, rosto encoberto pela luz, depois sorriso largo com dentes"
- },
- {
-  "name": "Mão de manga escura",
-  "look": "mão escura de manga estendida, dedos abertos, sem rosto visível"
- },
- {
-  "name": "Lionheart",
-  "look": "rabo de cavalo castanho-avermelhado, uniforme escuro com botões, gola alta"
- },
- {
-  "name": "Dame",
-  "look": "cabelo escuro longo, capa escura, espada brilhante, símbolo do exército"
- },
- {
-  "name": "Geil Osron",
-  "look": "herdeiro da casa Osron, capa clara e escura, arma nas costas"
- },
- {
-  "name": "Aiden Kellermaine",
-  "look": "golpista de becos, camisa e gravata, suando; olhos brancos ao usar a técnica"
- },
- {
-  "name": "Príncipe Daniel",
-  "look": "membro da realeza, envolvido em crimes, ferido"
- },
- {
-  "name": "Alester Paensyeoseu Kreiven",
-  "look": "Primeiro Príncipe do Reino Sagrado de Kreiven"
- },
- {
-  "name": "Figura borrada",
-  "look": "cabelo claro e escuro, rosto sem nitidez, em meio a luz branca e fumaça"
- },
- {
-  "name": "Figura de olhar sério",
-  "look": "cabelo claro com mechas escuras, rosto sério de frente, olhar fixo, gota de suor"
- },
- {
-  "name": "Dentes",
-  "look": "suando, cenho franzido, às vezes encapuzado; reage ao caos e cobra ações de Aiden"
- }
+  {
+    "name": "Aiden Kellermaine",
+    "look": "golpista de becos, camisa e gravata, suando; olhos brancos ao usar a técnica",
+    "aliases": [
+      "Aiden",
+      "Protagonista",
+      "Kellermaine",
+      "ladrãozinho de beco",
+      "vigarista de beco"
+    ],
+    "protagonist": true,
+    "identities": [],
+    "short": "Aiden"
+  },
+  {
+    "name": "Noel Astria Simers",
+    "look": "cavaleira do Império, rabo de cavalo, uniforme escuro com botões, capa, espada brilhante",
+    "aliases": [
+      "Noel",
+      "Noel Astria",
+      "Dame",
+      "Dama",
+      "Dame Noel",
+      "Dama Noel",
+      "Lionheart",
+      "Lady Lionheart",
+      "Lionheart Noel",
+      "Noiva"
+    ]
+  },
+  {
+    "name": "Girl",
+    "look": "cavaleira amiga de Dame, cabelo claro, capa branca, julga Aiden"
+  },
+  {
+    "name": "Stella",
+    "look": "cavaleira com espada brilhante e runas, sempre ao lado de Noel",
+    "aliases": [
+      "Dame Stella"
+    ]
+  },
+  {
+    "name": "Dunadan",
+    "look": "barbudo, cabelo castanho comprido com pena, peito nu tatuado, colar de dentes",
+    "aliases": [
+      "Musculoso",
+      "Musculoso Barbudo"
+    ]
+  },
+  {
+    "name": "Dentes",
+    "look": "suando, cenho franzido, às vezes encapuzado; reage ao caos e cobra ações de Aiden"
+  },
+  {
+    "name": "Katia Heinkel",
+    "look": "cabelo com franja, sorriso com presa, quepe e casaco militar",
+    "aliases": [
+      "Katia",
+      "Katya"
+    ]
+  },
+  {
+    "name": "Lester",
+    "look": "combatente do Reino Sagrado, suado, leal ao príncipe Daniel"
+  },
+  {
+    "name": "Chibi",
+    "look": "cabelo claro com orelhas de gato, franja, debruçada na mesa"
+  },
+  {
+    "name": "Geil Osron",
+    "look": "cabelo escuro, capa escura longa, arma grande nas costas, olhar fechado",
+    "aliases": [
+      "Geil"
+    ]
+  },
+  {
+    "name": "Lionel XIII",
+    "look": "imperador jovem, cabelo claro comprido, olhar afiado, ar cansado no trono",
+    "aliases": [
+      "Lionel",
+      "Imperador",
+      "Majestade"
+    ]
+  },
+  {
+    "name": "Daniel",
+    "look": "sétimo príncipe, loiro, capa de pele, sorriso de lado",
+    "aliases": [
+      "Príncipe Daniel",
+      "sétimo príncipe"
+    ]
+  },
+  {
+    "name": "Visitante",
+    "look": "capa escura longa, cabelo escuro, rosto pálido; entra com lanterna"
+  },
+  {
+    "name": "Atirador",
+    "look": "mão pálida com manga escura, segura revólver com luz branca; pode ser Noel"
+  },
+  {
+    "name": "Torso Nu",
+    "look": "cabelo escuro preso em rabo, torso nu, faixas e ataduras nos braços, de costas"
+  },
+  {
+    "name": "Sentado",
+    "look": "cabelo escuro, sentado no chão do beco, cabeça baixa, mão no rosto"
+  },
+  {
+    "name": "Voadora",
+    "look": "cabelo escuro longo esvoaçante, roupa escura, no ar entre os combatentes"
+  },
+  {
+    "name": "Chifruda",
+    "look": "cabelo claro com chifres curvos, vestido com avental, expressão séria"
+  },
+  {
+    "name": "Alester Paensyeoseu Kreiven",
+    "look": "Primeiro Príncipe do Reino Sagrado de Kreiven",
+    "aliases": [
+      "Alester"
+    ]
+  },
+  {
+    "name": "Olhar Intenso",
+    "look": "cabelo escuro bagunçado, olhar fixo e cortante, rosto de perfil"
+  },
+  {
+    "name": "Mensageiro",
+    "look": "Homem de lança e armadura, capa, gritando de boca aberta."
+  },
+  {
+    "name": "Algemada",
+    "look": "cabelo claro comprido, sentada no chão, braços cruzados, tornozelo acorrentado, olhos fechados"
+  },
+  {
+    "name": "Acompanhante",
+    "look": "cabelo escuro longo liso, jaqueta escura com gola, expressão séria"
+  },
+  {
+    "name": "Deitada",
+    "look": "cabelo claro, roupa clara manchada de sangue, deitada no chão"
+  },
+  {
+    "name": "Ajoelhada",
+    "look": "cabelo claro, ajoelhada no chão de biblioteca, capa escura"
+  },
+  {
+    "name": "Falante",
+    "look": "cabeça cortada no alto, capa escura, fala de partida para o Império"
+  },
+  {
+    "name": "Branco",
+    "look": "cabelo claro, casaco branco com gola, brilho de energia no peito"
+  },
+  {
+    "name": "Serpente",
+    "look": "serpente escamosa, olhos brancos brilhantes, presas longas"
+  },
+  {
+    "name": "Castanha",
+    "look": "cabelo castanho longo preso com grampo, de costas, segurando copo"
+  },
+  {
+    "name": "Agachado",
+    "look": "encapuzado agachado no chão de pedra, cabeça baixa"
+  },
+  {
+    "name": "Amarrado",
+    "look": "cabelo escuro, camisa clara com gravata, cordas no tronco, cabeça baixa"
+  },
+  {
+    "name": "Raposa",
+    "look": "criatura felpuda parecida com raposa, orelhas grandes, pata erguida"
+  },
+  {
+    "name": "Gritador",
+    "look": "cabelo escuro preso em rabo de cavalo, camisa escura com X no peito, boca aberta gritando"
+  },
+  {
+    "name": "Saltador",
+    "look": "cabelo escuro comprido, corpo em salto, cercado de clarões e lâminas"
+  },
+  {
+    "name": "Jurador",
+    "look": "cabelo claro espetado, cercado de raios brancos, fala o juramento sob a narração"
+  }
 ]

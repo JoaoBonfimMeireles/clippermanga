@@ -7,6 +7,7 @@ import path from 'node:path';
 import type { LLMProvider } from '@clipper/ai-providers';
 import { extractJson } from '@clipper/editing-planner';
 import { projectJobs } from './jobs';
+import { readCast } from './page-notes';
 import { listProjects, peekProject, studioDir, updateProject } from './store';
 import type { StudioProject } from './types';
 
@@ -112,7 +113,8 @@ export function seriesPrompt(p: StudioProject, max = 200_000): string {
 }
 
 const SYSTEM_BIBLE = `Você mantém a MEMÓRIA de uma série de vídeos narrados de mangá (narrados em primeira pessoa pelo protagonista, em português do Brasil).
-Recebe a memória anterior (pode estar vazia), os resumos dos capítulos novos e trechos da narração do vídeo novo.
+Recebe a memória anterior (pode estar vazia), os resumos dos capítulos novos, a FICHA DE PERSONAGENS desta etapa (conferida na obra inteira; protagonista primeiro, depois quem mais aparece) e trechos da narração do vídeo novo.
+Use os nomes da ficha com a mesma grafia; todo personagem importante da ficha entra, mesmo que não apareça nos trechos da narração.
 Recebe também a memória das etapas anteriores. Escreva SÓ a memória desta etapa nova (não repita as anteriores), em até 800 palavras (máximo 4.800 caracteres), com:
 - Protagonista: nome e como a narração se refere a ele/si mesmo.
 - Personagens: nome, apelido usado na narração e papel/relação (os principais).
@@ -150,15 +152,22 @@ export async function updateSeriesMemory(p: StudioProject, llm: LLMProvider, log
   try {
     // contexto: tudo o que as etapas ANTERIORES já registraram (a nova etapa só escreve o que é dela)
     const before = stages.filter((s) => s.projectId !== stageId).map((s, i) => `Etapa ${i + 1}: ${s.bible}`).join('\n\n');
+    // ficha conferida na obra inteira: sem ela, quem só aparece no meio do vídeo ficava fora da memória (e a parte seguinte o perdia)
+    const cast = readCast(p.id)
+      .slice(0, 40)
+      .map((c) => `- ${c.name}${c.protagonist ? ' [PROTAGONISTA]' : ''}${c.aliases?.length ? ` (também: ${c.aliases.slice(0, 4).join(', ')})` : ''}: ${c.look}`)
+      .join('\n');
+    const mid = Math.floor(full.length / 2);
     const raw = await llm.complete({
       system: SYSTEM_BIBLE,
       prompt:
         `Série: ${m.title}\nMemória das etapas anteriores (não repita, só continue): ${before || '(vazia, esta é a primeira etapa)'}\n` +
         `Capítulos desta etapa:\n${(newChapters.length ? newChapters : Object.keys(p.chapterContexts ?? {})).map((c) => `- ${c}: ${m.chapters[c]}`).join('\n')}\n` +
-        (full ? `Começo da narração: "${full.slice(0, 2500)}"\nFim da narração: "${full.slice(-2500)}"` : ''),
+        (cast ? `Ficha de personagens desta etapa:\n${cast}\n` : '') +
+        (full ? `Começo da narração: "${full.slice(0, 2500)}"\nMeio da narração: "${full.slice(Math.max(0, mid - 1250), mid + 1250)}"\nFim da narração: "${full.slice(-2500)}"` : ''),
       maxTokens: 3500,
       temperature: 0.3,
-      tier: 'small', // resumir/organizar: não precisa do modelo grande
+      // 1 chamada por vídeo, mas vira a ficha herdada pelas partes seguintes: modelo principal, não o pequeno
     });
     const bible = String((extractJson(raw) as { bible?: string }).bible ?? '').trim().slice(0, STAGE_CHARS);
     if (bible) {

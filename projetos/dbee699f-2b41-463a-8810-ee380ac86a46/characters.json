@@ -1,90 +1,156 @@
 [
- {
-  "name": "Garçonete",
-  "look": "cabelo castanho preso, avental, expressão desconfiada"
- },
- {
-  "name": "David",
-  "look": "usuário de fogo arrogante, causa explosão na taberna"
- },
- {
-  "name": "Shu",
-  "look": "cabelo castanho escuro, aparência gentil e jovem, roupa simples de viajante"
- },
- {
-  "name": "Espectador",
-  "look": "figura da plateia da arena, fala no alto"
- },
- {
-  "name": "Kate",
-  "look": "garoto de cabelo castanho escuro, camisa simples, sorriso animado"
- },
- {
-  "name": "Ragoh",
-  "look": "herói de Kadin, 'Deus da Espada', citado nos textos; figura de capa escura"
- },
- {
-  "name": "Keel Aldan",
-  "look": "comandante de Nevros, armadura prateada, capa escura, cabelo castanho escuro"
- },
- {
-  "name": "Farhad Syrdarya",
-  "look": "homem barbudo de sobretudo, segura placa 18000, 'Cortador de Tempestades'"
- },
- {
-  "name": "Melisande",
-  "look": "cabelo loiro longo, armadura, rapieira 'Espada Melodia do Trovão'"
- },
- {
-  "name": "Simeon Valdar",
-  "look": "'Morte Vermelha', serial killer; aparência a confirmar, criminoso da capital"
- },
- {
-  "name": "Nahtar",
-  "look": "homem de cabelo castanho, colarinho ornamentado branco, sobretudo escuro"
- },
- {
-  "name": "Namutal",
-  "look": "citado por Nahtar na página 2; aparência não identificada"
- },
- {
-  "name": "Antagonista sombrio",
-  "look": "figura escura de capa, sorriso sinistro, cabelo castanho escuro, cicatriz no rosto, olhos brilhantes"
- },
- {
-  "name": "Kiriya",
-  "look": "homem de cabelo espetado escuro, lança do estilo Yura, expressão de deboche"
- },
- {
-  "name": "Mestre cego do Yura",
-  "look": "homem mais velho, cego, rosto marcado, roupa escura, estilo Yura"
- },
- {
-  "name": "Glen Dee",
-  "look": "homem de cabelo castanho escuro longo, sobretudo escuro, corretor; possivelmente o homem da poltrona das páginas 7-8"
- },
- {
-  "name": "Randolph",
-  "look": "homem barbudo de cabelo grisalho, colete e sobretudo claro; mestre do estilo Elster"
- },
- {
-  "name": "Alfred Spree",
-  "look": "4º líder do Estilo Elster; cabelo castanho claro penteado, colete preto com cintos"
- },
- {
-  "name": "Rita",
-  "look": "cabelo castanho escuro preso em rabo, roupa escura de couro, espada, expressão irritada"
- },
- {
-  "name": "Helge Regen",
-  "look": "homem de ombros largos, espada nas costas, cabelo curto escuro, sorriso largo"
- },
- {
-  "name": "Silhueta",
-  "look": "figura escura em fundo preto, sem rosto visível, sorriso ameaçador"
- },
- {
-  "name": "Kamuna Zen Fudou",
-  "look": "ferreiro lendário citado no texto, sem aparência na página"
- }
+  {
+    "name": "Shu Koga",
+    "look": "",
+    "aliases": [
+      "Shu",
+      "Shuu Kouga",
+      "Shuu",
+      "Shu Kouga",
+      "Protagonista",
+      "protagonista",
+      "o protagonista",
+      "O protagonista",
+      "Assassino de Lâminas Mágicas",
+      "Mageblade Slayer",
+      "Lâmina nº 101"
+    ],
+    "protagonist": true,
+    "identities": [],
+    "short": "Shu"
+  },
+  {
+    "name": "Glen Dee",
+    "look": "cabelo castanho escuro longo, sobretudo escuro, corretor",
+    "aliases": [
+      "Glen",
+      "Homem da poltrona",
+      "Glen (possível)"
+    ]
+  },
+  {
+    "name": "Randolph Elster",
+    "look": "barbudo, cabelo grisalho, colete e sobretudo claro; mestre do estilo Elster",
+    "aliases": [
+      "Randolph",
+      "Homem barbudo",
+      "homem barbudo"
+    ]
+  },
+  {
+    "name": "Rita Elster",
+    "look": "cabelo castanho escuro preso, roupa escura de couro, espada, expressão irritada",
+    "aliases": [
+      "Rita",
+      "Mulher de cabelo chanfrado",
+      "Figura de cabelo castanho escuro"
+    ]
+  },
+  {
+    "name": "Melisande Loire",
+    "look": "cabelo loiro longo, armadura, rapieira elétrica Espada Melodia do Trovão",
+    "aliases": [
+      "Melisande",
+      "Melisande (pensamento)"
+    ]
+  },
+  {
+    "name": "Nahtar",
+    "look": "cabelo castanho, colarinho ornamentado branco, sobretudo escuro; guia do torneio",
+    "aliases": [
+      "Homem de sobretudo escuro"
+    ]
+  },
+  {
+    "name": "Alfred Spree",
+    "look": "cabelo castanho claro penteado, colete preto com cintos, escudo",
+    "aliases": [
+      "Alfred",
+      "Alfred, o Mil Mãos",
+      "Mestre Alfred"
+    ]
+  },
+  {
+    "name": "David Evro",
+    "look": "cabelo castanho espetado, sorriso largo, usuário de fogo arrogante",
+    "aliases": [
+      "David",
+      "Homem de cabelo espetado",
+      "Homem de cabelo castanho espetado",
+      "Homem de sorriso largo"
+    ]
+  },
+  {
+    "name": "Garçonete",
+    "look": "cabelo castanho preso, avental, expressão desconfiada"
+  },
+  {
+    "name": "Kiriya",
+    "look": "cabelo espetado escuro, lança do estilo Yura, expressão de deboche",
+    "aliases": [
+      "Lâmina nº 73",
+      "Homem de olhos brilhantes"
+    ]
+  },
+  {
+    "name": "Atacantes",
+    "look": "homens de roupa escura armados com espadas, em grupo"
+  },
+  {
+    "name": "Helge Regen",
+    "look": "ombros largos, espada nas costas, cabelo curto escuro, sorriso largo",
+    "aliases": [
+      "Helge",
+      "Homem de ombros largos"
+    ]
+  },
+  {
+    "name": "Keel Aldan",
+    "look": "comandante, armadura prateada, capa escura, cabelo castanho escuro",
+    "aliases": [
+      "Keel",
+      "Homem de armadura prateada"
+    ]
+  },
+  {
+    "name": "Rego",
+    "look": "homem tatuado de capa escura, antigo mestre de Shu, herói de Kadan",
+    "aliases": [
+      "Ragoh",
+      "Deus da Espada",
+      "Homem de tatuagens"
+    ]
+  },
+  {
+    "name": "Simeon Valdar",
+    "look": "homem de cabelo claro, ensanguentado, regenera-se; serial killer",
+    "aliases": [
+      "Simeon",
+      "Morte Vermelha",
+      "Homem ensanguentado de cabelo claro"
+    ]
+  },
+  {
+    "name": "Kate",
+    "look": "garoto de cabelo castanho escuro, camisa simples, sorriso animado"
+  },
+  {
+    "name": "Kamuna Zen Fudou",
+    "look": "ferreiro lendário, apenas citado",
+    "aliases": [
+      "Kamuna"
+    ]
+  },
+  {
+    "name": "Farhad Syrdarya",
+    "look": "homem barbudo de sobretudo segurando placa 18000",
+    "aliases": [
+      "Farhad",
+      "Cortador de Tempestades"
+    ]
+  },
+  {
+    "name": "Jior",
+    "look": "homem sentado de camisa clara e gravata, sorridente"
+  }
 ]

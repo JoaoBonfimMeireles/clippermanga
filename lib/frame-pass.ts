@@ -21,7 +21,7 @@ import { cropImage } from './shot-check';
 import { widenFocus } from './snap-panels';
 import { projectDir, readProject, updateProject } from './store';
 import type { JobCtx } from './jobs';
-import type { Doubt, Rect, Shot, StudioPage } from './types';
+import type { Rect, Shot, StudioPage } from './types';
 
 const BATCH = 6;
 const SYSTEM = `Você confere o enquadramento dos recortes de um vídeo de resumo de manhwa/webtoon, seguindo as regras do dono do canal.
@@ -147,15 +147,9 @@ export async function framePass(projectId: string, ctx: JobCtx): Promise<string>
     }
     // 3) segunda olhada nos que deu para abrir
     const second = await judge(rejected.filter((g) => g.wider), (g) => g.wider!, 0.8, 0.1);
-    const kept: Group[] = [];
-    for (const g of rejected) {
-      if (second.get(g)?.v === 'ok') accepted.set(g, g.wider!);
-      else kept.push(g);
-    }
-    // 4) só pergunta quando o recorte que fica (o original) também é muito estranho; corte leve na borda não é pergunta
-    const third = await judge(kept, (g) => g.from, 0.9, 0.1);
-    const doubtful = kept.filter((g) => third.get(g)?.v === 'weird');
-    let changed = 0, doubts = 0;
+    for (const g of rejected) if (second.get(g)?.v === 'ok') accepted.set(g, g.wider!);
+    // sem modal de dúvidas: o que não passou fica com o recorte original e o dono ajusta no editor
+    let changed = 0;
     updateProject(projectId, (cur) => {
       const byId = new Map(cur.shots.map((s) => [s.id, s]));
       const same = (s: Shot, g: Group) => s.pageId === g.page.id && JSON.stringify(s.focus) === JSON.stringify(g.from);
@@ -169,24 +163,11 @@ export async function framePass(projectId: string, ctx: JobCtx): Promise<string>
           }
         }
       }
-      const add: Doubt[] = [];
-      for (const g of doubtful) {
-        const i = cur.shots.findIndex((s) => g.ids.has(s.id) && same(s, g));
-        if (i < 0) continue;
-        const options: Doubt['options'] = [
-          { label: 'Manter o recorte da IA', pageId: g.page.id, focus: g.from },
-          { label: 'Encaixado no quadro', pageId: g.page.id, focus: g.snapped },
-          ...(g.wider ? [{ label: 'Mais aberto', pageId: g.page.id, focus: g.wider }] : []),
-        ];
-        add.push({ id: randomUUID().slice(0, 8), shotId: cur.shots[i].id, part: i + 1, text: cur.shots[i].text, question: 'O enquadramento ficou estranho na conferência. Qual usar?', options });
-      }
-      doubts = add.length;
-      cur.doubts = [...(cur.doubts ?? []), ...add].sort((a, b) => a.part - b.part);
     });
     ctx.log(llm.report());
     // tamanho na tela recalculado para os recortes novos, dentro do teto do esticar
     await enforceProject(projectId, ctx).catch((e) => ctx.log(`Piso de tamanho falhou: ${(e as Error).message.slice(0, 160)}`));
-    return `Encaixe nos quadros: ${changed} recorte(s) ajustados, ${doubts} para você decidir no modal`;
+    return `Encaixe nos quadros: ${changed} recorte(s) ajustados`;
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

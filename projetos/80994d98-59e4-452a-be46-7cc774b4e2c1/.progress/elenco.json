@@ -1,0 +1,103 @@
+{
+ "sig": "95e6ec068a0bd4b3",
+ "at": "2026-12-08T23:37:36.055Z",
+ "protagonist": {
+  "name": "Qin Shang",
+  "short": "Shang",
+  "aliases": [
+   "Qin Shuang",
+   "Qin",
+   "Shuang",
+   "Protagonista",
+   "Shang (provável)",
+   "Shang (pensamento)",
+   "Shuang (provável)"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "Shuang",
+   "to": "Shang"
+  },
+  {
+   "from": "Qin",
+   "to": "Shang"
+  },
+  {
+   "from": "Protagonista",
+   "to": "Shang",
+   "de": 2,
+   "ate": 44
+  },
+  {
+   "from": "Shang (provável)",
+   "to": "Shang"
+  },
+  {
+   "from": "Shang (pensamento)",
+   "to": "Shang"
+  },
+  {
+   "from": "Shuang (provável)",
+   "to": "Shang",
+   "de": 622,
+   "ate": 622
+  },
+  {
+   "from": "Lan",
+   "to": "Yunlan"
+  },
+  {
+   "from": "Beleza",
+   "to": "Yunlan",
+   "de": 16,
+   "ate": 170
+  },
+  {
+   "from": "Qin Shuang",
+   "to": "Shang"
+  },
+  {
+   "from": "Qin",
+   "to": "Shang"
+  },
+  {
+   "from": "Shuang",
+   "to": "Shang"
+  },
+  {
+   "from": "Yunlan",
+   "to": "Xiao Yunlan"
+  },
+  {
+   "from": "Lan",
+   "to": "Xiao Yunlan"
+  },
+  {
+   "from": "Xiao Lan",
+   "to": "Xiao Yunlan"
+  },
+  {
+   "from": "Beleza",
+   "to": "Xiao Yunlan"
+  },
+  {
+   "from": "Ruo Yu",
+   "to": "Ruo"
+  },
+  {
+   "from": "Xiao Xue",
+   "to": "Luoxue"
+  },
+  {
+   "from": "Irmão Luo",
+   "to": "Luo"
+  },
+  {
+   "from": "Mano Luo",
+   "to": "Luo"
+  }
+ ],
+ "wrong": []
+}

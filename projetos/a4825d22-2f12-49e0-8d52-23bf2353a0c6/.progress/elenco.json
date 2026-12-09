@@ -1,0 +1,407 @@
+{
+ "sig": "f9667b544527e28d",
+ "at": "2026-12-08T23:34:33.827Z",
+ "protagonist": {
+  "name": "Jiang Dali",
+  "short": "Dali",
+  "aliases": [
+   "Jiang",
+   "Dali",
+   "Xiao Li",
+   "Xiaoli",
+   "Li",
+   "Pequeno Li",
+   "Xiao Lili",
+   "Jianga",
+   "Tiechacha",
+   "Chefe Jiang",
+   "Líder Jiang",
+   "Protagonista",
+   "terceiro no comando"
+  ],
+  "identities": [
+   {
+    "name": "Jiang Dali",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Jiang",
+   "to": "Dali"
+  },
+  {
+   "from": "Li",
+   "to": "Dali"
+  },
+  {
+   "from": "Xiaoli",
+   "to": "Dali"
+  },
+  {
+   "from": "Jianga",
+   "to": "Dali"
+  },
+  {
+   "from": "Tiechacha",
+   "to": "Dali"
+  },
+  {
+   "from": "Tiechacha (provável)",
+   "to": "Dali"
+  },
+  {
+   "from": "Protagonista",
+   "to": "Dali",
+   "de": 4,
+   "ate": 432
+  },
+  {
+   "from": "protagonista",
+   "to": "Dali",
+   "de": 21,
+   "ate": 432
+  },
+  {
+   "from": "o protagonista",
+   "to": "Dali",
+   "de": 5,
+   "ate": 119
+  },
+  {
+   "from": "Protagonista (provável)",
+   "to": "Dali",
+   "de": 7,
+   "ate": 9
+  },
+  {
+   "from": "Jiang (pensamento)",
+   "to": "Dali"
+  },
+  {
+   "from": "Pensamento de Jiang",
+   "to": "Dali"
+  },
+  {
+   "from": "Jiang (provável)",
+   "to": "Dali"
+  },
+  {
+   "from": "Jiang (protagonista)",
+   "to": "Dali"
+  },
+  {
+   "from": "Jiang (líder)",
+   "to": "Dali",
+   "de": 461,
+   "ate": 500
+  },
+  {
+   "from": "Líder Jiang",
+   "to": "Dali",
+   "de": 493,
+   "ate": 496
+  },
+  {
+   "from": "líder Jiang",
+   "to": "Dali",
+   "de": 493,
+   "ate": 496
+  },
+  {
+   "from": "Chefe Jiang",
+   "to": "Dali",
+   "de": 503,
+   "ate": 505
+  },
+  {
+   "from": "líder careca (Jiang)",
+   "to": "Dali",
+   "de": 1506,
+   "ate": 1509
+  },
+  {
+   "from": "Não identificado (provável Li)",
+   "to": "Dali",
+   "de": 659,
+   "ate": 659
+  },
+  {
+   "from": "Pensamento (quem fala não aparece)",
+   "to": "Dali",
+   "de": 126,
+   "ate": 126
+  },
+  {
+   "from": "Xingjie (provável)",
+   "to": "Xingjie"
+  },
+  {
+   "from": "Xingjie (pensamento)",
+   "to": "Xingjie"
+  },
+  {
+   "from": "Ning",
+   "to": "Xingjie"
+  },
+  {
+   "from": "Ning (pensamento)",
+   "to": "Xingjie"
+  },
+  {
+   "from": "Deusa (provável)",
+   "to": "Deusa"
+  },
+  {
+   "from": "Mulher",
+   "to": "Deusa",
+   "de": 6,
+   "ate": 6
+  },
+  {
+   "from": "Mulher de cabelo claro",
+   "to": "Deusa",
+   "de": 69,
+   "ate": 69
+  },
+  {
+   "from": "Xuemei (provável)",
+   "to": "Xuemei"
+  },
+  {
+   "from": "Mulher de rabo de cavalo",
+   "to": "Xuemei",
+   "de": 15,
+   "ate": 15
+  },
+  {
+   "from": "Feng",
+   "to": "Sihai",
+   "de": 1328,
+   "ate": 1492
+  },
+  {
+   "from": "Wind",
+   "to": "Sihai",
+   "de": 951,
+   "ate": 952
+  },
+  {
+   "from": "Jihong (provável)",
+   "to": "Jihong"
+  },
+  {
+   "from": "Figura em pé (provável Jihong)",
+   "to": "Jihong",
+   "de": 997,
+   "ate": 997
+  },
+  {
+   "from": "Qingqing (provável)",
+   "to": "Qingqing"
+  },
+  {
+   "from": "Homem barbudo",
+   "to": "Xiong",
+   "de": 58,
+   "ate": 60
+  },
+  {
+   "from": "Hu (provável)",
+   "to": "Hu"
+  },
+  {
+   "from": "Xu (provável)",
+   "to": "Waiwu",
+   "de": 865,
+   "ate": 866
+  },
+  {
+   "from": "Tianlang Xiaoyue",
+   "to": "Tianlang"
+  },
+  {
+   "from": "Jianga",
+   "to": "Dali"
+  },
+  {
+   "from": "Feng Sihan",
+   "to": "Sihai"
+  },
+  {
+   "from": "Feng Mou",
+   "to": "Sihai"
+  },
+  {
+   "from": "Wind Four Seas",
+   "to": "Sihai"
+  },
+  {
+   "from": "Wind Sisui",
+   "to": "Sihai"
+  },
+  {
+   "from": "Hongyun",
+   "to": "Yunhong"
+  },
+  {
+   "from": "Wu Hongyun",
+   "to": "Yunhong"
+  },
+  {
+   "from": "Season Ming",
+   "to": "Ming"
+  },
+  {
+   "from": "Ghost Blade Season",
+   "to": "Ming"
+  },
+  {
+   "from": "Dali",
+   "to": "Jiang Dali"
+  },
+  {
+   "from": "Xiao Li",
+   "to": "Jiang Dali"
+  },
+  {
+   "from": "Xiaoli",
+   "to": "Jiang Dali"
+  },
+  {
+   "from": "Pequeno Li",
+   "to": "Jiang Dali"
+  },
+  {
+   "from": "Xiao Lili",
+   "to": "Jiang Dali"
+  },
+  {
+   "from": "Jianga",
+   "to": "Jiang Dali"
+  },
+  {
+   "from": "Tiechacha",
+   "to": "Jiang Dali"
+  },
+  {
+   "from": "Líder Jiang",
+   "to": "Jiang Dali"
+  },
+  {
+   "from": "Xingjie",
+   "to": "Da Xingjie"
+  },
+  {
+   "from": "Ning Quan",
+   "to": "Da Xingjie"
+  },
+  {
+   "from": "Ning",
+   "to": "Da Xingjie"
+  },
+  {
+   "from": "Pequeno Poder",
+   "to": "Da Xingjie"
+  },
+  {
+   "from": "Hongyun",
+   "to": "Yunhong"
+  },
+  {
+   "from": "Wu Hongyun",
+   "to": "Yunhong"
+  },
+  {
+   "from": "Sihai",
+   "to": "Feng Sihai"
+  },
+  {
+   "from": "Feng Sihan",
+   "to": "Feng Sihai"
+  },
+  {
+   "from": "Wind Four Seas",
+   "to": "Feng Sihai"
+  },
+  {
+   "from": "Wind Sisui",
+   "to": "Feng Sihai"
+  },
+  {
+   "from": "Wind",
+   "to": "Feng Sihai"
+  },
+  {
+   "from": "Qingniu",
+   "to": "Qing"
+  },
+  {
+   "from": "Arando Campo Seco",
+   "to": "Gengtiandi"
+  },
+  {
+   "from": "Season Ming",
+   "to": "Ming"
+  },
+  {
+   "from": "Ghost Blade Season",
+   "to": "Ming"
+  },
+  {
+   "from": "Jidong",
+   "to": "Ming"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Jianga",
+   "to": "Dali"
+  },
+  {
+   "name": "Feng Sihan",
+   "to": "Sihai"
+  },
+  {
+   "name": "Feng Mou",
+   "to": "Sihai"
+  },
+  {
+   "name": "Wind Four Seas",
+   "to": "Sihai"
+  },
+  {
+   "name": "Wind Sisui",
+   "to": "Sihai"
+  },
+  {
+   "name": "Hongyun",
+   "to": "Yunhong"
+  },
+  {
+   "name": "Wu Hongyun",
+   "to": "Yunhong"
+  },
+  {
+   "name": "Season Ming",
+   "to": "Ji Ming"
+  },
+  {
+   "name": "Ghost Blade Season",
+   "to": "Ji Ming"
+  },
+  {
+   "name": "Jiang Daxi",
+   "to": ""
+  },
+  {
+   "name": "Dajing",
+   "to": ""
+  },
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  }
+ ]
+}

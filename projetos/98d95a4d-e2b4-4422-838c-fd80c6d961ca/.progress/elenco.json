@@ -1,0 +1,137 @@
+{
+ "sig": "dfc1b6af2c80e6b0",
+ "at": "2026-12-08T23:35:51.179Z",
+ "protagonist": {
+  "name": "Aiden",
+  "short": "Aiden",
+  "aliases": [
+   "Lorde Aiden",
+   "Lord Aiden",
+   "carcereiro",
+   "Warden",
+   "diretor",
+   "Cartola",
+   "Protagonista",
+   "Jia",
+   "Jia de Nidhogg",
+   "Açougueiro do Norte",
+   "Jin Jia"
+  ],
+  "identities": [
+   {
+    "name": "Aiden",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Cartola",
+   "to": "Aiden",
+   "de": 194,
+   "ate": 315
+  },
+  {
+   "from": "Protagonista",
+   "to": "Aiden",
+   "de": 47,
+   "ate": 172
+  },
+  {
+   "from": "Tigresa",
+   "to": "Philipa",
+   "de": 272,
+   "ate": 315
+  },
+  {
+   "from": "Filho",
+   "to": "Long",
+   "de": 105,
+   "ate": 154
+  },
+  {
+   "from": "Encapuzado",
+   "to": "Long",
+   "de": 45,
+   "ate": 45
+  },
+  {
+   "from": "Floraa",
+   "to": "Flora"
+  },
+  {
+   "from": "Jin Jia",
+   "to": "Aiden"
+  },
+  {
+   "from": "Lord Aiden",
+   "to": "Aiden"
+  },
+  {
+   "from": "Warden",
+   "to": "Aiden"
+  },
+  {
+   "from": "Cartola",
+   "to": "Aiden"
+  },
+  {
+   "from": "Jia",
+   "to": "Aiden"
+  },
+  {
+   "from": "Jin Jia",
+   "to": "Aiden"
+  },
+  {
+   "from": "Floraa",
+   "to": "Flora"
+  },
+  {
+   "from": "Senador Anthony",
+   "to": "Anthony"
+  },
+  {
+   "from": "Irmã Meng",
+   "to": "Meng"
+  },
+  {
+   "from": "Daley",
+   "to": "Dailey"
+  },
+  {
+   "from": "Philippa",
+   "to": "Philipa"
+  },
+  {
+   "from": "Filipa",
+   "to": "Philipa"
+  },
+  {
+   "from": "Ja Long",
+   "to": "Long"
+  },
+  {
+   "from": "Hailey",
+   "to": "Haley"
+  },
+  {
+   "from": "Opia",
+   "to": "Ophelia"
+  },
+  {
+   "from": "Grande Rainha-formiga",
+   "to": "Melihima"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Floraa",
+   "to": "Flora"
+  },
+  {
+   "name": "Jin Jia",
+   "to": "Aiden"
+  }
+ ]
+}

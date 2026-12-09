@@ -114,12 +114,13 @@ function runModel(input: string, output: string, ctx: JobCtx): Promise<void> {
   });
 }
 
-interface Learned { correções: number; aceitas: number; usou: 'geral' | 'projeto'; motivo?: string; medidas?: number; perto_geral?: number; perto_projeto?: number; tempo?: string; tempo_ajuste?: string }
+interface Learned { correções: number; aceitas: number; usou: 'geral' | 'projeto'; motivo?: string; medidas?: number; perto_geral?: number; perto_projeto?: number; tempo?: string; tempo_ajuste?: string; memoria?: boolean; ridge?: boolean }
 
 function learnedText(l: Learned): string {
   const base = `Aprendizado: ${l.correções} correções e ${l.aceitas} partes aceitas por você`;
   if (l.motivo) return `${base} · ${l.motivo}: usei o modelo geral`;
-  return `${base} em ${l.tempo} · em ${l.medidas} correções separadas para conferir, cortes perto dos seus: modelo geral ${l.perto_geral}%, ajustado a este projeto ${l.perto_projeto}% · usei o ${l.usou === 'projeto' ? 'ajustado a este projeto' : 'modelo geral (o ajuste não ficou melhor)'} · ajuste levou ${l.tempo_ajuste}`;
+  const what = [l.memoria && 'memória de correções parecidas', l.ridge && 'ajuste fino da obra'].filter(Boolean).join(' + ');
+  return `${base} em ${l.tempo} · conferindo página a página nas ${l.medidas} correções, cortes perto dos seus: modelo geral ${l.perto_geral}%, com o que aprendi ${l.perto_projeto}% · usei ${l.usou === 'projeto' ? what : 'o modelo geral (o aprendizado não ficou melhor)'} · levou ${l.tempo_ajuste}`;
 }
 
 /**
@@ -138,7 +139,17 @@ export async function applyLocalModel(projectId: string, ctx: JobCtx, opts: { fr
   // parte que já passou pelo retoque e continua igual: não gasta IA de novo nem perde o acabamento
   const touched = readTouched(projectId);
   const alreadyTouched = (s: Shot) => !!touched[s.id] && touched[s.id].text === s.text && sameRect(touched[s.id].focus, s.focus);
-  const row = (s: Shot, pg: StudioPage, before: Rect) =>({ projectId, shotId: s.id, pageId: pg.id, image: path.join(projectDir(projectId), pg.file), width: pg.width, height: pg.height, before });
+  // modelo v2: a fala da parte e as caixas da IA das partes vizinhas na mesma página (o dono corta seguindo a leitura)
+  const shotAt = new Map(p.shots.map((s, i) => [s.id, i]));
+  const aiOf = (s: Shot) => aiFocus(state[s.id], manual.get(s.id)?.from ?? s.focus);
+  const near = (s: Shot, d: number) => {
+    const o = p.shots[(shotAt.get(s.id) ?? -2) + d];
+    return o && o.pageId === s.pageId ? aiOf(o) : null;
+  };
+  const row = (s: Shot, pg: StudioPage, before: Rect) => ({
+    projectId, shotId: s.id, pageId: pg.id, image: path.join(projectDir(projectId), pg.file), width: pg.width, height: pg.height, before,
+    text: s.text.slice(0, 400), prev: near(s, -1), next: near(s, 1),
+  });
   // tela cheia, rolagem, giro e capa seguem outra regra
   const usable = (s: Shot) => (s.rotate || s.scroll || s.fit === 'cover' || s.hook ? undefined : pages.get(s.pageId));
   const rows = p.shots.flatMap((s, i) => {
@@ -159,7 +170,9 @@ export async function applyLocalModel(projectId: string, ctx: JobCtx, opts: { fr
           const before = aiFocus(state[s.id], m.from);
           return sameRect(before, m.to) ? [] : [{ ...row(s, pg, before), after: m.to, accepted: false }];
         }
-        return s.fit === 'cover' ? [] : [{ ...row(s, pg, aiFocus(state[s.id], s.focus)), after: s.focus, accepted: true }];
+        // "aceito" só se ainda é a caixa da IA: a que uma máquina mexeu e o dono só deixou passar não é aprovação
+        const ai = aiFocus(state[s.id], s.focus);
+        return s.fit === 'cover' || !sameRect(ai, s.focus) ? [] : [{ ...row(s, pg, ai), after: s.focus, accepted: true }];
       })
     : undefined;
   ctx.progress(0, `Modelo local: ${rows.length} recortes`);
@@ -185,7 +198,7 @@ export async function applyLocalModel(projectId: string, ctx: JobCtx, opts: { fr
     const b = result.boxes[id];
     // sem aprendizado novo, o retoque parte do que o modelo já tinha ajustado
     if (!b || (!opts.learnUpTo && (state[id] ?? []).some((a) => sameRect(a.after.focus, was)))) return was;
-    return b.x1 - b.x0 < 0.05 || b.y1 - b.y0 < 0.01 || overlap(b, was) >= 0.9 ? was : b;
+    return b.x1 - b.x0 < 0.05 || b.y1 - b.y0 < 0.01 || overlap(b, was) >= 0.97 ? was : b;
   };
   let touch: TouchResult | undefined;
   if (opts.touch) {

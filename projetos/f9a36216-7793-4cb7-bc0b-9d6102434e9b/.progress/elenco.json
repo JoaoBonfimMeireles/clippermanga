@@ -1,0 +1,209 @@
+{
+ "sig": "11aae1d9b91afbe7",
+ "at": "2026-12-08T23:35:17.017Z",
+ "protagonist": {
+  "name": "Yi Lin",
+  "short": "Yilin",
+  "aliases": [
+   "Lin",
+   "Yi Lin",
+   "Yilin",
+   "Protagonista",
+   "protagonista",
+   "o protagonista",
+   "O protagonista",
+   "Yilin (provável)",
+   "Yilin (pensamento)",
+   "Yilin (citado)",
+   "Yi Lin (citado)",
+   "Paciente (provável Yilin)",
+   "Ah-Lin",
+   "Nº 9527"
+  ],
+  "identities": [
+   {
+    "name": "Yi Lin",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Lin",
+   "to": "Yilin"
+  },
+  {
+   "from": "Protagonista",
+   "to": "Yilin"
+  },
+  {
+   "from": "protagonista",
+   "to": "Yilin"
+  },
+  {
+   "from": "o protagonista",
+   "to": "Yilin"
+  },
+  {
+   "from": "O protagonista",
+   "to": "Yilin"
+  },
+  {
+   "from": "Yilin (provável)",
+   "to": "Yilin"
+  },
+  {
+   "from": "Yilin (pensamento)",
+   "to": "Yilin"
+  },
+  {
+   "from": "Yilin (citado)",
+   "to": "Yilin"
+  },
+  {
+   "from": "Yi Lin (citado)",
+   "to": "Yilin"
+  },
+  {
+   "from": "Paciente (provável Yilin)",
+   "to": "Yilin",
+   "de": 391,
+   "ate": 392
+  },
+  {
+   "from": "Xiao",
+   "to": "Tiantian",
+   "de": 25,
+   "ate": 25
+  },
+  {
+   "from": "Sinan (provável)",
+   "to": "Sinan"
+  },
+  {
+   "from": "Sinan comprido",
+   "to": "Sinan"
+  },
+  {
+   "from": "Chefe",
+   "to": "Sinan",
+   "de": 63,
+   "ate": 63
+  },
+  {
+   "from": "Homem de terno",
+   "to": "Xu",
+   "de": 63,
+   "ate": 66
+  },
+  {
+   "from": "Zhengyi (provável)",
+   "to": "Zhengyi"
+  },
+  {
+   "from": "Zhengyi (citado)",
+   "to": "Zhengyi"
+  },
+  {
+   "from": "Erpang (provável)",
+   "to": "Erpang"
+  },
+  {
+   "from": "Yun'er (provável)",
+   "to": "Yun'er"
+  },
+  {
+   "from": "Xiaosu (provável)",
+   "to": "Xiaosu"
+  },
+  {
+   "from": "homem de jaleco com bigode",
+   "to": "Jacob",
+   "de": 390,
+   "ate": 391
+  },
+  {
+   "from": "Conqueror (provável)",
+   "to": "Conqueror"
+  },
+  {
+   "from": "Changgge",
+   "to": "Changge"
+  },
+  {
+   "from": "Change",
+   "to": "Changge"
+  },
+  {
+   "from": "Changchang",
+   "to": "Changge"
+  },
+  {
+   "from": "Changchang (pensa)",
+   "to": "Changge",
+   "de": 130,
+   "ate": 130
+  },
+  {
+   "from": "Mulher de cabelo castanho-avermelhado",
+   "to": "Hongxiu",
+   "de": 738,
+   "ate": 739
+  },
+  {
+   "from": "Wang",
+   "to": "Fenbi",
+   "de": 8,
+   "ate": 10
+  },
+  {
+   "from": "Yilin",
+   "to": "Lin"
+  },
+  {
+   "from": "Ah-Lin",
+   "to": "Lin"
+  },
+  {
+   "from": "Tiantian",
+   "to": "Xiao Tiantian"
+  },
+  {
+   "from": "Zhengyi",
+   "to": "Pann"
+  },
+  {
+   "from": "Changgge",
+   "to": "Changge"
+  },
+  {
+   "from": "Change",
+   "to": "Changge"
+  },
+  {
+   "from": "Li Change",
+   "to": "Changge"
+  },
+  {
+   "from": "Li Changgge",
+   "to": "Changge"
+  },
+  {
+   "from": "Changchang",
+   "to": "Changge"
+  },
+  {
+   "from": "Yiyi",
+   "to": "Ling"
+  },
+  {
+   "from": "Fenbi",
+   "to": "Wang Fenbi"
+  },
+  {
+   "from": "War",
+   "to": "Disaster"
+  }
+ ],
+ "wrong": []
+}

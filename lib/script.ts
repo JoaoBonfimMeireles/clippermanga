@@ -24,7 +24,9 @@ import { castFor, ensurePageNotes, pageText, panelsIn, type PageNote } from './p
 import { readSeries, seriesPrompt, updateSeriesMemory } from './series';
 import { generateHooks, isHook, partNumber } from './parts';
 import { findRepeats } from './repeats';
-import { labelsByLooks } from './looks';
+import { firstPersonNote, leakedNames, nameReport } from './cast-sheet';
+import { lintNarration } from './narration-lint';
+import { readCast } from './page-notes';
 import { readProject, updateProject } from './store';
 import { chaptersInOrder } from './timeline';
 import type { JobCtx } from './jobs';
@@ -55,6 +57,7 @@ Escreva UM texto por parte contando o que acontece ali, sem descrever o desenho.
 - Leia os textos deste trecho em sequência antes de responder: precisam soar como um único parágrafo corrido, dividido em pedaços.
 ${NARRATOR_STYLE}
 Tamanho máximo por parte: {LIMIT}.
+- EU: nas descrições, "eu (Nome)" é VOCÊ, o narrador; conte em primeira pessoa ("eu ativo", nunca "o Nome ativa"). Diga o seu nome na abertura do vídeo e quando passar a uma identidade nova (troca de corpo, regressão).
 - NOMES: chame cada personagem pelo NOME CURTO da ficha (protagonista, aliados e vilões). Só descreva ("um homem") quem a ficha e as páginas realmente não nomeiam; nunca identifique alguém pelo cabelo, roupa ou corpo se o nome é conhecido. Não invente nomes.
 - NARRE O QUE ACONTECE NAS IMAGENS (personagem, ação, cenário, o que o personagem faz ou mostra), não leia balões: a fala de um balão vira narração do que a cena mostra. Cada frase deve poder ser ilustrada por um desenho da própria página.
 - FIDELIDADE: use SÓ o que está nas páginas do capítulo em questão; nunca invente nem adiante o que vem nos próximos capítulos.
@@ -203,7 +206,8 @@ async function trimOldOutro(projectId: string, llm: LLMProvider, ctx: JobCtx): P
 }
 
 const CHECK_SYSTEM = `Você é o GESTOR (Opus) de uma empresa de edição de vídeos de resumo de mangá/manhwa para YouTube (canal brasileiro). Um redator (Haiku) escreveu a narração em primeira pessoa e você confere o que já está pronto, só pelo texto.
-Procure e corrija SÓ problemas claros: pessoa identificada por roupa, cabelo ou corpo (troque pelo nome ou por um papel simples como "o menino" ou "a caçadora"; toda parte marcada com ⚠ ROUPA precisa ser reescrita); o próprio narrador contado como se fosse outra pessoa ("vi um garoto caído" quando quem caiu fui eu);nome de personagem trocado por apelido/descrição ("o de terno", "alguém", "um homem") quando o nome está na ficha ou no resumo; grafia diferente do mesmo nome; fato que contradiz o resumo, a ficha ou outra parte; frase que só descreve quadro sem contar a história; texto cortado, repetido ou sem sentido; português ruim; quebra de continuidade com o texto vizinho; despedida/encerramento fora do fim.
+Procure e corrija SÓ problemas claros: pessoa identificada por roupa, cabelo ou corpo (troque pelo nome ou por um papel simples como "o menino" ou "a caçadora"; toda parte marcada com ⚠ ROUPA precisa ser reescrita); o próprio narrador citado pelo nome como se fosse outra pessoa (parte marcada com ⚠ EU EM 3ª PESSOA: confira e, se for o protagonista, passe para "eu"); o próprio narrador contado como se fosse outra pessoa ("vi um garoto caído" quando quem caiu fui eu);nome de personagem trocado por apelido/descrição ("o de terno", "alguém", "um homem") quando o nome está na ficha ou no resumo; grafia diferente do mesmo nome; fato que contradiz o resumo, a ficha ou outra parte; frase que só descreve quadro sem contar a história; texto cortado, repetido ou sem sentido; português ruim; quebra de continuidade com o texto vizinho; despedida/encerramento fora do fim.
+Avisos automáticos também pedem correção: ⚠ RÓTULO DE LEITURA e ⚠ NOME DE OUTRA OBRA (troque pelo nome certo da ficha ou por um papel simples); ⚠ ABERTURA REPETIDA (comece a frase de outro jeito); ⚠ QUASE IGUAL (tire a informação repetida e conte o que é novo na parte); ⚠ NOME REPETIDO (troque algumas menções por "ele/ela" ou pelo papel); ⚠ DENSO DEMAIS (encurte o texto). Partes sem aviso são amostra: corrija só se houver erro claro.
 Regras da correção: mantenha primeira pessoa, o tom e o tamanho (mesmo número de palavras, no máximo 30% a mais); mude o mínimo necessário; não invente acontecimento que o resumo e a descrição não sustentem; parte com texto vazio fica vazia. Não corrija gosto de estilo.
 Para cada correção diga o TIPO do erro em "kind": "nome_generico" (apelido/descrição no lugar do nome), "grafia_nome", "contradicao", "so_descreve" (só descreve o quadro), "cortado" (texto cortado/repetido/sem sentido), "continuidade", "portugues" ou "outro". Em "lessons" escreva até 2 regras curtas para o redator (Haiku) não repetir esses erros nas partes que ainda faltam, no formato {"rule":"texto","global":true|false}: global=true quando a regra serve para QUALQUER obra (jeito de escrever, formato, tipo de erro); global=false quando é só desta obra (nome de personagem, enredo).
 Responda SOMENTE JSON: {"summary":"parecer em 1 frase","fixes":[{"n":número da parte,"kind":"tipo","text":"texto corrigido completo"}],"lessons":[{"rule":"regra curta","global":true}]}. Sem problemas: "fixes": [], "lessons": [].`;
@@ -245,6 +249,9 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
   // todas as páginas que vão para o vídeo (não só as que já têm parte): a descrição de cada uma vem da leitura
   const used = p.pages.filter((pg) => !locked.has(pg.id));
   const notes = await ensurePageNotes(p, used, llm, sub(0, 0.4));
+  // conferência de nomes antes de escrever (só avisa; nada é reescrito aqui)
+  const castNow = readCast(projectId);
+  for (const w of nameReport(p, notes, castNow)) ctx.log(`Nomes: ${w}`);
   await generateChapterContexts(projectId, sub(0.4, 0.45), { llm });
   p = readProject(projectId) as StudioProject;
   const contexts = p.chapterContexts ?? {};
@@ -320,13 +327,30 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
   const coach = makeCoach(SCRIPT_RULES, { stage: 'roteiro', work: p!.series ?? p!.title });
   const wordsOf = (t: string) => t.split(/\s+/).filter(Boolean).length;
   const opusCheck = async (upTo: number, label: string) => {
-    const from = Math.max(reviewedTo, upTo - 40, 0);
-    const rows = shots.slice(from, upTo).map((sh, k) => ({ n: from + k + 1, sh, t: texts.get(sh.id) ?? '' })).filter((r) => r.t);
+    // conferência automática em TODAS as partes desde o último marco: o Opus recebe as marcadas (com a anterior, para costura)
+    // e uma amostra curta das últimas, que calibra as lições. Antes ele só via as 40 últimas de cada marco (~10% do vídeo).
+    const span = shots.slice(reviewedTo, upTo).map((sh, k) => ({ n: reviewedTo + k + 1, sh, t: texts.get(sh.id) ?? '' }));
+    const lint = lintNarration(span.map((r) => ({ text: r.t, duration: r.sh.duration })), castNow, leakedNames(p!));
+    const pick = new Set<number>();
+    for (const k of lint.keys()) {
+      pick.add(k);
+      if (k > 0) pick.add(k - 1);
+    }
+    for (let k = Math.max(0, span.length - 12); k < span.length; k++) pick.add(k);
+    const sorted = [...pick].sort((a, b) => a - b);
+    // teto por chamada: marcadas primeiro (as de aviso mais grave antes), depois a amostra
+    const cap = 70;
+    const minor = (k: number) => (lint.get(k) ?? []).every((f) => /DENSO|NOME REPETIDO|ABERTURA/.test(f));
+    const flagged = sorted.filter((k) => lint.has(k)).sort((a, b) => Number(minor(a)) - Number(minor(b)) || a - b);
+    const chosen = sorted.length <= cap ? sorted : [...flagged.slice(0, cap - 12), ...sorted.filter((k) => !lint.has(k)).slice(-12)].sort((a, b) => a - b);
+    const from = span[chosen[0] ?? 0]?.n - 1 || reviewedTo;
+    const rows = chosen.map((k) => ({ ...span[k], flags: lint.get(k) ?? [] })).filter((r) => r.t);
     reviewedTo = upTo;
+    if (lint.size) ctx.log(`Conferência automática do roteiro (${label}): ${lint.size} de ${span.length} parte(s) com aviso${lint.size > chosen.length ? ` (${chosen.length} vão ao gestor)` : ''}`);
     if (!rows.length) return;
     ctx.progress(0.45 + (upTo / shots.length) * 0.55, `Gestor (Opus): conferindo o roteiro em ${label}`);
     const before = from > 0 ? shots.slice(Math.max(0, from - 3), from).map((sh) => texts.get(sh.id)).filter(Boolean).join(' ') : '';
-    const list = rows.map((r) => `[${r.n}] (${r.sh.duration}s, ${chOf(r.sh)}) mostra: ${shotDesc(r.sh, notes[r.sh.pageId]).slice(0, 160)}\n    texto: ${r.t}${labelsByLooks(r.t) ? '  ⚠ ROUPA' : ''}`).join('\n');
+    const list = rows.map((r) => `[${r.n}] (${r.sh.duration}s, ${chOf(r.sh)}) mostra: ${shotDesc(r.sh, notes[r.sh.pageId]).slice(0, 160)}\n    texto: ${r.t}${r.flags.length ? `  ${r.flags.join('  ')}` : ''}`).join('\n');
     try {
       const raw = await llm.complete({
         system: CHECK_SYSTEM,
@@ -378,7 +402,8 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
     const seen = new Set<string>();
     const desc = batch
       .map((s, k) => {
-        const note = notes[s.pageId];
+        // protagonista já como "eu (Nome)" na descrição: o redator não precisa converter 3ª pessoa em 1ª
+        const note = notes[s.pageId] && firstPersonNote(notes[s.pageId], castNow, numOf(s));
         const head = !seen.has(s.pageId) && note ? `Página ${numOf(s)}: ${pageText(note)}\n` : '';
         seen.add(s.pageId);
         return `${head}Parte ${k + 1} (${s.duration}s, página ${numOf(s)}): mostra ${shotDesc(s, note)}${s.text ? ` · rascunho "${s.text.slice(0, 120)}"` : ''}`;

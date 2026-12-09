@@ -1,0 +1,322 @@
+{
+ "sig": "08073635287a0c9d",
+ "at": "2026-12-08T23:39:11.051Z",
+ "protagonist": {
+  "name": "Choi Joon-ho",
+  "short": "Joon-ho",
+  "aliases": [
+   "Choi Joonho",
+   "Joonho",
+   "Choi",
+   "Eraser",
+   "Borracha",
+   "Apagador",
+   "Bloodkin",
+   "Protagonista",
+   "Rapaz de camiseta branca",
+   "Visitante"
+  ],
+  "identities": [
+   {
+    "name": "Choi Joon-ho",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Choi",
+   "to": "Joon-ho",
+   "de": 374,
+   "ate": 546
+  },
+  {
+   "from": "Protagonista",
+   "to": "Joon-ho"
+  },
+  {
+   "from": "Joon-ho (provável)",
+   "to": "Joon-ho"
+  },
+  {
+   "from": "Joon-ho (pensamento)",
+   "to": "Joon-ho"
+  },
+  {
+   "from": "Joon-ho (pensamento provável)",
+   "to": "Joon-ho"
+  },
+  {
+   "from": "Choi (pensamento)",
+   "to": "Joon-ho"
+  },
+  {
+   "from": "Rapaz de camiseta branca",
+   "to": "Joon-ho",
+   "de": 1,
+   "ate": 20
+  },
+  {
+   "from": "Homem de camisa cinza",
+   "to": "Joon-ho",
+   "de": 3,
+   "ate": 4
+  },
+  {
+   "from": "Visitante",
+   "to": "Joon-ho",
+   "de": 478,
+   "ate": 503
+  },
+  {
+   "from": "Terno",
+   "to": "Joon-ho",
+   "de": 486,
+   "ate": 489
+  },
+  {
+   "from": "Sério",
+   "to": "Joon-ho",
+   "de": 488,
+   "ate": 488
+  },
+  {
+   "from": "Garota de bob",
+   "to": "Yoon-hee",
+   "de": 3,
+   "ate": 3
+  },
+  {
+   "from": "Mulher de cabelo bob",
+   "to": "Yoon-hee",
+   "de": 5,
+   "ate": 6
+  },
+  {
+   "from": "Moça-do-rabo",
+   "to": "Yoon-hee",
+   "de": 1022,
+   "ate": 1024
+  },
+  {
+   "from": "Moça-da-cama",
+   "to": "Yoon-hee",
+   "de": 1020,
+   "ate": 1036
+  },
+  {
+   "from": "Moça-do-curativo",
+   "to": "Yoon-hee",
+   "de": 1030,
+   "ate": 1032
+  },
+  {
+   "from": "Moça-do-bob",
+   "to": "Yoon-hee",
+   "de": 1023,
+   "ate": 1057
+  },
+  {
+   "from": "Wang",
+   "to": "Joo-yeol"
+  },
+  {
+   "from": "Ju-yeol",
+   "to": "Joo-yeol"
+  },
+  {
+   "from": "Careca",
+   "to": "Joo-yeol",
+   "de": 217,
+   "ate": 400
+  },
+  {
+   "from": "Examinador",
+   "to": "Hae-chul",
+   "de": 170,
+   "ate": 174
+  },
+  {
+   "from": "Suado",
+   "to": "Jong-hyup",
+   "de": 485,
+   "ate": 493
+  },
+  {
+   "from": "Jong-hyup (pensamento)",
+   "to": "Jong-hyup"
+  },
+  {
+   "from": "Paciente",
+   "to": "Jong-soo"
+  },
+  {
+   "from": "Heroína",
+   "to": "Se-hee",
+   "de": 403,
+   "ate": 404
+  },
+  {
+   "from": "Ki-chul",
+   "to": "Gi-chul"
+  },
+  {
+   "from": "Terno-do-corpo",
+   "to": "Young-hwan",
+   "de": 773,
+   "ate": 941
+  },
+  {
+   "from": "Autor incerto",
+   "to": "Young-hwan",
+   "de": 941,
+   "ate": 942
+  },
+  {
+   "from": "Mascarada-loira",
+   "to": "Puppeteer",
+   "de": 859,
+   "ate": 1000
+  },
+  {
+   "from": "Mascarada-loira (provável)",
+   "to": "Puppeteer",
+   "de": 871,
+   "ate": 872
+  },
+  {
+   "from": "Camisa-floral",
+   "to": "Berserker",
+   "de": 906,
+   "ate": 1061
+  },
+  {
+   "from": "Blink",
+   "to": "Kyung-wook",
+   "de": 802,
+   "ate": 803
+  },
+  {
+   "from": "Encapuzado (pensamento)",
+   "to": "Sang-min",
+   "de": 789,
+   "ate": 789
+  },
+  {
+   "from": "Diretor",
+   "to": "Joo-ho",
+   "de": 592,
+   "ate": 593
+  },
+  {
+   "from": "Eraser",
+   "to": "Joon-ho"
+  },
+  {
+   "from": "Joon-ho",
+   "to": "Choi Joon-ho"
+  },
+  {
+   "from": "Joonho",
+   "to": "Choi Joon-ho"
+  },
+  {
+   "from": "Eraser",
+   "to": "Choi Joon-ho"
+  },
+  {
+   "from": "Borracha",
+   "to": "Choi Joon-ho"
+  },
+  {
+   "from": "Apagador",
+   "to": "Choi Joon-ho"
+  },
+  {
+   "from": "Bloodkin",
+   "to": "Choi Joon-ho"
+  },
+  {
+   "from": "Visitante",
+   "to": "Choi Joon-ho"
+  },
+  {
+   "from": "Da-hyun",
+   "to": "Jung Da-hyun"
+  },
+  {
+   "from": "Dahyun",
+   "to": "Jung Da-hyun"
+  },
+  {
+   "from": "Joo-yeol",
+   "to": "Wang"
+  },
+  {
+   "from": "Wang Ju-yeol",
+   "to": "Wang"
+  },
+  {
+   "from": "Ju-yeol",
+   "to": "Wang"
+  },
+  {
+   "from": "Joo-ho",
+   "to": "Jung Joo-ho"
+  },
+  {
+   "from": "Diretor Jung",
+   "to": "Jung Joo-ho"
+  },
+  {
+   "from": "Yoon-hee",
+   "to": "Choi Yoon-hee"
+  },
+  {
+   "from": "Yoonhee",
+   "to": "Choi Yoon-hee"
+  },
+  {
+   "from": "Camisa-floral",
+   "to": "Berserker"
+  },
+  {
+   "from": "Red Snake",
+   "to": "Young-hwan"
+  },
+  {
+   "from": "Gi-chul",
+   "to": "Yeom"
+  },
+  {
+   "from": "Ki-chul",
+   "to": "Yeom"
+  },
+  {
+   "from": "Marionetista",
+   "to": "Puppeteer"
+  },
+  {
+   "from": "Blink",
+   "to": "Kyung-wook"
+  },
+  {
+   "from": "Jong-taek",
+   "to": "Jang"
+  },
+  {
+   "from": "Paciente",
+   "to": "Jong-soo"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Big Ten",
+   "to": ""
+  },
+  {
+   "name": "Eraser",
+   "to": "Joon-ho"
+  }
+ ]
+}

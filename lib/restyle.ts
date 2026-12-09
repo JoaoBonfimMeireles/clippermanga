@@ -6,7 +6,6 @@
 //   que o usuário responde no modal do editor ("Seguir" aplica e renderiza só o que mudou).
 import fs from 'node:fs';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
 import { extractJson } from '@clipper/editing-planner';
 import { jobLLM } from './ai-meter';
 import { cleanRect } from './camera';
@@ -21,7 +20,7 @@ import { enforceProject } from './crop-enforce';
 import { readNotes } from './page-notes';
 import { projectDir, readProject, updateProject } from './store';
 import type { JobCtx } from './jobs';
-import type { Doubt, Rect, Shot, StudioPage } from './types';
+import type { Rect, Shot, StudioPage } from './types';
 
 const SYSTEM = `Você escolhe a imagem de cada fala de um vídeo de resumo de manhwa/webtoon, seguindo o gosto do dono do canal. Você NÃO vê as imagens: decide pelas descrições.
 Recebe UMA página (tira vertical) dividida em quadros numerados (Q1, Q2... de cima para baixo, com a descrição e o formato) e as
@@ -35,11 +34,10 @@ COMO DECIDIR, nesta ordem:
 4. Nunca um quadro que é só balão, caixa de texto, logo ou título: se há imagem da cena por perto (o quadro vizinho, ou a imagem anterior/seguinte), use ela no lugar do balão. Só destaque o balão quando ele é a própria cena (carta, tela de sistema, anúncio) e nada o substitui. "(sem descrição)" costuma ser isso: evite se houver quadro descrito ou der para repetir. Janela de sistema só quando a fala é sobre o sistema.
 5. A primeira fala da página nunca é "same".
 6. NUNCA uma imagem que corta cabeça, corpo ou arma ao meio, nem uma cena pela metade: prefira o quadro inteiro ou junte os vizinhos da mesma cena. Se nenhum quadro mostra o momento inteiro e sem corte, não force: repita a imagem anterior ("same": true) ou use a seguinte.
-DÚVIDA: só quando for real (nenhum quadro mostra o que a fala diz, ou dois quadros servem igualmente). Dê o seu melhor palpite e acrescente
-"doubt": {"question": "pergunta curta", "options": [[n], [n, m], "same"]} com 2 a 3 opções (a primeira = seu palpite). No máximo 1 dúvida a cada 5 falas: o dono confirma o palpite em 2 de cada 3 dúvidas, então na maioria das vezes perguntar só toma o tempo dele.
-Responda SOMENTE JSON: {"r":[{"part":12,"q":[2]},{"part":13,"same":true},{"part":14,"q":[3,4],"doubt":{"question":"...","options":[[3,4],[3],"same"]}}]}`;
+Na dúvida, decida pelo seu melhor palpite: o dono ajusta no editor o que não gostar.
+Responda SOMENTE JSON: {"r":[{"part":12,"q":[2]},{"part":13,"same":true},{"part":14,"q":[3,4]}]}`;
 
-type Pick = { part?: number; q?: number[]; same?: boolean; doubt?: { question?: string; options?: (number[] | string)[] } };
+type Pick = { part?: number; q?: number[]; same?: boolean };
 const overlap = (a: Rect, b: Rect) => Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0)) / Math.max(0.001, Math.min(a.y1 - a.y0, b.y1 - b.y0));
 
 async function exact(img: string, pg: StudioPage, r: Rect): Promise<Rect> {
@@ -109,7 +107,6 @@ export async function restyleProject(projectId: string, ctx: JobCtx, opts: { tid
     })),
   );
   if (repeated.size) ctx.log(`Logos e créditos repetidos achados em ${repeated.size} página(s): ficaram fora dos recortes`);
-  const doubts: Doubt[] = [];
   let changed = 0, same = 0;
   // cada página é independente (a fala "same" só olha para dentro da própria página): várias ao mesmo tempo.
   // Antes era uma chamada por vez (~580 num lote de 15 capítulos) e este passo era o maior tempo da edição.
@@ -173,15 +170,6 @@ export async function restyleProject(projectId: string, ctx: JobCtx, opts: { tid
         same++;
       } else f = await rectOf(r.q);
       if (f) result.set(i, f);
-      if (r.doubt?.question && Array.isArray(r.doubt.options)) {
-        const opts: Doubt['options'] = [];
-        for (const o of r.doubt.options.slice(0, 3)) {
-          const of = o === 'same' ? (j > 0 ? result.get(run.idx[j - 1]) ?? shots[j - 1].focus : null) : Array.isArray(o) ? await rectOf(o) : null;
-          if (!of || opts.some((x) => JSON.stringify(x.focus) === JSON.stringify(of))) continue;
-          opts.push({ label: o === 'same' ? 'Repetir a imagem da fala anterior' : Array.isArray(o) && o.length > 1 && Math.max(...o) !== Math.min(...o) ? `Cena geral (quadros ${Math.min(...o)}–${Math.max(...o)})` : `Só o quadro ${Array.isArray(o) ? o[0] : ''}`, pageId: pg.id, focus: of });
-        }
-        if (opts.length >= 2) doubts.push({ id: randomUUID().slice(0, 8), shotId: s.id, part: i + 1, text: s.text, question: String(r.doubt.question).trim(), options: opts });
-      }
     }
     updateProject(projectId, (d) => {
       for (const [i, f] of result) {
@@ -198,13 +186,13 @@ export async function restyleProject(projectId: string, ctx: JobCtx, opts: { tid
     doneRuns++;
     ctx.progress(doneRuns / runs.length, `Estilo: página ${doneRuns} de ${runs.length}`);
   }, ctx.signal);
-  doubts.sort((a, b) => a.part - b.part);
+  // sem modal de dúvidas: o dono corrige direto no editor. Dúvidas antigas deste trecho saem.
   updateProject(projectId, (d) => {
     const inRange = new Set(d.shots.slice(from - 1, to).filter((s) => !locked.has(s.pageId)).map((s) => s.id));
-    d.doubts = [...(d.doubts ?? []).filter((x) => !inRange.has(x.shotId)), ...doubts];
+    if (d.doubts?.length) d.doubts = d.doubts.filter((x) => !inRange.has(x.shotId));
   });
   ctx.log(llm.report());
-  // piso de tamanho (40% da tela): vale para o que o estilo acabou de montar e para as opções das dúvidas
+  // piso de tamanho (40% da tela): vale para o que o estilo acabou de montar
   await enforceProject(projectId, ctx).catch((e) => ctx.log(`Piso de tamanho falhou: ${(e as Error).message.slice(0, 160)}`));
-  return `Estilo aplicado nas partes ${from}–${to}: ${changed} recortes mudados, ${same} falas repetindo a imagem anterior, ${doubts.length} dúvida(s) para você no editor`;
+  return `Estilo aplicado nas partes ${from}–${to}: ${changed} recortes mudados, ${same} falas repetindo a imagem anterior`;
 }

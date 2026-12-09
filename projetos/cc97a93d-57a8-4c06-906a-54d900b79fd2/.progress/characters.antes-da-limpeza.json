@@ -1,0 +1,54 @@
+[
+ {
+  "name": "Hyunmin",
+  "look": "homem de cabelo escuro penteado para trás, terno e gravata, olheiras"
+ },
+ {
+  "name": "Sistema",
+  "look": "janelas retangulares flutuantes com texto"
+ },
+ {
+  "name": "Hobgoblin",
+  "look": "criatura grande e musculosa, orelhas pontudas, cabelo comprido, presas, usa clava"
+ },
+ {
+  "name": "Goblin",
+  "look": "criaturas pequenas de orelhas pontudas segurando lanças"
+ },
+ {
+  "name": "Aranha",
+  "look": "aranha gigante de várias patas e olhos brilhantes na teia"
+ },
+ {
+  "name": "Kimpro",
+  "look": "goblin pequeno de orelhas pontudas e olhos grandes, nomeado por Hyunmin"
+ },
+ {
+  "name": "Filhote de lobo",
+  "look": "filhote pequeno de lobo de pelo claro encontrado dentro do casulo"
+ },
+ {
+  "name": "Touro gigante",
+  "look": "touro monstruoso e musculoso com chifres grandes e presas"
+ },
+ {
+  "name": "Capitão Orc",
+  "look": "orc grande e musculoso, cabelo escuro curto, presas, colar de crânio"
+ },
+ {
+  "name": "Orc",
+  "look": "orcs musculosos com presas e orelhas pontudas"
+ },
+ {
+  "name": "Kim Mina",
+  "look": "lorde oponente mencionada pelo Sistema, território dos Orcs Presa Grossa"
+ },
+ {
+  "name": "Gaebul",
+  "look": "nome mencionado por Kimpro ao traduzir o uivo do filhote de lobo"
+ },
+ {
+  "name": "Mina",
+  "look": "mulher de cabelo comprido, terno escuro e camisa clara, pesquisadora sênior da ADD"
+ }
+]

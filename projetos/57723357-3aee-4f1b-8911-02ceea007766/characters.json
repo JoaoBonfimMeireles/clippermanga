@@ -1,294 +1,166 @@
 [
- {
-  "name": "Limon",
-  "look": "Protagonista, Mestre/Lorde da Espada; cabelo claro espetado, sobretudo, tatuagem de dragão. Ex-PAB, noivo de Qingwei; fragmento no peito."
- },
- {
-  "name": "Qingwei",
-  "look": "Coque com flor ou grampo branco, brincos de borla, dragões na roupa"
- },
- {
-  "name": "Na-gyeong",
-  "look": "Também Na-kyeong. Cabelo curto, franja, sorriso largo. Agente do PAB na equipe de Limon, ajudava órfãos; ligada a constelação, morta por ele"
- },
- {
-  "name": "Jeong-soo",
-  "look": "Kim Jeong-soo (Jeong-su), Diretor de Inteligência; óculos finos, cabelo preto para trás, terno. Suplica dizendo ter sido criado pelo \"tio\"."
- },
- {
-  "name": "Yong-chan",
-  "look": "Jogador de alto nível da Infinity Guild; cabelo escuro espetado, braço tatuado, usa raios. Causa tumulto; cunhado de Cheon-gi."
- },
- {
-  "name": "Cheon-gi",
-  "look": "Monarca/Lorde Infinito, cabelo escuro para trás, terno ou sem camisa."
- },
- {
-  "name": "Kang",
-  "look": "Diretor citado nas falas, provável Kang Jeong-su; faz oferta à Infinity Guild contra Limon. Há acusação de conspiração para matá-lo."
- },
- {
-  "name": "Kang (Brigada)",
-  "look": "Jogador de patente executiva da Brigada de Libertação; confronta Limon quando ele invade a base."
- },
- {
-  "name": "Soomin",
-  "look": "Jogador em perigo durante o ataque; cabelo escuro. Seu nome é gritado por uma garota que tenta socorrer."
- },
- {
-  "name": "Chao",
-  "look": "mulher de cabelo curto escuro, terno preto, camisa branca, mão nas costas"
- },
- {
-  "name": "Mira",
-  "look": "Mestre da guilda Stardust; enfrenta Limon na operação contra ele."
- },
- {
-  "name": "An Dong-geon",
-  "look": "Mestre da guilda Cheonjong; enfrenta Limon na operação contra ele."
- },
- {
-  "name": "Myeong-jin",
-  "look": "Aparência não confirmada; repreendido pelo nome por uma promessa que não durou nem cem anos."
- },
- {
-  "name": "Yowin",
-  "look": "Gerente-geral do Hotel Leviathan, cabelo para trás, óculos, terno escuro."
- },
- {
-  "name": "Jeong-guk",
-  "look": "Presidente da República de Goryeo; cabelo escuro para trás, rosto enrugado, terno e gravata listrada. Feito refém por Limon."
- },
- {
-  "name": "Park",
-  "look": "Cabelo escuro, ensanguentado; questiona o sequestro do presidente. Contratante da constelação Serpente; seu corpo físico se dissipa."
- },
- {
-  "name": "Observador de Todas as Coisas Refletidas",
-  "look": "Constelação de Cheon-gi; olho cinza entre anéis brilhantes. Força um contrato, desce ao corpo dele e é ferida por Limon."
- },
- {
-  "name": "Serpente que Une as Pontas",
-  "look": "Constelação de Park; serpente escamosa gigante, presas e anel de luz. Cria ilusões e inverte opostos; extinta pela espada."
- },
- {
-  "name": "Wang",
-  "look": "Gi-neung; sobretudo escuro, pinta na testa, sorriso sarcástico e dissimulado"
- },
- {
-  "name": "Força",
-  "look": "Aparência não confirmada; codinome de membro da Brigada de Libertação mobilizado para assegurar a Arca."
- },
- {
-  "name": "Tolo",
-  "look": "Aparência não confirmada; codinome de membro da Brigada de Libertação mobilizado para assegurar a Arca."
- },
- {
-  "name": "Seo Joo-heon",
-  "look": "Protagonista, cabelo claro, sobretudo, tatuagem de dragão, mestre da espada."
- },
- {
-  "name": "Li Qingwei",
-  "look": "Princesa do Dragão Negro, coque com flor ou grampo branco, brincos de borla."
- },
- {
-  "name": "Figura borrada",
-  "look": "silhueta desfocada com mão estendida, sem traço identificável"
- },
- {
-  "name": "Joo-heon",
-  "look": "Cabelo claro espetado, sobretudo, tatuagem de dragão, mestre da espada"
- },
- {
-  "name": "Figura",
-  "look": "Silhueta encapuzada com lâmina curva, sem traço identificável"
- },
- {
-  "name": "Figura sombria",
-  "look": "silhueta de sobretudo escuro sob chuva, sem rosto visível"
- },
- {
-  "name": "Figura encapuzada",
-  "look": "capuz escuro, lâmina curva, sob chuva; sem rosto visível"
- },
- {
-  "name": "Encapuzado",
-  "look": "capuz preto, chuva, olho cinza visível entre a sombra; sem nome revelado"
- },
- {
-  "name": "figura de costas",
-  "look": "silhueta de costas, cabelo comprido preso, manto escuro, cena escura"
- },
- {
-  "name": "Criatura de dentes",
-  "look": "boca enorme, dentes afiados, sob chuva; identidade incerta"
- },
- {
-  "name": "Velho de bigode",
-  "look": "cabelo grisalho penteado para trás, bigode e cavanhaque brancos, rosto enrugado, sobretudo escuro bordado"
- },
- {
-  "name": "Figura de capa escura",
-  "look": "silhueta grande de capa escura longa, sem rosto visível"
- },
- {
-  "name": "Fada alada",
-  "look": "criatura alada, cabelo cacheado, orelhas pontudas, vestido brilhante, sorriso"
- },
- {
-  "name": "Figura da mão",
-  "look": "braço estendido com manga escura, mão aberta na chuva"
- },
- {
-  "name": "Ancião",
-  "look": "homem idoso, bigode e barba brancos, cabelo em coque, roupa escura bordada, fumaça ao redor"
- },
- {
-  "name": "Figura de lâmina",
-  "look": "silhueta de roupa escura saltando com espada em arco"
- },
- {
-  "name": "Figura caída",
-  "look": "figura de cabelo comprido espalhado no chão molhado, sem rosto visível"
- },
- {
-  "name": "Pássaro azul",
-  "look": "pássaro azul gordinho, penas azuis, peito branco, olhos fechados, dorme no ombro de Limon"
- },
- {
-  "name": "Figura do frasco",
-  "look": "pernas e quadril de figura de roupa escura, frasco fumegando na mão, sem rosto visível"
- },
- {
-  "name": "Figura de camisa clara",
-  "look": "camisa clara de manga curta, punho cerrado, sem rosto visível"
- },
- {
-  "name": "Figura de capa",
-  "look": "silhueta grande de capa escura, sob chuva, sem rosto visível"
- },
- {
-  "name": "Figura de olhos brancos",
-  "look": "cabelo escuro espetado, olhos brancos brilhantes, sob a chuva"
- },
- {
-  "name": "Jovem de cabelo escuro",
-  "look": "cabelo escuro curto, roupa escura, atrás do grupo, boca aberta"
- },
- {
-  "name": "Figura de camisa listrada",
-  "look": "camisa listrada preta e branca, salta com espada"
- },
- {
-  "name": "Homens de preto",
-  "look": "grupo de homens de roupa preta, gola alta, rostos sombrios, ao fundo"
- },
- {
-  "name": "Figura de rosto escuro",
-  "look": "rosto escuro em close, orelha visível, sem traço identificável"
- },
- {
-  "name": "Figura curvada",
-  "look": "homem de cabeça baixa, queixo com barba por fazer"
- },
- {
-  "name": "Figura sombria em queda",
-  "look": "silhueta escura de sobretudo, caindo entre névoa e árvores"
- },
- {
-  "name": "Figura de terno",
-  "look": "homem de terno escuro, jogado no ar, rosto de lado"
- },
- {
-  "name": "Figura armada",
-  "look": "silhueta escura com pistola apontada, sem rosto visível"
- },
- {
-  "name": "Figura da mão estendida",
-  "look": "mão aberta saindo de manga escura, na chuva"
- },
- {
-  "name": "Figura do olho cinza",
-  "look": "olho cinza com reflexo branco, sobrancelha franzida, close sem rosto inteiro"
- },
- {
-  "name": "Figura de cabelo curto",
-  "look": "cabelo curto escuro, orelha visível, de perfil no canto inferior"
- },
- {
-  "name": "Figura da mão cerrada",
-  "look": "mão cerrada com manga escura, sem rosto visível"
- },
- {
-  "name": "Figuras de primeiro plano",
-  "look": "pernas de duas figuras de costas, calça escura, sapato social"
- },
- {
-  "name": "Figura escura",
-  "look": "armadura ou capa escura no alto da página, rosto invisível"
- },
- {
-  "name": "Figura de roupa escura",
-  "look": "silhueta de roupa escura, agachada, sem rosto visível, pose de movimento rápido"
- },
- {
-  "name": "Gritador",
-  "look": "cabelo curto espetado, boca aberta gritando, capa escura, ombros largos"
- },
- {
-  "name": "Listrado",
-  "look": "cabelo preso em coque, sobretudo preto com faixas brancas nas mangas"
- },
- {
-  "name": "Cicatriz",
-  "look": "perfil com cicatriz perto da testa, sorriso de canto, cabelo para trás"
- },
- {
-  "name": "Dançarinas",
-  "look": "Mulheres de hanfu branco, coques presos, girando entre pétalas"
- },
- {
-  "name": "Anfitrião",
-  "look": "cabelo claro penteado para trás, terno e gravata escuros, sorriso de canto, copo na mão"
- },
- {
-  "name": "Gordinho",
-  "look": "homem gordo de terno escuro, gravata, aponta com a mão à frente"
- },
- {
-  "name": "Espetado",
-  "look": "cabelo escuro espetado, visto de trás, sem rosto visível"
- },
- {
-  "name": "Dragão",
-  "look": "dragão escamoso branco-acinzentado envolto em chamas, cabeça grande"
- },
- {
-  "name": "Figura de calça escura",
-  "look": "pernas em calça escura e sapato social sobre círculo mágico"
- },
- {
-  "name": "Figura fora do quadro",
-  "look": "silhueta escura no alto do quadro, sem rosto visível, voz não identificada"
- },
- {
-  "name": "Figura do colarinho",
-  "look": "peito de roupa escura com gola e fecho, sem rosto visível"
- },
- {
-  "name": "Xuerong",
-  "look": "cabelo preto preso em rabo de cavalo, sorriso de canto, roupa escura de gola cruzada, capitão da guarda do Clã Wang"
- },
- {
-  "name": "Voz oculta",
-  "look": "voz fora do quadro, vinda do alto, sem rosto visível"
- },
- {
-  "name": "Figura de calça",
-  "look": "pernas em calça escura e sapato social, de pé sob a chuva"
- },
- {
-  "name": "Olhos-brancos",
-  "look": "cabelo escuro espetado, olhos brancos brilhantes, aparece sob a chuva"
- }
+  {
+    "name": "Limon",
+    "look": "Protagonista, Mestre/Lorde da Espada; cabelo claro espetado, sobretudo, tatuagem de dragão. Ex-PAB, noivo de Qingwei; fragmento no peito.",
+    "aliases": [
+      "Lorde da Espada",
+      "Mestre da Espada",
+      "Soberano da Espada",
+      "Senhor da Espada",
+      "mestre espadachim",
+      "líder de equipe",
+      "Líder do T-Team"
+    ],
+    "protagonist": true,
+    "identities": [
+      {
+        "name": "Limon",
+        "from": 1
+      }
+    ],
+    "short": "Limon"
+  },
+  {
+    "name": "Li Qingwei",
+    "look": "coque com flor ou grampo branco, brincos de borla, vestido escuro",
+    "aliases": [
+      "Qingwei",
+      "Princesa do Dragão Negro",
+      "princesa"
+    ]
+  },
+  {
+    "name": "Wang Gi-neung",
+    "look": "sobretudo escuro, pinta na testa, sorriso sarcástico",
+    "aliases": [
+      "Wang",
+      "Gi-neung",
+      "chefe do Clã Wang de Xangai"
+    ]
+  },
+  {
+    "name": "Na-gyeong",
+    "look": "cabelo curto com franja, sorriso largo, agente do PAB",
+    "aliases": [
+      "Na-kyeong",
+      "Irmã Na-gyeong"
+    ]
+  },
+  {
+    "name": "Kim Jeong-soo",
+    "look": "óculos finos, cabelo preto penteado para trás, terno",
+    "aliases": [
+      "Jeong-soo",
+      "Jeong-su",
+      "Diretor de Inteligência"
+    ]
+  },
+  {
+    "name": "Gritador",
+    "look": "cabelo curto espetado, boca aberta gritando, capa escura, ombros largos"
+  },
+  {
+    "name": "Cheon-gi",
+    "look": "cabelo escuro penteado para trás, terno ou sem camisa",
+    "aliases": [
+      "Monarca Infinito",
+      "Lorde Infinito"
+    ]
+  },
+  {
+    "name": "Yowin",
+    "look": "cabelo para trás, óculos, terno escuro",
+    "aliases": [
+      "gerente-geral do Hotel Leviathan"
+    ]
+  },
+  {
+    "name": "Hyeon-gun",
+    "look": "aparência não confirmada; aparece no confronto com a Serpente"
+  },
+  {
+    "name": "Kang",
+    "look": "diretor do PAB, aparência não confirmada",
+    "aliases": [
+      "Diretor Kang"
+    ]
+  },
+  {
+    "name": "Park",
+    "look": "cabelo escuro, ensanguentado; contratante da constelação Serpente"
+  },
+  {
+    "name": "Gordinho",
+    "look": "homem gordo de terno escuro, gravata, aponta com a mão à frente"
+  },
+  {
+    "name": "Chao",
+    "look": "mulher de cabelo curto escuro, terno preto, camisa branca"
+  },
+  {
+    "name": "Xuerong",
+    "look": "rabo de cavalo preto, sorriso de canto, roupa escura de gola cruzada"
+  },
+  {
+    "name": "Listrado",
+    "look": "cabelo preso em coque, sobretudo preto com faixas brancas nas mangas"
+  },
+  {
+    "name": "Soomin",
+    "look": "jogador de cabelo escuro em perigo durante ataque"
+  },
+  {
+    "name": "Espetado",
+    "look": "cabelo escuro espetado, visto de trás, sem rosto visível"
+  },
+  {
+    "name": "Yong-chan",
+    "look": "cabelo escuro espetado, braço tatuado, usa raios; Infinity Guild"
+  },
+  {
+    "name": "Anfitrião",
+    "look": "cabelo claro penteado para trás, terno e gravata escuros, sorriso de canto, copo na mão"
+  },
+  {
+    "name": "Jeong-guk",
+    "look": "cabelo escuro para trás, rosto enrugado, terno, gravata listrada",
+    "aliases": [
+      "Presidente"
+    ]
+  },
+  {
+    "name": "Mira",
+    "look": "mestre da guilda Stardust"
+  },
+  {
+    "name": "Cicatriz",
+    "look": "perfil com cicatriz perto da testa, sorriso de canto, cabelo para trás"
+  },
+  {
+    "name": "Dançarinas",
+    "look": "Mulheres de hanfu branco, coques presos, girando entre pétalas"
+  },
+  {
+    "name": "An Dong-geon",
+    "look": "mestre da guilda Cheonjong",
+    "aliases": [
+      "Dong-geon"
+    ]
+  },
+  {
+    "name": "Myeong-jin",
+    "look": "aparência não confirmada"
+  },
+  {
+    "name": "Força",
+    "look": "codinome de membro da Brigada de Libertação"
+  },
+  {
+    "name": "Tolo",
+    "look": "codinome de membro da Brigada de Libertação"
+  },
+  {
+    "name": "Olhos-brancos",
+    "look": "cabelo escuro espetado, olhos brancos brilhantes, aparece sob a chuva"
+  }
 ]

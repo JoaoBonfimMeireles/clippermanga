@@ -1,266 +1,288 @@
 [
  {
-  "name": "Luo Heng",
-  "look": "homem mais velho, bigode e cavanhaque grisalhos, diretor da Segunda Academia"
- },
- {
   "name": "Zhou Yi",
-  "look": "jovem de cabelo preto curto, camiseta preta e faixa no braço direito"
+  "look": "jovem de cabelo preto curto, camiseta preta e faixa no braço direito",
+  "aliases": [
+   "Yi",
+   "Zhou",
+   "sênior Zhou",
+   "calouro Zhou",
+   "Júnior Yi",
+   "Irmão Yi",
+   "senhor Yi"
+  ],
+  "protagonist": true,
+  "identities": [
+   {
+    "name": "Zhou Yi",
+    "from": 1
+   }
+  ]
  },
  {
-  "name": "Zhou Yun",
-  "look": "garota de cabelo escuro, irmã mais nova de Zhou Yi"
- },
- {
-  "name": "Li Xiang Yang",
-  "look": "homem de óculos e camisa social, professor da quinta turma"
- },
- {
-  "name": "Zheng Cheng",
-  "look": "garoto de cabelo espetado, aluno número um"
- },
- {
-  "name": "Anjo",
-  "look": "figura feminina alada com auréola brilhante e longos cabelos"
- },
- {
-  "name": "Sistema",
-  "look": "janelas flutuantes translúcidas de status e missão"
- },
- {
-  "name": "Monstro Rabby",
-  "look": "criatura humanoide monstruosa com garras afiadas e cauda"
- },
- {
-  "name": "Enfermeira",
-  "look": "mulher de uniforme branco e touca de enfermeira"
- },
- {
-  "name": "Wen Bing",
-  "look": "homem de terno, óculos e cabelo castanho, secretário do prefeito"
- },
- {
-  "name": "Guarda-costas",
-  "look": "homem alto de terno e óculos escuros"
- },
- {
-  "name": "Yun",
-  "look": "garota de cabelo escuro, irmã mais nova de Zhou"
- },
- {
-  "name": "Recrutador de bigode",
-  "look": "homem mais velho de bigode e cavanhaque, recrutador da Universidade Rong Yang"
- },
- {
-  "name": "Tian Fu",
-  "look": "homem alto de bigode e cavanhaque, recrutador da Universidade Rong Yang"
- },
- {
-  "name": "Li Bing",
-  "look": "homem de terno e óculos, recrutador da Universidade Chuan Nan"
- },
- {
-  "name": "Zhu Yu",
-  "look": "mulher de cabelo longo escuro, recrutadora da Universidade Han Cheng"
- },
- {
-  "name": "Yu Yuan",
-  "look": "homem de cabelo curto, recrutador da Universidade An Ji"
- },
- {
-  "name": "Zhan Tao",
-  "look": "homem de óculos e terno escuro, diretor de educação"
- },
- {
-  "name": "Jiang Fei Fei",
-  "look": "mulher de cabelo preso conversando com Xiang Yang"
- },
- {
-  "name": "Minotauro",
-  "look": "criatura humanoide gigante com cabeça de touro e chifres"
- },
- {
-  "name": "Rei Minotauro",
-  "look": "minotauro gigante com barba branca, chifres enormes e olhar feroz"
- },
- {
-  "name": "Qing",
-  "look": "mulher de cabelo longo claro e uniforme de combate, chamada de irmã Qing por Zhou"
- },
- {
-  "name": "Chui",
-  "look": "sacerdotisa de cabelo longo claro, véu e traje branco e preto"
- },
- {
-  "name": "Secretário Zhao",
-  "look": "secretário do governo falando com Zhou ao telefone"
- },
- {
-  "name": "Recrutador da Mo Du",
-  "look": "homem de cabelo curto claro e terno, recrutador da Universidade Mo Du"
+  "name": "Jiang Churan",
+  "look": "garota de cabelo longo claro, chifres, orelhas pontudas e traje de combate",
+  "aliases": [
+   "Ran",
+   "Chu Ran",
+   "Churan"
+  ]
  },
  {
   "name": "Su Mei Er",
-  "look": "mulher de cabelo escuro preso em rabo de cavalo, traje preto e branco, recrutadora da Su Kang"
- },
- {
-  "name": "Sun",
-  "look": "mulher de cabelo longo claro com laço e vestido, recrutadora da Qing Jing"
- },
- {
-  "name": "Zhen",
-  "look": "jovem de cabelo escuro caído no chão"
- },
- {
-  "name": "Wang Li",
-  "look": "rapaz de cabelo castanho claro, óculos e jaqueta cinza"
- },
- {
-  "name": "Liu Jing",
-  "look": "jovem musculoso de cabelo escuro curto e espetado, cavaleiro da punição rank 038"
- },
- {
-  "name": "Lu Dong Sheng",
-  "look": "jovem de cabelo curto claro, capitão do Clube Aurora e lanceiro 003"
- },
- {
-  "name": "Espectador",
-  "look": "rapaz de cabelo castanho sem óculos na arquibancada"
- },
- {
-  "name": "Zhu Xiao",
-  "look": "mulher de óculos de proteção e cabelo curto, classe Mechanix"
- },
- {
-  "name": "Wen Tian Xun",
-  "look": "jovem de chapéu e óculos, classe Summoner"
- },
- {
-  "name": "Zhu Dan",
-  "look": "mulher de cabelo longo com metralhadora pesada, classe Gunner"
+  "look": "mulher de cabelo escuro em rabo de cavalo, traje preto e branco, recrutadora da Su Kang",
+  "aliases": [
+   "Mei Er",
+   "Mei Er Mei"
+  ]
  },
  {
   "name": "Su Qing Lian",
-  "look": "jovem de cabelo escuro preso com espada, classe Swordsmen"
+  "look": "jovem de cabelo escuro preso, com espada, classe Swordsman",
+  "aliases": [
+   "Qing Lian",
+   "Qing",
+   "Irmã Qing"
+  ]
  },
  {
-  "name": "Demônio",
-  "look": "criatura humanoide escura gigante com chifres e três olhos brilhantes"
+  "name": "Shen Lingfeng",
+  "look": "jovem de cabelo longo escuro, sorriso confiante, berserker de linhagem Dragão de Fogo",
+  "aliases": [
+   "Shen"
+  ]
  },
  {
-  "name": "Lobo",
-  "look": "grande lobo de pelagem clara"
+  "name": "Rei Minotauro",
+  "look": "minotauro gigante com barba branca, chifres enormes e olhar feroz",
+  "aliases": [
+   "Minotauro"
+  ]
  },
  {
-  "name": "Chu Ran",
-  "look": "garota de cabelo longo claro, chifres, orelhas pontudas e traje de combate"
- },
- {
-  "name": "Encapuzada",
-  "look": "mulher de capuz claro e cabelo escuro escondida"
- },
- {
-  "name": "Cria Demoníaca",
-  "look": "demônio esquelético gigante com chifres e olhos brilhantes"
- },
- {
-  "name": "Xu Yu Zhou",
-  "look": "homem alto de cabelo curto escuro e armadura pesada, major do Corpo Dragão de Neve"
- },
- {
-  "name": "Ourimas",
-  "look": "nome revelado da Cria Demoníaca"
- },
- {
-  "name": "Demônios",
-  "look": "criaturas demoníacas com chifres e armaduras"
- },
- {
-  "name": "Raskin",
-  "look": "demônio com chifres envolto em chamas que se sacrifica por Ourimas"
- },
- {
-  "name": "Batak",
-  "look": "demônio com chifres que se sacrifica por Ourimas"
- },
- {
-  "name": "Eric",
-  "look": "demônio com chifres que se sacrifica por Ourimas"
- },
- {
-  "name": "Liang",
-  "look": "homem de cabelo castanho médio e casaco escuro, vice-capitão da Legião Dragão de Neve"
- },
- {
-  "name": "Senador Yang",
-  "look": "homem de cabelo longo e escuro na reunião"
- },
- {
-  "name": "Senadora Zhang",
-  "look": "mulher com orelhas/adereço na cabeça na reunião"
+  "name": "Wu Wang",
+  "look": "homem musculoso de cabelo escuro e barba, mestre da Casa de Guerra",
+  "aliases": [
+   "Wang"
+  ]
  },
  {
   "name": "Wang Hui",
   "look": "homem de cabelo claro, senador e diretor da Universidade Su Kang"
  },
  {
-  "name": "Dong Qi",
-  "look": "mulher de cabelo longo escuro e traje de combate, mestra da Casa de Armamento"
+  "name": "Wang Li",
+  "look": "rapaz de cabelo castanho claro, óculos e jaqueta cinza"
  },
  {
-  "name": "Zhou Huang",
-  "look": "homem de cabelo longo e óculos, mestre da Casa Elemental"
+  "name": "Zhu Xiao",
+  "look": "mulher de óculos de proteção e cabelo curto, classe Mechanix",
+  "aliases": [
+   "Xiao"
+  ]
  },
  {
-  "name": "Wu Xiong",
-  "look": "homem corpulento de cabelo claro, mestre da Casa de Logística"
+  "name": "Zhu Dan",
+  "look": "mulher de cabelo longo com metralhadora pesada, classe Gunner",
+  "aliases": [
+   "Dan"
+  ]
  },
  {
-  "name": "Zhang Ling",
-  "look": "mulher loira de orelhas pontudas, mestra da Casa de Tática"
+  "name": "Wen Tian Xun",
+  "look": "jovem de chapéu e óculos, classe Summoner",
+  "aliases": [
+   "Tian Xun"
+  ]
  },
  {
-  "name": "Wu Wang",
-  "look": "homem musculoso de cabelo escuro e barba, mestre da Casa de Guerra"
+  "name": "Luo Heng",
+  "look": "homem mais velho, bigode e cavanhaque grisalhos, diretor da Segunda Academia",
+  "aliases": [
+   "Heng",
+   "Diretor Heng"
+  ]
  },
  {
-  "name": "Jiang Churan",
-  "look": "garota de cabelo claro curto/médio, rank 003"
+  "name": "Ourimas",
+  "look": "demônio esquelético gigante com chifres e olhos brilhantes",
+  "aliases": [
+   "Cria Demoníaca",
+   "Filho Demoníaco Ourimas"
+  ]
  },
  {
-  "name": "Drone",
-  "look": "pequeno robô voador arredondado com pontas laterais"
+  "name": "Wen Bing",
+  "look": "homem de terno, óculos e cabelo castanho, secretário do prefeito",
+  "aliases": [
+   "Bing",
+   "Secretário Bing",
+   "Secretário",
+   "Li Bing"
+  ]
+ },
+ {
+  "name": "Chui Lie Na",
+  "look": "sacerdotisa de cabelo longo claro, véu e traje branco e preto",
+  "aliases": [
+   "Chui"
+  ]
+ },
+ {
+  "name": "Liu Jing",
+  "look": "jovem musculoso de cabelo escuro curto e espetado, cavaleiro da punição",
+  "aliases": [
+   "Jing"
+  ]
+ },
+ {
+  "name": "Liang",
+  "look": "homem de cabelo castanho médio e casaco escuro, vice-capitão da Legião Dragão de Neve",
+  "aliases": [
+   "Wangang"
+  ]
+ },
+ {
+  "name": "Li Xiang Yang",
+  "look": "homem de óculos e camisa social, professor da quinta turma",
+  "aliases": [
+   "Xiang Yang"
+  ]
+ },
+ {
+  "name": "Zhu Yu",
+  "look": "mulher de cabelo longo escuro, recrutadora universitária",
+  "aliases": [
+   "Yu"
+  ]
+ },
+ {
+  "name": "Tian Fu",
+  "look": "homem alto de bigode e cavanhaque, recrutador da Universidade Rong Yang",
+  "aliases": [
+   "Tian"
+  ]
+ },
+ {
+  "name": "Xu Yu Zhou",
+  "look": "homem alto de cabelo curto escuro e armadura pesada, major",
+  "aliases": [
+   "Yu Zhou"
+  ]
+ },
+ {
+  "name": "Zhou Yun",
+  "look": "garota de cabelo escuro, irmã mais nova de Yi",
+  "aliases": [
+   "Yun"
+  ]
+ },
+ {
+  "name": "Anjo",
+  "look": "figura feminina alada com auréola brilhante e longos cabelos"
+ },
+ {
+  "name": "Zhan Tao",
+  "look": "homem de óculos e terno escuro, diretor de educação",
+  "aliases": [
+   "Zhan"
+  ]
+ },
+ {
+  "name": "Yu Yuan",
+  "look": "homem de cabelo curto, recrutador da Universidade An Ji",
+  "aliases": [
+   "Yuan"
+  ]
  },
  {
   "name": "Rong Qi",
-  "look": "homem de cabelo longo escuro, barba, braços cruzados e espada nas costas, mestre da Casa de Armamento"
+  "look": "homem de cabelo longo escuro, barba, espada nas costas, Casa de Armamento",
+  "aliases": [
+   "Rong",
+   "Dong Qi"
+  ]
  },
  {
-  "name": "Chou Huayang",
-  "look": "homem mais velho de bigode, cabelo longo trançado e cajado, mestre da Casa Elemental"
- },
- {
-  "name": "Lobo negro",
-  "look": "fera lupina negra com olhos brilhantes e dentes afiados"
- },
- {
-  "name": "Instrutora",
-  "look": "mulher de cabelo escuro longo e traje de combate escuro"
+  "name": "Zheng Cheng",
+  "look": "garoto de cabelo espetado, aluno número um",
+  "aliases": [
+   "Zheng"
+  ]
  },
  {
   "name": "Locutor",
   "look": "voz de anúncio da competição"
  },
  {
-  "name": "Shen Lingfeng",
-  "look": "jovem de cabelo longo escuro, sorriso confiante e segundo lugar no ranking"
+  "name": "Jiang Fei Fei",
+  "look": "mulher de cabelo preso",
+  "aliases": [
+   "Fei Fei"
+  ]
  },
  {
-  "name": "Irmã Qing",
-  "look": "(aparência ainda não vista) sacerdotisa que lutou contra o gelo da Yun (cap. 7). Desafiou Yi com espada de grau Legado e revelou um trunfo"
+  "name": "Zhang Ling",
+  "look": "mulher loira de orelhas pontudas, mestra da Casa de Tática",
+  "aliases": [
+   "Zhang"
+  ]
  },
  {
-  "name": "Diretor Heng",
-  "look": "(aparência ainda não vista) diretor da Segunda Academia, que pediu cautela na escolha de classe."
+  "name": "Wu Xiong",
+  "look": "homem corpulento de cabelo claro, mestre da Casa de Logística",
+  "aliases": [
+   "Xiong"
+  ]
+ },
+ {
+  "name": "Chou Huayang",
+  "look": "homem mais velho de bigode, cabelo longo trançado e cajado, Casa Elemental",
+  "aliases": [
+   "Chou",
+   "Zhou Huang"
+  ]
+ },
+ {
+  "name": "Sun",
+  "look": "mulher de cabelo longo claro com laço e vestido, recrutadora da Qing Jing"
+ },
+ {
+  "name": "Instrutora",
+  "look": "mulher de cabelo escuro longo e traje de combate escuro"
+ },
+ {
+  "name": "Lu Dong Sheng",
+  "look": "jovem de cabelo curto claro, capitão do Clube Aurora, lanceiro",
+  "aliases": [
+   "Dong Sheng"
+  ]
+ },
+ {
+  "name": "Senador Yang",
+  "look": "homem de cabelo longo e escuro",
+  "aliases": [
+   "Yang"
+  ]
+ },
+ {
+  "name": "Zhen",
+  "look": "jovem de cabelo escuro"
+ },
+ {
+  "name": "Raskin",
+  "look": "demônio com chifres envolto em chamas"
+ },
+ {
+  "name": "Batak",
+  "look": "demônio com chifres"
+ },
+ {
+  "name": "Eric",
+  "look": "demônio com chifres"
+ },
+ {
+  "name": "Drone",
+  "look": "pequeno robô voador arredondado com pontas laterais"
  }
 ]

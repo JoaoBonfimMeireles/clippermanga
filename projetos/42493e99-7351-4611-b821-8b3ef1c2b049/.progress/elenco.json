@@ -1,0 +1,122 @@
+{
+ "sig": "41a38366617bd004",
+ "at": "2026-12-08T23:40:05.671Z",
+ "protagonist": {
+  "name": "Seo Joo-heon",
+  "short": "Joo-heon",
+  "aliases": [
+   "Joo-heon",
+   "Seo Joo-heon",
+   "Protagonista",
+   "Joo-heon (pensamento)",
+   "Joo-heon (narração)",
+   "Joo-heon (ambíguo)",
+   "Abusador de Relíquias"
+  ],
+  "identities": [
+   {
+    "name": "Seo Joo-heon",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Protagonista",
+   "to": "Joo-heon"
+  },
+  {
+   "from": "Joo-heon (pensamento)",
+   "to": "Joo-heon"
+  },
+  {
+   "from": "Joo-heon (narração)",
+   "to": "Joo-heon"
+  },
+  {
+   "from": "Joo-heon (ambíguo)",
+   "to": "Joo-heon"
+  },
+  {
+   "from": "Yuka",
+   "to": "Sasaki"
+  },
+  {
+   "from": "Kiyoshi (pensamento)",
+   "to": "Kiyoshi"
+  },
+  {
+   "from": "Kyung-joo (fora de quadro)",
+   "to": "Kyung-joo",
+   "de": 286,
+   "ate": 287
+  },
+  {
+   "from": "Mulher-Terno",
+   "to": "Kyung-joo",
+   "de": 74,
+   "ate": 75
+  },
+  {
+   "from": "Capanga-loiro",
+   "to": "Seung-woo",
+   "de": 53,
+   "ate": 215
+  },
+  {
+   "from": "Preso-manto",
+   "to": "Si-woo",
+   "de": 586,
+   "ate": 587
+  },
+  {
+   "from": "Loira-decote",
+   "to": "Irene",
+   "de": 438,
+   "ate": 521
+  },
+  {
+   "from": "Loira",
+   "to": "Irene",
+   "de": 443,
+   "ate": 467
+  },
+  {
+   "from": "Si-woo",
+   "to": "Yoon"
+  },
+  {
+   "from": "Yuka",
+   "to": "Sasaki"
+  },
+  {
+   "from": "Sasaki-chan",
+   "to": "Sasaki"
+  },
+  {
+   "from": "Tae-joon",
+   "to": "Kwon"
+  },
+  {
+   "from": "Jack Kaymen",
+   "to": "Kwon"
+  },
+  {
+   "from": "CEO Kwon",
+   "to": "Kwon"
+  },
+  {
+   "from": "Kyung-joo",
+   "to": "Park Kyung-joo"
+  },
+  {
+   "from": "Kyung-tae",
+   "to": "Park Kyung-tae"
+  },
+  {
+   "from": "Sousuke-san",
+   "to": "Sousuke"
+  }
+ ],
+ "wrong": []
+}

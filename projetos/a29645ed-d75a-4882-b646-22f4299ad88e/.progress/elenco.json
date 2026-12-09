@@ -1,0 +1,93 @@
+{
+ "sig": "5b3ea54e29d36f84",
+ "at": "2026-12-08T23:20:54.139Z",
+ "protagonist": {
+  "name": "Zu An",
+  "short": "An",
+  "aliases": [
+   "An",
+   "Zu An",
+   "Jovem Terceiro",
+   "Jovem Terceiro An",
+   "genro",
+   "genro inútil",
+   "Lixo inútil"
+  ],
+  "identities": [
+   {
+    "name": "Zu An",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Jiang",
+   "to": "Luofu",
+   "de": 383,
+   "ate": 404
+  },
+  {
+   "from": "Médico",
+   "to": "Dengtu",
+   "de": 304,
+   "ate": 310
+  },
+  {
+   "from": "Garota",
+   "to": "Dengtu",
+   "de": 248,
+   "ate": 252
+  },
+  {
+   "from": "Seo Joo-heon",
+   "to": "An"
+  },
+  {
+   "from": "Joo-heon",
+   "to": "An"
+  },
+  {
+   "from": "Jooheon",
+   "to": "An"
+  },
+  {
+   "from": "Doze",
+   "to": "Plum"
+  },
+  {
+   "from": "Twelve",
+   "to": "Plum"
+  },
+  {
+   "from": "Segunda Ji",
+   "to": "Dengtu"
+  },
+  {
+   "from": "Segunda Cunhada",
+   "to": "Segunda"
+  },
+  {
+   "from": "Luofu",
+   "to": "Jiang"
+  },
+  {
+   "from": "Fugui",
+   "to": "Wang"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": "An"
+  },
+  {
+   "name": "Joo-heon",
+   "to": "An"
+  },
+  {
+   "name": "Jooheon",
+   "to": "An"
+  }
+ ]
+}

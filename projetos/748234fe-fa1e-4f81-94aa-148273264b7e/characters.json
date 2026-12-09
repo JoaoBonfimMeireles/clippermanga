@@ -1,190 +1,170 @@
 [
- {
-  "name": "Jin-woo",
-  "look": "Jovem de cabelo preto curto, olhos escuros, capa preta e cajado"
- },
- {
-  "name": "Deris",
-  "look": "Alta elfa de cabelo claro comprido, orelhas pontudas, armadura clara e cajado"
- },
- {
-  "name": "Médico",
-  "look": "Homem de jaleco branco e óculos"
- },
- {
-  "name": "Avô",
-  "look": "Idoso de cabelo e barba grisalhos, terno escuro"
- },
- {
-  "name": "Tia",
-  "look": "Alta elfa de cabelo claro comprido, orelhas pontudas, tiara e armadura clara"
- },
- {
-  "name": "Cheonwoo",
-  "look": "Homem de terno escuro e cabelo escuro citado pelo Avô"
- },
- {
-  "name": "Hasman",
-  "look": "Idoso de bigode e cabelo grisalho, aparência ameaçadora, terno escuro"
- },
- {
-  "name": "Halon",
-  "look": "Idoso careca com barba curta e manto de sacerdote claro"
- },
- {
-  "name": "Heina",
-  "look": "Mulher de cabelo castanho preso em rabo de cavalo e armadura de cavaleira"
- },
- {
-  "name": "Teresa",
-  "look": "Idosa de cabelo comprido grisalho com fita na cabeça e manto claro"
- },
- {
-  "name": "Airi",
-  "look": "Súcubo de cabelo claro, chifres, asas e rabo"
- },
- {
-  "name": "Kim Hansu",
-  "look": "Homem alto e musculoso de cabelo escuro curto e terno escuro"
- },
- {
-  "name": "Han Yongseon",
-  "look": "Homem de óculos, cabelo claro/grisalho e terno escuro"
- },
- {
-  "name": "Lich",
-  "look": "Esqueleto de manto escuro, capuz ou coroa e foice"
- },
- {
-  "name": "Santa",
-  "look": "Mulher de manto branco, véu e auréola de luz"
- },
- {
-  "name": "Príncipe Leon",
-  "look": "Cavaleiro loiro de armadura e capa"
- },
- {
-  "name": "Handol",
-  "look": "Homem de óculos, cabelo escuro, jaqueta preta e câmera na mão"
- },
- {
-  "name": "Hagod",
-  "look": "Homem musculoso de cabelo curto claro, barba por fazer e camisa clara"
- },
- {
-  "name": "Thompson",
-  "look": "Ferreiro baixinho de barba branca, óculos, gorro e avental de couro"
- },
- {
-  "name": "Cavaleiro veterano",
-  "look": "Homem musculoso de cabelo grisalho penteado para trás, cicatriz e armadura"
- },
- {
-  "name": "Haebyul",
-  "look": "Elfa de cabelo loiro preso, orelhas pontudas e roupa de aventureira"
- },
- {
-  "name": "Guarda",
-  "look": "Guarda de armadura completa, capacete e lança"
- },
- {
-  "name": "Jogador musculoso",
-  "look": "Homem musculoso de cabelo escuro curto e roupa de aventureiro"
- },
- {
-  "name": "Artista marcial",
-  "look": "Homem de cabelo escuro preso em rabo de cavalo e roupa de artes marciais"
- },
- {
-  "name": "Jogadores",
-  "look": "Vários aventureiros reunidos com placas de rank D e E"
- },
- {
-  "name": "Yong-moon",
-  "look": "Funcionário de óculos, cabelo claro e terno escuro"
- },
- {
-  "name": "Namgung Somyeon",
-  "look": "Homem alto de cabelo comprido, sem camisa, calça escura e espada"
- },
- {
-  "name": "Buddha",
-  "look": "Homem de cabelo escuro curto, barba por fazer, manto e cajado"
- },
- {
-  "name": "Goblin",
-  "look": "Monstro pequeno de pele escura, orelhas pontudas e dentes afiados"
- },
- {
-  "name": "Mãe",
-  "look": "Mulher de cabelo escuro preso olhando surpresa no corredor"
- },
- {
-  "name": "Urugom",
-  "look": "Homem grande e musculoso de pele escura, barba, rabo de cavalo e escudo"
- },
- {
-  "name": "Bardo",
-  "look": "Jovem de cabelo claro, boina, capa e alaúde"
- },
- {
-  "name": "Guerreira",
-  "look": "Mulher de cabelo médio escuro e roupa de guerreira"
- },
- {
-  "name": "Monstro gigante",
-  "look": "Monstro enorme de pele escura rachada, olhos brilhantes e clava com espinhos"
- },
- {
-  "name": "Espectador",
-  "look": "Rapaz de cabelo cacheado e camiseta preta assistindo à transmissão"
- },
- {
-  "name": "Bárbaro",
-  "look": "Homem musculoso de barba, capacete com chifres e machado"
- },
- {
-  "name": "Magos",
-  "look": "Magos da Torre Mágica em roupas de conjuradores"
- },
- {
-  "name": "Belfit",
-  "look": "Idoso de óculos, cabelo grisalho e terno escuro"
- },
- {
-  "name": "Helbi",
-  "look": "Dragão demoníaco temido com silhueta sombria e imensa magia"
- },
- {
-  "name": "Papa",
-  "look": "Idoso de cabelo grisalho e batina branca"
- },
- {
-  "name": "Urubear",
-  "look": "Jovem de cabelo castanho curto, camisa xadrez e celular em bastão de selfie"
- },
- {
-  "name": "Vocalista da Osiris",
-  "look": "Homem de óculos escuros e jaqueta escura, vocalista da banda Osiris"
- },
- {
-  "name": "Coelho com chifre",
-  "look": "Coelho branco pequeno com um chifre pontudo na testa"
- },
- {
-  "name": "Cavaleiro da Morte",
-  "look": "Monstro esquelético de armadura escura pesada, chifres e aura sombria"
- },
- {
-  "name": "Mia",
-  "look": "Garota-gato de orelhas e cauda de gato, cabelo curto e roupa de aventureira"
- },
- {
-  "name": "Hans",
-  "look": "Capitão da guarda de cabelo claro curto, barba, armadura e lança"
- },
- {
-  "name": "Jogadora de cicatriz",
-  "look": "Mulher alta de cabelo médio, cicatriz no rosto e roupa de pele"
- }
+  {
+    "name": "Lee Jin-woo",
+    "look": "Jovem de cabelo preto curto, olhos escuros, capa preta e cajado",
+    "aliases": [
+      "Jin-woo",
+      "Lee Jinwoo",
+      "Jinwoo",
+      "Kim Jin-woo",
+      "Príncipe",
+      "Arquimago Imortal",
+      "Mestre da Torre dos Magos",
+      "Senhor de Rainsord",
+      "Presidente",
+      "CEO da FS Games",
+      "Deus da Criação"
+    ],
+    "protagonist": true,
+    "identities": [
+      {
+        "name": "Lee Jin-woo",
+        "from": 1
+      },
+      {
+        "name": "Príncipe",
+        "from": 234
+      }
+    ],
+    "short": "Jin-woo"
+  },
+  {
+    "name": "Jogadores",
+    "look": "Vários aventureiros reunidos com placas de rank D e E"
+  },
+  {
+    "name": "Haebyul",
+    "look": "Elfa de cabelo loiro preso, orelhas pontudas e roupa de aventureira",
+    "aliases": [
+      "Haebyeol",
+      "Haebel"
+    ]
+  },
+  {
+    "name": "Helbi",
+    "look": "Rei demônio temido de silhueta sombria e imensa magia",
+    "aliases": [
+      "Grande Rei Demônio"
+    ]
+  },
+  {
+    "name": "Avô",
+    "look": "Idoso de cabelo e barba grisalhos, terno escuro",
+    "aliases": [
+      "Vovô"
+    ]
+  },
+  {
+    "name": "Han Yongseon",
+    "look": "Homem de óculos, cabelo claro/grisalho e terno escuro",
+    "aliases": [
+      "Yongseon"
+    ]
+  },
+  {
+    "name": "Lich",
+    "look": "Esqueleto de manto escuro, capuz ou coroa e foice"
+  },
+  {
+    "name": "Deris",
+    "look": "Alta elfa de cabelo claro comprido, orelhas pontudas, armadura clara e cajado"
+  },
+  {
+    "name": "Heina",
+    "look": "Mulher de cabelo castanho em rabo de cavalo e armadura de cavaleira"
+  },
+  {
+    "name": "Urugom",
+    "look": "Homem grande e musculoso de pele escura, barba, rabo de cavalo e escudo"
+  },
+  {
+    "name": "Thompson",
+    "look": "Ferreiro baixinho de barba branca, óculos, gorro e avental de couro"
+  },
+  {
+    "name": "Halon",
+    "look": "Idoso careca com barba curta e manto de sacerdote claro"
+  },
+  {
+    "name": "Airi",
+    "look": "Santa de manto branco e véu; súcubo de cabelo claro, chifres, asas e rabo",
+    "aliases": [
+      "Santa"
+    ]
+  },
+  {
+    "name": "Hasman",
+    "look": "Idoso de bigode e cabelo grisalho, aparência ameaçadora, terno escuro"
+  },
+  {
+    "name": "Bardo",
+    "look": "Jovem de cabelo claro, boina, capa e alaúde"
+  },
+  {
+    "name": "Hans",
+    "look": "Capitão da guarda de Vila Gron, cabelo claro curto, barba, armadura e lança"
+  },
+  {
+    "name": "Urubear",
+    "look": "Jovem de cabelo castanho curto, camisa xadrez e celular em bastão de selfie"
+  },
+  {
+    "name": "Jogadora",
+    "look": "mulher de cabelo castanho avermelhado preso, visor ou óculos, roupa casual; depois elfa de orelhas pontudas"
+  },
+  {
+    "name": "Kim Hansu",
+    "look": "Homem alto e musculoso de cabelo escuro curto e terno escuro",
+    "aliases": [
+      "Hansu",
+      "secretário Hansu"
+    ]
+  },
+  {
+    "name": "Bárbaro",
+    "look": "Homem musculoso de barba, capacete com chifres e machado"
+  },
+  {
+    "name": "Mia",
+    "look": "Garota-gato de orelhas e cauda, cabelo curto e roupa de aventureira"
+  },
+  {
+    "name": "Namgung Somyeon",
+    "look": "Homem alto de cabelo comprido, sem camisa, calça escura e espada",
+    "aliases": [
+      "Namgung"
+    ]
+  },
+  {
+    "name": "Buddha",
+    "look": "Homem de cabelo escuro curto, barba por fazer, manto e cajado"
+  },
+  {
+    "name": "Handol",
+    "look": "Homem de óculos, cabelo escuro, jaqueta preta e câmera na mão"
+  },
+  {
+    "name": "Hagod",
+    "look": "Dono da Taverna do Advento, musculoso, cabelo curto claro, camisa clara"
+  },
+  {
+    "name": "Belfit",
+    "look": "Idoso de óculos, cabelo grisalho e terno escuro"
+  },
+  {
+    "name": "Papa",
+    "look": "Idoso de cabelo grisalho e batina branca"
+  },
+  {
+    "name": "Yong-moon",
+    "look": "Funcionário de óculos, cabelo claro e terno escuro"
+  },
+  {
+    "name": "Cheonwoo",
+    "look": "Homem de terno escuro e cabelo escuro citado pelo Avô"
+  },
+  {
+    "name": "Teresa",
+    "look": "Idosa de cabelo comprido grisalho com fita na cabeça e manto claro"
+  }
 ]

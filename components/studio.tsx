@@ -16,7 +16,7 @@ import { DEFAULT_VOICE } from '@/lib/voices';
 import { needsPanelCrops } from '@/lib/crop-guard';
 import { VoicePicker } from './voice-picker';
 import { FocusEditor } from './focus-editor';
-import { DoubtsModal, useQueuedDoubts } from './doubts-modal';
+import { useQueuedDoubts } from './doubts-modal';
 import { baseOf, shotsDelta, type ShotsBase } from '@/lib/shots-merge';
 import { ImportPause } from './import-pause';
 import { pageUrl, Preview } from './preview';
@@ -235,18 +235,7 @@ export function Studio({ id }: { id: string }) {
     return () => clearInterval(t);
   }, [running, id]);
 
-  // dúvidas da IA nos recortes (fim do passo 2): abre sozinho quando chegam novas
-  const [doubtsOpen, setDoubtsOpen] = useState(false);
-  const doubtKey = (p?.doubts ?? []).map((d) => d.id).join(',');
-  // as dúvidas só aparecem depois da validação com IA (passo 3) terminar depois da última edição
-  const lastDone = (k: string) => Math.max(0, ...jobs.filter((j) => j.kind === k && j.status === 'done').map((j) => j.endedAt ?? 0));
-  const validated = lastDone('check') > 0 && lastDone('check') >= Math.max(lastDone('edit'), lastDone('script'));
-  // no automático o modal é a ÚLTIMA etapa: espera o render (que já gera a voz) terminar; se o render falhar, abre mesmo assim
-  const rendered = jobs.some((j) => j.kind === 'render' && j.status !== 'running' && (j.endedAt ?? 0) >= lastDone('check'));
-  const lastStep = validated && (!p?.auto || rendered);
-  useEffect(() => {
-    if (doubtKey && lastStep && !running) setDoubtsOpen(true);
-  }, [doubtKey, lastStep, running]);
+  // sem modal de dúvidas: o dono corrige direto no editor de vídeo, e o modelo local aprende com essas correções
     const englishRef = useRef(false);
   englishRef.current = !!p?.englishAudio;
   const forceRender = useRef(false);
@@ -576,26 +565,6 @@ export function Studio({ id }: { id: string }) {
           <button className="btn px-2 py-0.5" onClick={dq.cancel}>cancelar</button>
         </p>
       )}
-      {doubtsOpen && !!p.doubts?.length && (
-        <DoubtsModal
-          p={p}
-          busy={running}
-          onClose={() => setDoubtsOpen(false)}
-          onQueue={dq.queue}
-          onDone={async (_, render) => {
-            setDoubtsOpen(false);
-            await load();
-            // no automático, "renderizar depois" não pula a validação: valida primeiro (a cadeia segue para o render sozinha)
-            if (render) {
-              if (stepDone('check')) start({ kind: 'render', cacheOnly: true });
-              else {
-                forceRender.current = true; // a validação é obrigatória: valida e só então renderiza
-                start({ kind: 'check' });
-              }
-            }
-          }}
-        />
-      )}
       {!!lastJobs.length && (
       <details open className="group/procs rounded-lg border p-2 text-sm">
         <summary className="flex cursor-pointer list-none items-center gap-2 font-medium">
@@ -607,11 +576,6 @@ export function Studio({ id }: { id: string }) {
             <span className="rounded border border-amber-400/60 bg-amber-400/10 px-2 py-0.5 text-xs font-semibold text-amber-300" title="Quanto do limite de 5 h do seu plano do Claude este processo gastou (soma do medidor enquanto ele rodou; inclui qualquer outro uso do plano no mesmo período). Soma dos processos listados.">
               ⚡ {quotaText(lastJobs.reduce((n, j) => n + (j.quotaUsed ?? quotaFromLogs(j.logs) ?? 0), 0))} do plano (5 h) nestes processos
             </span>
-          )}
-          {!!p.doubts?.length && (
-            <button className="btn border-amber-400 px-2 py-0.5 text-xs text-amber-300 disabled:opacity-50" disabled={!validated} title={validated ? undefined : 'As dúvidas só abrem depois da validação com IA (passo 3)'} onClick={(e) => { e.preventDefault(); setDoubtsOpen(true); }}>
-              ❓ Dúvidas da IA ({p.doubts.length})
-            </button>
           )}
           {lastJobs
             .filter((j) => j.status === 'running')

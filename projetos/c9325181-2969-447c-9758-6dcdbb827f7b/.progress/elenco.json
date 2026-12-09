@@ -1,0 +1,187 @@
+{
+ "sig": "ee155c4792326c33",
+ "at": "2026-12-08T23:33:29.228Z",
+ "protagonist": {
+  "name": "Yu Jitae",
+  "short": "Ji-tae",
+  "aliases": [
+   "Yu Ji-tae",
+   "Yoo Ji-tae",
+   "Jitae",
+   "Ji-tae",
+   "Gitae",
+   "Mister",
+   "Ji-tae (provável)"
+  ],
+  "identities": [
+   {
+    "name": "Yu Jitae",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Gitae",
+   "to": "Ji-tae"
+  },
+  {
+   "from": "Ji-tae (provável)",
+   "to": "Ji-tae",
+   "de": 96,
+   "ate": 96
+  },
+  {
+   "from": "Fala não atribuída (provável Ji-tae)",
+   "to": "Ji-tae",
+   "de": 469,
+   "ate": 469
+  },
+  {
+   "from": "Mister",
+   "to": "Ji-tae",
+   "de": 294,
+   "ate": 370
+  },
+  {
+   "from": "Yu-bom",
+   "to": "Bom"
+  },
+  {
+   "from": "Spring",
+   "to": "Bom",
+   "de": 825,
+   "ate": 834
+  },
+  {
+   "from": "Red",
+   "to": "Yeoreum",
+   "de": 192,
+   "ate": 402
+  },
+  {
+   "from": "Yeoreom",
+   "to": "Yeoreum"
+  },
+  {
+   "from": "Ruiva",
+   "to": "Yeoreum",
+   "de": 485,
+   "ate": 692
+  },
+  {
+   "from": "Summer",
+   "to": "Yeoreum",
+   "de": 827,
+   "ate": 838
+  },
+  {
+   "from": "Blue",
+   "to": "Gaeul",
+   "de": 827,
+   "ate": 840
+  },
+  {
+   "from": "Winter",
+   "to": "Gyeoul",
+   "de": 561,
+   "ate": 838
+  },
+  {
+   "from": "Bebê",
+   "to": "Gyeoul",
+   "de": 471,
+   "ate": 476
+  },
+  {
+   "from": "Loiro",
+   "to": "Mikhailov",
+   "de": 339,
+   "ate": 392
+  },
+  {
+   "from": "Yu Ji-tae",
+   "to": "Jitae"
+  },
+  {
+   "from": "Yoo Ji-tae",
+   "to": "Jitae"
+  },
+  {
+   "from": "Gitae",
+   "to": "Jitae"
+  },
+  {
+   "from": "Mister",
+   "to": "Jitae"
+  },
+  {
+   "from": "Yoo Bom",
+   "to": "Bom"
+  },
+  {
+   "from": "Yu-bom",
+   "to": "Bom"
+  },
+  {
+   "from": "Spring",
+   "to": "Bom"
+  },
+  {
+   "from": "Yoo Yeoreum",
+   "to": "Yeoreum"
+  },
+  {
+   "from": "Yeoreom",
+   "to": "Yeoreum"
+  },
+  {
+   "from": "Red",
+   "to": "Yeoreum"
+  },
+  {
+   "from": "Summer",
+   "to": "Yeoreum"
+  },
+  {
+   "from": "Yu Ga-eul",
+   "to": "Gaeul"
+  },
+  {
+   "from": "Blue",
+   "to": "Gaeul"
+  },
+  {
+   "from": "Yoo Gyeo-ul",
+   "to": "Gyeoul"
+  },
+  {
+   "from": "Winter",
+   "to": "Gyeoul"
+  },
+  {
+   "from": "Ju-hee",
+   "to": "Gong"
+  },
+  {
+   "from": "Sojiro",
+   "to": "Hisaki"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Joo-heon",
+   "to": "",
+   "de": 953,
+   "ate": 979
+  },
+  {
+   "name": "Jooheon",
+   "to": ""
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "sig": "8024cddd81933317",
+ "at": "2026-12-08T23:23:36.519Z",
+ "protagonist": {
+  "name": "Xiang Ye",
+  "short": "Xiang",
+  "aliases": [
+   "Xiang",
+   "Protagonista",
+   "protagonista",
+   "Xiang (pensamento)",
+   "Xiang (pensando)",
+   "Xiang (sussurro)",
+   "Xiang (sussurrando)"
+  ],
+  "identities": [
+   {
+    "name": "Xiang Ye",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Protagonista",
+   "to": "Xiang"
+  },
+  {
+   "from": "protagonista",
+   "to": "Xiang"
+  },
+  {
+   "from": "Xiang (pensamento)",
+   "to": "Xiang"
+  },
+  {
+   "from": "Xiang (pensando)",
+   "to": "Xiang"
+  },
+  {
+   "from": "Xiang (sussurro)",
+   "to": "Xiang"
+  },
+  {
+   "from": "Xiang (sussurrando)",
+   "to": "Xiang"
+  },
+  {
+   "from": "Isabella (sussurro)",
+   "to": "Isabella"
+  },
+  {
+   "from": "Rainha Demônio",
+   "to": "Isabella"
+  },
+  {
+   "from": "Bei",
+   "to": "Isabella"
+  },
+  {
+   "from": "Yei Bi",
+   "to": "Isabella"
+  },
+  {
+   "from": "Yi Bei",
+   "to": "Isabella"
+  },
+  {
+   "from": "Lilian",
+   "to": "Lillian"
+  },
+  {
+   "from": "Regente",
+   "to": "Torst"
+  },
+  {
+   "from": "Angus",
+   "to": "Torst"
+  },
+  {
+   "from": "Torst Angus",
+   "to": "Torst"
+  },
+  {
+   "from": "Cavaleira de cabelo prateado",
+   "to": "Sophisas",
+   "de": 70,
+   "ate": 100
+  },
+  {
+   "from": "aluno de óculos",
+   "to": "Modo"
+  },
+  {
+   "from": "Aluno de óculos",
+   "to": "Modo"
+  },
+  {
+   "from": "Aluno de óculos redondos",
+   "to": "Modo"
+  },
+  {
+   "from": "Homem de bigode",
+   "to": "Mike"
+  },
+  {
+   "from": "Yei Bi",
+   "to": "Isabella"
+  },
+  {
+   "from": "Yi Bei",
+   "to": "Isabella"
+  },
+  {
+   "from": "Bei",
+   "to": "Isabella"
+  },
+  {
+   "from": "Professor Martin",
+   "to": "Martin"
+  },
+  {
+   "from": "Mr. Martin",
+   "to": "Martin"
+  },
+  {
+   "from": "Angus",
+   "to": "Torst"
+  },
+  {
+   "from": "Regente",
+   "to": "Torst"
+  },
+  {
+   "from": "Mestre Guro",
+   "to": "Guro"
+  },
+  {
+   "from": "High Priest",
+   "to": "Suma"
+  },
+  {
+   "from": "Lilian",
+   "to": "Lillian"
+  },
+  {
+   "from": "Lilif",
+   "to": "Lillian"
+  },
+  {
+   "from": "Busch",
+   "to": "Tols Busch"
+  },
+  {
+   "from": "Buno",
+   "to": "Tols Buno"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Jooheon",
+   "to": ""
+  }
+ ]
+}

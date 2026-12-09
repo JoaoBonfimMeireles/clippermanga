@@ -1,0 +1,93 @@
+{
+ "sig": "98fd01f04f4b87fd",
+ "at": "2026-12-08T23:24:28.657Z",
+ "protagonist": {
+  "name": "Jiang Chen",
+  "short": "Jiang",
+  "aliases": [
+   "Jiang",
+   "Liu Jiang",
+   "Jiang (pensamento)",
+   "Jiang (pensa)"
+  ],
+  "identities": [
+   {
+    "name": "Jiang Chen",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Jiang (pensamento)",
+   "to": "Jiang"
+  },
+  {
+   "from": "Jiang (pensa)",
+   "to": "Jiang"
+  },
+  {
+   "from": "Garota loira",
+   "to": "Jiao",
+   "de": 111,
+   "ate": 114
+  },
+  {
+   "from": "Mulher loira",
+   "to": "Jiao",
+   "de": 93,
+   "ate": 94
+  },
+  {
+   "from": "mulher loira de cabelo longo",
+   "to": "Jiao",
+   "de": 93,
+   "ate": 94
+  },
+  {
+   "from": "Príncipe",
+   "to": "Nayef",
+   "de": 57,
+   "ate": 58
+  },
+  {
+   "from": "Gerente",
+   "to": "Liu",
+   "de": 1,
+   "ate": 1
+  },
+  {
+   "from": "Liu Jiang",
+   "to": "Jiang"
+  },
+  {
+   "from": "Yao-Yao Jiayu",
+   "to": "Yao-Yao"
+  },
+  {
+   "from": "Liu",
+   "to": "Yao"
+  },
+  {
+   "from": "Sr. Liu",
+   "to": "Yao"
+  },
+  {
+   "from": "Capitão Wang",
+   "to": "Wang"
+  },
+  {
+   "from": "Hua",
+   "to": "Ze Jiu Cai"
+  },
+  {
+   "from": "Mr Blues",
+   "to": "Blues"
+  },
+  {
+   "from": "Irmão Lei",
+   "to": "Hu Lei"
+  }
+ ],
+ "wrong": []
+}

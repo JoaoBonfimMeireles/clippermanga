@@ -1,0 +1,287 @@
+{
+ "sig": "1271f4a90e73172a",
+ "at": "2026-12-08T23:40:58.741Z",
+ "protagonist": {
+  "name": "Leo Plov",
+  "short": "Leo",
+  "aliases": [
+   "Leo",
+   "Plov",
+   "Plove",
+   "Kyle",
+   "Demônio do Tártaro",
+   "Jovem mestre Leo"
+  ],
+  "identities": [
+   {
+    "name": "Leo Plov",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Kyle",
+   "to": "Leo"
+  },
+  {
+   "from": "Plov",
+   "to": "Leo"
+  },
+  {
+   "from": "Kyle (pensamento)",
+   "to": "Leo"
+  },
+  {
+   "from": "Leo (provável)",
+   "to": "Leo"
+  },
+  {
+   "from": "Plov (provável)",
+   "to": "Leo",
+   "de": 62,
+   "ate": 105
+  },
+  {
+   "from": "Plov (citado)",
+   "to": "Leo"
+  },
+  {
+   "from": "protagonista",
+   "to": "Leo"
+  },
+  {
+   "from": "Celia (provável)",
+   "to": "Celia"
+  },
+  {
+   "from": "Celia (citada)",
+   "to": "Celia"
+  },
+  {
+   "from": "Ela",
+   "to": "Celia",
+   "de": 53,
+   "ate": 53
+  },
+  {
+   "from": "Abad (provável)",
+   "to": "Abad"
+  },
+  {
+   "from": "Chelsea (provável)",
+   "to": "Chelsea"
+  },
+  {
+   "from": "Carl (provável)",
+   "to": "Carl"
+  },
+  {
+   "from": "Carl (provável, pensamento)",
+   "to": "Carl"
+  },
+  {
+   "from": "Chen (provável)",
+   "to": "Chen"
+  },
+  {
+   "from": "Chloe (provável)",
+   "to": "Chloe"
+  },
+  {
+   "from": "Harlin (provável)",
+   "to": "Harlin"
+  },
+  {
+   "from": "Harlin (não identificado)",
+   "to": "Harlin"
+  },
+  {
+   "from": "Fala ambígua (provável Harlin)",
+   "to": "Harlin",
+   "de": 359,
+   "ate": 366
+  },
+  {
+   "from": "Fala sem falante visível",
+   "to": "Harlin",
+   "de": 359,
+   "ate": 359
+  },
+  {
+   "from": "Gis (provável)",
+   "to": "Gis"
+  },
+  {
+   "from": "Ilyana (provável)",
+   "to": "Ilyana"
+  },
+  {
+   "from": "Yura (provável)",
+   "to": "Yura"
+  },
+  {
+   "from": "Artian (provável)",
+   "to": "Artian"
+  },
+  {
+   "from": "Artian (não identificada)",
+   "to": "Artian"
+  },
+  {
+   "from": "Elendu",
+   "to": "Ain"
+  },
+  {
+   "from": "Elendu (provável)",
+   "to": "Ain"
+  },
+  {
+   "from": "Duran (provável)",
+   "to": "Duran"
+  },
+  {
+   "from": "Sen (provável)",
+   "to": "Sen"
+  },
+  {
+   "from": "Ryu (provável)",
+   "to": "Ryu"
+  },
+  {
+   "from": "Woreden (provável)",
+   "to": "Woreden"
+  },
+  {
+   "from": "Fora do quadro (provável Ris)",
+   "to": "Ris",
+   "de": 447,
+   "ate": 447
+  },
+  {
+   "from": "Fafnir (provável)",
+   "to": "Fafnir"
+  },
+  {
+   "from": "Fafnir (possível)",
+   "to": "Fafnir"
+  },
+  {
+   "from": "criatura alada (possivelmente Fafnir)",
+   "to": "Fafnir"
+  },
+  {
+   "from": "Ulta (ambíguo)",
+   "to": "Ulta"
+  },
+  {
+   "from": "Ulta (ambígua)",
+   "to": "Ulta"
+  },
+  {
+   "from": "Fênix",
+   "to": "Fiora",
+   "de": 272,
+   "ate": 272
+  },
+  {
+   "from": "Garoto",
+   "to": "Silrod",
+   "de": 130,
+   "ate": 130
+  },
+  {
+   "from": "criatura (possivelmente Talatunia)",
+   "to": "Talatunia"
+  },
+  {
+   "from": "Leo",
+   "to": "Plov"
+  },
+  {
+   "from": "Plove",
+   "to": "Plov"
+  },
+  {
+   "from": "Kyle",
+   "to": "Plov"
+  },
+  {
+   "from": "Muro Lamentoso",
+   "to": "Harlin"
+  },
+  {
+   "from": "Marquesa Plov",
+   "to": "Reina"
+  },
+  {
+   "from": "Llyana",
+   "to": "Ilyana"
+  },
+  {
+   "from": "Llyana Laden",
+   "to": "Ilyana"
+  },
+  {
+   "from": "Gis",
+   "to": "Zerdinger"
+  },
+  {
+   "from": "Fênix",
+   "to": "Fiora"
+  },
+  {
+   "from": "Pirina",
+   "to": "Firina"
+  },
+  {
+   "from": "Ain",
+   "to": "Elendu"
+  },
+  {
+   "from": "Príncipe Silrod",
+   "to": "Silrod"
+  },
+  {
+   "from": "Taide",
+   "to": "Taid"
+  },
+  {
+   "from": "Howl Sneff",
+   "to": "Haul"
+  },
+  {
+   "from": "Silatuna",
+   "to": "Talatunia"
+  },
+  {
+   "from": "Rainha-Aranha",
+   "to": "Talatunia"
+  },
+  {
+   "from": "Len",
+   "to": "Horus"
+  },
+  {
+   "from": "Ren",
+   "to": "Horus"
+  },
+  {
+   "from": "Professor Len",
+   "to": "Horus"
+  },
+  {
+   "from": "Erebos",
+   "to": "Erebus"
+  },
+  {
+   "from": "Arron",
+   "to": "Aron"
+  },
+  {
+   "from": "Dwenno",
+   "to": "Dweno"
+  }
+ ],
+ "wrong": []
+}

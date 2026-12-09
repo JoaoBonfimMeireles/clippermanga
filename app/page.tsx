@@ -26,7 +26,8 @@ function PublishedInfo({ at }: { at: string }) {
 /** Situação das últimas etapas pelas bordas da bolinha: 'render' = só falta renderizar (vermelha), 'modal' = só falta o modal (amarela), 'both' = as duas. */
 function pendingOf(p: { steps: number; doubts: number }): 'render' | 'modal' | 'both' | null {
   const noRender = p.steps === 4;
-  const modal = p.steps >= 3 && p.doubts > 0;
+  const modal = false; // modal de dúvidas saiu: o dono corrige no editor
+  void p.doubts;
   return noRender ? (modal ? 'both' : 'render') : modal ? 'modal' : null;
 }
 const RING = { render: 'shadow-[0_0_0_2px_#ef4444]', modal: 'shadow-[0_0_0_2px_#facc15]', both: 'shadow-[0_0_0_2px_#ef4444,0_0_0_4px_#facc15]' };
@@ -34,7 +35,7 @@ const RING = { render: 'shadow-[0_0_0_2px_#ef4444]', modal: 'shadow-[0_0_0_2px_#
 /** Bolinha da etapa. Na etapa 5: borda vermelha = falta renderizar; amarela = falta responder o modal de dúvidas; as duas = vermelha com a amarela por fora. */
 function StepBadge({ steps, doubts }: { steps: number; doubts: number }) {
   const noRender = steps === 4;
-  const pending = steps >= 3 && doubts > 0;
+  const pending = false;
   const kind = pendingOf({ steps, doubts });
   const ring = kind ? RING[kind] : '';
   const title = [steps >= 5 ? 'Todas as etapas prontas' : `Etapa ${steps + 1} de 5 (${steps} pronta${steps === 1 ? '' : 's'})`, noRender && 'falta renderizar', pending && `${doubts} ${doubts === 1 ? 'dúvida' : 'dúvidas'} no modal esperando resposta`].filter(Boolean).join(' · ');
@@ -226,7 +227,7 @@ Criar mesmo assim?`);
       )}
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-muted-foreground">Mostrar:</span>
-        {([['all', 'Todos'], ['unpublished', 'Todos menos os já publicados'], ['1', 'Etapa 1'], ['2', 'Etapa 2'], ['3', 'Etapa 3'], ['4', 'Etapa 4'], ['5', 'Etapa 5'], ['ring-render', 'Falta renderizar'], ['ring-modal', 'Falta o modal'], ['ring-both', 'Falta render e modal'], ['done', '✓ Finalizados'], ['published', '★ Concluídos'], ['new', 'Só os novos']] as const).map(([k, label]) => (
+        {([['all', 'Todos'], ['unpublished', 'Todos menos os já publicados'], ['1', 'Etapa 1'], ['2', 'Etapa 2'], ['3', 'Etapa 3'], ['4', 'Etapa 4'], ['5', 'Etapa 5'], ['ring-render', 'Falta renderizar'], ['done', '✓ Finalizados'], ['published', '★ Concluídos'], ['new', 'Só os novos']] as const).map(([k, label]) => (
           <button key={k} className={`${filter === k ? 'btn-primary px-2 py-0.5' : 'btn px-2 py-0.5'} flex items-center gap-1.5`} onClick={() => pickFilter(k)}>
             {k.startsWith('ring-') && <span className={`mx-1 size-2.5 rounded-full bg-blue-600 ${RING[k.slice(5) as keyof typeof RING]}`} />}
             {label}

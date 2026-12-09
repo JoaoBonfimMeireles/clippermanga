@@ -1,61 +1,6 @@
 {
   "history": [
     {
-      "at": "2026-11-14T23:23:19.404Z",
-      "projectId": "8d163edf-7cbd-4ed5-8cf5-88df4e0247a7",
-      "title": "The Regressed Sword Saint's Magic Theory",
-      "shots": 335,
-      "scores": {
-        "leitor": 100,
-        "cortador": 91,
-        "montador": 100
-      }
-    },
-    {
-      "at": "2026-11-15T02:48:49.042Z",
-      "projectId": "089ffff3-3035-4a20-bda7-491f37a4fe22",
-      "title": "solo-swordmaster",
-      "shots": 1927,
-      "scores": {
-        "leitor": 100,
-        "cortador": 96,
-        "montador": 100
-      }
-    },
-    {
-      "at": "2026-11-15T11:21:05.905Z",
-      "projectId": "089ffff3-3035-4a20-bda7-491f37a4fe22",
-      "title": "solo-swordmaster",
-      "shots": 1664,
-      "scores": {
-        "leitor": 100,
-        "cortador": 100,
-        "montador": 100
-      }
-    },
-    {
-      "at": "2026-11-15T15:47:02.833Z",
-      "projectId": "089ffff3-3035-4a20-bda7-491f37a4fe22",
-      "title": "solo-swordmaster",
-      "shots": 1664,
-      "scores": {
-        "leitor": 100,
-        "cortador": 65,
-        "montador": 94
-      }
-    },
-    {
-      "at": "2026-11-15T16:23:26.831Z",
-      "projectId": "089ffff3-3035-4a20-bda7-491f37a4fe22",
-      "title": "solo-swordmaster",
-      "shots": 1664,
-      "scores": {
-        "leitor": 100,
-        "cortador": 41,
-        "montador": 94
-      }
-    },
-    {
       "at": "2026-11-15T20:21:29.242Z",
       "projectId": "951ad47c-485a-4fce-88ff-18a385be2797",
       "title": "I have a Mansion in the Post-Apocalyptic World",
@@ -4486,1064 +4431,273 @@
         "loose": 31,
         "repeated": 76
       }
+    },
+    {
+      "at": "2026-12-07T21:45:43.020Z",
+      "projectId": "0e6cf0bf-4e44-4bcd-8e29-d170b455c148",
+      "title": "My Wife is a Demon Queen",
+      "shots": 1178,
+      "scores": {
+        "leitor": 100,
+        "cortador": 100,
+        "montador": 100
+      },
+      "criteria": 2,
+      "stage": "render",
+      "corrected": {
+        "leitor": 0,
+        "cortador": 0,
+        "montador": 0
+      },
+      "auto": {
+        "below40": 28,
+        "below30": 3,
+        "loose": 31,
+        "repeated": 76
+      }
+    },
+    {
+      "at": "2026-12-08T00:12:15.867Z",
+      "projectId": "dbee699f-2b41-463a-8810-ee380ac86a46",
+      "title": "Sovereign of a Hundred Blades: Heir to the Strongest Style",
+      "shots": 1376,
+      "scores": {
+        "leitor": 100,
+        "cortador": 100,
+        "montador": 100
+      },
+      "criteria": 2,
+      "stage": "check",
+      "corrected": {
+        "leitor": 0,
+        "cortador": 0,
+        "montador": 0
+      },
+      "auto": {
+        "below40": 0,
+        "below30": 0,
+        "loose": 0,
+        "repeated": 145
+      }
+    },
+    {
+      "at": "2026-12-08T00:58:45.559Z",
+      "projectId": "0e6cf0bf-4e44-4bcd-8e29-d170b455c148",
+      "title": "My Wife is a Demon Queen",
+      "shots": 1150,
+      "scores": {
+        "leitor": 91,
+        "cortador": 59,
+        "montador": 98
+      },
+      "criteria": 2,
+      "stage": "render",
+      "corrected": {
+        "leitor": 105,
+        "cortador": 476,
+        "montador": 20
+      },
+      "auto": {
+        "below40": 69,
+        "below30": 7,
+        "loose": 55,
+        "repeated": 38
+      }
+    },
+    {
+      "at": "2026-12-08T01:54:24.939Z",
+      "projectId": "0e6cf0bf-4e44-4bcd-8e29-d170b455c148",
+      "title": "My Wife is a Demon Queen",
+      "shots": 1148,
+      "scores": {
+        "leitor": 91,
+        "cortador": 59,
+        "montador": 98
+      },
+      "criteria": 2,
+      "stage": "render",
+      "corrected": {
+        "leitor": 105,
+        "cortador": 476,
+        "montador": 20
+      },
+      "auto": {
+        "below40": 69,
+        "below30": 7,
+        "loose": 55,
+        "repeated": 38
+      }
+    },
+    {
+      "at": "2026-12-08T03:38:43.977Z",
+      "projectId": "a29645ed-d75a-4882-b646-22f4299ad88e",
+      "title": "Earthen Keyboard Immortal",
+      "shots": 725,
+      "scores": {
+        "leitor": 100,
+        "cortador": 100,
+        "montador": 100
+      },
+      "criteria": 2,
+      "stage": "check",
+      "corrected": {
+        "leitor": 0,
+        "cortador": 0,
+        "montador": 0
+      },
+      "auto": {
+        "below40": 0,
+        "below30": 0,
+        "loose": 0,
+        "repeated": 55
+      }
+    },
+    {
+      "at": "2026-12-08T04:55:06.557Z",
+      "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e",
+      "title": "The Ruined World Was Mistaken for a Game",
+      "shots": 1405,
+      "scores": {
+        "leitor": 100,
+        "cortador": 100,
+        "montador": 100
+      },
+      "criteria": 2,
+      "stage": "check",
+      "corrected": {
+        "leitor": 0,
+        "cortador": 0,
+        "montador": 0
+      },
+      "auto": {
+        "below40": 0,
+        "below30": 0,
+        "loose": 0,
+        "repeated": 186
+      }
+    },
+    {
+      "at": "2026-12-08T10:23:10.326Z",
+      "projectId": "725f13da-b71a-4014-ade1-8e02880ffc2f",
+      "title": "The Chaebeol's Youngest Son",
+      "shots": 1650,
+      "scores": {
+        "leitor": 100,
+        "cortador": 100,
+        "montador": 100
+      },
+      "criteria": 2,
+      "stage": "check",
+      "corrected": {
+        "leitor": 0,
+        "cortador": 0,
+        "montador": 0
+      },
+      "auto": {
+        "below40": 0,
+        "below30": 0,
+        "loose": 0,
+        "repeated": 101
+      }
+    },
+    {
+      "at": "2026-12-08T11:33:30.847Z",
+      "projectId": "43d6d2f0-7907-406c-979b-89d87cdf7a8d",
+      "title": "Since he is a corrupt immune system, he starts with a disastrous magic sword",
+      "shots": 2119,
+      "scores": {
+        "leitor": 100,
+        "cortador": 100,
+        "montador": 100
+      },
+      "criteria": 2,
+      "stage": "check",
+      "corrected": {
+        "leitor": 0,
+        "cortador": 0,
+        "montador": 0
+      },
+      "auto": {
+        "below40": 0,
+        "below30": 0,
+        "loose": 0,
+        "repeated": 160
+      }
+    },
+    {
+      "at": "2026-12-08T22:46:04.682Z",
+      "projectId": "a29645ed-d75a-4882-b646-22f4299ad88e",
+      "title": "Earthen Keyboard Immortal",
+      "shots": 718,
+      "scores": {
+        "leitor": 100,
+        "cortador": 100,
+        "montador": 100
+      },
+      "criteria": 2,
+      "stage": "render",
+      "corrected": {
+        "leitor": 0,
+        "cortador": 0,
+        "montador": 0
+      },
+      "auto": {
+        "below40": 100,
+        "below30": 10,
+        "loose": 0,
+        "repeated": 72
+      }
+    },
+    {
+      "at": "2026-12-09T05:07:08.888Z",
+      "projectId": "725f13da-b71a-4014-ade1-8e02880ffc2f",
+      "title": "The Chaebeol's Youngest Son",
+      "shots": 1613,
+      "scores": {
+        "leitor": 91,
+        "cortador": 40,
+        "montador": 90
+      },
+      "criteria": 2,
+      "stage": "render",
+      "corrected": {
+        "leitor": 143,
+        "cortador": 964,
+        "montador": 156
+      },
+      "auto": {
+        "below40": 232,
+        "below30": 48,
+        "loose": 12,
+        "repeated": 183
+      }
+    },
+    {
+      "at": "2026-12-09T06:29:33.994Z",
+      "projectId": "725f13da-b71a-4014-ade1-8e02880ffc2f",
+      "title": "The Chaebeol's Youngest Son",
+      "shots": 1613,
+      "scores": {
+        "leitor": 91,
+        "cortador": 40,
+        "montador": 90
+      },
+      "criteria": 2,
+      "stage": "render",
+      "corrected": {
+        "leitor": 143,
+        "cortador": 964,
+        "montador": 156
+      },
+      "auto": {
+        "below40": 223,
+        "below30": 42,
+        "loose": 12,
+        "repeated": 183
+      }
     }
   ],
   "audits": [
-    {
-      "id": "92ab0466",
-      "at": "2026-11-20T19:35:08.542Z",
-      "projectId": "b6efa0fa-3c56-403c-8925-decb5a1a23ea",
-      "title": "Full-Time Awakening",
-      "summary": "Nenhuma correção do dono aparece nesta amostra, mas as imagens mostram falhas sérias. Metade dos recortes vistos é balão, texto ou pedaço sem personagem, com ampliação de 4x a 5,8x (partes 37, 633 e 727). O que mais preocupa são as caixas do Leitor presas a balões e fragmentos, e quadros de texto ou de detalhe sendo escolhidos.",
-      "sampled": 14,
-      "findings": [
-        {
-          "id": "9399dee0",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "O recorte é quase todo o balão 'WHY!!' sobre fundo cinza, com só um pedaço de rosto embaixo. Fica com 4,0x de ampliação, APERTADO e FONTE MINÚSCULA. A caixa foi desenhada em volta do balão e não do quadro do grito.",
-          "suggestion": "Descer a caixa até o quadro desenhado do protagonista gritando e pegar o quadro inteiro de borda a borda, sem o balão.",
-          "part": 37,
-          "shotId": "2a587b1c",
-          "text": "Mas eu não aceitei calado: gritei em desespero, perguntando por que estavam nos eliminando.",
-          "page": {
-            "id": "20d7d598",
-            "file": "pages/cdba8b04/p037.jpg",
-            "width": 720,
-            "height": 3062,
-            "chapter": "Capítulo 1"
-          },
-          "focus": {
-            "x0": 0.05,
-            "y0": 0.00612018288700196,
-            "x1": 0.7206874999999999,
-            "y1": 0.09486283474853036
-          },
-          "areaPct": 100,
-          "projectId": "b6efa0fa-3c56-403c-8925-decb5a1a23ea"
-        },
-        {
-          "id": "9464b6df",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "A imagem mostra a borda de um balão branco, uma ponta de cabelo e um fundo marrom, com 5,8x de ampliação. Nem o Garoto nem o Amigo aparecem.",
-          "suggestion": "Desenhar a caixa no quadro inteiro da conversa, com o Garoto pedindo o treino e o Amigo espantado, e não num fragmento do canto.",
-          "part": 633,
-          "shotId": "e25c5313",
-          "text": "O Garoto pediu um treino mais especializado, e o Amigo se espantou.",
-          "page": {
-            "id": "8a662537",
-            "file": "pages/aaeab8b7/p004.jpg",
-            "width": 720,
-            "height": 3144,
-            "chapter": "Capítulo 13"
-          },
-          "focus": {
-            "x0": 0.64,
-            "x1": 1,
-            "y0": 0.22291043679979616,
-            "y1": 0.2824427480916031
-          },
-          "areaPct": 78,
-          "projectId": "b6efa0fa-3c56-403c-8925-decb5a1a23ea"
-        },
-        {
-          "id": "36a494bf",
-          "agent": "cortador",
-          "severity": "alta",
-          "problem": "Foi escolhido um quadro só de texto ('ALRIGHT! OUT OF 180 STUDENTS...'), com 4,4x de ampliação. A fala é sobre a turma e o protagonista que não levanta a mão.",
-          "suggestion": "Escolher o quadro com os alunos na sala ou o protagonista sem levantar a mão. Se nenhum existir, repetir o quadro de arte anterior.",
-          "part": 727,
-          "shotId": "f26c2d22",
-          "text": "Só oito dos cento e oitenta alunos escolheram a classe E, e eu não levantei a mão.",
-          "page": {
-            "id": "35f12d6c",
-            "file": "pages/0413bc24/p018.jpg",
-            "width": 1000,
-            "height": 4676,
-            "chapter": "Capítulo 16"
-          },
-          "focus": {
-            "x0": 0.17666666666666667,
-            "x1": 0.5666666666666667,
-            "y0": 0.5981900444728598,
-            "y1": 0.6506902641808452
-          },
-          "areaPct": 90,
-          "projectId": "b6efa0fa-3c56-403c-8925-decb5a1a23ea"
-        },
-        {
-          "id": "13ba370c",
-          "agent": "leitor",
-          "severity": "media",
-          "problem": "Um balão ('...GRAVITY FEED') ocupa o topo do recorte, e o resto é chama amarela e um meio rosto. Fica APERTADO, com 2,7x de ampliação.",
-          "suggestion": "Pegar o quadro completo da batalha com o protagonista inteiro, deixando o balão de fora da caixa.",
-          "part": 11,
-          "shotId": "39e34bcc",
-          "text": "Mesmo no meio dessa batalha, eu já pensava nas férias curtas que viriam logo depois desta missão.",
-          "page": {
-            "id": "d03b0577",
-            "file": "pages/cdba8b04/p011.jpg",
-            "width": 720,
-            "height": 2406,
-            "chapter": "Capítulo 1"
-          },
-          "focus": {
-            "x0": 0.08,
-            "x1": 0.95,
-            "y0": 0.4453472617668427,
-            "y1": 0.6143391521197007
-          },
-          "areaPct": 87,
-          "projectId": "b6efa0fa-3c56-403c-8925-decb5a1a23ea"
-        },
-        {
-          "id": "f1e3f7d5",
-          "agent": "leitor",
-          "severity": "media",
-          "problem": "A fala é sobre o Lucian aparecendo diante do protagonista, mas o recorte mostra só tronco e pernas andando, com a cabeça cortada no topo.",
-          "suggestion": "Estender a caixa para cima até incluir a cabeça e o rosto do Lucian, com o quadro inteiro.",
-          "part": 40,
-          "shotId": "10b18c43",
-          "text": "me chamando de velho amigo e dizendo que eu ainda era ingênuo.",
-          "page": {
-            "id": "698fef1e",
-            "file": "pages/cdba8b04/p038.jpg",
-            "width": 720,
-            "height": 3946,
-            "chapter": "Capítulo 1"
-          },
-          "focus": {
-            "x0": 0.14375,
-            "y0": 0.7228053725291435,
-            "x1": 0.88,
-            "y1": 0.928365433350228
-          },
-          "areaPct": 42,
-          "projectId": "b6efa0fa-3c56-403c-8925-decb5a1a23ea"
-        },
-        {
-          "id": "5fa0777f",
-          "agent": "montador",
-          "severity": "media",
-          "problem": "Mostra só a vítima borrada voando, com 4,3x de ampliação e FONTE MINÚSCULA. A lâmina escura que acerta, citada na fala, não aparece.",
-          "suggestion": "Juntar o quadro do golpe com o da vítima jogada longe, que são o mesmo instante, para ter a cena completa e menos ampliação.",
-          "part": 555,
-          "shotId": "c61e0d73",
-          "text": "Nisso, uma lâmina escura acertou uma figura e a jogou longe.",
-          "page": {
-            "id": "d7fd71e9",
-            "file": "pages/4f9899af/p017.jpg",
-            "width": 720,
-            "height": 2848,
-            "chapter": "Capítulo 11"
-          },
-          "focus": {
-            "x0": 0.10161666666666667,
-            "x1": 0.7226916666666666,
-            "y0": 0.07117753583119527,
-            "y1": 0.15925000552950544
-          },
-          "areaPct": 100,
-          "projectId": "b6efa0fa-3c56-403c-8925-decb5a1a23ea"
-        },
-        {
-          "id": "fbc3c45b",
-          "agent": "montador",
-          "severity": "media",
-          "problem": "A fala trata do Óculos e da Sardas comentando, mas a imagem mostra só o protagonista sozinho de mochila, com 3,7x de ampliação.",
-          "suggestion": "Usar o quadro em que Óculos e Sardas aparecem reagindo, ou juntar o quadro deles com o do protagonista se forem vizinhos.",
-          "part": 658,
-          "shotId": "06ea2aa3",
-          "text": "O Óculos achava que eu tinha ficado mais forte e confiante depois do despertar, enquanto a Sardas estranhava.",
-          "page": {
-            "id": "7b3d300b",
-            "file": "pages/aaeab8b7/p022.jpg",
-            "width": 720,
-            "height": 2962,
-            "chapter": "Capítulo 13"
-          },
-          "focus": {
-            "x0": 0.3772916666666667,
-            "x1": 0.6797916666666667,
-            "y0": 0.05956122602090578,
-            "y1": 0.17696824613603818
-          },
-          "areaPct": 42,
-          "projectId": "b6efa0fa-3c56-403c-8925-decb5a1a23ea"
-        },
-        {
-          "id": "c71f7b40",
-          "agent": "leitor",
-          "severity": "baixa",
-          "problem": "O terno e a gravata sem rosto combinam com a fala, mas o recorte é uma faixa APERTADA, com 3,0x de ampliação e FONTE MINÚSCULA, sem o corredor.",
-          "suggestion": "Pegar o quadro inteiro, com o homem e o corredor de borda a borda.",
-          "part": 630,
-          "shotId": "447dda3c",
-          "text": "Foi nesse momento que, no corredor, apareceu um homem de terno escuro e gravata. Só que eu não consegui ver o rosto dele.",
-          "page": {
-            "id": "f1ae8cff",
-            "file": "pages/aaeab8b7/p001.jpg",
-            "width": 720,
-            "height": 2962,
-            "chapter": "Capítulo 13"
-          },
-          "focus": {
-            "x0": 0,
-            "y0": 0.7491559756920999,
-            "x1": 0.8833333333333333,
-            "y1": 0.8700446621055458
-          },
-          "areaPct": 100,
-          "projectId": "b6efa0fa-3c56-403c-8925-decb5a1a23ea"
-        }
-      ],
-      "proposals": []
-    },
-    {
-      "id": "84473df8",
-      "at": "2026-11-20T19:41:37.314Z",
-      "projectId": "60ab2fd1-0ada-4c10-9c1d-e022a56c9803",
-      "title": "The Painter Who Paints Dungeons",
-      "summary": "O lote começa bem: as partes 1 a 18 usam a cena do incêndio e da pintura em ampliação baixa. Do meio para o fim, porém, metade das partes da imagem saiu com balão, caixa de texto ou fundo vazio, quase sempre marcadas APERTADO ou FONTE MINÚSCULA (60, 79, 80, 206, 364, 391, 534). Como a amostra não traz nenhuma correção do dono, o placar de 100/100 não reflete o que se vê na tela, e o que mais preocupa é a volta do quadro só de texto, que já é regra do Cortador e do Leitor.",
-      "sampled": 14,
-      "findings": [
-        {
-          "id": "15c7fe13",
-          "agent": "cortador",
-          "severity": "alta",
-          "problem": "A parte 60 fala do retrato em ótimo estado com o título gravado, mas o recorte é só o balão branco 'IT'S IN GREAT SHAPE, RIGHT? LOOKS LIKE IT EVEN HAS A TITLE.', ampliado 3,2x (FONTE MINÚSCULA).",
-          "suggestion": "Escolher o quadro que mostra a pintura com a moldura e a placa do título, e não o quadro descrito como balão.",
-          "part": 60,
-          "shotId": "bb9adfc6",
-          "text": "Olhei a pintura com calma, e ela estava em ótimo estado, com um título gravado: Retrato de Jio.",
-          "page": {
-            "id": "c4e99102",
-            "file": "pages/8f771e00/p008.jpg",
-            "width": 800,
-            "height": 2792,
-            "chapter": "Capítulo 2"
-          },
-          "focus": {
-            "x0": 0.125,
-            "y0": 0.030444126074498565,
-            "x1": 0.6125,
-            "y1": 0.15222063037249284
-          },
-          "areaPct": 65,
-          "projectId": "60ab2fd1-0ada-4c10-9c1d-e022a56c9803"
-        },
-        {
-          "id": "8391a437",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "A caixa da parte 206 pegou um pedaço lateral de balão ('GENERAL M / ADMINIS / SEO'), com o texto cortado e nenhum personagem. Saiu APERTADO e 3,9x.",
-          "suggestion": "Descer até o quadro de arte com o rapaz do moletom e o Seong-un conversando, pegando a largura inteira do quadro e não o balão.",
-          "part": 206,
-          "shotId": "bc1035f3",
-          "text": "O rapaz do moletom elogiou o Seong-un, disse que ele era realmente confiável e propôs que assumisse o cargo de gerente geral de administração. O Seong-un agradeceu, mas achou que aquilo era um pouco d",
-          "page": {
-            "id": "6c273d77",
-            "file": "pages/3c3b3921/p013.jpg",
-            "width": 1280,
-            "height": 5438,
-            "chapter": "Capítulo 4"
-          },
-          "focus": {
-            "x0": 0.20625000000000002,
-            "x1": 0.49624999999999997,
-            "y0": 0.5190807915663507,
-            "y1": 0.5700609776827245
-          },
-          "areaPct": 75,
-          "projectId": "60ab2fd1-0ada-4c10-9c1d-e022a56c9803"
-        },
-        {
-          "id": "00b8ae84",
-          "agent": "cortador",
-          "severity": "alta",
-          "problem": "A parte 391 usa a caixa de narração preta 'AND USE MY UTENSILS TO COOK THE MEAL.' como imagem: texto puro, APERTADO e 3,3x.",
-          "suggestion": "Escolher o quadro em que Jio prepara a comida com os utensílios, ou manter o quadro da fala anterior da mesma explicação.",
-          "part": 391,
-          "shotId": "edca7740",
-          "text": "Reúno os ingredientes, preparo tudo e uso meus utensílios para cozinhar a refeição.",
-          "page": {
-            "id": "0f3b0ba8",
-            "file": "pages/ea7b7cd7/p031.jpg",
-            "width": 800,
-            "height": 3326,
-            "chapter": "Capítulo 7"
-          },
-          "focus": {
-            "x0": 0.28125,
-            "x1": 0.9,
-            "y0": 0.4666133598264007,
-            "y1": 0.5667756019765222
-          },
-          "areaPct": 84,
-          "projectId": "60ab2fd1-0ada-4c10-9c1d-e022a56c9803"
-        },
-        {
-          "id": "0e205c6a",
-          "agent": "leitor",
-          "severity": "media",
-          "problem": "O recorte da parte 364 é dominado pela onomatopeia 'HAHA' e por um balão ('HOW IS EVERY…'). O Observador aparece só como uma cabecinha chibi pequena, ampliada 3,8x.",
-          "suggestion": "Desenhar a caixa no quadro em que o Observador ri, com o corpo inteiro, descendo abaixo da onomatopeia e do balão. Se for só a cabeça chibi, descrever assim para o Cortador evitar.",
-          "part": 364,
-          "shotId": "62dae289",
-          "text": "Enquanto isso, o Observador caiu na risada e reclamou que toda a equipe dele era fria demais.",
-          "page": {
-            "id": "0f7ae6ca",
-            "file": "pages/ea7b7cd7/p007.jpg",
-            "width": 800,
-            "height": 3278,
-            "chapter": "Capítulo 7"
-          },
-          "focus": {
-            "x0": 0.17875000000000002,
-            "x1": 0.59875,
-            "y0": 0.7902762494402571,
-            "y1": 0.8766853292270269
-          },
-          "areaPct": 67,
-          "projectId": "60ab2fd1-0ada-4c10-9c1d-e022a56c9803"
-        },
-        {
-          "id": "47914d6b",
-          "agent": "montador",
-          "severity": "alta",
-          "problem": "A parte 79 fala da criatura escura presa por talismãs, mas a imagem mostra só o teto de arcos de um corredor, sem criatura. Esse é o cenário da fala seguinte, e o recorte é uma faixa APERTADA de 3,3x.",
-          "suggestion": "Usar o quadro da criatura caída com os talismãs. Se ele não existir inteiro, repetir o quadro anterior da ação.",
-          "part": 79,
-          "shotId": "c1dcd072",
-          "text": "Uma criatura escura caiu no chão, presa por talismãs de papel.",
-          "page": {
-            "id": "21e47f8f",
-            "file": "pages/8f771e00/p021.jpg",
-            "width": 800,
-            "height": 3500,
-            "chapter": "Capítulo 2"
-          },
-          "focus": {
-            "x0": 0.2758333333333333,
-            "y0": 0.06315710144927537,
-            "x1": 0.9934166666666667,
-            "y1": 0.1556371428571429
-          },
-          "areaPct": 100,
-          "projectId": "60ab2fd1-0ada-4c10-9c1d-e022a56c9803"
-        },
-        {
-          "id": "e82aca0c",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "A parte 80 fala do corredor vazio rumo ao arco iluminado, mas o recorte é o canto de uma moldura dourada sobre fundo branco: uma faixa baixa e larga, APERTADO, com 4,4x de ampliação. A caixa pegou um detalhe, não o quadro.",
-          "suggestion": "Desenhar a caixa no quadro inteiro do corredor com o arco ao fundo (era o cenário do recorte da parte 79), de borda a borda.",
-          "part": 80,
-          "shotId": "e96aa905",
-          "text": "Segui sozinho pelo corredor vazio, rumo a um arco iluminado ao fundo.",
-          "page": {
-            "id": "21e47f8f",
-            "file": "pages/8f771e00/p021.jpg",
-            "width": 800,
-            "height": 3500,
-            "chapter": "Capítulo 2"
-          },
-          "focus": {
-            "x0": 0,
-            "x1": 0.5466666666666667,
-            "y0": 0.7959681904761905,
-            "y1": 0.8662822857142857
-          },
-          "areaPct": 100,
-          "projectId": "60ab2fd1-0ada-4c10-9c1d-e022a56c9803"
-        },
-        {
-          "id": "938c79d0",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "A parte 534 mostra só um fundo branco e azul com linhas de vento e bolhas, sem o funcionário e sem o retrato. Saiu APERTADO, 3,6x.",
-          "suggestion": "Pegar o quadro inteiro do funcionário passando diante do retrato no salão. A faixa de efeito vazia não é quadro.",
-          "part": 534,
-          "shotId": "12aafde4",
-          "text": "O funcionário respondeu que era um pouco difícil, mas dava para suportar, enquanto passava por um retrato meu no salão.",
-          "page": {
-            "id": "c2702954",
-            "file": "pages/1443812c/p039.jpg",
-            "width": 900,
-            "height": 4186,
-            "chapter": "Capítulo 9"
-          },
-          "focus": {
-            "x0": 0,
-            "x1": 0.59,
-            "y0": 0.11844556551717675,
-            "y1": 0.18991161012900143
-          },
-          "areaPct": 100,
-          "projectId": "60ab2fd1-0ada-4c10-9c1d-e022a56c9803"
-        },
-        {
-          "id": "7463fd34",
-          "agent": "leitor",
-          "severity": "media",
-          "problem": "A caixa da parte 60 envolve só o balão grande (65% da tela, 3,2x), contra a regra de geometria de não desenhar caixa em volta de balão.",
-          "suggestion": "Marcar o balão como texto na descrição e desenhar a caixa no quadro da pintura logo abaixo ou acima dele.",
-          "part": 60,
-          "shotId": "bb9adfc6",
-          "text": "Olhei a pintura com calma, e ela estava em ótimo estado, com um título gravado: Retrato de Jio.",
-          "page": {
-            "id": "c4e99102",
-            "file": "pages/8f771e00/p008.jpg",
-            "width": 800,
-            "height": 2792,
-            "chapter": "Capítulo 2"
-          },
-          "focus": {
-            "x0": 0.125,
-            "y0": 0.030444126074498565,
-            "x1": 0.6125,
-            "y1": 0.15222063037249284
-          },
-          "areaPct": 65,
-          "projectId": "60ab2fd1-0ada-4c10-9c1d-e022a56c9803"
-        }
-      ],
-      "proposals": []
-    },
-    {
-      "id": "aa865baf",
-      "at": "2026-11-20T21:05:07.336Z",
-      "projectId": "30de34f5-49d4-4167-975b-de5b6b8a70f7",
-      "title": "Return of the First Patriarch: The Strongest Reincarnates into His Descendant 1000 Years Later",
-      "summary": "O lote está ruim. Dos 8 recortes vistos, quase todos são pedaços baixos e largos de cenas maiores: corpos sem cabeça, fundo com onomatopeia, balão no lugar da cena. São 10 de 14 partes marcadas APERTADO/FONTE MINÚSCULA, a pior com 7,2x. Preocupa mais a caixa do Leitor, que pega faixas do quadro e não o quadro inteiro, apesar da regra de geometria já existir. Como a amostra não traz correções do dono, não há base para propostas.",
-      "sampled": 14,
-      "findings": [
-        {
-          "id": "45aa3ddd",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "O recorte mostra só uma cerca de madeira e a onomatopeia 'あ', sem nenhum personagem. A fala é sobre o protagonista pronto para testar o novo corpo. Está APERTADO, a 3,6x.",
-          "suggestion": "Desenhar a caixa no quadro inteiro onde o protagonista aparece, não em volta do fundo com efeito sonoro.",
-          "part": 56,
-          "shotId": "8fb935dc",
-          "text": "Sete anos depois, eu estava pronto para testar meu novo corpo.",
-          "page": {
-            "id": "26e6545d",
-            "file": "pages/d07030d4/p008.jpg",
-            "width": 708,
-            "height": 3290,
-            "chapter": "Capítulo 2"
-          },
-          "focus": {
-            "x0": 0,
-            "x1": 0.7573229166666666,
-            "y0": 0,
-            "y1": 0.09164094512303841
-          },
-          "areaPct": 100,
-          "projectId": "30de34f5-49d4-4167-975b-de5b6b8a70f7"
-        },
-        {
-          "id": "6efb28c8",
-          "agent": "leitor",
-          "severity": "media",
-          "problem": "A caixa pega só metade do rosto sorrindo, cortado pela onomatopeia. A Lika, que é o centro da fala (jurou virar a chefe), não aparece. Está APERTADO, a 3,1x.",
-          "suggestion": "Pegar o quadro inteiro com o protagonista sorrindo e, se estiver na mesma cena, a Lika no chão; ou desenhar o quadro dela por completo.",
-          "part": 396,
-          "shotId": "23d27436",
-          "text": "Foi aí que ela jurou que ia virar a chefe, e eu só sorria de dentes à mostra.",
-          "page": {
-            "id": "4a28183d",
-            "file": "pages/ff758cb6/p033.jpg",
-            "width": 708,
-            "height": 2370,
-            "chapter": "Capítulo 8"
-          },
-          "focus": {
-            "x0": 0.03333333333333333,
-            "x1": 0.8333333333333334,
-            "y0": 0.4567165720936999,
-            "y1": 0.6035324021533537
-          },
-          "areaPct": 91,
-          "projectId": "30de34f5-49d4-4167-975b-de5b6b8a70f7"
-        },
-        {
-          "id": "693f0555",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "Mostra dois troncos de regata sem cabeça, com a ponta de um balão embaixo. A fala é sobre o Rangis reclamando e pedindo treino, e ninguém é reconhecível. Está APERTADO, a 3,4x.",
-          "suggestion": "Estender a caixa até o topo do quadro, incluindo os rostos do Rangis e do protagonista.",
-          "part": 460,
-          "shotId": "0af0631c",
-          "text": "Sem a poção, o Rangis reclamou que ficaria um mês parado e pediu treino. Eu topei na hora.",
-          "page": {
-            "id": "d23e1aec",
-            "file": "pages/dd6d4473/p004.jpg",
-            "width": 720,
-            "height": 2196,
-            "chapter": "Capítulo 10"
-          },
-          "focus": {
-            "x0": 0.15,
-            "x1": 0.9333333333333333,
-            "y0": 0.683371733881439,
-            "y1": 0.8281428263592728
-          },
-          "areaPct": 100,
-          "projectId": "30de34f5-49d4-4167-975b-de5b6b8a70f7"
-        },
-        {
-          "id": "c71e5672",
-          "agent": "montador",
-          "severity": "media",
-          "problem": "A fala é sobre o Rangis reclamando, mas a imagem é uma garota em estilo chibi chorando, com pedaço de balão no topo. É outra pessoa e outro momento, e aparece repetida da parte anterior.",
-          "suggestion": "Repetir o quadro do Rangis da parte 460, já com a caixa corrigida, em vez de usar a garota chibi.",
-          "part": 462,
-          "shotId": "dc4aeb19",
-          "text": "reclamou o Rangis, e ainda perguntou se eu ia mesmo treiná-lo.",
-          "page": {
-            "id": "e3fe26aa",
-            "file": "pages/dd6d4473/p005.jpg",
-            "width": 720,
-            "height": 3736,
-            "chapter": "Capítulo 10"
-          },
-          "focus": {
-            "x0": 0.49036111111111114,
-            "x1": 0.7344722222222222,
-            "y0": 0.059135558123938274,
-            "y1": 0.13457759905281635
-          },
-          "areaPct": 42,
-          "projectId": "30de34f5-49d4-4167-975b-de5b6b8a70f7"
-        },
-        {
-          "id": "b233d304",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "Mostra três figuras só da cintura para baixo, sem cabeça. A fala fala do susto do Rangis e da raiva de um dos adultos, e nenhuma expressão aparece. Está APERTADO, a 3,1x.",
-          "suggestion": "Pegar o quadro inteiro, do topo aos pés, com os rostos dos adultos e dos garotos.",
-          "part": 470,
-          "shotId": "ef9435b4",
-          "text": "Rangis se assustou com o aviso de correr, e um dos adultos respondeu com nojo dos garotos. Um deles explodiu de raiva contra esses costumes, jurando destruí-los todos.",
-          "page": {
-            "id": "e64e0099",
-            "file": "pages/dd6d4473/p010.jpg",
-            "width": 720,
-            "height": 1986,
-            "chapter": "Capítulo 10"
-          },
-          "focus": {
-            "x0": 0.15934937500000002,
-            "x1": 0.9688647916666666,
-            "y0": 0.5268157099697885,
-            "y1": 0.7021389728096676
-          },
-          "areaPct": 94,
-          "projectId": "30de34f5-49d4-4167-975b-de5b6b8a70f7"
-        },
-        {
-          "id": "a3eb86f5",
-          "agent": "leitor",
-          "severity": "media",
-          "problem": "Metade do recorte é o balão 'GETS LOST DURING THE TRIAL', e o cristal brilhando aparece cortado embaixo. Está APERTADO, a 3,3x.",
-          "suggestion": "Descer a caixa abaixo do balão e pegar o quadro do cristal inteiro, ou a cena da instrutora explicando a regra.",
-          "part": 500,
-          "shotId": "0248e615",
-          "text": "Então veio a regra do teste: se o cristal quebrar ou se perder no caminho, a pessoa é reprovada na hora.",
-          "page": {
-            "id": "0ce09095",
-            "file": "pages/dd6d4473/p024.jpg",
-            "width": 720,
-            "height": 3216,
-            "chapter": "Capítulo 10"
-          },
-          "focus": {
-            "x0": 0.13125,
-            "x1": 0.9500000000000001,
-            "y0": 0.6521699619981275,
-            "y1": 0.7559095665583522
-          },
-          "areaPct": 100,
-          "projectId": "30de34f5-49d4-4167-975b-de5b6b8a70f7"
-        },
-        {
-          "id": "2dfddcb9",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "A ampliação é de 7,2x, num pedaço de braço com setas e o letreiro 'Dragon's Breath' cortado. É um fragmento de diagrama com texto, não a cena da instrutora explicando.",
-          "suggestion": "Caixa no quadro inteiro do diagrama ou da instrutora; nunca um recorte minúsculo de setas e letreiro.",
-          "part": 502,
-          "shotId": "dddde0fa",
-          "text": "Ela também explicou que o veneno podia ser controlado com a Arte da Respiração do Dragão, desde que o cristal ficasse intacto.",
-          "page": {
-            "id": "78132cbd",
-            "file": "pages/dd6d4473/p025.jpg",
-            "width": 720,
-            "height": 3294,
-            "chapter": "Capítulo 10"
-          },
-          "focus": {
-            "x0": 0.23325887500000003,
-            "x1": 0.6082772687500001,
-            "y0": 0.6784424086574521,
-            "y1": 0.7243999785706632
-          },
-          "areaPct": 100,
-          "projectId": "30de34f5-49d4-4167-975b-de5b6b8a70f7"
-        },
-        {
-          "id": "cecf20a2",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "A figura de capa aparece sem cabeça, cortada no topo, e o lenço que a fala cita não aparece. Está APERTADO, a 3,9x.",
-          "suggestion": "Subir a caixa até a borda superior do quadro, pegando a Freya inteira, com o rosto e o lenço.",
-          "part": 527,
-          "shotId": "fd1662a0",
-          "text": "Mas a Freya só acenou com o lenço e mandou a gente dar o melhor de si, mesmo com a caçada.",
-          "page": {
-            "id": "343be99c",
-            "file": "pages/dd6d4473/p036.jpg",
-            "width": 720,
-            "height": 3156,
-            "chapter": "Capítulo 10"
-          },
-          "focus": {
-            "x0": 0.31880000000000003,
-            "x1": 0.9012000000000001,
-            "y0": 0.9112375483141124,
-            "y1": 1
-          },
-          "areaPct": 84,
-          "projectId": "30de34f5-49d4-4167-975b-de5b6b8a70f7"
-        }
-      ],
-      "proposals": []
-    },
-    {
-      "id": "7e0ca9a0",
-      "at": "2026-11-20T21:50:50.480Z",
-      "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e",
-      "title": "The Ruined World Was Mistaken for a Game",
-      "summary": "Lote fraco na parte visual. 6 dos 8 recortes da imagem são quase só balão ou letreiro, e as métricas marcam APERTADO e FONTE MINÚSCULA em 10 das 14 partes. O que mais preocupa é o Leitor desenhar caixas em volta de balões em vez do quadro de arte. Também há uma imagem que não combina com a fala (696). A amostra não traz correções feitas à mão pelo dono, então não há base para propostas.",
-      "sampled": 14,
-      "findings": [
-        {
-          "id": "2b1b370e",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "O recorte da parte 38 é só o balão 'IF THAT'S THE CASE, THEN MY HOME...' com um fiapo de arte na borda. É uma faixa baixa e larga, ampliada 4,2x.",
-          "suggestion": "Descer até o quadro desenhado logo abaixo ou acima do balão e pegá-lo de borda a borda, com o personagem que fala ou o cenário do 'lar'.",
-          "part": 38,
-          "shotId": "8319e319",
-          "text": "Se o tempo passou de verdade, meu lar ficou para trás.",
-          "page": {
-            "id": "cdeb4b48",
-            "file": "pages/4b119252/p031.jpg",
-            "width": 800,
-            "height": 2952,
-            "chapter": "Capítulo 1"
-          },
-          "focus": {
-            "x0": 0.11666666666666665,
-            "x1": 0.6941666666666666,
-            "y0": 0.15356820234869015,
-            "y1": 0.24164408310749771
-          },
-          "areaPct": 100,
-          "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e"
-        },
-        {
-          "id": "4a4c221e",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "O recorte da parte 87 é o balão 'THAT WILL DO.' sobre fundo branco, sem nenhum personagem, ampliado 3,1x. A fala é sobre a conversa com o homem de camisa escura.",
-          "suggestion": "Desenhar a caixa no quadro em que o homem de camisa escura e o protagonista aparecem conversando, e não no balão solto.",
-          "part": 87,
-          "shotId": "ed524bab",
-          "text": "Eu admiti que a FS tinha jogos, embora tenha arruinado tudo que tocou.",
-          "page": {
-            "id": "0f25f7a1",
-            "file": "pages/e88ef1b6/p012.jpg",
-            "width": 690,
-            "height": 2346,
-            "chapter": "Capítulo 2"
-          },
-          "focus": {
-            "x0": 0.08333333333333333,
-            "y0": 0.10130615241971114,
-            "x1": 1,
-            "y1": 0.25234441602728047
-          },
-          "areaPct": 100,
-          "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e"
-        },
-        {
-          "id": "154a4843",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "O recorte da parte 134 mostra o balão 'BODY FOR ARSILAN, LORD.' e só o topo da cabeça ruiva da Heina, cortada na testa. A caixa é um pedaço do quadro.",
-          "suggestion": "Estender a caixa ao quadro inteiro da Heina, com rosto e tronco, já que ela é quem se oferece na fala.",
-          "part": 134,
-          "shotId": "ba0d6c03",
-          "text": "Todos trabalharam duro em seus postos, e a Heina se ofereceu para sacrificar o corpo por mim. Foi aí que eu percebi que o castelo guardava problemas.",
-          "page": {
-            "id": "c056a401",
-            "file": "pages/e88ef1b6/p042.jpg",
-            "width": 690,
-            "height": 3418,
-            "chapter": "Capítulo 2"
-          },
-          "focus": {
-            "x0": 0.16666666666666666,
-            "x1": 0.9083333333333333,
-            "y0": 0.6075321388233876,
-            "y1": 0.6919251023990638
-          },
-          "areaPct": 100,
-          "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e"
-        },
-        {
-          "id": "28202a1c",
-          "agent": "leitor",
-          "severity": "media",
-          "problem": "O recorte da parte 440 é dominado pelo balão 'PEOPLE'S REACTIONS TO LEON...', com uma figura azul borrada e cortada na borda esquerda.",
-          "suggestion": "Pegar o quadro do Leon de capa e cajado, citado no roteiro, inteiro e de lado a lado, sem centralizar no balão.",
-          "part": 440,
-          "shotId": "93adf88d",
-          "text": "Enquanto isso, lá no alto do céu, um pensamento comentou que as reações das pessoas ao Leon estavam bem boas.",
-          "page": {
-            "id": "f82d9305",
-            "file": "pages/0070e136/p010.jpg",
-            "width": 690,
-            "height": 2190,
-            "chapter": "Capítulo 7"
-          },
-          "focus": {
-            "x0": 0.1,
-            "y0": 0.19326530612244897,
-            "x1": 0.8916666666666667,
-            "y1": 0.3333333333333333
-          },
-          "areaPct": 100,
-          "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e"
-        },
-        {
-          "id": "2ec69ee0",
-          "agent": "cortador",
-          "severity": "media",
-          "problem": "Na parte 512 foi escolhido um quadro que é o balão 'AH!' sobre nuvens vermelhas com onomatopeia coreana. Não mostra a Erosão nem o protagonista prometendo devolver o poder.",
-          "suggestion": "Escolher o quadro com o protagonista ou a Erosão em cena. Se não houver, repetir a imagem forte da fala anterior.",
-          "part": 512,
-          "shotId": "4539a887",
-          "text": "A Erosão reclamou, e eu prometi devolver o poder emprestado depois.",
-          "page": {
-            "id": "70597a00",
-            "file": "pages/c189d180/p020.jpg",
-            "width": 690,
-            "height": 2932,
-            "chapter": "Capítulo 8"
-          },
-          "focus": {
-            "x0": 0.1,
-            "x1": 0.9,
-            "y0": 0.14988991395728934,
-            "y1": 0.2646657571623465
-          },
-          "areaPct": 92,
-          "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e"
-        },
-        {
-          "id": "efe5460e",
-          "agent": "montador",
-          "severity": "alta",
-          "problem": "A fala da parte 696 é sobre os goblins fugindo do protagonista, mas a imagem é o letreiro 'RIGHT, A HIGH ELF'S HEARING IS INCREDIBLY SENSITIVE', que pertence ao trecho da Elfa. Imagem e fala não combinam, e a imagem é só texto.",
-          "suggestion": "Usar o quadro dos goblins fugindo. Se ele não existir, repetir o quadro de ação anterior com o protagonista avançando.",
-          "part": 696,
-          "shotId": "bea259c1",
-          "text": "Enquanto isso, os goblins loucos fugiam de mim assim que eu me aproximava, e nenhum deles chegava perto do grupo.",
-          "page": {
-            "id": "96fcdf4d",
-            "file": "pages/359dd797/p029.jpg",
-            "width": 800,
-            "height": 3492,
-            "chapter": "Capítulo 11"
-          },
-          "focus": {
-            "x0": 0.2,
-            "x1": 0.7,
-            "y0": 0.5154670018629396,
-            "y1": 0.606815578465063
-          },
-          "areaPct": 71,
-          "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e"
-        },
-        {
-          "id": "acb4b23a",
-          "agent": "cortador",
-          "severity": "media",
-          "problem": "Na parte 696 foi escolhido um quadro que é só caixa de texto, ampliado 3,4x e marcado FONTE MINÚSCULA.",
-          "suggestion": "Descartar quadros descritos como texto e escolher um com personagem.",
-          "part": 696,
-          "shotId": "bea259c1",
-          "text": "Enquanto isso, os goblins loucos fugiam de mim assim que eu me aproximava, e nenhum deles chegava perto do grupo.",
-          "page": {
-            "id": "96fcdf4d",
-            "file": "pages/359dd797/p029.jpg",
-            "width": 800,
-            "height": 3492,
-            "chapter": "Capítulo 11"
-          },
-          "focus": {
-            "x0": 0.2,
-            "x1": 0.7,
-            "y0": 0.5154670018629396,
-            "y1": 0.606815578465063
-          },
-          "areaPct": 71,
-          "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e"
-        },
-        {
-          "id": "44c98b54",
-          "agent": "leitor",
-          "severity": "baixa",
-          "problem": "A parte 911 está marcada APERTADO e FONTE MINÚSCULA (3,4x) numa cena de lâminas em choque. Provavelmente a caixa pegou só a faixa das lâminas ou do chat, e não a cena inteira.",
-          "suggestion": "A caixa deve pegar o quadro inteiro do braço escuro segurando as lâminas, com os combatentes, de borda a borda.",
-          "part": 911,
-          "shotId": "2ed790d6",
-          "text": "enquanto o chat da transmissão comentava tudo.",
-          "page": {
-            "id": "e99c05e9",
-            "file": "pages/2ade7dba/p017.jpg",
-            "width": 800,
-            "height": 2528,
-            "chapter": "Capítulo 14"
-          },
-          "focus": {
-            "x0": 0.03333333333333333,
-            "y0": 0.6538245336442372,
-            "x1": 0.7416666666666667,
-            "y1": 0.7797405896069287
-          },
-          "areaPct": 100,
-          "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e"
-        }
-      ],
-      "proposals": []
-    },
-    {
-      "id": "48e270bd",
-      "at": "2026-11-20T22:11:40.410Z",
-      "projectId": "fe453a07-69f4-4d96-8ab9-db57064d3adb",
-      "title": "SSS Grade Saint Knight",
-      "summary": "Lote fraco: nenhuma correção do dono aparece na amostra, mas quase todos os recortes vistos na imagem são faixas baixas, com cabeça cortada, pedaço de balão ou só texto e onomatopeia. O que mais preocupa é a caixa do Leitor pegar balões ou pedaços do quadro em vez do quadro inteiro, o que gera APERTADO e FONTE MINÚSCULA em série. Também preocupa o Cortador escolher um detalhe (núcleo da criatura) para uma fala de ataque.",
-      "sampled": 14,
-      "findings": [
-        {
-          "id": "f1b204ef",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "O recorte da parte 12 é só o balão 'INTO THIS WORLD 1 YEAR AGO.', a caixa de nome 'ZHOU YI' e fundo vermelho, com uma ponta de cabelo embaixo. Não há personagem visível; a caixa pegou a faixa de topo de um quadro maior (APERTADO, 3,5x).",
-          "suggestion": "Descer a caixa até o quadro do protagonista e pegá-lo de borda a borda, com o rosto inteiro. Balão e caixa de nome não são o quadro.",
-          "part": 12,
-          "shotId": "5ee54a6e",
-          "text": "Eu transmigrei para este mundo há um ano,",
-          "page": {
-            "id": "6d27404e",
-            "file": "pages/4cff1ced/p011.jpg",
-            "width": 700,
-            "height": 2568,
-            "chapter": "Capítulo 1"
-          },
-          "focus": {
-            "x0": 0.13333333333333333,
-            "x1": 0.925,
-            "y0": 0.12911164465786315,
-            "y1": 0.25
-          },
-          "areaPct": 100,
-          "projectId": "fe453a07-69f4-4d96-8ab9-db57064d3adb"
-        },
-        {
-          "id": "c1860699",
-          "agent": "leitor",
-          "severity": "alta",
-          "problem": "A fala é sobre a garota mostrando a notícia no celular. O recorte mostra só pescoço, colar e blusa, com o rosto fora da caixa, sem celular e com uma ponta de balão. É um pedaço lateral de 3,9x.",
-          "suggestion": "Desenhar a caixa no quadro inteiro, com a garota da cabeça ao tronco, o celular e o garoto que pergunta, de lado a lado do quadro.",
-          "part": 108,
-          "shotId": "a00d4925",
-          "text": "Longe dali, uma garota de cabelo solto mostrava no celular a notícia de que tinha surgido uma classe oculta na Segunda Academia.",
-          "page": {
-            "id": "093ee552",
-            "file": "pages/ca0b3483/p005.jpg",
-            "width": 700,
-            "height": 2452,
-            "chapter": "Capítulo 3"
-          },
-          "focus": {
-            "x0": 0.1,
-            "x1": 0.4,
-            "y0": 0.0549836867862969,
-            "y1": 0.1920858668248554
-          },
-          "areaPct": 42,
-          "projectId": "fe453a07-69f4-4d96-8ab9-db57064d3adb"
-        },
-        {
-          "id": "c359fbd5",
-          "agent": "leitor",
-          "severity": "media",
-          "problem": "A cena serve à fala (garota corada recebendo massagem), mas o topo da cabeça está cortado e entra o pedaço de balão 'O YUN, ARE YOU' embaixo. Resultado: APERTADO e 3,1x.",
-          "suggestion": "Pegar o quadro inteiro de borda a borda, com a cabeça completa e a mão do protagonista, parando antes do balão de baixo.",
-          "part": 124,
-          "shotId": "6c5c7ba0",
-          "text": "Ela relaxou como numa fonte termal, com massagem no corpo inteiro, e eu perguntei se estava melhor.",
-          "page": {
-            "id": "356c168c",
-            "file": "pages/ca0b3483/p011.jpg",
-            "width": 700,
-            "height": 2932,
-            "chapter": "Capítulo 3"
-          },
-          "focus": {
-            "x0": 0.26,
-            "y0": 0.004674510135339071,
-            "x1": 0.99,
-            "y1": 0.12517053206002726
-          },
-          "areaPct": 81,
-          "projectId": "fe453a07-69f4-4d96-8ab9-db57064d3adb"
-        },
-        {
-          "id": "9c6c011c",
-          "agent": "leitor",
-          "severity": "media",
-          "problem": "A prece com o símbolo brilhando no peito aparece, mas a caixa corta a cabeça no topo e fica numa faixa baixa e larga (APERTADO, 3,4x).",
-          "suggestion": "Estender a caixa até o topo do quadro para incluir o rosto do protagonista e a cruz de luz inteira.",
-          "part": 196,
-          "shotId": "295f8eb3",
-          "text": "Ergui as mãos em prece e invoquei a Cruz da Luz Sagrada, sentindo o símbolo no meu peito brilhar intensamente.",
-          "page": {
-            "id": "74301900",
-            "file": "pages/26f38ec7/p010.jpg",
-            "width": 700,
-            "height": 2318,
-            "chapter": "Capítulo 5"
-          },
-          "focus": {
-            "x0": 0.09,
-            "y0": 0.10070319240724764,
-            "x1": 0.9,
-            "y1": 0.24038826574633307
-          },
-          "areaPct": 100,
-          "projectId": "fe453a07-69f4-4d96-8ab9-db57064d3adb"
-        },
-        {
-          "id": "bce57550",
-          "agent": "leitor",
-          "severity": "media",
-          "problem": "O recorte é dominado pelo balão 'FREEZING LOTUS', com o protagonista pequeno no canto e uma cabeça cortada na borda inferior. Fica um quadro de texto com APERTADO.",
-          "suggestion": "Excluir o balão da caixa e enquadrar os personagens da conversa por inteiro.",
-          "part": 293,
-          "shotId": "5a3cf57b",
-          "text": "Qing ainda avisou que a Yu explodirá em três meses.",
-          "page": {
-            "id": "8a50516b",
-            "file": "pages/3989d693/p024.jpg",
-            "width": 720,
-            "height": 3492,
-            "chapter": "Capítulo 7"
-          },
-          "focus": {
-            "x0": 0,
-            "y0": 0.5410644286725724,
-            "x1": 1,
-            "y1": 0.6941580756013745
-          },
-          "areaPct": 76,
-          "projectId": "fe453a07-69f4-4d96-8ab9-db57064d3adb"
-        },
-        {
-          "id": "d2e74be4",
-          "agent": "leitor",
-          "severity": "media",
-          "problem": "O balão 'FROM TODAY ONWARDS...' ocupa o topo. Da Mei só entram o alto da cabeça e os olhos, cortados na borda inferior.",
-          "suggestion": "Descer a caixa abaixo do balão e pegar a Mei com rosto e tronco inteiros, em todo o quadro.",
-          "part": 352,
-          "shotId": "46791289",
-          "text": "E eu, que já estava em primeiro lugar, respondi que não pensava em devolver essa posição.",
-          "page": {
-            "id": "3d9e498c",
-            "file": "pages/e4edea16/p009.jpg",
-            "width": 700,
-            "height": 2532,
-            "chapter": "Capítulo 9"
-          },
-          "focus": {
-            "x0": 0,
-            "x1": 1,
-            "y0": 0.046088960389582156,
-            "y1": 0.25118483412322273
-          },
-          "areaPct": 76,
-          "projectId": "fe453a07-69f4-4d96-8ab9-db57064d3adb"
-        },
-        {
-          "id": "713cac4e",
-          "agent": "cortador",
-          "severity": "alta",
-          "problem": "A fala descreve a criatura vindo com garras e cauda. A imagem é só o close do núcleo roxo brilhante, um detalhe sem garras, cauda nem protagonista, ampliado 3,5x.",
-          "suggestion": "Escolher o quadro que mostra a criatura inteira atacando, de preferência com o protagonista, em vez do detalhe do núcleo.",
-          "part": 490,
-          "shotId": "39097f58",
-          "text": "Logo depois, a Criatura de núcleo brilhante veio com garras e cauda, e eu ainda não sabia se conseguiria segurar o ataque.",
-          "page": {
-            "id": "c1f38d99",
-            "file": "pages/14b34d80/p036.jpg",
-            "width": 700,
-            "height": 3226,
-            "chapter": "Capítulo 12"
-          },
-          "focus": {
-            "x0": 0.52,
-            "x1": 0.9,
-            "y0": 0.879063846258286,
-            "y1": 0.973851642434224
-          },
-          "areaPct": 49,
-          "projectId": "fe453a07-69f4-4d96-8ab9-db57064d3adb"
-        },
-        {
-          "id": "7a7b62c3",
-          "agent": "leitor",
-          "severity": "media",
-          "problem": "A caixa foi desenhada em volta de uma onomatopeia gigante sobre fundo amarelo, sem personagem. A imagem entrou numa parte sem fala, a 3x.",
-          "suggestion": "Não marcar onomatopeia como quadro. Descrevê-la como texto ou efeito para que não seja oferecida como imagem.",
-          "part": 752,
-          "shotId": "f39e575a",
-          "text": "",
-          "page": {
-            "id": "6c4be0b9",
-            "file": "pages/0d1f2c82/p018.jpg",
-            "width": 700,
-            "height": 3286,
-            "chapter": "Capítulo 18"
-          },
-          "focus": {
-            "x0": 0.06666666666666667,
-            "x1": 0.7,
-            "y0": 0.8473512417804459,
-            "y1": 0.9559453659679488
-          },
-          "areaPct": 70,
-          "projectId": "fe453a07-69f4-4d96-8ab9-db57064d3adb"
-        }
-      ],
-      "proposals": []
-    },
     {
       "id": "60d4dc74",
       "at": "2026-11-20T22:21:04.722Z",
@@ -9765,6 +8919,609 @@
         }
       ],
       "proposals": []
+    },
+    {
+      "id": "15432a78",
+      "at": "2026-12-08T00:12:15.848Z",
+      "projectId": "dbee699f-2b41-463a-8810-ee380ac86a46",
+      "title": "Sovereign of a Hundred Blades: Heir to the Strongest Style",
+      "summary": "O lote tem muitos recortes APERTADOS e com fonte minúscula (3,1x a 7,3x), sobretudo close de olhos, dentes e faixas estreitas sem o personagem da fala. Pelas imagens, há também quadros sem personagem (fundo preto com forma branca) e balões com fragmentos, o que deixa várias falas sem a figura que elas descrevem. A amostra não traz correções do dono, então não há base para propor novas regras.",
+      "sampled": 14,
+      "findings": [
+        {
+          "id": "d4e97281",
+          "agent": "leitor",
+          "severity": "alta",
+          "problem": "A caixa pega só o olho e parte do rosto, com 3,4x de ampliação. A fala é uma resposta séria do narrador, e a imagem não mostra quem fala nem quem pergunta.",
+          "suggestion": "Desenhar a caixa do quadro inteiro, com o narrador e quem fez a pergunta, de rosto e corpo visíveis.",
+          "part": 31,
+          "shotId": "c6bf563a",
+          "text": "Eu respondi com seriedade que sim, porque o campeão do Bedlam teria qualquer desejo realizado.",
+          "page": {
+            "id": "bd4b785c",
+            "file": "pages/9cf0952e/p025.jpg",
+            "width": 800,
+            "height": 4338,
+            "chapter": "Capítulo 1"
+          },
+          "focus": {
+            "x0": 0.23981769965277772,
+            "x1": 0.9457996909722222,
+            "y0": 0.07087500000000001,
+            "y1": 0.1441805555555556
+          },
+          "areaPct": 100,
+          "projectId": "dbee699f-2b41-463a-8810-ee380ac86a46"
+        },
+        {
+          "id": "16e9ef66",
+          "agent": "cortador",
+          "severity": "alta",
+          "problem": "Escolheu um close de olho em um rosto, com 3,3x, para uma fala sobre David encarando a faca de pão. A ação e o objeto não aparecem.",
+          "suggestion": "Escolher o quadro em que David aparece inteiro com a faca na mão do narrador, a cena que a fala descreve.",
+          "part": 150,
+          "shotId": "74dfd750",
+          "text": "Mas de volta ao presente, na rua da capital,",
+          "page": {
+            "id": "76b26e08",
+            "file": "pages/f3841a37/p001.jpg",
+            "width": 800,
+            "height": 2342,
+            "chapter": "Capítulo 2"
+          },
+          "focus": {
+            "x0": 0.26666666666666666,
+            "y0": 0.52,
+            "x1": 0.9916666666666667,
+            "y1": 0.66
+          },
+          "areaPct": 100,
+          "projectId": "dbee699f-2b41-463a-8810-ee380ac86a46"
+        },
+        {
+          "id": "159ed352",
+          "agent": "leitor",
+          "severity": "media",
+          "problem": "A caixa pega só os dentes e a boca num fundo azul, com 3,6x. A fala diz que alguém vibrou e chamou o narrador de exceção, e o personagem que vibra não aparece.",
+          "suggestion": "Ampliar a caixa até o personagem inteiro que reage, com o rosto e o gesto de empolgação.",
+          "part": 343,
+          "shotId": "ff318156",
+          "text": "Ele vibrou ao ver habilidade pura, sem mana nenhuma, e me chamou de verdadeira exceção.",
+          "page": {
+            "id": "d5d63d63",
+            "file": "pages/1f4135f4/p022.jpg",
+            "width": 800,
+            "height": 3738,
+            "chapter": "Capítulo 5"
+          },
+          "focus": {
+            "x0": 0.09,
+            "y0": 0.21,
+            "x1": 0.7573333333333332,
+            "y1": 0.29
+          },
+          "areaPct": 100,
+          "projectId": "dbee699f-2b41-463a-8810-ee380ac86a46"
+        },
+        {
+          "id": "37612ec6",
+          "agent": "leitor",
+          "severity": "media",
+          "problem": "A caixa pega só os olhos com suor, com 3,3x. A fala cita a espada na mão e a tensão no breu, e nem a espada nem o corpo aparecem.",
+          "suggestion": "Incluir o rosto e a espada na mesma caixa, para mostrar o suor e a arma que a fala descreve.",
+          "part": 385,
+          "shotId": "c3fb6056",
+          "text": "Suando frio, com a espada na mão, eu me perguntava onde tinham me largado depois daquela transferência, e o silêncio só aumentava a minha tensão.",
+          "page": {
+            "id": "65ed5f60",
+            "file": "pages/1f4135f4/p041.jpg",
+            "width": 800,
+            "height": 3400,
+            "chapter": "Capítulo 5"
+          },
+          "focus": {
+            "x0": 0.08,
+            "x1": 0.94,
+            "y0": 0.6964705882352941,
+            "y1": 0.7929411764705883
+          },
+          "areaPct": 100,
+          "projectId": "dbee699f-2b41-463a-8810-ee380ac86a46"
+        },
+        {
+          "id": "9af9c220",
+          "agent": "cortador",
+          "severity": "alta",
+          "problem": "Escolheu um quadro preto com uma forma branca, sem personagem nem cenário, com 3,7x. A fala trata de Glen recusando contar e dos dados, e Glen não aparece.",
+          "suggestion": "Escolher o quadro em que Glen aparece falando ou se recusando, com o rosto visível.",
+          "part": 574,
+          "shotId": "b2cc8916",
+          "text": "E o Glen simplesmente se recusou a contar, dizendo que estragaria a graça. Só avisou que conversa não ia resolver, e que nunca se sabe como os dados caem.",
+          "page": {
+            "id": "278b8f7f",
+            "file": "pages/7e829d89/p013.jpg",
+            "width": 800,
+            "height": 4016,
+            "chapter": "Capítulo 8"
+          },
+          "focus": {
+            "x0": 0.2,
+            "y0": 0.4,
+            "x1": 0.6546875,
+            "y1": 0.47255813953488374
+          },
+          "areaPct": 71,
+          "projectId": "dbee699f-2b41-463a-8810-ee380ac86a46"
+        },
+        {
+          "id": "a5b8cda5",
+          "agent": "leitor",
+          "severity": "alta",
+          "problem": "A caixa pega um balão 'PFFT.' sobre um fundo azul com um fragmento de rosto, com 3,1x. A fala é do narrador soltando um suspiro, e ele não aparece com rosto ou corpo.",
+          "suggestion": "Mover a caixa para o quadro do narrador com rosto e corpo visíveis, sem balão grande no enquadramento.",
+          "part": 678,
+          "shotId": "2653b083",
+          "text": "Eu só soltei um suspiro de surpresa, porque aquilo estava ficando interessante.",
+          "page": {
+            "id": "68fc4d9b",
+            "file": "pages/9aa1a719/p035.jpg",
+            "width": 800,
+            "height": 3504,
+            "chapter": "Capítulo 9"
+          },
+          "focus": {
+            "x0": 0.04461458333333333,
+            "y0": 0.9,
+            "x1": 0.8140416666666666,
+            "y1": 0.998780487804878
+          },
+          "areaPct": 100,
+          "projectId": "dbee699f-2b41-463a-8810-ee380ac86a46"
+        },
+        {
+          "id": "06e7b302",
+          "agent": "leitor",
+          "severity": "alta",
+          "problem": "A faixa vertical estreita de 7,3x mostra só um redemoinho de energia e não mostra Alfred, o machado nem o escudo. A mesma imagem fica nas duas falas seguintes.",
+          "suggestion": "Desenhar a caixa no quadro do Alfred com o machado e o escudo, com largura suficiente para incluir o personagem.",
+          "part": 851,
+          "shotId": "3d69f9a3",
+          "text": "Alfred gritou o nome do golpe, Estilo Kua, e veio com o machado e o escudo juntos.",
+          "page": {
+            "id": "e3ba5ab4",
+            "file": "pages/a3ecbb73/p011.jpg",
+            "width": 800,
+            "height": 4680,
+            "chapter": "Capítulo 12"
+          },
+          "focus": {
+            "x0": 0,
+            "y0": 0.41027291636257485,
+            "x1": 0.33,
+            "y1": 0.574173076923077
+          },
+          "areaPct": 100,
+          "projectId": "dbee699f-2b41-463a-8810-ee380ac86a46"
+        },
+        {
+          "id": "c1103d2a",
+          "agent": "cortador",
+          "severity": "media",
+          "problem": "Escolheu um quadro cheio com balão cortado no topo, com 3,2x e APERTADO. A fala descreve um atacante caindo no meio dos corpos, e a imagem mostra o narrador e uma figura roxa, não a queda.",
+          "suggestion": "Escolher o quadro em que o atacante cai, ou o quadro amplo da multidão com a queda visível.",
+          "part": 1150,
+          "shotId": "30a1549f",
+          "text": "Ao mesmo tempo, um dos atacantes gritou e caiu no meio dos outros corpos.",
+          "page": {
+            "id": "c7aad6af",
+            "file": "pages/365f0d0a/p019.jpg",
+            "width": 800,
+            "height": 3222,
+            "chapter": "Capítulo 16"
+          },
+          "focus": {
+            "x0": 0.13333333333333333,
+            "x1": 0.8833333333333333,
+            "y0": 0.15476190476190477,
+            "y1": 0.26
+          },
+          "areaPct": 100,
+          "projectId": "dbee699f-2b41-463a-8810-ee380ac86a46"
+        }
+      ],
+      "proposals": []
+    },
+    {
+      "id": "595deaa9",
+      "at": "2026-12-08T03:38:43.955Z",
+      "projectId": "a29645ed-d75a-4882-b646-22f4299ad88e",
+      "title": "Earthen Keyboard Immortal",
+      "summary": "O lote tem 10 partes com recorte APERTADO ou FONTE MINÚSCULA, e as imagens mostram o problema: vários recortes são fundo escuro, teto, efeito ou balão com texto, sem personagem. O placar de 100/100 nos três agentes não bate com a amostra, então vale revisar as métricas de ocupação e a checagem de conteúdo. Não há correções do dono nesta amostra, então não proponho regras novas.",
+      "sampled": 14,
+      "findings": [
+        {
+          "id": "59814021",
+          "agent": "leitor",
+          "severity": "alta",
+          "problem": "O recorte (6.5x, FONTE MINÚSCULA) é um fundo preto com pontos vermelhos, sem personagem nem o raio. A fala é sobre a bola de raios e o Assassino, e nada disso aparece.",
+          "suggestion": "Desenhar a caixa no quadro do clarão com o Assassino atingido, ou no quadro de quem reage ao raio, com personagem visível.",
+          "part": 18,
+          "shotId": "2e38f014",
+          "text": "Eu gritei sem acreditar: que diabos era aquilo, uma bola de raios?!",
+          "page": {
+            "id": "c513596d",
+            "file": "pages/b9ce6d69/p012.jpg",
+            "width": 900,
+            "height": 3822,
+            "chapter": "Capítulo 1"
+          },
+          "focus": {
+            "x0": 0.6979041666666667,
+            "x1": 0.8387208333333334,
+            "y0": 0.7768088130774697,
+            "y1": 0.8335908293214966
+          },
+          "areaPct": 43,
+          "projectId": "a29645ed-d75a-4882-b646-22f4299ad88e"
+        },
+        {
+          "id": "2262d910",
+          "agent": "cortador",
+          "severity": "alta",
+          "problem": "Escolheu um quadro escuro de efeito, sem corpo, inimigo nem reação. Só serviria se o recorte tivesse a cena inteira.",
+          "suggestion": "Escolher o quadro com o clarão e as figuras juntas, mesmo que a ampliação seja menor.",
+          "part": 18,
+          "shotId": "2e38f014",
+          "text": "Eu gritei sem acreditar: que diabos era aquilo, uma bola de raios?!",
+          "page": {
+            "id": "c513596d",
+            "file": "pages/b9ce6d69/p012.jpg",
+            "width": 900,
+            "height": 3822,
+            "chapter": "Capítulo 1"
+          },
+          "focus": {
+            "x0": 0.6979041666666667,
+            "x1": 0.8387208333333334,
+            "y0": 0.7768088130774697,
+            "y1": 0.8335908293214966
+          },
+          "areaPct": 43,
+          "projectId": "a29645ed-d75a-4882-b646-22f4299ad88e"
+        },
+        {
+          "id": "efb8a570",
+          "agent": "cortador",
+          "severity": "media",
+          "problem": "O recorte (3.1x, APERTADO) mostra só cabelo e nuca de uma personagem. A fala diz que Snow tossiu, cuspiu água e contou a verdade para Chuyan, e isso não aparece.",
+          "suggestion": "Escolher o quadro em que Snow e Chuyan aparecem inteiras, ou o quadro de Snow com o rosto, se o close for justificado.",
+          "part": 94,
+          "shotId": "a8f2d1bc",
+          "text": "Foi aí que a Snow tossiu, cuspiu água e contou para a Chuyan que eu tinha caído no lago só para salvá-la.",
+          "page": {
+            "id": "e6625986",
+            "file": "pages/5c1f675d/p006.jpg",
+            "width": 750,
+            "height": 2920,
+            "chapter": "Capítulo 3"
+          },
+          "focus": {
+            "x0": 0.05845555555555555,
+            "x1": 0.8873722222222222,
+            "y0": 0.11981348788198103,
+            "y1": 0.24
+          },
+          "areaPct": 100,
+          "projectId": "a29645ed-d75a-4882-b646-22f4299ad88e"
+        },
+        {
+          "id": "16b804e1",
+          "agent": "cortador",
+          "severity": "media",
+          "problem": "Close de olhos roxos (3.7x, APERTADO). A fala fala de reconhecer uma figura furiosa, e um close de olhos não mostra essa figura.",
+          "suggestion": "Usar o quadro amplo da Huanzhao furiosa, de corpo e rosto, em vez do close dos olhos.",
+          "part": 162,
+          "shotId": "2e747941",
+          "text": "Quando a poeira baixou, reconheci aquela figura furiosa: era a Huanzhao, a minha cunhadinha mais nova.",
+          "page": {
+            "id": "ceabd0b3",
+            "file": "pages/84e723d2/p029.jpg",
+            "width": 750,
+            "height": 2246,
+            "chapter": "Capítulo 4"
+          },
+          "focus": {
+            "x0": 0.23177083333333334,
+            "y0": 0.08800000000000001,
+            "x1": 0.9348958333333333,
+            "y1": 0.22
+          },
+          "areaPct": 100,
+          "projectId": "a29645ed-d75a-4882-b646-22f4299ad88e"
+        },
+        {
+          "id": "be43b14c",
+          "agent": "leitor",
+          "severity": "media",
+          "problem": "A caixa (3.0x, APERTADO) pegou o tronco e o cabelo vermelho cortados no topo, sem o rosto. A fala é sobre a Huanzhao desconfiada, e ela não se vê.",
+          "suggestion": "Desenhar a caixa de forma que inclua o rosto da Huanzhao e quem a olha, com a altura completa do quadro.",
+          "part": 165,
+          "shotId": "5202065a",
+          "text": "A Huanzhao me olhou desconfiada e perguntou que tipo de dúvida era.",
+          "page": {
+            "id": "b6f85c62",
+            "file": "pages/92f1b7b2/p003.jpg",
+            "width": 750,
+            "height": 3186,
+            "chapter": "Capítulo 5"
+          },
+          "focus": {
+            "x0": 0.16875,
+            "x1": 0.95625,
+            "y0": 0.7299999999999999,
+            "y1": 0.8428337236533957
+          },
+          "areaPct": 93,
+          "projectId": "a29645ed-d75a-4882-b646-22f4299ad88e"
+        },
+        {
+          "id": "97bd2256",
+          "agent": "leitor",
+          "severity": "alta",
+          "problem": "O recorte (7.2x, APERTADO) inclui o balão com texto em inglês ('YOU FART, I'M OBVIOUSLY A GRO...'), e o corpo da personagem aparece cortado. O balão deveria ter sido aparado.",
+          "suggestion": "Desenhar a caixa só no corpo e no rosto da personagem, excluindo o balão e o texto.",
+          "part": 173,
+          "shotId": "abfa0b0a",
+          "text": "Isso deixou a menina ainda mais irritada.",
+          "page": {
+            "id": "081e5bad",
+            "file": "pages/92f1b7b2/p007.jpg",
+            "width": 750,
+            "height": 2374,
+            "chapter": "Capítulo 5"
+          },
+          "focus": {
+            "x0": 0.36533333333333334,
+            "x1": 0.72,
+            "y0": 0.69,
+            "y1": 0.7531136429333253
+          },
+          "areaPct": 100,
+          "projectId": "a29645ed-d75a-4882-b646-22f4299ad88e"
+        },
+        {
+          "id": "0e3b6057",
+          "agent": "leitor",
+          "severity": "alta",
+          "problem": "O recorte (7.9x, APERTADO) é uma mancha azul escura, sem personagem. A fala é sobre a dor, e nada disso aparece.",
+          "suggestion": "Desenhar a caixa no quadro em que a personagem fala ou reage, com o corpo inteiro visível.",
+          "part": 216,
+          "shotId": "18335d92",
+          "text": "Ela me olhou intrigada e perguntou se eu não sentia dor nenhuma.",
+          "page": {
+            "id": "d697a591",
+            "file": "pages/4c172dfa/p009.jpg",
+            "width": 850,
+            "height": 3052,
+            "chapter": "Capítulo 6"
+          },
+          "focus": {
+            "x0": 0.4181333333333333,
+            "x1": 0.7065333333333335,
+            "y0": 0.30486567164179107,
+            "y1": 0.35000000000000003
+          },
+          "areaPct": 100,
+          "projectId": "a29645ed-d75a-4882-b646-22f4299ad88e"
+        },
+        {
+          "id": "0277fc8b",
+          "agent": "leitor",
+          "severity": "alta",
+          "problem": "O recorte (4.3x, APERTADO) é teto e madeira vazios. A fala é sobre o Capitão e o guarda, e nenhum deles aparece.",
+          "suggestion": "Desenhar a caixa no quadro do Capitão falando com o guarda, mostrando os dois.",
+          "part": 252,
+          "shotId": "22917aaa",
+          "text": "O Capitão foi direto ao guarda e perguntou o que estava acontecendo, e o guarda só conseguiu cumprimentá-lo, com o nariz ainda latejando.",
+          "page": {
+            "id": "4ad1543c",
+            "file": "pages/ace1e579/p005.jpg",
+            "width": 850,
+            "height": 2788,
+            "chapter": "Capítulo 7"
+          },
+          "focus": {
+            "x0": 0.09093333333333334,
+            "x1": 0.6229333333333333,
+            "y0": 0.35896104988181704,
+            "y1": 0.45000000000000007
+          },
+          "areaPct": 100,
+          "projectId": "a29645ed-d75a-4882-b646-22f4299ad88e"
+        }
+      ],
+      "proposals": []
+    },
+    {
+      "id": "1ec6d808",
+      "at": "2026-12-08T04:55:06.532Z",
+      "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e",
+      "title": "The Ruined World Was Mistaken for a Game",
+      "summary": "O lote tem vários recortes APERTADO e de FONTE MINÚSCULA (3x a 5,9x), e o placar 100/100 não reflete isso. A preocupação maior é o recorte da parte 555, que mostra o letreiro de anúncio da scan, algo que a regra fixa proíbe. Também há falas sobre portas, equipes e personagens ilustradas por detalhes ou balões cortados, e não por quem age. Não há correções do dono visíveis nesta amostra, então nenhuma proposta é feita.",
+      "sampled": 14,
+      "findings": [],
+      "proposals": []
+    },
+    {
+      "id": "71cd834f",
+      "at": "2026-12-08T10:23:10.299Z",
+      "projectId": "725f13da-b71a-4014-ade1-8e02880ffc2f",
+      "title": "The Chaebeol's Youngest Son",
+      "summary": "Lote de 9 partes com nota máxima no placar, mas as imagens mostram três quadros escolhidos que são só texto ou balão (partes 2119f5fe, 2fe127f4 e 7ac1... não; corrijo abaixo) e um recorte de ombro com balão. O que mais preocupa é o cortador escolher quadro de texto como cena, combinado com muitos recortes APERTADOS acima de 3x nas métricas. Não há correções do dono nesta amostra, então não há base para propostas.",
+      "sampled": 14,
+      "findings": [
+        {
+          "id": "98076b2b",
+          "agent": "cortador",
+          "severity": "alta",
+          "problem": "A imagem recortada é só uma faixa de balão com texto em inglês ('BRILLIANT KID AND TRIED TO UNDERSTAND IT...'), sem personagem nem cenário, com ampliação de 5.0x.",
+          "suggestion": "Escolher o quadro vizinho com o personagem (o Hyunwoo ou o protagonista falando) em vez do quadro de balão.",
+          "part": 842,
+          "shotId": "2119f5fe",
+          "text": "Ele disse que acreditou que eu fosse só um garoto brilhante e tentou entender, mas a mente dele não deixava.",
+          "page": {
+            "id": "bac6f667",
+            "file": "pages/3de21ff4/p045.jpg",
+            "width": 688,
+            "height": 2924,
+            "chapter": "Capítulo 9"
+          },
+          "focus": {
+            "x0": 0.30666666666666664,
+            "x1": 0.8616666666666668,
+            "y0": 0.53,
+            "y1": 0.6031436837029894
+          },
+          "areaPct": 100,
+          "projectId": "725f13da-b71a-4014-ade1-8e02880ffc2f"
+        },
+        {
+          "id": "d44c21c0",
+          "agent": "cortador",
+          "severity": "alta",
+          "problem": "A imagem é um balão 'FATHER.' sobre fundo branco, com só uma sombra de figura embaixo. A fala trata do pai garantindo a exibição do filme e não aparece nesse quadro.",
+          "suggestion": "Escolher um quadro com o pai ou o protagonista junto dele, ou o quadro de quem fala no momento da promessa.",
+          "part": 956,
+          "shotId": "2fe127f4",
+          "text": "Foi aí que eu chamei meu pai, e ele garantiu que o nosso filme seria exibido primeiro, durante as férias, antes do outro.",
+          "page": {
+            "id": "84c306ca",
+            "file": "pages/2b1cb41d/p013.jpg",
+            "width": 688,
+            "height": 1902,
+            "chapter": "Capítulo 11"
+          },
+          "focus": {
+            "x0": 0.08333333333333333,
+            "y0": 0.12735849056603774,
+            "x1": 0.7833333333333333,
+            "y1": 0.27
+          },
+          "areaPct": 100,
+          "projectId": "725f13da-b71a-4014-ade1-8e02880ffc2f"
+        },
+        {
+          "id": "a893c0f8",
+          "agent": "cortador",
+          "severity": "alta",
+          "problem": "A imagem é uma caixa de narração com texto em inglês ('SINCE I CAN'T USE THIS, WHAT SHOULD I DO?') sobre fundo branco, sem personagem. Foi usada como cena para a fala.",
+          "suggestion": "Trocar pelo quadro vizinho com o personagem que pergunta, ou pelo quadro de quem usa o objeto.",
+          "part": 1069,
+          "shotId": "d31d09c5",
+          "text": "Já que não posso usar isso, o que eu faço agora?",
+          "page": {
+            "id": "bb2bfb37",
+            "file": "pages/715db930/p052.jpg",
+            "width": 640,
+            "height": 2720,
+            "chapter": "Capítulo 12"
+          },
+          "focus": {
+            "x0": 0,
+            "y0": 0.09849431233486303,
+            "x1": 1,
+            "y1": 0.20835524961757756
+          },
+          "areaPct": 100,
+          "projectId": "725f13da-b71a-4014-ade1-8e02880ffc2f"
+        },
+        {
+          "id": "daeb4757",
+          "agent": "leitor",
+          "severity": "alta",
+          "problem": "A caixa pegou só um pedaço do canto inferior (sofá, colarinho e nuca) com balão, ampliação 4.0x e APERTADO. A fala fala dos olhos arregalados da mãe, e a imagem não mostra o rosto de ninguém.",
+          "suggestion": "Desenhar a caixa maior, pegando o quadro inteiro com a mãe e o tio, ou o quadro com os olhos dela.",
+          "part": 915,
+          "shotId": "17a6b38f",
+          "text": "Minha mãe ficou de olhos arregalados, e ele perguntou se ela conseguia fazer isso.",
+          "page": {
+            "id": "a723fa50",
+            "file": "pages/5c633797/p033.jpg",
+            "width": 688,
+            "height": 2924,
+            "chapter": "Capítulo 10"
+          },
+          "focus": {
+            "x0": 0.03333333333333333,
+            "x1": 0.7333333333333333,
+            "y0": 0.7451181102362204,
+            "y1": 0.8376377952755905
+          },
+          "areaPct": 100,
+          "projectId": "725f13da-b71a-4014-ade1-8e02880ffc2f"
+        },
+        {
+          "id": "6bd78b56",
+          "agent": "cortador",
+          "severity": "media",
+          "problem": "A imagem mostra o protagonista sozinho diante da estante, sem a mãe, que é quem faz a pergunta que esta fala responde. Recorte APERTADO de 3.2x.",
+          "suggestion": "Escolher o quadro em que a mãe aparece com o protagonista, ou o quadro de quem pergunta.",
+          "part": 596,
+          "shotId": "e25d9385",
+          "text": "e eu respondi que tinha prometido ao vovô Yangcheol guardar tudo no banco.",
+          "page": {
+            "id": "1b433bd1",
+            "file": "pages/4062dc24/p039.jpg",
+            "width": 690,
+            "height": 2932,
+            "chapter": "Capítulo 6"
+          },
+          "focus": {
+            "x0": 0,
+            "x1": 0.8833333333333333,
+            "y0": 0.4990255496137849,
+            "y1": 0.6155882352941177
+          },
+          "areaPct": 100,
+          "projectId": "725f13da-b71a-4014-ade1-8e02880ffc2f"
+        },
+        {
+          "id": "9457455d",
+          "agent": "leitor",
+          "severity": "baixa",
+          "problem": "O close dos olhos e da sobrancelha do tio está corretamente ligado à fala do olhar, mas a caixa corta o rosto e a ampliação passa de 3x (APERTADO).",
+          "suggestion": "Deixar a caixa um pouco mais ampla para incluir a sobrancelha inteira e a borda do rosto, sem perder o olhar.",
+          "part": 911,
+          "shotId": "a4f22946",
+          "text": "O olhar do meu tio fechou na hora.",
+          "page": {
+            "id": "29dd2615",
+            "file": "pages/5c633797/p031.jpg",
+            "width": 688,
+            "height": 2654,
+            "chapter": "Capítulo 10"
+          },
+          "focus": {
+            "x0": 0.26666666666666666,
+            "x1": 1,
+            "y0": 0.7417344173441733,
+            "y1": 0.865311653116531
+          },
+          "areaPct": 86,
+          "projectId": "725f13da-b71a-4014-ade1-8e02880ffc2f"
+        }
+      ],
+      "proposals": []
+    },
+    {
+      "id": "f4887450",
+      "at": "2026-12-08T11:33:30.828Z",
+      "projectId": "43d6d2f0-7907-406c-979b-89d87cdf7a8d",
+      "title": "Since he is a corrupt immune system, he starts with a disastrous magic sword",
+      "summary": "O lote tem 8 recortes verificados por imagem, e a maioria dos problemas está nos recortes APERTADO: pedaços de texto, mão com lâmina, aperto de mão só de braços e borrão de pele que não mostram a cena da fala. O placar 100/100 não reflete esses erros visíveis, e a amostra não traz correções do dono que sustentem propostas.",
+      "sampled": 14,
+      "findings": [],
+      "proposals": []
     }
   ],
   "lastEdit": {
@@ -9785,10 +9542,10 @@
     "b6efa0fa-3c56-403c-8925-decb5a1a23ea": "2026-11-20T15:52:01.520Z",
     "60ab2fd1-0ada-4c10-9c1d-e022a56c9803": "2026-11-20T19:31:14.030Z",
     "30de34f5-49d4-4167-975b-de5b6b8a70f7": "2026-11-25T04:02:10.532Z",
-    "748234fe-fa1e-4f81-94aa-148273264b7e": "2026-11-20T21:23:46.206Z",
+    "748234fe-fa1e-4f81-94aa-148273264b7e": "2026-12-08T04:35:49.234Z",
     "6e92eda2-c2d2-47ce-8ea9-84370629a1b6": "2026-12-05T08:35:05.435Z",
     "fe453a07-69f4-4d96-8ab9-db57064d3adb": "2026-12-02T15:56:38.142Z",
-    "a29645ed-d75a-4882-b646-22f4299ad88e": "2026-12-02T16:42:00.132Z",
+    "a29645ed-d75a-4882-b646-22f4299ad88e": "2026-12-08T03:27:41.220Z",
     "f9a36216-7793-4cb7-bc0b-9d6102434e9b": "2026-11-25T04:45:20.298Z",
     "88ae29f4-522c-472b-9521-1e47263c1024": "2026-11-25T09:16:07.408Z",
     "708c052a-e0ed-499e-b0a6-589dd20dd4e0": "2026-11-25T09:24:19.013Z",
@@ -9798,11 +9555,13 @@
     "2ac134bb-b49f-46f1-a0fb-659681857a55": "2026-11-25T18:15:20.273Z",
     "f43c3d0f-dd86-4cb1-9854-5fefc128a082": "2026-11-25T21:09:31.738Z",
     "8dbf0cfd-b662-4531-8727-37fd096c1909": "2026-11-26T06:33:01.861Z",
-    "725f13da-b71a-4014-ade1-8e02880ffc2f": "2026-11-26T06:33:40.434Z",
+    "725f13da-b71a-4014-ade1-8e02880ffc2f": "2026-12-08T10:04:49.585Z",
     "9a72452a-a766-4652-a9cc-bb7100dc2953": "2026-11-27T06:22:47.071Z",
     "74d937da-d1bb-4140-9e01-7aca7a7df6e5": "2026-11-30T05:04:05.352Z",
     "8fbd5362-bb20-4b49-b13d-02fe3a52dafd": "2026-12-04T22:46:52.042Z",
     "e0aa473f-4dd2-417d-93a0-034e5051b86b": "2026-12-05T14:15:26.696Z",
-    "0e6cf0bf-4e44-4bcd-8e29-d170b455c148": "2026-12-07T20:39:29.191Z"
+    "0e6cf0bf-4e44-4bcd-8e29-d170b455c148": "2026-12-07T20:39:29.191Z",
+    "dbee699f-2b41-463a-8810-ee380ac86a46": "2026-12-07T23:59:03.098Z",
+    "43d6d2f0-7907-406c-979b-89d87cdf7a8d": "2026-12-08T11:16:05.173Z"
   }
 }

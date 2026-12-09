@@ -1,9 +1,10 @@
 import { obraTexto } from './obra';
+import { cleanProjectCast, consolidateCast, isRealName, portraitLegend, portraitSheet, sameName, TITLE_WORD } from './cast-sheet';
 // "Ver uma vez, escrever muitas": a IA de visão olha cada página UMA vez e devolve uma descrição compacta em texto
 // (acontecimentos, falas traduzidas e resumidas, personagens e os quadros com a caixa de cada um, tipo, impacto e giro).
 // Fica em disco (<projeto>/page-notes.json, com cache por página): resumo do capítulo, roteiro, edição e memória da
 // série trabalham só com esse texto. Se a IA cair no Claude, ele não recebe imagem nenhuma nessas etapas.
-// As imagens vão reduzidas (lado maior 768 px, preto e branco, JPEG: ~40% menos tokens que 1024 px colorido, com o
+// As imagens vão reduzidas (lado maior 768 px, em cor (a cor do cabelo/roupa é a melhor pista de quem é quem; o custo em tokens é o mesmo), JPEG: ~40% menos tokens que 1024 px, com o
 // texto dos balões ainda legível); tiras altas de webtoon são fatiadas nas sarjetas. Páginas sem conteúdo (em branco,
 // logo e créditos do fim do capítulo) são puladas antes, sem gastar IA. As caixas voltam em frações da imagem enviada e são convertidas para frações da página original.
 import fs from 'node:fs';
@@ -19,6 +20,7 @@ import { cleanRect } from './camera';
 import { listProjects, projectDir } from './store';
 import { readSeries, seriesKey } from './series';
 import { skillsPrompt } from './skills';
+import { resolveSpeakers } from './speaker-pass';
 import { framingPrompt } from './learning';
 import type { JobCtx } from './jobs';
 import type { Rect, StudioPage, StudioProject } from './types';
@@ -55,7 +57,7 @@ export interface PageNote {
 
 const NOTES_SYSTEM = `Você lê páginas de mangá/manhwa/webtoon para um canal brasileiro de resumos narrados. Você só DESCREVE; outra etapa escreve a narração e monta o vídeo usando apenas o que você escrever (ela não vê as imagens). Seja fiel e compacto.
 
-NOMES: use sempre o NOME CURTO do personagem, só o nome próprio sem sobrenome (ex.: "Seo Joo-heon" → "Joo-heon"; veja a ficha de personagens no pedido) em vez de "um homem", "uma mulher", "o rapaz". Reconheça pela aparência descrita na ficha. Para o protagonista, "o protagonista" também vale. Só use descrição genérica se o personagem for realmente desconhecido. Quem já está na ficha NUNCA vira "rapaz de cabelo claro", "mulher loira", "alguém" ou "fala não identificada": compare a aparência com a ficha e use o nome. Os personagens marcados como "deste capítulo" são os mais prováveis.
+NOMES: use sempre o NOME CURTO do personagem, só o nome próprio sem sobrenome (ex.: na ficha "Sobrenome Fulano" → "Fulano"; veja a ficha de personagens no pedido) em vez de "um homem", "uma mulher", "o rapaz". Reconheça pela aparência descrita na ficha. Para o protagonista, "o protagonista" também vale. Só use descrição genérica se o personagem for realmente desconhecido. Quem já está na ficha NUNCA vira "rapaz de cabelo claro", "mulher loira", "alguém" ou "fala não identificada": compare a aparência com a ficha e use o nome. Os personagens marcados como "deste capítulo" são os mais prováveis.
 
 PROTAGONISTA: a roupa dele muda de uma fase para outra e ele aparece de costas, de longe, caído ou só em parte. Compare com os quadros e páginas vizinhas: mesma roupa e mesma ação em sequência = é ele, escreva "o protagonista" (ou o nome), nunca "um garoto" ou "um homem". Quem os outros chamam de "moço"/"senhor" olhando para ele também é ele.
 
@@ -93,18 +95,29 @@ Responda SOMENTE JSON:
 const NOTES_V2 = `
 
 REGRAS EXTRAS (valem sobre as anteriores):
-- FAMÍLIA E SOBRENOME: o nome de família vem primeiro (Coreia/China). Quando personagens dividem o sobrenome (irmãos, pai e filho), a ficha traz o 2º nome como nome curto (ex.: "Yi" para Zhou Yi, "Yun" para Zhou Yun): use sempre o nome antes do parêntese e nunca só o sobrenome repetido. O protagonista, em falas dele, é "eu"; quando a página se refere a ele, use o nome curto dele.
+- FAMÍLIA E SOBRENOME: o nome de família vem primeiro (Coreia/China). Quando personagens dividem o sobrenome (irmãos, pai e filho), a ficha traz o 2º nome como nome curto (ex.: "Fulano" para Sobrenome Fulano, "Beltrano" para Sobrenome Beltrano): use sempre o nome antes do parêntese e nunca só o sobrenome repetido. O protagonista, em falas dele, é "eu"; quando a página se refere a ele, use o nome curto dele.
 - NOME SÓ COM BASE: use um nome apenas se estiver na ficha ou se aparecer dito/escrito na própria página (apresentação, legenda, alguém chamando a pessoa). Nunca invente nem adivinhe nome.
 - SEM NOME: se for figurante sem importância para a história (passante, capanga, cliente, guarda, aluno), escreva só o papel curto ("figurante", "guarda", "cliente"). Se parecer alguém importante, descreva em poucas palavras ("mulher de cabelo prateado") e repita SEMPRE a mesma descrição nas páginas seguintes; a mesma pessoa não pode ter dois rótulos.
 - FALANTE QUE NÃO DÁ PARA IDENTIFICAR: nunca escreva "Alguém", "Voz" solta nem "fala não identificada". Use "Ele" ou "Ela" (pelo que o desenho mostra, ou pelo tom e pelo contexto da conversa); se for uma voz fora do quadro e não der para saber o gênero, "Voz de homem" ou "Voz de mulher". Se for da mesma pessoa de uma fala anterior da página, use o mesmo rótulo dela.
 - PAPEL E RELAÇÃO NÃO SÃO NOME: "cunhado", "moça", "irmã", "mestre" só valem como rótulo de figurante. Se o balão diz "sou seu cunhado", a relação é de quem fala: olhe a imagem para saber quem é (um personagem da ficha ou não) antes de usar o papel como falante. Nunca troque o protagonista nem alguém da ficha por papel ou relação.
-- QUEM FALA, ANTES DAS FALAS: em cada página, preencha "falantes" (lista, antes de "dialogue"): para cada balão, "N. quem — pista", onde a pista diz para quem a ponta do balão aponta (até 8 palavras). Só depois escreva "dialogue" com os mesmos falantes. Ex.: "falantes":["1. An — ponta aponta para o homem de azul","2. figurante — ponta sai do canto direito"].`;
+- QUEM FALA, ANTES DAS FALAS: em cada página, preencha "falantes" (lista, antes de "dialogue"): para cada balão, "N. quem — pista", onde a pista diz para quem a ponta do balão aponta (até 8 palavras). Só depois escreva "dialogue" com os mesmos falantes. Ex.: "falantes":["1. Fulano — ponta aponta para o homem de azul","2. figurante — ponta sai do canto direito"].
+- RABICHO VENCE A PROXIMIDADE: o balão perto de alguém pode ser de quem está no quadro de CIMA ou de BAIXO; siga a ponta, não a distância.
+- ENTRE FATIAS: a mesma página pode vir em várias imagens (fatias de cima para baixo). Ponta que sai pela borda de baixo de uma fatia aponta para quem está no topo da fatia seguinte (e vice-versa).
+- BALÕES EMENDADOS (encostados ou ligados) são de UMA pessoa só: a que a única ponta indica. Balão comum sem ponta continua o falante do balão anterior; caixa retangular ou colorida é narração; balão-nuvem ou trilha de bolinhas é pensamento.`;
 const notesV2 = () => (process.env.MANGA_NOTES_V1 ? '' : NOTES_V2);
 
 // ---- ficha de personagens (nome + aparência), cresce durante a leitura e vai em cada pedido ----
 export interface CharacterEntry {
   name: string;
   look: string;
+  /** Outras grafias e apelidos do mesmo personagem (viram o nome curto nas notas). */
+  aliases?: string[];
+  /** Nome curto escolhido pela passada da obra inteira ("Fugui" de "Wang Fugui"); vale mais que a regra automática. */
+  short?: string;
+  /** O protagonista (só um na ficha). */
+  protagonist?: boolean;
+  /** Troca de corpo/identidade do protagonista (regressão, reencarnação): nome e página em que passa a valer. */
+  identities?: { name: string; from: number }[];
 }
 const castFile = (projectId: string) => path.join(projectDir(projectId), 'characters.json');
 export function readCast(projectId: string): CharacterEntry[] {
@@ -136,12 +149,14 @@ export function inheritCast(p: StudioProject): number {
   let added = 0;
   const sibs = listProjects().filter((o) => o.id !== p.id && seriesKey(o) === key).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   for (const o of sibs) {
+    // ficha que já passou pela conferência da obra inteira (.progress/elenco.json) é confiável: herda sem exigir a memória
+    const checked = fs.existsSync(path.join(projectDir(o.id), '.progress', 'elenco.json'));
     for (const c of readCast(o.id)) {
       const name = String(c?.name ?? '').trim();
       if (!name || GENERIC_NAME.test(name) || ROLE_WORD.test(name) || has(name)) continue;
       // só nomes que a memória da série confirma (evita lixo de leitura, como nome de outra obra)
-      if (bibleText && !bibleText.toLowerCase().includes(shortName(name).toLowerCase())) continue;
-      own.push({ name, look: String(c.look ?? '').slice(0, 140) });
+      if (checked ? !isRealName(name) : bibleText && !bibleText.toLowerCase().includes(castShort(c).toLowerCase())) continue;
+      own.push({ name, look: String(c.look ?? '').slice(0, 140), ...(c.short ? { short: c.short } : {}), ...(c.aliases?.length ? { aliases: c.aliases } : {}), ...(checked && c.protagonist && !own.some((x) => x.protagonist) ? { protagonist: true } : {}) });
       added++;
     }
   }
@@ -169,8 +184,8 @@ function mergeCast(cast: CharacterEntry[], add: unknown): number {
   for (const c of Array.isArray(add) ? add : []) {
     const name = String(c?.name ?? '').trim().slice(0, 40);
     const look = String(c?.look ?? '').trim().slice(0, 140);
-    if (!name || !isProperName(name)) continue;
-    const old = cast.find((x) => x.name.toLowerCase() === name.toLowerCase());
+    if (!name || !isRealName(name)) continue;
+    const old = cast.find((x) => x.name.toLowerCase() === name.toLowerCase()) ?? cast.find((x) => [x.name, ...(x.aliases ?? [])].some((a) => sameName(a, name)));
     if (old) {
       if (look) old.look = look;
     } else {
@@ -188,7 +203,31 @@ export function shortName(full: string): string {
   const t = full.trim().split(/\s+/);
   // "Pai de Oscar" é um rótulo inteiro, não nome + sobrenome
   if (t.length < 2 || t.some((w) => /^(de|da|do|das|dos)$/i.test(w))) return full.trim();
-  return t[0].replace(/-/g, '').length <= 3 ? t.slice(1).join(' ') : t[0];
+  // título na frente ("Professor Martin", "CEO Kwon", "Coronel Yanggi"): o nome é o que vem depois, não o título
+  if (TITLE_WORD.test(t[0])) return shortName(t.slice(1).join(' '));
+  // sobrenome coreano/chinês vem antes: curto (Seo, Kim, Li) ou um dos conhecidos de 4+ letras (Wang Fugui, Jiang Luofu, Park Jisoo)
+  const familyFirst = (t[0].replace(/-/g, '').length <= 3 && !WEST_SHORT_GIVEN.has(t[0].toLowerCase())) || (t.length === 2 && CJK_SURNAME.has(t[0].toLowerCase()));
+  if (!familyFirst) return t[0];
+  const given = t.slice(1).join(' ');
+  // nome de 1-2 letras ("Zu An" → "An", "Zhou Yi" → "Yi") some na narração falada ("o An" soa "ã"): fica o nome inteiro
+  return given.replace(/[^\p{L}]/gu, '').length <= 2 ? full.trim() : given;
+}
+/** Sobrenomes coreanos/chineses romanizados de 4+ letras (os de até 3 letras já contam como sobrenome pelo tamanho). */
+const CJK_SURNAME = new Set(
+  (
+    'park choi kang jung jeong hwang kwon baek shin yoon jang seong hong moon yang song ryoo namgung jeon cheon chae kwak heo ' +
+    'wang chen zhang jiang huang zhou zhao tang liang zheng xiang feng shen deng qian meng peng dong kong fang xiong zhong shang cheng ' +
+    'ouyang situ sima zhuge xiao jian qiao duan xiao yuan ning gong rong murong shangguan dugu'
+  ).split(' '),
+);
+/** Prenomes ocidentais de até 3 letras ("Leo Plov" → "Leo", não "Plov"). */
+const WEST_SHORT_GIVEN = new Set('leo max ian kai ben tom sam eli ray roy ada amy eva ivy zoe mia ana joe jay dan rex gus ned ted ali ash lia noa liz'.split(' '));
+/** Nome curto de um personagem: o escolhido pela passada da obra inteira, se for válido; senão a regra automática. */
+export function castShort(c: CharacterEntry): string {
+  const s = (c.short ?? '').trim();
+  const words = c.name.trim().toLowerCase().split(/\s+/);
+  const ok = !!s && s.replace(/[^\p{L}]/gu, '').length >= 3 && (s.toLowerCase() === c.name.trim().toLowerCase() || s.toLowerCase().split(/\s+/).every((w) => words.includes(w)));
+  return ok ? s : shortName(c.name);
 }
 /**
  * Nome curto de cada personagem da ficha. Nome com 2+ palavras que terminaria igual ao de OUTRO personagem (Zhou Yi, Zhou Yun e
@@ -202,12 +241,12 @@ function shortMap(cast: CharacterEntry[]): Map<string, string> {
   for (const c of cast) {
     const t = c.name.trim().split(/\s+/);
     if (t.length < 2) continue;
-    const k = shortName(c.name).toLowerCase();
+    const k = castShort(c).toLowerCase();
     by.set(k, [...(by.get(k) ?? []), c.name]);
   }
   const map = new Map<string, string>();
   for (const c of cast) {
-    const sh = shortName(c.name);
+    const sh = castShort(c);
     const clash = (by.get(sh.toLowerCase())?.length ?? 0) > 1 && sh !== c.name.trim();
     // nome de família primeiro (Coreia/China): com sobrenome repetido usa o 2º nome (Zhou Yi → Yi); se ele também repetir, o nome completo
     const given = c.name.trim().split(/\s+/).slice(1).join(' ');
@@ -221,10 +260,11 @@ const shortIn = (cast: CharacterEntry[], name: string) => shortMap(cast).get(nam
 /** Ficha no pedido; `recent` = nomes que já apareceram neste capítulo (vão primeiro, marcados). */
 const castText = (cast: CharacterEntry[], recent: Set<string> = new Set()) => {
   if (!cast.length) return 'Ficha de personagens: vazia por enquanto.\n';
-  const line = (c: CharacterEntry) => `- ${shortIn(cast, c.name)} (${c.name}): ${c.look}`;
-  const hot = cast.filter((c) => recent.has(shortIn(cast, c.name)) || recent.has(c.name));
+  const line = (c: CharacterEntry) =>
+    `- ${shortIn(cast, c.name)} (${c.name}${c.aliases?.length ? `; também chamado: ${c.aliases.slice(0, 4).join(', ')}` : ''})${c.protagonist ? ' [PROTAGONISTA: em falas dele é "eu"]' : ''}: ${c.look}${c.identities?.length ? ` [identidades: ${c.identities.map((x) => `${x.name} a partir da página ${x.from}`).join('; ')}]` : ''}`;
+  const hot = cast.filter((c) => recent.has(shortIn(cast, c.name)) || recent.has(c.name) || (c.aliases ?? []).some((a) => recent.has(a)));
   // as descrições que viraram "nome" enchem a ficha: sem elas, os primeiros (protagonista e elenco principal) e os mais novos
-  const named = cast.filter((c) => !hot.includes(c) && isProperName(c.name));
+  const named = cast.filter((c) => !hot.includes(c) && isRealName(c.name)).sort((a, b) => Number(!!b.protagonist) - Number(!!a.protagonist));
   const room = Math.max(40, 100 - hot.length);
   const rest = named.length <= room ? named : [...named.slice(0, 25), ...named.slice(-(room - 25))];
   return `Ficha de personagens (use o NOME CURTO, antes do parêntese; nome completo e aparência só para reconhecer):\n${hot.length ? `Deste capítulo:\n${hot.map(line).join('\n')}\nOutros:\n` : ''}${rest.map(line).join('\n')}\n`;
@@ -353,7 +393,7 @@ export function readNotes(projectId: string): Record<string, PageNote> {
   }
 }
 
-function writeNotes(projectId: string, notes: Record<string, PageNote>) {
+export function writeNotes(projectId: string, notes: Record<string, PageNote>) {
   const f = notesFile(projectId);
   const tmp = `${f}.${process.pid}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(notes));
@@ -487,7 +527,7 @@ async function pageParts(p: StudioProject, pg: StudioPage, n: number, tmp: strin
     const s = Math.min(1, tall ? Math.min(SLICE_W / pg.width, SLICE_H / h) : MAX_SIDE / Math.max(pg.width, h));
     const w2 = Math.max(16, Math.round((pg.width * s) / 2) * 2), h2 = Math.max(16, Math.round((h * s) / 2) * 2);
     const f = path.join(tmp, `${pg.id}_${k}.jpg`);
-    await runFfmpeg(['-y', '-i', file, '-vf', `crop=${pg.width}:${h}:0:${y0},scale=${w2}:${h2},format=gray`, '-q:v', '5', '-frames:v', '1', f]);
+    await runFfmpeg(['-y', '-i', file, '-vf', `crop=${pg.width}:${h}:0:${y0},scale=${w2}:${h2}`, '-q:v', '5', '-frames:v', '1', f]);
     out.push({ page: n, y0, y1, w: w2, h: h2, image: imageFromFile(f) });
   }
   return out;
@@ -559,7 +599,7 @@ async function buildBatchMosaic(p: StudioProject, batch: MosaicUnit[], tmp: stri
     const cellFile = path.join(tmp, `mc_${batchId}_${i + 1}.jpg`);
     const vf = [
       `crop=${pg.width}:${u.y1 - u.y0}:0:${u.y0}`,
-      `scale=${CELL_W}:${h},format=gray`,
+      `scale=${CELL_W}:${h}`,
       `drawbox=x=0:y=${Math.round(h * 0.25)}:w=10:h=2:color=black:t=fill`,
       `drawbox=x=0:y=${Math.round(h * 0.5)}:w=16:h=3:color=black:t=fill`,
       `drawbox=x=0:y=${Math.round(h * 0.75)}:w=10:h=2:color=black:t=fill`,
@@ -830,12 +870,16 @@ function mergeNotes(list: PageNote[]): PageNote {
 export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm: LLMProvider, ctx: JobCtx): Promise<Record<string, PageNote>> {
   const inherited = inheritCast(p);
   if (inherited) ctx.log(`Ficha de personagens: +${inherited} herdado(s) das outras partes da série e da memória dela`);
+  const cleaned = cleanProjectCast(p);
+  if (cleaned) ctx.log(cleaned);
   const notes = readNotes(p.id);
   const todo = pages.filter((pg) => notes[pg.id]?.file !== pg.file);
   const have = pages.length - todo.length;
   if (!todo.length) {
     ctx.log(`Leitura das páginas: ${pages.length} já lidas antes (sem gastar IA)`);
     await fixNamesInNotes(p, llm, ctx);
+    await consolidateCast(p, llm, ctx);
+    await resolveSpeakers(p, llm, ctx);
     return Object.assign(notes, readNotes(p.id));
   }
   // páginas sem conteúdo (em branco, quase lisas): marcadas como vazias sem gastar IA
@@ -891,7 +935,15 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
       if (!me) continue;
       const chs = new Set<string>();
       for (const o of all) if (o.h && hamming(me, o.h) <= 12) chs.add(o.pg.chapter);
-      // 3+ capítulos; em projeto pequeno (2 capítulos), basta aparecer igual nos dois
+      // regra fixa: página igual a uma de capítulo ANTERIOR é repetição (ex.: capítulo baixado duas vezes)
+      const myIdx = p.pages.indexOf(pg);
+      const copyOfEarlier = all.some((o, j) => j < myIdx && o.h && o.pg.chapter !== pg.chapter && hamming(me, o.h) <= 12);
+      if (copyOfEarlier) {
+        notes[pg.id] = { v: NOTES_VERSION, file: pg.file, events: '', dialogue: '', characters: [], panels: [], empty: true };
+        repeated++;
+        continue;
+      }
+      // 3+ capítulos (créditos, avisos, propaganda)
       const nChapters = new Set(p.pages.map((x) => x.chapter)).size;
       if (chs.size < Math.max(2, Math.min(3, nChapters))) continue;
       notes[pg.id] = { v: NOTES_VERSION, file: pg.file, events: '', dialogue: '', characters: [], panels: [], empty: true };
@@ -980,11 +1032,12 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
   // uma chamada de mosaico: devolve a nota de cada trecho (null = a IA não devolveu)
   const askMosaic = async (units: MosaicUnit[]) => {
     const built = await buildBatchMosaic(p, units, tmp);
+    const refs = await portraitSheet(p, notes, cast, tmp);
     const legend = `UM ÚNICO MOSAICO contendo ${units.length} página(s) numeradas no topo de PAGINA 1 até PAGINA ${units.length} (organizadas em colunas de cima para baixo, da esquerda para a direita).\nIMPORTANTE: devolva TODAS as ${units.length} entradas em "pages" ("page": 1 até ${units.length}). Em cada página, liste CADA quadro real de história separadamente em "panels" (todos têm "img": 1) com "box": [x0,y0,x1,y1] em frações 0..1 APENAS da área interna da própria página (descontando a tarja preta PAGINA N; os tracinhos na borda esquerda de cada página marcam 25%, 50% e 75% da altura útil dela). NUNCA resuma uma página com vários quadros num único box [0,0,1,1].\nCada página termina na tarja preta "FIM DA PAGINA N", seguida de um espaço com uma faixa cinza. Só pertence à página N o que está ENTRE a tarja "PAGINA N" e a tarja "FIM DA PAGINA N": um balão logo abaixo de uma tarja de início é da página dessa tarja, nunca da anterior.${MOSAIC_RULES}`;
     const raw = await llm.complete({
       system: NOTES_SYSTEM + notesV2() + skillsPrompt('leitor') + framingPrompt(),
-      prompt: `${p.context ? `Obra: ${obraTexto(p, 8000)}\n` : ''}${castText(cast, chapterNames(units[0].pg))}${prevContext(units[0].pg)}${legend}`,
-      images: [built.image],
+      prompt: `${p.context ? `Obra: ${obraTexto(p, 8000)}\n` : ''}${castText(cast, chapterNames(units[0].pg))}${prevContext(units[0].pg)}${legend}${refs ? portraitLegend(2, refs.names) : ''}`,
+      images: refs ? [built.image, refs.image] : [built.image],
       tier: 'small',
       maxTokens: 700 + units.length * 900,
       temperature: 0.1,
@@ -1093,7 +1146,8 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
       }
       const parts: Part[] = [];
       for (const [k, pg] of batch.entries()) parts.push(...(await pageParts(p, pg, k + 1, tmp)));
-      const batchImages = parts.map((x) => x.image);
+      const refs = await portraitSheet(p, notes, cast, tmp);
+      const batchImages = refs ? [...parts.map((x) => x.image), refs.image] : parts.map((x) => x.image);
       const legend = `${batch.length} página(s), ${parts.length} imagem(ns):\n` + parts
         .map((x, k) => {
           const total = parts.filter((y) => y.page === x.page);
@@ -1106,7 +1160,7 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
         try {
           const raw = await llm.complete({
             system: NOTES_SYSTEM + notesV2() + skillsPrompt('leitor') + framingPrompt(),
-            prompt: `${p.context ? `Obra: ${obraTexto(p, 8000)}\n` : ''}${castText(cast, chapterNames(batch[0]))}${prevContext(batch[0])}${legend}`,
+            prompt: `${p.context ? `Obra: ${obraTexto(p, 8000)}\n` : ''}${castText(cast, chapterNames(batch[0]))}${prevContext(batch[0])}${legend}${refs ? portraitLegend(parts.length + 1, refs.names) : ''}`,
             images: batchImages,
             tier: 'small', // no Claude: Haiku (escolha do usuário: Haiku em tudo)
             maxTokens: (700 + batch.length * (process.env.MANGA_NOTES_V1 ? 700 : 950)) * attempt,
@@ -1153,6 +1207,16 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
       progressed(batch.length);
   };
   try {
+    // ficha ainda pequena: o começo (até o fim do 1º capítulo lido, no máx. 3 lotes) vai em sequência, para os lotes
+    // paralelos já saírem com os nomes e os retratos do elenco principal em vez de uma ficha vazia
+    if (CONCURRENCY > 1 && cast.filter((c) => isRealName(c.name)).length < 5) {
+      const firstCh = todo[0]?.chapter;
+      while (next < batches.length && next < 3 && batches[next].some((pg) => pg.chapter === firstCh)) {
+        if (ctx.signal?.aborted) throw new Error('Cancelado');
+        if (fatalError) break;
+        await readBatch(batches[next++]);
+      }
+    }
     await Promise.all(
       Array.from({ length: Math.min(CONCURRENCY, batches.length) }, async () => {
         while (next < batches.length) {
@@ -1173,12 +1237,16 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
   qualityReport(p, todo, notes, ctx);
   // depois de ler: revisa os nomes das páginas novas (as primeiras saíram com a ficha ainda pequena)
   await fixNamesInNotes(p, llm, ctx);
+  // elenco da obra inteira (só texto): nome revelado mais adiante corrige também as páginas de antes
+  await consolidateCast(p, llm, ctx);
+  // quem fala nas falas que ficaram sem nome ("Ele", "Figurante"...), só texto, modelo pequeno
+  await resolveSpeakers(p, llm, ctx);
   // modo teste: para aqui (não segue para o roteiro, que também gastaria IA)
   if (limit > 0) throw new Error(`Teste concluído: ${todo.length} página(s) lidas${claudeUsageTag()}`);
   return Object.assign(notes, readNotes(p.id));
 }
 
-const NAMES_SYSTEM = `Você revisa descrições em texto de páginas de mangá (já lidas por outra IA) para trocar referências GENÉRICAS a personagens ("um homem", "a mulher de terno", "o rapaz loiro") pelo NOME CURTO certo: só o nome próprio, sem sobrenome (ex.: "Seo Joo-heon" → "Joo-heon"), como aparece antes do parêntese na ficha. Em "newCharacters", o "name" é o nome COMPLETO.
+const NAMES_SYSTEM = `Você revisa descrições em texto de páginas de mangá (já lidas por outra IA) para trocar referências GENÉRICAS a personagens ("um homem", "a mulher de terno", "o rapaz loiro") pelo NOME CURTO certo: só o nome próprio, sem sobrenome (ex.: "Sobrenome Fulano" → "Fulano"), como aparece antes do parêntese na ficha. Em "newCharacters", o "name" é o nome COMPLETO.
 Use a ficha de personagens e as próprias falas (quem é chamado pelo nome, quem se apresenta, contexto das páginas vizinhas). Só troque quando tiver segurança razoável; na dúvida, não troque. "o protagonista" pode ficar como está, mas se o nome dele for conhecido, prefira o nome.
 Responda SOMENTE JSON:
 {"newCharacters":[{"name":"...","look":"aparência/papel em até 15 palavras"}],"fixes":[{"page":12,"from":"trecho genérico exato como aparece no texto","to":"Nome"}]}

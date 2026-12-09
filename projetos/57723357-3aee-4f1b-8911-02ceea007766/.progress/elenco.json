@@ -1,0 +1,111 @@
+{
+ "sig": "7a8a73d6d2bf2682",
+ "at": "2026-12-08T23:43:26.144Z",
+ "protagonist": {
+  "name": "Limon",
+  "short": "Limon",
+  "aliases": [
+   "Lorde da Espada",
+   "Mestre da Espada",
+   "Soberano da Espada",
+   "Senhor da Espada",
+   "mestre espadachim",
+   "líder de equipe",
+   "Líder do T-Team"
+  ],
+  "identities": [
+   {
+    "name": "Limon",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Fala não identificada",
+   "to": "Limon",
+   "de": 13,
+   "ate": 17
+  },
+  {
+   "from": "Mulher de vestido escuro",
+   "to": "Qingwei",
+   "de": 184,
+   "ate": 190
+  },
+  {
+   "from": "Mulher-de-vestido-escuro",
+   "to": "Qingwei",
+   "de": 190,
+   "ate": 190
+  },
+  {
+   "from": "Mulher-da-flor",
+   "to": "Qingwei",
+   "de": 198,
+   "ate": 198
+  },
+  {
+   "from": "Mulher-do-coque",
+   "to": "Qingwei",
+   "de": 199,
+   "ate": 199
+  },
+  {
+   "from": "Dama-da-flor",
+   "to": "Qingwei",
+   "de": 209,
+   "ate": 211
+  },
+  {
+   "from": "Figura-do-manto-dragao",
+   "to": "Qingwei",
+   "de": 512,
+   "ate": 512
+  },
+  {
+   "from": "Sorridente",
+   "to": "Limon",
+   "de": 524,
+   "ate": 524
+  },
+  {
+   "from": "Diretor",
+   "to": "Jeong-soo",
+   "de": 755,
+   "ate": 942
+  },
+  {
+   "from": "Mulher de boné",
+   "to": "Qingwei",
+   "de": 990,
+   "ate": 1010
+  },
+  {
+   "from": "Gi-neung",
+   "to": "Wang"
+  },
+  {
+   "from": "Na-kyeong",
+   "to": "Na-gyeong"
+  },
+  {
+   "from": "Irmã Na-gyeong",
+   "to": "Na-gyeong"
+  },
+  {
+   "from": "Jeong-su",
+   "to": "Jeong-soo"
+  },
+  {
+   "from": "Diretor Kang",
+   "to": "Kang"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  }
+ ]
+}

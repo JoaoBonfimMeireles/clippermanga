@@ -1,0 +1,338 @@
+[
+ {
+  "name": "Yun Gaon",
+  "look": "cabelo preto, jaqueta escura, camiseta branca, protagonista"
+ },
+ {
+  "name": "Voz do sistema",
+  "look": "voz sem corpo, balão com espinhos"
+ },
+ {
+  "name": "Assaltante",
+  "look": "máscara preta, casaco cinza, espada"
+ },
+ {
+  "name": "Park Bok-rye",
+  "look": "idosa de cabelo cacheado grisalho, expressão aflita"
+ },
+ {
+  "name": "Hyun-soo",
+  "look": "criança de cabelo castanho curto, abraçada pela mãe"
+ },
+ {
+  "name": "Espada demoníaca",
+  "look": "lâmina de aura roxa com joia vermelha em forma de olho"
+ },
+ {
+  "name": "Chung-hwa",
+  "look": "cabelo castanho preso em rabo, terno escuro, carteira de identificação (é a mulher de terno escuro das páginas 7 e 8)"
+ },
+ {
+  "name": "Do-kyung",
+  "look": "homem de terno escuro, cabelo penteado para trás, óculos na mão; líder da Equipe 2"
+ },
+ {
+  "name": "Caixa",
+  "look": "cabelo castanho comprido, suéter bege, atrás do balcão da loja"
+ },
+ {
+  "name": "Agente de colete",
+  "look": "homem de colete tático escuro, cabelo castanho curto"
+ },
+ {
+  "name": "Policial",
+  "look": "policial de uniforme escuro apontando arma"
+ },
+ {
+  "name": "Entrevistador",
+  "look": "homem de óculos, cabelo grisalho, atrás de mesa"
+ },
+ {
+  "name": "Gerente",
+  "look": "homem gordo de terno, sorriso largo, faz joinha"
+ },
+ {
+  "name": "Wonhyo",
+  "look": "monge de robe claro, sentado, ao lado de um crânio"
+ },
+ {
+  "name": "Joon-sik",
+  "look": "homem de cabelo castanho espetado, barba curta, capa escura"
+ },
+ {
+  "name": "Min-soo",
+  "look": "caçador de cabelo escuro, na multidão da inspeção, camisa"
+ },
+ {
+  "name": "Tae-jin",
+  "look": "caçador chamado no fim da página 14, aparência não mostrada com clareza"
+ },
+ {
+  "name": "Gaon criança",
+  "look": "menino de cabelo preto espetado, olhos grandes, sorriso"
+ },
+ {
+  "name": "Voz do anel",
+  "look": "voz sem corpo, balão com espinhos"
+ },
+ {
+  "name": "Goblin morto",
+  "look": "goblin caído no chão, sem vida"
+ },
+ {
+  "name": "Óculos escuros",
+  "look": "homem de óculos escuros, terno cinza, celular na mão"
+ },
+ {
+  "name": "Agente irritado",
+  "look": "agente de cabelo escuro, rosto irritado, página 3"
+ },
+ {
+  "name": "Manager Kim",
+  "look": "citado na página 2; aparência não identificada no desenho"
+ },
+ {
+  "name": "Líder Park",
+  "look": "líder de equipe citado na página 3; aparência não identificada"
+ },
+ {
+  "name": "Kyungtae",
+  "look": "Oh Kyungtae, diretor do Escritório de Gerenciamento Despertado; idoso de cabelo grisalho, óculos, colete escuro, mão sobre pasta"
+ },
+ {
+  "name": "Jungho",
+  "look": "homem de terno escuro, cabelo penteado, sorriso largo; chefe do Departamento de Isolamento"
+ },
+ {
+  "name": "Kang",
+  "look": "homem de óculos escuros, jaqueta escura, braço enfaixado, barba curta"
+ },
+ {
+  "name": "Yanggi",
+  "look": "coronel de uniforme camuflado, insígnias no ombro, cabelo castanho curto, grita"
+ },
+ {
+  "name": "Taeshik",
+  "look": "cabelo espetado, uniforme tático escuro, maça de espinhos no ombro"
+ },
+ {
+  "name": "Dohyun",
+  "look": "cabelo escuro penteado, uniforme tático escuro, bastão longo"
+ },
+ {
+  "name": "Pokyung",
+  "look": "capitão da Equipe 2, óculos escuros, colete tático, cabelo castanho curto"
+ },
+ {
+  "name": "Manho",
+  "look": "comandante de companhia, uniforme camuflado, cabelo curto, grita"
+ },
+ {
+  "name": "Yangwoo",
+  "look": "tenente de uniforme camuflado, cabelo curto, expressão espantada"
+ },
+ {
+  "name": "Jinsung",
+  "look": "cabo, citado no texto, aparência não mostrada"
+ },
+ {
+  "name": "Ang-gi",
+  "look": "coronel, citado no texto, aparência não mostrada"
+ },
+ {
+  "name": "Baek",
+  "look": "cabo desaparecido, aparência não mostrada no desenho"
+ },
+ {
+  "name": "Monstro lobo",
+  "look": "criatura lobo de pelo cinza, garras e presas grandes"
+ },
+ {
+  "name": "Elfa",
+  "look": "pele escura, cabelo branco longo com trança, orelhas pontudas, roupa de couro com decote"
+ },
+ {
+  "name": "Kazakiel",
+  "look": "elfa-guia que Gaon manda liderar o caminho; aparência a confirmar"
+ },
+ {
+  "name": "Elfa de lança",
+  "look": "elfa de cabelo branco, segura lança longa"
+ },
+ {
+  "name": "Espada",
+  "look": "Heukro, espada demoníaca de aura roxa com joia vermelha"
+ },
+ {
+  "name": "Elfa comandante",
+  "look": "elfa de cabelo branco comprido, roupa de guarda real, grita"
+ },
+ {
+  "name": "Bicórnio",
+  "look": "criatura com chifre, corpo blindado, cauda longa"
+ },
+ {
+  "name": "Hyung-bae",
+  "look": "homem de capuz e máscara de gás, cabelo escondido"
+ },
+ {
+  "name": "Unicórnio",
+  "look": "cavalo branco com chifre espiralado, pelagem clara"
+ },
+ {
+  "name": "Elfa de vestido longo",
+  "look": "elfa de vestido longo, cajado, cabelo claro comprido"
+ },
+ {
+  "name": "Voz sombria",
+  "look": "silhueta escura com olhos brancos, balão sem corpo visível"
+ },
+ {
+  "name": "Silhueta misteriosa",
+  "look": "figura escura de braços abertos em luz intensa"
+ },
+ {
+  "name": "Tae-shik",
+  "look": "ferreiro barbudo, cabelo castanho espetado, avental de couro (não confundir com o Taeshik militar)"
+ },
+ {
+  "name": "Oh Sang-gi",
+  "look": "gerente citado na página 14, aparência a confirmar"
+ },
+ {
+  "name": "Toupeira",
+  "look": "criatura de mina, pelo escuro, focinho longo, garras grandes"
+ },
+ {
+  "name": "Sarah",
+  "look": "mulher de capa e capuz, cabelo branco-prateado, roupa escura decotada"
+ },
+ {
+  "name": "Objeto amaldiçoado",
+  "look": "objeto de espinhos escuros que fala por telepatia"
+ },
+ {
+  "name": "Toupeira menor",
+  "look": "toupeira pequena, pelo escuro, focinho longo, garras"
+ },
+ {
+  "name": "Ha Yuri",
+  "look": "homem de cabelo claro penteado, casaco branco, sorriso largo; Equipe 1 de Operações Especiais"
+ },
+ {
+  "name": "Barbudo",
+  "look": "cabelo castanho espetado, barba, recebe Gaon na página 14"
+ },
+ {
+  "name": "Fornalha Negra",
+  "look": "bainha preta com ornamentos prateados, agora ganha olhos"
+ },
+ {
+  "name": "Park",
+  "look": "líder de equipe freelancer citado por Yuri na página 10; aparência não mostrada"
+ },
+ {
+  "name": "Lagarto",
+  "look": "homem-lagarto de pele escamada, cauda longa, armadura de couro"
+ },
+ {
+  "name": "Lagarto-chefe",
+  "look": "lagarto blindado de armadura prateada, emerge da água com brilho"
+ },
+ {
+  "name": "Espírito corrompido",
+  "look": "sombra negra fumegante ao lado de Yuri"
+ },
+ {
+  "name": "Xamã-lagarto",
+  "look": "lagarto de manto com capuz e cajado com crânio"
+ },
+ {
+  "name": "Caranguejo-pântano",
+  "look": "caranguejo enorme de carapaça escura com garras grandes"
+ },
+ {
+  "name": "Lagarto de penacho",
+  "look": "lagarto de pele escamada com penacho na cabeça, grita"
+ },
+ {
+  "name": "Lagarto de elmo com penas",
+  "look": "lagarto de elmo e penas no pescoço, braço erguido com arma"
+ },
+ {
+  "name": "Espírito d'água",
+  "look": "espírito translúcido de corpo feminino, cabelo fluido, aparência de água"
+ },
+ {
+  "name": "Esqueleto de colete",
+  "look": "esqueleto com colete à prova de balas e fuzil"
+ },
+ {
+  "name": "Esqueleto",
+  "look": "esqueleto sem colete, crânio aberto, ossos brancos"
+ },
+ {
+  "name": "Danbi",
+  "look": "Espírito d'água de cabelo fluido e olhos grandes; nomeada por Gaon na pág. 12"
+ },
+ {
+  "name": "Pata-mãe",
+  "look": "pata grande de penas marrons, bico laranja, com filhotes"
+ },
+ {
+  "name": "Filhotes de pato",
+  "look": "patinhos amarelos seguindo a mãe"
+ },
+ {
+  "name": "Gato",
+  "look": "gato cinza-claro de pelo eriçado e listras escuras"
+ },
+ {
+  "name": "Gato filhote",
+  "look": "gato pequeno e branco, choraminga caído ao lado de carro (página 14)"
+ },
+ {
+  "name": "Companheiro fora do quadro",
+  "look": "voz de personagem fora do quadro, sem rosto visível"
+ },
+ {
+  "name": "Cloud",
+  "look": "cachorro branco felpudo"
+ },
+ {
+  "name": "Ogro",
+  "look": "criatura de chifres, bastão de espinhos"
+ },
+ {
+  "name": "Caçador loiro",
+  "look": "cabelo loiro, casaco claro cinza; aparece nas páginas 6, 7, 9 e 14"
+ },
+ {
+  "name": "Caçador de moletom",
+  "look": "cabelo castanho, moletom com colete; página 6"
+ },
+ {
+  "name": "Caçador de jaqueta bege",
+  "look": "cabelo escuro, jaqueta bege; páginas 7 e 8"
+ },
+ {
+  "name": "Caçador de rifle",
+  "look": "cabelo curto, de costas, empunha rifle; páginas 10 e 11"
+ },
+ {
+  "name": "Orc vermelho",
+  "look": "orc de pele vermelha, tatuagens pelo corpo, chifres, ombro com capa"
+ },
+ {
+  "name": "Vulkan",
+  "look": "orc de tranças, presas enormes, colar de dentes; se apresenta como Vulkan"
+ },
+ {
+  "name": "Heukro",
+  "look": "(aparência ainda não vista) demônio preso na espada, feminino na narração, pacto com Gaon, exige sangue e impulsos bizarros. Ganhou habili"
+ },
+ {
+  "name": "Coronel Yanggi",
+  "look": "(aparência ainda não vista) chefe militar que acusa Gaon de ter esfaqueado seus 22 soldados."
+ }
+]

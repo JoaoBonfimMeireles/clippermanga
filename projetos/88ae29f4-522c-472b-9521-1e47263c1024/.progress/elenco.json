@@ -1,0 +1,238 @@
+{
+ "sig": "faff7b12d98a8ebb",
+ "at": "2026-12-08T23:30:59.048Z",
+ "protagonist": {
+  "name": "Kim Ohjin",
+  "short": "Ohjin",
+  "aliases": [
+   "Ohjin",
+   "Protagonista",
+   "Ohjin (pensamento)",
+   "Ohjin (pensa)",
+   "Ohjin (provável)",
+   "Protagonista (pensamento)",
+   "o protagonista",
+   "Espírito da cura"
+  ],
+  "identities": [
+   {
+    "name": "Kim Ohjin",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Protagonista",
+   "to": "Ohjin"
+  },
+  {
+   "from": "Ohjin (pensamento)",
+   "to": "Ohjin"
+  },
+  {
+   "from": "Ohjin (pensa)",
+   "to": "Ohjin"
+  },
+  {
+   "from": "Ohjin (provável)",
+   "to": "Ohjin"
+  },
+  {
+   "from": "Protagonista (pensamento)",
+   "to": "Ohjin"
+  },
+  {
+   "from": "o protagonista",
+   "to": "Ohjin"
+  },
+  {
+   "from": "Fala fora de quadro (provável Ohjin)",
+   "to": "Ohjin",
+   "de": 593,
+   "ate": 594
+  },
+  {
+   "from": "Adrian (pensa)",
+   "to": "Adrian"
+  },
+  {
+   "from": "Encapuzada",
+   "to": "Selena",
+   "de": 123,
+   "ate": 225
+  },
+  {
+   "from": "Gato-estrela",
+   "to": "Sunja"
+  },
+  {
+   "from": "Gato-praga",
+   "to": "Sunja",
+   "de": 426,
+   "ate": 515
+  },
+  {
+   "from": "Salamandra",
+   "to": "Ppojjak",
+   "de": 167,
+   "ate": 180
+  },
+  {
+   "from": "Peixe-voador",
+   "to": "Lumi",
+   "de": 597,
+   "ate": 676
+  },
+  {
+   "from": "branco felpudo",
+   "to": "Chyuchyu",
+   "de": 257,
+   "ate": 330
+  },
+  {
+   "from": "Max",
+   "to": "Chyuchyu",
+   "de": 337,
+   "ate": 410
+  },
+  {
+   "from": "Jake-ssi",
+   "to": "Jake"
+  },
+  {
+   "from": "Homem da foto",
+   "to": "Jake",
+   "de": 300,
+   "ate": 304
+  },
+  {
+   "from": "Morcego",
+   "to": "Catlus",
+   "de": 34,
+   "ate": 37
+  },
+  {
+   "from": "Coelho",
+   "to": "Elizabeth",
+   "de": 62,
+   "ate": 109
+  },
+  {
+   "from": "Mandrágora",
+   "to": "Mandol",
+   "de": 348,
+   "ate": 639
+  },
+  {
+   "from": "Planta",
+   "to": "Mandol",
+   "de": 631,
+   "ate": 633
+  },
+  {
+   "from": "Barão",
+   "to": "Doyle",
+   "de": 378,
+   "ate": 388
+  },
+  {
+   "from": "Baron",
+   "to": "Doyle",
+   "de": 389,
+   "ate": 389
+  },
+  {
+   "from": "Trovador",
+   "to": "Roysha",
+   "de": 128,
+   "ate": 211
+  },
+  {
+   "from": "Moça-cabelo-longo",
+   "to": "Marianne",
+   "de": 800,
+   "ate": 800
+  },
+  {
+   "from": "Figura-cabelo-claro",
+   "to": "Marianne",
+   "de": 807,
+   "ate": 807
+  },
+  {
+   "from": "Gato-estrela",
+   "to": "Sunja"
+  },
+  {
+   "from": "Gato-praga",
+   "to": "Sunja"
+  },
+  {
+   "from": "Trovador",
+   "to": "Roysha"
+  },
+  {
+   "from": "Max",
+   "to": "Chyuchyu"
+  },
+  {
+   "from": "Peixe-voador",
+   "to": "Lumi"
+  },
+  {
+   "from": "Mandrágora",
+   "to": "Mandol"
+  },
+  {
+   "from": "Planta",
+   "to": "Mandol"
+  },
+  {
+   "from": "Salamandra",
+   "to": "Ppojjak"
+  },
+  {
+   "from": "Lady Marianne",
+   "to": "Marianne"
+  },
+  {
+   "from": "Eli",
+   "to": "Elizabeth"
+  },
+  {
+   "from": "Coelho",
+   "to": "Elizabeth"
+  },
+  {
+   "from": "Doyle",
+   "to": "Baron"
+  },
+  {
+   "from": "Morcego",
+   "to": "Catlus"
+  },
+  {
+   "from": "Espetado",
+   "to": "Castanho"
+  },
+  {
+   "from": "Jake-ssi",
+   "to": "Jake"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Jooheon",
+   "to": ""
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "sig": "e7bcf66c9bc11a3f",
+ "at": "2026-12-08T23:22:40.441Z",
+ "protagonist": {
+  "name": "Yoon Gaon",
+  "short": "Gaon",
+  "aliases": [
+   "Yun Gaon",
+   "Gaon Yun",
+   "Ga-on",
+   "Yoon Ga-on",
+   "Sr. Ga-on",
+   "Gaon (pensamento)",
+   "Gaon pensando",
+   "Gaon (pensa)"
+  ],
+  "identities": [
+   {
+    "name": "Yoon Gaon",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Gaon (pensamento)",
+   "to": "Gaon"
+  },
+  {
+   "from": "Gaon pensando",
+   "to": "Gaon"
+  },
+  {
+   "from": "Gaon (pensa)",
+   "to": "Gaon"
+  },
+  {
+   "from": "Ele (fora do quadro)",
+   "to": "Gaon",
+   "de": 1203,
+   "ate": 1215
+  },
+  {
+   "from": "Espada",
+   "to": "Heukro"
+  },
+  {
+   "from": "Figura Espada",
+   "to": "Heukro",
+   "de": 452,
+   "ate": 452
+  },
+  {
+   "from": "mulher de terno escuro",
+   "to": "Chung-hwa",
+   "de": 61,
+   "ate": 63
+  },
+  {
+   "from": "Homem de terno de cabelo penteado",
+   "to": "Do-kyung",
+   "de": 79,
+   "ate": 82
+  },
+  {
+   "from": "homem de terno de cabelo penteado",
+   "to": "Do-kyung",
+   "de": 79,
+   "ate": 82
+  },
+  {
+   "from": "Pokyung",
+   "to": "Do-kyung"
+  },
+  {
+   "from": "d'água",
+   "to": "Danbi"
+  },
+  {
+   "from": "Gato",
+   "to": "Danbi",
+   "de": 1174,
+   "ate": 1174
+  },
+  {
+   "from": "vermelho",
+   "to": "Vulkan",
+   "de": 1279,
+   "ate": 1282
+  },
+  {
+   "from": "vermelho guerreiro",
+   "to": "Vulkan",
+   "de": 1284,
+   "ate": 1285
+  },
+  {
+   "from": "Coronel",
+   "to": "Ang-gi",
+   "de": 459,
+   "ate": 578
+  },
+  {
+   "from": "Ju Yangwoo",
+   "to": "Yangwoo"
+  },
+  {
+   "from": "Park",
+   "to": "Bok-rye",
+   "de": 34,
+   "ate": 70
+  },
+  {
+   "from": "Coronel Yanggi",
+   "to": "Ang-gi"
+  },
+  {
+   "from": "Yanggi",
+   "to": "Ang-gi"
+  },
+  {
+   "from": "Gaon",
+   "to": "Yoon"
+  },
+  {
+   "from": "Yun Gaon",
+   "to": "Yoon"
+  },
+  {
+   "from": "Gaon Yun",
+   "to": "Yoon"
+  },
+  {
+   "from": "Ga-on",
+   "to": "Yoon"
+  },
+  {
+   "from": "Yoon Ga-on",
+   "to": "Yoon"
+  },
+  {
+   "from": "Sr. Ga-on",
+   "to": "Yoon"
+  },
+  {
+   "from": "Espada",
+   "to": "Heukro"
+  },
+  {
+   "from": "Espada Demoníaca",
+   "to": "Heukro"
+  },
+  {
+   "from": "Agente Chung-hwa",
+   "to": "Chung-hwa"
+  },
+  {
+   "from": "Do-kyung",
+   "to": "Park Do-kyung"
+  },
+  {
+   "from": "Park Pokyung",
+   "to": "Park Do-kyung"
+  },
+  {
+   "from": "Pokyung",
+   "to": "Park Do-kyung"
+  },
+  {
+   "from": "Capitão Park",
+   "to": "Park Do-kyung"
+  },
+  {
+   "from": "Agente Kang",
+   "to": "Kang"
+  },
+  {
+   "from": "Coronel",
+   "to": "Ang-gi"
+  },
+  {
+   "from": "Coronel Jo Ang-gi",
+   "to": "Ang-gi"
+  },
+  {
+   "from": "Bok-rye",
+   "to": "Park Bok-rye"
+  },
+  {
+   "from": "Vovó Park",
+   "to": "Park Bok-rye"
+  },
+  {
+   "from": "Cabo Baek",
+   "to": "Baek"
+  },
+  {
+   "from": "Kim",
+   "to": "Manager"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Coronel Yanggi",
+   "to": "Ang-gi"
+  },
+  {
+   "name": "Yanggi",
+   "to": "Ang-gi"
+  },
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Jooheon",
+   "to": ""
+  }
+ ]
+}

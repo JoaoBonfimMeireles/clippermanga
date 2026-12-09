@@ -1,154 +1,132 @@
 [
  {
   "name": "Zu An",
-  "look": "Jovem de cabelo castanho escuro, protagonista"
+  "look": "Jovem de cabelo castanho escuro, protagonista",
+  "aliases": [
+   "An",
+   "Jovem Terceiro",
+   "Jovem Terceiro An",
+   "genro",
+   "genro inútil",
+   "Lixo inútil"
+  ],
+  "protagonist": true,
+  "identities": [
+   {
+    "name": "Zu An",
+    "from": 1
+   }
+  ]
  },
  {
-  "name": "Segunda Senhorita",
-  "look": "Garota de cabelo preso e roupa rosa e vermelha"
- },
- {
-  "name": "Assassino",
-  "look": "Homem de chapéu de palha e roupa escura"
- },
- {
-  "name": "Guarda",
-  "look": "Homens com uniforme e chapéu oficial"
+  "name": "Chu Huanzhao",
+  "look": "Garota de cabelo preso em coques e vestido claro, usa chicote",
+  "aliases": [
+   "Huanzhao",
+   "cunhadinha"
+  ]
  },
  {
   "name": "Chu Chuyan",
-  "look": "Mulher de cabelo longo escuro e vestido azul e branco"
+  "look": "Mulher belíssima de cabelo longo escuro e vestido azul e branco",
+  "aliases": [
+   "Chuyan",
+   "Princesa da Cidade Lua Brilhante"
+  ]
  },
  {
   "name": "Snow",
   "look": "Serva de cabelo preso em dois coques com fitas e vestido tradicional"
  },
  {
-  "name": "Sistema",
-  "look": "Janelas e teclado flutuantes digitais"
+  "name": "Manman",
+  "look": "Mulher de cabelo longo escuro, máscara e roupa justa escura"
  },
  {
-  "name": "Huanzhao",
-  "look": "Garota de cabelo preso em coques e vestido claro"
+  "name": "Plum Blossom Twelve",
+  "look": "Jovem de chapéu de palha e roupas escuras",
+  "aliases": [
+   "Doze",
+   "Twelve"
+  ]
  },
  {
-  "name": "Cão",
-  "look": "Cão grande de aparência feroz"
+  "name": "Ji Dengtu",
+  "look": "Garota de cabelo escuro preso em coques e roupa tradicional clara",
+  "aliases": [
+   "Dengtu",
+   "Médica Ji",
+   "Médica Divina Ji",
+   "Segunda Ji"
+  ]
  },
  {
-  "name": "Sênior",
-  "look": "Homem de cabelo longo claro e roupas escuras"
+  "name": "Segunda Senhorita",
+  "look": "Garota de cabelo preso e roupa rosa e vermelha",
+  "aliases": [
+   "Segunda",
+   "Segunda Cunhada"
+  ]
  },
  {
-  "name": "Espírito",
-  "look": "Garota pequena flutuante de cabelo claro e vestido azul"
+  "name": "Jiang Luofu",
+  "look": "Diretora da Academia Lua Brilhante",
+  "aliases": [
+   "Luofu",
+   "Jiang"
+  ]
  },
  {
-  "name": "Capitão",
-  "look": "Homem musculoso de cabelo preso e uniforme"
- },
- {
-  "name": "Tio",
-  "look": "Homem de cabelo longo e leque na mão"
- },
- {
-  "name": "Mãe",
-  "look": "Mulher de cabelo longo escuro e vestido claro"
- },
- {
-  "name": "Oficial",
-  "look": "Homem de bigode e chapéu oficial"
- },
- {
-  "name": "Dao Ying",
-  "look": "Jovem de cabelo escuro preso e roupas nobres claras"
- },
- {
-  "name": "Atendente",
-  "look": "Homem de cabelo longo escuro preso, cavanhaque e leque na mão"
- },
- {
-  "name": "Fugui",
-  "look": "Homem gordo de bigode e roupas nobres"
- },
- {
-  "name": "Doze",
-  "look": "Jovem de chapéu de palha e roupas escuras"
- },
- {
-  "name": "Dengtu",
-  "look": "Garota de cabelo escuro preso em coques e roupa tradicional clara"
- },
- {
-  "name": "Rinoceronte",
-  "look": "Rinoceronte gigante de olhos vermelhos"
- },
- {
-  "name": "Lobos",
-  "look": "Lobos ferozes de matilha"
- },
- {
-  "name": "Madam Yu",
-  "look": "Mulher de cabelo longo loiro e vestido nobre azul e branco"
- },
- {
-  "name": "Bandido",
-  "look": "Homens rudes de armadura e roupas escuras da Fortaleza Vento Negro"
- },
- {
-  "name": "Terceiro Mestre",
-  "look": "Líder dos bandidos, homem musculoso de expressão feroz"
+  "name": "Liuyu",
+  "look": "Mulher bela de cabelo longo escuro, vestido nobre claro, toca cítara"
  },
  {
   "name": "Xiaoxi",
   "look": "Garota médica gentil de cabelo escuro e vestido claro"
  },
  {
-  "name": "Médico",
-  "look": "Homem velho de barba, pai de Xiaoxi, médico ganancioso"
- },
- {
-  "name": "Liuyu",
-  "look": "Mulher bela de cabelo longo escuro, vestido nobre claro e tocadora de cítara"
- },
- {
-  "name": "Cobrador",
-  "look": "Homem de chapéu de palha, bigode e roupas da Seita Flor de Ameixa"
- },
- {
-  "name": "Manman",
-  "look": "Mulher de cabelo longo escuro, máscara e roupa justa escura, confidente de Chuyan"
+  "name": "Madam Yu",
+  "look": "Mulher de cabelo longo loiro e vestido nobre azul e branco",
+  "aliases": [
+   "Madam",
+   "antiga beleza número um da capital"
+  ]
  },
  {
   "name": "Ma Dai",
-  "look": "Jovem arrogante de cabelo escuro"
+  "look": "Jovem arrogante de cabelo escuro",
+  "aliases": [
+   "Dai"
+  ]
  },
  {
-  "name": "Luofu",
-  "look": "Mulher loira de roupas nobres, diretora da academia"
+  "name": "Cão",
+  "look": "Cão grande de aparência feroz"
  },
  {
-  "name": "Examinador",
-  "look": "Homem de barba com roupas tradicionais da academia"
- },
- {
-  "name": "Servo",
-  "look": "Homem de cabelo preso com roupas de servo"
- },
- {
-  "name": "Aluno",
-  "look": "Garoto da Classe Amarela que apanhava dos valentões"
- },
- {
-  "name": "Valentão",
-  "look": "Aluno da academia que extorquia pedras espirituais"
+  "name": "Rinoceronte",
+  "look": "Rinoceronte gigante de olhos vermelhos"
  },
  {
   "name": "Ye",
   "look": "Jovem alto de roupas nobres, chamado de Chefe Ye"
  },
  {
-  "name": "Jiang Luofu",
-  "look": "(aparência ainda não vista) diretora da Academia Lua Brilhante; deu um tapa nele, ameaçou matá-lo, mas abafou a explosão do orbe e o jogou"
+  "name": "Ying",
+  "look": "Jovem de cabelo escuro preso e roupas nobres claras"
+ },
+ {
+  "name": "Terceiro Mestre",
+  "look": "Líder dos bandidos da Fortaleza Vento Negro, musculoso e feroz",
+  "aliases": [
+   "Terceiro"
+  ]
+ },
+ {
+  "name": "Wang Fugui",
+  "look": "Homem gordo de bigode e roupas nobres",
+  "aliases": [
+   "Fugui"
+  ]
  }
 ]

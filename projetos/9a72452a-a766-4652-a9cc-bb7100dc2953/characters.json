@@ -1,138 +1,120 @@
 [
- {
-  "name": "Hansu",
-  "look": "Protagonista, inicialmente de óculos e camisa social, depois bárbaro musculoso de cabelo castanho curto"
- },
- {
-  "name": "Ancião",
-  "look": "bárbaro idoso de cabelo e barba grisalhos, segura machado"
- },
- {
-  "name": "Ainar",
-  "look": "Jovem guerreira bárbara loira e sorridente que escolhe uma lança"
- },
- {
-  "name": "Bárbaro assustado",
-  "look": "Bárbaro de cabelo castanho claro e expressão apavorada tremendo na fila"
- },
- {
-  "name": "Oreum",
-  "look": "bárbaro de cabelo escuro preso atrás, expressão assustada"
- },
- {
-  "name": "Serum",
-  "look": "jovem guerreiro bárbaro chamado na cerimônia"
- },
- {
-  "name": "Karak",
-  "look": "Bárbaro de cabelo castanho escuro curto que se perde guiando o grupo"
- },
- {
-  "name": "Jin",
-  "look": "Bárbaro de cabelo escuro citado para liderar o grupo"
- },
- {
-  "name": "Goblin",
-  "look": "criatura pequena de orelhas pontudas e olhos brilhantes nas sombras"
- },
- {
-  "name": "Drous",
-  "look": "Aventureiro de cabelo claro curto e armadura, guia do grupo"
- },
- {
-  "name": "Ersina",
-  "look": "Clériga de cabelo escuro comprido e faixa na cabeça"
- },
- {
-  "name": "Patiran",
-  "look": "jovem de cabelo claro e armadura leve"
- },
- {
-  "name": "Mago",
-  "look": "Mago idoso de barba branca e chapéu pontudo"
- },
- {
-  "name": "Aventureira",
-  "look": "Guerreira de cabelo escuro preso em rabo de cavalo"
- },
- {
-  "name": "Aventureiro",
-  "look": "Guerreiro de cabelo castanho escuro curto"
- },
- {
-  "name": "Hans",
-  "look": "aventureiro de cabelo castanho claro, expressão gentil e armadura leve"
- },
- {
-  "name": "Elfa",
-  "look": "elfa jovem de orelhas pontudas, cabelo claro comprido e armadura leve"
- },
- {
-  "name": "Erwen",
-  "look": "Elfa loira de orelhas pontudas, vestindo roupa de aventureira"
- },
- {
-  "name": "Aventureiro 2",
-  "look": "Aventureiro de armadura que acompanha o outro no túnel"
- },
- {
-  "name": "Serdin",
-  "look": "perseguidor derrotado por flecha de Erwen; possuía comunicador, armadura de couro, adagas e poção"
- },
- {
-  "name": "Ghoul",
-  "look": "criatura humanoide pálida de olhos brilhantes e dentes afiados"
- },
- {
-  "name": "Illis",
-  "look": "Aventureiro citado pelo nome durante o combate na caverna"
- },
- {
-  "name": "Parman",
-  "look": "bárbaro de cabelo escuro e armadura leve que cumprimenta Karak"
- },
- {
-  "name": "Funcionária",
-  "look": "mulher de cabelo claro preso e roupa formal atrás do balcão"
- },
- {
-  "name": "Tersia",
-  "look": "Elfa loira de cabelo liso com franja e roupa elegante, irmã mais velha de Erwen"
- },
- {
-  "name": "Comerciante",
-  "look": "Homem de meia-idade com monóculo atrás do balcão da loja"
- },
- {
-  "name": "Guarda",
-  "look": "Soldado de armadura contendo a multidão na praça"
- },
- {
-  "name": "Civis",
-  "look": "Pessoas comuns da cidade na praça durante a execução"
- },
- {
-  "name": "Carrasco",
-  "look": "Executor de armadura segurando uma espada grande"
- },
- {
-  "name": "Bibliotecária",
-  "look": "mulher de cabelo claro e roupa formal que dorme no balcão da biblioteca"
- },
- {
-  "name": "Recepcionista",
-  "look": "homem de cabelo curto e roupa simples atrás do balcão da pousada"
- },
- {
-  "name": "Esqueleto",
-  "look": "esqueleto morto-vivo armado com espada ou arco no labirinto"
- },
- {
-  "name": "Demônio da Morte",
-  "look": "Monstro humanoide gigante e musculoso de pele escura, chifres e dentes afiados"
- },
- {
-  "name": "Saqueadora",
-  "look": "Mulher de cabelo escuro, roupa escura com lenço e adaga ensanguentada"
- }
+  {
+    "name": "Hansu Lee",
+    "look": "",
+    "aliases": [
+      "Hansu",
+      "Bjorn",
+      "Bjorn Yandel",
+      "Bjorn, filho de Yandel",
+      "o protagonista"
+    ],
+    "protagonist": true,
+    "identities": [
+      {
+        "name": "Hansu Lee",
+        "from": 1
+      },
+      {
+        "name": "Bjorn, filho de Yandel",
+        "from": 27
+      }
+    ],
+    "short": "Hansu"
+  },
+  {
+    "name": "Erwen",
+    "look": "Elfa loira de orelhas pontudas, roupa de aventureira, arqueira",
+    "aliases": [
+      "Elfa"
+    ]
+  },
+  {
+    "name": "Ainar",
+    "look": "Jovem guerreira bárbara loira e sorridente, usa lança"
+  },
+  {
+    "name": "Aventureiro",
+    "look": "Guerreiro de cabelo castanho escuro curto"
+  },
+  {
+    "name": "Hans",
+    "look": "Aventureiro de cabelo castanho claro, expressão gentil, armadura leve"
+  },
+  {
+    "name": "Drous",
+    "look": "Aventureiro de cabelo claro curto e armadura, guia do grupo"
+  },
+  {
+    "name": "Tersia",
+    "look": "Elfa loira de cabelo liso com franja e roupa elegante, irmã de Erwen"
+  },
+  {
+    "name": "Ersina",
+    "look": "Clériga de cabelo escuro comprido e faixa na cabeça"
+  },
+  {
+    "name": "Ghoul",
+    "look": "criatura humanoide pálida de olhos brilhantes e dentes afiados"
+  },
+  {
+    "name": "Aventureira",
+    "look": "Guerreira de cabelo escuro preso em rabo de cavalo"
+  },
+  {
+    "name": "Karak",
+    "look": "Bárbaro de cabelo castanho escuro curto que se perde guiando o grupo"
+  },
+  {
+    "name": "Funcionária",
+    "look": "mulher de cabelo claro preso e roupa formal atrás do balcão"
+  },
+  {
+    "name": "Bibliotecária",
+    "look": "mulher de cabelo claro e roupa formal que dorme no balcão da biblioteca"
+  },
+  {
+    "name": "Patiran",
+    "look": "Jovem de cabelo claro e armadura leve, cuida de feridos"
+  },
+  {
+    "name": "Comerciante",
+    "look": "Homem de meia-idade com monóculo atrás do balcão da loja"
+  },
+  {
+    "name": "Civis",
+    "look": "Pessoas comuns da cidade na praça durante a execução"
+  },
+  {
+    "name": "Oreum",
+    "look": "Bárbaro de cabelo escuro preso atrás, expressão assustada"
+  },
+  {
+    "name": "Serdin",
+    "look": "Perseguidor de armadura de couro com adagas e comunicador"
+  },
+  {
+    "name": "Illis",
+    "look": "Aventureiro citado durante combate na caverna"
+  },
+  {
+    "name": "Serum",
+    "look": "jovem guerreiro bárbaro chamado na cerimônia"
+  },
+  {
+    "name": "Parman",
+    "look": "bárbaro de cabelo escuro e armadura leve que cumprimenta Karak"
+  },
+  {
+    "name": "Carrasco",
+    "look": "Executor de armadura segurando uma espada grande"
+  },
+  {
+    "name": "Saqueadora",
+    "look": "Mulher de cabelo escuro, roupa escura com lenço e adaga ensanguentada"
+  },
+  {
+    "name": "Jin",
+    "look": "Bárbaro de cabelo escuro"
+  }
 ]

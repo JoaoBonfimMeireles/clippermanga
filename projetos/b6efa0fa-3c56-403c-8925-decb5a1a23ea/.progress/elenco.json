@@ -1,0 +1,125 @@
+{
+ "sig": "d81db49934b6fae7",
+ "at": "2026-12-08T23:41:32.800Z",
+ "protagonist": {
+  "name": "Bai Yi",
+  "short": "Yi",
+  "aliases": [
+   "Yi",
+   "Xiao Yi",
+   "Yi Jovem",
+   "Protagonista",
+   "o protagonista",
+   "Yi (pensa)",
+   "Yi (pensamento)",
+   "Protagonista (pensamento)",
+   "Garoto, em pensamento"
+  ],
+  "identities": [
+   {
+    "name": "Bai Yi",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Protagonista",
+   "to": "Yi"
+  },
+  {
+   "from": "o protagonista",
+   "to": "Yi"
+  },
+  {
+   "from": "Yi (pensa)",
+   "to": "Yi"
+  },
+  {
+   "from": "Yi (pensamento)",
+   "to": "Yi"
+  },
+  {
+   "from": "Protagonista (pensamento)",
+   "to": "Yi"
+  },
+  {
+   "from": "Garoto, em pensamento",
+   "to": "Yi",
+   "de": 460,
+   "ate": 461
+  },
+  {
+   "from": "Mãe",
+   "to": "Ruyun"
+  },
+  {
+   "from": "Mãe (linguagem de sinais)",
+   "to": "Ruyun"
+  },
+  {
+   "from": "Mulher de avental",
+   "to": "Ruyun",
+   "de": 181,
+   "ate": 392
+  },
+  {
+   "from": "Pai",
+   "to": "Lingsheng",
+   "de": 189,
+   "ate": 249
+  },
+  {
+   "from": "Homem do ombro escuro",
+   "to": "Lingsheng",
+   "de": 222,
+   "ate": 222
+  },
+  {
+   "from": "Professora",
+   "to": "Huang",
+   "de": 107,
+   "ate": 167
+  },
+  {
+   "from": "Hong",
+   "to": "Qiangsheng"
+  },
+  {
+   "from": "Inspetor não identificado",
+   "to": "Jinwu",
+   "de": 263,
+   "ate": 263
+  },
+  {
+   "from": "Xiao Yi",
+   "to": "Yi"
+  },
+  {
+   "from": "Yi Jovem",
+   "to": "Yi"
+  },
+  {
+   "from": "Qiangsheng",
+   "to": "Hong"
+  },
+  {
+   "from": "Professora Huang",
+   "to": "Huang"
+  },
+  {
+   "from": "Ang",
+   "to": "Liang"
+  },
+  {
+   "from": "Sr. Dongyang",
+   "to": "Dongyang"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  }
+ ]
+}

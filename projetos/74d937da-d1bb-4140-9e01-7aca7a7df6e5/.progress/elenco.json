@@ -1,0 +1,96 @@
+{
+ "sig": "77188da5b2b79b87",
+ "at": "2026-12-08T23:42:48.833Z",
+ "protagonist": {
+  "name": "Kim Ohjin",
+  "short": "Ohjin",
+  "aliases": [
+   "Kim Ohjin",
+   "Eu, Ohjin"
+  ],
+  "identities": [
+   {
+    "name": "Kim Ohjin",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Elfo",
+   "to": "Kalian",
+   "de": 579,
+   "ate": 655
+  },
+  {
+   "from": "Salamandra",
+   "to": "Ppojjak"
+  },
+  {
+   "from": "Mandrágora",
+   "to": "Mandol"
+  },
+  {
+   "from": "Gato-estrela",
+   "to": "Seonja"
+  },
+  {
+   "from": "Eu, Ohjin",
+   "to": "Ohjin"
+  },
+  {
+   "from": "Sunja",
+   "to": "Seonja"
+  },
+  {
+   "from": "Gato-estrela",
+   "to": "Seonja"
+  },
+  {
+   "from": "Gato-preto",
+   "to": "Seonja"
+  },
+  {
+   "from": "Mandrágora",
+   "to": "Mandol"
+  },
+  {
+   "from": "Planta",
+   "to": "Mandol"
+  },
+  {
+   "from": "Barão Doyle",
+   "to": "Doyle"
+  },
+  {
+   "from": "Baron Doyle",
+   "to": "Doyle"
+  },
+  {
+   "from": "Bloob",
+   "to": "Bloop"
+  },
+  {
+   "from": "Bloobs",
+   "to": "Bloop"
+  },
+  {
+   "from": "Salamandra",
+   "to": "Ppojjak"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Jooheon",
+   "to": ""
+  }
+ ]
+}
