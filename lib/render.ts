@@ -28,6 +28,7 @@ import { findRetold } from './retell';
 import { mixBackground } from './bgm';
 import { assForVertical } from './subs';
 import { speechPeakAt } from './hook-energy';
+import { shortParallax } from './short-parallax';
 
 /** Envelope do punch-in: sobe em 0,25 s, sustenta até t0+1,55 s e cai até t0+2,10 s (smoothstep). Expressão do zoompan. */
 function punchEnvelope(t0: number): string {
@@ -281,7 +282,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
     const mine = p.narration === 'mic' ? await processedRecording(p.id, shot.id) : null;
     const audioSig = [pre?.file, mine?.file].filter((f): f is string => !!f && fs.existsSync(f)).map(fileHash).join(',') // mesmo sha1 do conteúdo, mas lembrado entre renders;
     const segKey = createHash('sha1')
-      .update(JSON.stringify({ v: 3, ...(isLast ? { endPad } : {}), ...(p.format === 'vertical' ? { vAss: 1, pn: (shot.impact ?? 5) >= 8 ? 1 : 0 } : {}),...([...cont].some(([k]) => k.startsWith(`${i}:`)) ? { cont: [...cont].filter(([k]) => k.startsWith(`${i}:`)) } : {}), ...(gains.get(shot.id) ? { gain: gains.get(shot.id) } : {}), W, H, sub: !!p.subtitles, nar: p.narration, voice: p.voice, page: [pg.file, pg.width, pg.height], audioSig, cut: hasCutWord(shot.text, cutWords) ? cutWords : [], s: { ...shot, id: undefined, kind: undefined, impact: undefined, newImage: undefined } }))
+      .update(JSON.stringify({ v: 3, ...(isLast ? { endPad } : {}), ...(p.format === 'vertical' ? { vAss: 1, pn: (shot.impact ?? 5) >= 8 ? 1 : 0, ...(process.env.MANGA_SHORT_PARALLAX === '1' && i === 0 ? { par: 1 } : {}) } : {}),...([...cont].some(([k]) => k.startsWith(`${i}:`)) ? { cont: [...cont].filter(([k]) => k.startsWith(`${i}:`)) } : {}), ...(gains.get(shot.id) ? { gain: gains.get(shot.id) } : {}), W, H, sub: !!p.subtitles, nar: p.narration, voice: p.voice, page: [pg.file, pg.width, pg.height], audioSig, cut: hasCutWord(shot.text, cutWords) ? cutWords : [], s: { ...shot, id: undefined, kind: undefined, impact: undefined, newImage: undefined } }))
       .digest('hex')
       .slice(0, 24);
     const cachedSeg = path.join(segCache, `${segKey}.mp4`);
@@ -392,9 +393,11 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
     const fixGain = gains.get(shot.id);
     if (!mine && fixGain && fs.existsSync(wav)) await polishSpeech(wav, work, n, fixGain, signal);
     const audioIn = fs.existsSync(wav) ? ['-i', wav] : ['-f', 'lavfi', '-t', D.toFixed(3), '-i', 'anullsrc=r=48000:cl=stereo'];
+    // parallax 2.5D (opcional, MANGA_SHORT_PARALLAX=1): só o quadro de abertura do short. Falha = segue pelo zoompan.
+    const parallaxFile = process.env.MANGA_SHORT_PARALLAX === '1' && p.format === 'vertical' && i === 0 && prepared.length === 1 && !prepared[0].pan ? await shortParallax(prepared[0].canvas, path.join(work, `parallax_${n}.mp4`), D, W, H, signal) : null;
     // punch-in: no short vertical, numa parte de impacto (>= 8), 1 imagem só, sem pan; no máximo 2 por short e nunca em partes seguidas
     let punchT: number | undefined;
-    if (p.format === 'vertical' && prepared.length === 1 && !prepared[0].pan && (shot.impact ?? 5) >= 8 && i - lastPunchAt > 1 && punches < 2 && fs.existsSync(wav) && D > 3) {
+    if (p.format === 'vertical' && !parallaxFile && prepared.length === 1 && !prepared[0].pan && (shot.impact ?? 5) >= 8 && i - lastPunchAt > 1 && punches < 2 && fs.existsSync(wav) && D > 3) {
       const at = await speechPeakAt(wav, D - 0.6, signal);
       if (at !== null && at >= 0.3) {
         punchT = Math.max(0, at - 0.15);
@@ -430,7 +433,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
       }
       return `zoompan=z='1/${lerp(a.w, b.w)}':x='${lerp(a.x, b.x)}*iw':y='${lerp(a.y, b.y)}*ih':d=1:s=${W}x${H}:fps=${FPS}`;
     };
-    let vf = prepared.map((x, k) => `[${k}:v]${camOf(x, k === 0 ? punchT : undefined)},format=yuv420p,setsar=1[p${k}]`).join(';') + `;${prepared.map((_, k) => `[p${k}]`).join('')}concat=n=${prepared.length}:v=1:a=0`;
+    let vf = prepared.map((x, k) => (parallaxFile && k === 0 ? `[0:v]format=yuv420p,setsar=1[p0]` : `[${k}:v]${camOf(x, k === 0 ? punchT : undefined)},format=yuv420p,setsar=1[p${k}]`)).join(';') + `;${prepared.map((_, k) => `[p${k}]`).join('')}concat=n=${prepared.length}:v=1:a=0`;
     const subText = cutWords.length ? stripWords(shot.text, cutWords) : shot.text;
     if (p.format === 'vertical' && (p.subtitles || shot.shortBanner || shot.shortBadge)) {
       // short vertical: legenda .ass (2-4 palavras, zona segura), manchete do topo e selo do link. Só este ramo muda o vertical.
@@ -443,7 +446,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
       vf += `,subtitles=sub_${n}.srt:force_style='${style}'`;
     }
     vf += `[v];[${prepared.length}:a]apad,aformat=sample_rates=48000:channel_layouts=stereo[aud]`;
-    const imgIn = prepared.flatMap((x) => ['-loop', '1', '-framerate', String(FPS), '-t', Dk.toFixed(3), '-i', x.canvas]);
+    const imgIn = prepared.flatMap((x, k) => (parallaxFile && k === 0 ? ['-i', parallaxFile] : ['-loop', '1', '-framerate', String(FPS), '-t', Dk.toFixed(3), '-i', x.canvas]));
     const seg = path.join(work, `seg_${n}.mp4`);
     const args = (venc: string[]) => [...imgIn, ...audioIn, '-filter_complex', vf, '-map', '[v]', '-map', '[aud]', ...venc, '-r', String(FPS), '-c:a', 'aac', '-b:a', '160k', '-t', D.toFixed(3), seg];
     try {
