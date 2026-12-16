@@ -1,0 +1,80 @@
+{
+ "sig": "f7c8ab6ce2f04db4",
+ "at": "2026-12-10T21:59:10.824Z",
+ "protagonist": {
+  "name": "Rune",
+  "short": "Rune",
+  "aliases": [
+   "Lune",
+   "Lord Lune",
+   "Imugi",
+   "Dragão Negro",
+   "o protagonista",
+   "Protagonista"
+  ],
+  "identities": [
+   {
+    "name": "Imugi",
+    "from": 1
+   },
+   {
+    "name": "Rune",
+    "from": 47
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "garota de orelhas de gato",
+   "to": "Heukmi",
+   "de": 1127,
+   "ate": 1128
+  },
+  {
+   "from": "Garota de orelhas de gato",
+   "to": "Heukmi",
+   "de": 1127,
+   "ate": 1137
+  },
+  {
+   "from": "Lune",
+   "to": "Rune"
+  },
+  {
+   "from": "Lord Lune",
+   "to": "Rune"
+  },
+  {
+   "from": "Imugi",
+   "to": "Rune"
+  },
+  {
+   "from": "Phasias",
+   "to": "Pasiyas"
+  },
+  {
+   "from": "Lord Pasiyas",
+   "to": "Pasiyas"
+  },
+  {
+   "from": "Baekya",
+   "to": "Beia"
+  },
+  {
+   "from": "Black Rice",
+   "to": "Heukmi"
+  },
+  {
+   "from": "Pel",
+   "to": "Fel"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Outros",
+   "to": "",
+   "de": 117,
+   "ate": 128
+  }
+ ]
+}

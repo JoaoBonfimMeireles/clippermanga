@@ -1,0 +1,74 @@
+[
+ {
+  "name": "Kim Ju-hwan",
+  "look": "cabelo castanho escuro; criança de camiseta listrada azul; adulto de sobretudo preto",
+  "aliases": [
+   "Ju-hwan",
+   "Juhwan",
+   "Juan",
+   "Kimone",
+   "Protagonista",
+   "o protagonista"
+  ],
+  "short": "Ju-hwan",
+  "protagonist": true,
+  "identities": []
+ },
+ {
+  "name": "Lizzie",
+  "short": "Lizzie",
+  "look": "cabelo castanho-claro longo, camisa branca, vestido marrom com cordões em cruz",
+  "aliases": [
+   "Liz",
+   "Lizzy",
+   "Ridge",
+   "Pensamento da Lizzie"
+  ]
+ },
+ {
+  "name": "Dorothy",
+  "short": "Dorothy",
+  "look": "garotinha de cerca de 5 anos, cabelo claro, enteada de Lizzie",
+  "aliases": [
+   "Pensamento de Dorothy"
+  ]
+ },
+ {
+  "name": "Gus",
+  "short": "Gus",
+  "look": "cabelo grisalho, colete verde, sorriso ambicioso, chefe da vila",
+  "aliases": [
+   "chefe da vila",
+   "Chefe da vila"
+  ]
+ },
+ {
+  "name": "Oz",
+  "short": "Oz",
+  "look": "coelho branco com chifre na testa, orelhas longas",
+  "aliases": [
+   "Coelho",
+   "coelho"
+  ]
+ },
+ {
+  "name": "Papai Noel",
+  "short": "Papai Noel",
+  "look": "barba branca, roupa vermelha e branca de Natal, saco preto",
+  "aliases": [
+   "Papai"
+  ]
+ },
+ {
+  "name": "Toto",
+  "short": "Toto",
+  "look": "coelho de pelúcia branco",
+  "aliases": [
+   "coelho de pelúcia"
+  ]
+ },
+ {
+  "name": "Cervo",
+  "look": "cervo marrom com chifres e filhote ao fundo"
+ }
+]

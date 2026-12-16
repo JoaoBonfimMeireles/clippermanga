@@ -9,7 +9,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { claudeLimits } from '@clipper/ai-providers';
 import { CHECKPOINT_TTL_MS } from './checkpoint';
-import { peekProject, projectDir } from './store';
+import { peekProject, projectDir, updateProject } from './store';
 import type { JobInfo } from './types';
 
 const g = globalThis as unknown as { __mangaJobs?: Map<string, JobInfo> };
@@ -137,14 +137,18 @@ function persist(projectId: string, now = false) {
   if (!pending.has(projectId)) pending.set(projectId, setTimeout(write, 1000));
 }
 
-/** Passos que o modo automático emenda: não encadear check/model com render (desativado conforme solicitado). */
-const AUTO_NEXT: Record<string, string | undefined> = { script: 'edit', edit: 'check', check: 'model', model: undefined, render: undefined };
+/** Passos que o modo automático emenda: download → roteiro → edição → validação → ajuste no computador → render → inglês (se marcado). */
+const AUTO_NEXT: Record<string, string | undefined> = { import: 'script', script: 'edit', edit: 'check', check: 'model', model: 'render', render: 'english' };
 
 /** Modo automático no servidor: o passo terminou bem e o projeto está com `auto` → pede o próximo pela própria rota (mesmas travas). */
 function chainNext(job: JobInfo, tries = 0): void {
   const p = peekProject(job.projectId);
   const next = AUTO_NEXT[job.kind];
   if (!p?.auto || !next || (job.kind === 'render' && !p.englishAudio)) return;
+  // baixou capítulos: o roteiro começa quando o último download terminar (junção não tem roteiro)
+  if (job.kind === 'import' && (p.joinOf || projectJobs(job.projectId).some((j) => j.kind === 'import' && j.status === 'running'))) return;
+  // modo teste: não renderiza (o dono ainda vai ajustar os cortes, e o "Teste finalizado" refaz tudo)
+  if (next === 'render' && p.test) return;
   const port = process.env.PORT || '3100';
   fetch(`http://127.0.0.1:${port}/api/projects/${job.projectId}/jobs`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: next }) })
     .then(async (r) => {
@@ -159,6 +163,30 @@ function chainNext(job: JobInfo, tries = 0): void {
     .catch(() => {
       if (tries < 5) setTimeout(() => chainNext(job, tries + 1), 3000);
     });
+}
+
+/** Pede uma etapa pela própria rota; rota ocupada (409) tenta de novo por até ~1 min. */
+function postStep(projectId: string, route: string, body: FormData | string, tries = 0): void {
+  const headers: Record<string, string> = typeof body === 'string' ? { 'content-type': 'application/json' } : {};
+  fetch(`http://127.0.0.1:${process.env.PORT || '3100'}/api/projects/${projectId}/${route}`, { method: 'POST', headers, body })
+    .then(async (r) => {
+      if (r.ok) return void console.log(`[manga:pos-render] ${projectId}: ${route} iniciado`);
+      if (r.status === 409 && tries < 20) return void setTimeout(() => postStep(projectId, route, body, tries + 1), 3000);
+      console.error(`[manga:pos-render] ${projectId}: ${route} não iniciou: ${await r.text().catch(() => r.status)}`);
+    })
+    .catch(() => {
+      if (tries < 5) setTimeout(() => postStep(projectId, route, body, tries + 1), 3000);
+    });
+}
+
+/** Título, descrição, tags e shorts do vídeo que acabou de sair (mesmos padrões dos botões da tela 3). */
+function publishAndShorts(projectId: string): void {
+  const p = peekProject(projectId);
+  if (!p) return;
+  const form = new FormData();
+  form.append('prompt', p.publish?.prompt ?? '');
+  postStep(projectId, 'publish', form);
+  postStep(projectId, 'jobs', JSON.stringify({ kind: 'shorts', count: 5 }));
 }
 
 export function startJob(kind: JobInfo['kind'], projectId: string, run: (ctx: JobCtx, signal: AbortSignal) => Promise<string | void>, opts: { chain?: boolean } = {}): JobInfo {
@@ -205,7 +233,8 @@ export function startJob(kind: JobInfo['kind'], projectId: string, run: (ctx: Jo
     signal: ac.signal,
     noClaude: false,
     paid: {
-      allowed: () => job.paid === 'yes',
+      // lê o check na hora: marcado depois do processo começar também vale (senão ele fica parado na pergunta)
+      allowed: () => job.paid === 'yes' || (job.paid !== 'no' && !!peekProject(projectId)?.autoPaid),
       denied: () => job.paid === 'no',
       ask: () => {
         if (job.askPaid || job.paid) return;
@@ -237,10 +266,14 @@ export function startJob(kind: JobInfo['kind'], projectId: string, run: (ctx: Jo
     .finally(() => aborts.delete(job.id))
     .then((m) => {
       sampleQuota();
+      // desmarca ANTES de dar o render por pronto: a tela recarrega o projeto nessa hora
+      const publishNow = kind === 'render' && !!opts.chain && !!peekProject(projectId)?.publishAfterRender;
+      if (publishNow) updateProject(projectId, (cur) => void delete cur.publishAfterRender);
       Object.assign(job, { status: 'done', progress: 1, message: m || 'Pronto', endedAt: Date.now() });
       push(`✔ ${m || 'Pronto'}`);
       persist(projectId, true);
       if (opts.chain) setTimeout(() => chainNext(job), 1500);
+      if (publishNow) setTimeout(() => publishAndShorts(projectId), 1500);
     })
     .catch((e: Error) => {
       sampleQuota();

@@ -29,7 +29,7 @@ export interface Learning {
   updatedAt: string;
 }
 
-const FIELDS = ['focus', 'fit', 'motion', 'rotate', 'stretch', 'zoom', 'bgBand', 'duration', 'speed', 'audioCuts', 'text', 'pageId', 'extra', 'scroll'] as const;
+const FIELDS = ['focus', 'fit', 'motion', 'rotate', 'stretch', 'zoom', 'bgBand', 'duration', 'audioCuts', 'text', 'pageId', 'extra', 'scroll'] as const;
 type LogEntry = { at: string; kind: 'change' | 'remove' | 'add' | 'move' | 'doubt'; note?: string; id: string; part: number; from?: number; changes?: Record<string, [unknown, unknown]>; text?: string; shotKind?: string; impact?: number };
 
 const learnFile = () => path.join(studioDir(), '_aprendizado.json');
@@ -242,6 +242,22 @@ QUEM USA AS REGRAS (escreva para quem pode cumprir):
   Linhas com "DÚVIDA DA IA" são respostas diretas do usuário: valem mais que um ajuste solto. Procure o padrão de quando o palpite errou.
 - "questions": no máximo 3 perguntas curtas e diretas sobre mudanças que você NÃO entendeu o motivo (cite a parte),
   ex.: "Na parte 14 você apagou a cena do ataque; foi por estar repetida ou por ser fraca?". Sem perguntas se tudo é claro.`;
+
+const g = globalThis as unknown as { __mangaLearning?: Set<string> };
+const learningNow = (g.__mangaLearning ??= new Set());
+
+/**
+ * Aprende depois que o render já terminou, sem segurar o "Vídeo pronto" (com o limite do Claude esgotado isso levava horas).
+ * Se o servidor reiniciar no meio, nada se perde: a marca só é gravada no fim e o próximo render aprende as mesmas correções.
+ */
+export function learnInBackground(projectId: string, ctx: JobCtx): void {
+  if (learningNow.has(projectId)) return;
+  learningNow.add(projectId);
+  const log = (m: string) => console.log(`[manga:aprendizado] ${m}`);
+  void learnFromEdits(projectId, { progress: () => {}, log, paid: ctx.paid })
+    .catch((e) => log(`Aprendizado falhou: ${(e as Error).message.slice(0, 160)}`))
+    .finally(() => learningNow.delete(projectId));
+}
 
 /** Depois do render: lê as edições novas, atualiza as regras e cria perguntas. Nunca derruba o render. */
 export async function learnFromEdits(projectId: string, ctx: JobCtx, signal?: AbortSignal): Promise<void> {

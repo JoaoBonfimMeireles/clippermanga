@@ -1,4 +1,4 @@
-import { obraTexto } from './obra';
+import { obraBloco } from './obra';
 // Edição automática pela IA: monta a linha do tempo inteira — quais quadros mostrar, o recorte de cada um (foco),
 // tela cheia ou laterais desfocadas, movimento leve, duração e o texto.
 // Economia: a IA de visão lê cada página UMA vez (lib/page-notes.ts: quadros com a caixa justa, tipo, impacto, giro,
@@ -6,7 +6,9 @@ import { obraTexto } from './obra';
 // quadros pelo número e escreve a narração. Os ajustes finos do recorte (bordas lisas, quadros altos, fundo) são
 // feitos aqui, medindo os pixels da página original.
 import { lockedSet } from './lock';
+import { keepScript } from './keep-script';
 import { removeRepeats } from './repeats';
+import { removeBoundaryRecaps, removeRetold } from './retell';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -23,7 +25,8 @@ import { snapPanelEdges } from './snap-panels';
 import { reviewEditWindow } from './edit-review';
 import { makeCoach } from './coach';
 import { noteReview } from './review';
-import { NARRATOR_STYLE } from './narrator';
+import { NARRATOR_STYLE, NO_MIDDLE_FAREWELL, OPENING_FIRST, OPENING_PACE } from './narrator';
+import { partNumber } from './part-hooks';
 import { seriesPrompt } from './series';
 import { learningPrompt } from './learning';
 import { cutsPrompt } from './cut-profiles';
@@ -31,7 +34,8 @@ import { skillsPrompt } from './skills';
 import { maxHeightFrac, softenShot } from './crop-quality';
 import { projectDir, readProject, updateProject } from './store';
 import { coverAllPages } from './cover';
-import { totalWeight } from './page-weight';
+import { concurrency, pool } from './pool';
+import { SCENE_EXTENDED_SEC, SCENE_MAX_SEC, SCENE_TARGET_SEC, sceneMaxWords, SPEECH_WPS, totalWeight } from './page-weight';
 import type { JobCtx } from './jobs';
 import type { Motion, Shot, ShotView, StudioPage } from './types';
 
@@ -52,7 +56,7 @@ ESCOLHA ("panel": número do quadro na página):
 
 LIMITES DA IMAGEM (obrigatórios: a imagem NUNCA pode ficar cortada nem impossível de ver; valem junto com as regras do app):
 - ENQUADRAMENTO: o recorte mostra a CENA COMPLETA do quadro (personagem inteiro, espada inteira, criatura inteira). NUNCA corte cabeça, corpo ou arma ao meio, nem uma cena pela metade. Quadro que só serviria cortado (a cena continua no quadro vizinho e nenhum dos dois mostra tudo) não entra: escolha outro quadro da página ou junte os quadros vizinhos da mesma cena ("panel" com os dois, quando o formato deixar).
-- NUNCA corte rosto, corpo, espada/arma, poder (aura, magia, raio, explosão), ação nem qualquer elemento significativo da cena: se o recorte não mostra isso por inteiro, escolha o quadro maior que o contém.
+- NUNCA corte rosto, corpo, espada/arma, poder (aura, magia, raio, explosão), ação nem qualquer elemento significativo da cena: se o recorte não mostra isso por inteiro, escolha o quadro maior que o contém. Balão e caixa de texto NÃO fazem parte dessa regra: podem ser cortados quando passam da cena.
 - "close": NÃO use se ele cortar o personagem; só quando o quadro inteiro é muito maior que o rosto e o rosto cabe inteiro.
 - TAMANHO MÍNIMO: a imagem nunca vira uma tirinha fina. Prefira quadros com altura até 1,7 vezes a largura; formato "alto" demais = escolha outro quadro que ilustre a cena.
 - (limite duro) nenhum recorte tem altura maior que 2,4 vezes a largura (formato "muito alto" ou "alto" demais = divida em recortes menores ou escolha outros quadros). Página inteira só quando ela cabe na tela (altura até 2,4 vezes a largura) e é desenho contínuo sem molduras: aí é melhor a página inteira do que um recorte que corta personagem ao meio; tira alta demais nunca vai inteira. Nas tiras altas de webtoon todo recorte é UM quadro (ou um close) com formato que caiba na tela.
@@ -67,10 +71,11 @@ ENCAIXE ("fit"): "contain" é o padrão. "cover" (tela cheia) só em quadro "lar
 
 MOVIMENTO ("motion"), sempre leve: "zoom-in" (o padrão: reações e tensão), "zoom-out" (revelação, fim de cena), "pan" (só com "cover"). Evite "static".
 
-RITMO:
-- Canal de resumo: ação, emoção, clímax e apresentação de personagem/mundo ganham recortes. Conversa, explicação e enchimento viram UM recorte com o texto resumindo tudo, numa imagem de rosto ou de cena.
-- Página com muita conversa: no máximo 1 recorte. Ação: até 6 recortes por página, com ritmo rápido.
-- Uma fala pode ter 2 ou 3 imagens: os recortes seguintes vêm com "text": "" e aparecem NA TELA DURANTE a mesma fala, trocando de imagem enquanto a voz continua (ex.: "Um meteoro caiu bem no centro da cidade" mostra o céu, a explosão e a cratera). Cada imagem fica pelo menos ~1 segundo.
+RITMO E DURAÇÃO POR CENA:
+- DURAÇÃO DE CADA CENA (recorte com fala): mire em torno de 6 a 7 segundos (~22–26 palavras) em média. Se precisar muito, pode chegar a 10 segundos (~37 palavras). TETO MÁXIMO ABSOLUTO: 15 segundos (~55 palavras) — só na exceção da exceção; NUNCA deixe uma única cena passar de 15 segundos sem trocar para outra.
+- Canal de resumo: ação, emoção, clímax e apresentação de personagem/mundo ganham recortes. Conversa, explicação e enchimento viram recortes curtos resumindo o que importa (sem estourar o limite de tempo por cena).
+- Página com muita conversa: resuma bem, mas se a fala passar de ~37 palavras (10 s), divida em mais cenas para nunca ficar parada numa única imagem por mais de 15 s. Ação: até 6–12 recortes por página, com ritmo rápido.
+- Uma fala (mesma cena de narração) pode ter 2 ou 3 imagens: os recortes seguintes vêm com "text": "" e aparecem NA TELA DURANTE a mesma fala, trocando de imagem enquanto a voz continua (ex.: "Um meteoro caiu bem no centro da cidade" mostra o céu, a explosão e a cratera). Cada imagem fica pelo menos ~1 segundo, e a cena inteira respeita o máximo de 15 s.
 - O vídeo NUNCA fica com imagem sem narração: recorte com "text": "" só existe depois de um recorte com fala, e o PRIMEIRO recorte de cada página com algo para mostrar sempre tem "text".
 
 NOTA DE IMPACTO ("impact", 1 a 10): parte da nota do quadro e ajuste pelo papel na história. Ela decide quanto tempo o recorte fica na tela.
@@ -88,6 +93,7 @@ CONTINUIDADE: os "text" de todas as páginas formam UMA narração corrida, como
 
 TEXTO ("text"): SEMPRE em português do Brasil, qualquer que seja o idioma da obra.
 ${NARRATOR_STYLE}
+- ${NO_MIDDLE_FAREWELL}
 - NUNCA repita no começo de um "text" o final do anterior (nem a mesma oração com outras palavras): cada trecho traz só informação NOVA.
 - Cada "text" com voz tem no mínimo ~6 palavras, é frase completa dentro da história (nunca legenda solta como "Fulano surpreso.") e termina numa pausa natural. Sobrou pouco texto? Junte ao recorte vizinho e deixe o outro com "text": "".
 - Tamanho proporcional ao impacto: impacto alto pode ter uma frase mais longa; impacto baixo, poucas palavras.
@@ -95,7 +101,10 @@ ${NARRATOR_STYLE}
 Responda SOMENTE JSON, com TODAS as páginas recebidas, na ordem:
 {"pages":[{"page":12,"shots":[{"panel":2,"close":false,"kind":"action","fit":"contain","motion":"zoom-in","impact":7,"text":"..."}],"summary":"o que aconteceu nesta página, em uma frase"}]}`;
 
-/** Regras do scroll (faixa alta que rola). Só entram no prompt de projetos novos (project.scrollEdit). */
+/** O scroll nunca é escolhido pela IA nem pelo app: só o dono liga, na tecla S do editor. */
+const SCROLL_AUTO = false;
+
+/** (Sem uso: guardado caso o dono volte a querer o scroll automático.) Regras do scroll (faixa alta que rola). Só entram no prompt de projetos novos (project.scrollEdit). */
 export const SCROLL_RULES = `SCROLL (faixa alta rolando): quadro "ALTO" (ou qualquer quadro em pé que mostra o corpo inteiro de alguém, uma queda, uma subida, uma criatura, arma ou poder enorme) pode virar "scroll": a imagem preenche a largura da tela e ROLA em velocidade média, mostrando o quadro inteiro de uma vez só, em vez de vários cortes. Escreva no recorte "scroll":"down" (rola de cima para baixo: queda, descida, revelar o corpo da cabeça aos pés) ou "scroll":"up" (de baixo para cima: subida, aparição, dos pés à cabeça). Varie as direções para ficar dinâmico; pode usar à vontade sempre que o quadro for alto e mostrar corpo, ação ou poder.
 - O scroll usa SÓ o quadro escolhido ("panel"): nunca a página inteira nem vários quadros juntos. O resto (corte, tamanho, velocidade) o app faz.
 - A imagem pode aparecer um pouco antes ou depois da fala que a descreve, sem problema. Balão cortado dentro do scroll não importa: o que vale é a narração.
@@ -162,7 +171,7 @@ function scrollShots(page: StudioPage, focus: Shot['focus'], dir: 'down' | 'up',
 
 export function toShots(page: StudioPage, raw: RawShot[], voice: boolean, aspect = 16 / 9, scrollOn = false): Shot[] {
   const out: Shot[] = [];
-  for (const r of raw.slice(0, 8)) {
+  for (const r of raw.slice(0, 12)) {
     if (!Array.isArray(r.box) || r.box.length !== 4 || !r.box.every((v) => typeof v === 'number' && Number.isFinite(v))) continue;
     let [x0, y0, x1, y1] = r.box as number[];
     // alguns modelos devolvem pixels ou 0..100 em vez de frações
@@ -202,7 +211,7 @@ export function toShots(page: StudioPage, raw: RawShot[], voice: boolean, aspect
     const impact = Math.round(Math.min(10, Math.max(1, Number(r.impact) || 5)));
     if (impact <= 1) continue; // enchimento: fora do vídeo
     let duration = durationForImpact(impact);
-    if (voice && text) duration = Math.max(duration, Math.min(10, text.split(/\s+/).length / 2.5));
+    if (voice && text) duration = Math.max(duration, Math.min(SCENE_MAX_SEC, text.split(/\s+/).length / SPEECH_WPS));
     out.push({ id: randomUUID().slice(0, 8), pageId: page.id, focus, fit, rotate, stretch, zoom, kind, impact, motion, duration: Math.round(duration * 10) / 10, text });
   }
   return out;
@@ -516,7 +525,7 @@ export async function splitTall(img: string, page: StudioPage, shot: Shot, voice
     const focus = await trimBorders(img, page, cleanRect({ x0: f.x0, x1: f.x1, y0: f.y0 + cuts[k] * fy, y1: f.y0 + cuts[k + 1] * fy }));
     const text = texts[k] ?? '';
     let duration = Math.max(1.5, shot.duration / n);
-    if (voice && text) duration = Math.max(duration, Math.min(10, text.split(/\s+/).length / 2.5));
+    if (voice && text) duration = Math.max(duration, Math.min(SCENE_MAX_SEC, text.split(/\s+/).length / SPEECH_WPS));
     // pedaço já não é tão estreito: menos esticar
     const pc = cropPx(focus, page.width, page.height);
     const fill = shot.fit === 'cover' ? { stretch: 1, zoom: 1 } : autoFill(pc.w, pc.h, aspect);
@@ -553,14 +562,12 @@ export async function pickBgBand(img: string, page: StudioPage, shot: Shot): Pro
   return score(SH - h, SH) < score(0, h) ? 'bottom' : 'top';
 }
 
-/** (legado) Antes havia teto de 5 min por capítulo; hoje só vale se o usuário escolher uma duração. */
-export const SECONDS_PER_CHAPTER = 300;
-
-/** Orçamento total em segundos: a duração escolhida pelo usuário ou, sem ela, 5 min por capítulo. */
-export function videoBudget(p: { targetMinutes?: number; pages: StudioPage[] }, pages: StudioPage[] = p.pages): number {
-  if (p.targetMinutes && p.targetMinutes > 0) return p.targetMinutes * 60;
-  void pages;
-  return Number.POSITIVE_INFINITY; // automático: sem teto, a IA decide pela relevância de cada capítulo
+/**
+ * Teto do vídeo em segundos: não existe. Quem decide a duração é a IA, pela importância de cada momento; o usuário só pode pedir um mínimo.
+ * (`targetMinutes` de projetos antigos é ignorado.)
+ */
+export function videoBudget(_p: { targetMinutes?: number; pages: StudioPage[] }, _pages?: StudioPage[]): number {
+  return Number.POSITIVE_INFINITY;
 }
 
 /** Duração mínima pedida em segundos (0 = sem mínimo). */
@@ -605,7 +612,7 @@ export function fitBudget(shots: Shot[], maxSec: number): { shots: Shot[]; remov
 }
 
 /** Muda quando o prompt/regras da edição mudam, para não reaproveitar progresso antigo incompatível. */
-const EDIT_CK_VERSION = 'edit-v15'; // v9: recortes vêm dos quadros da leitura das páginas (page-notes), edição só com texto
+const EDIT_CK_VERSION = 'edit-v16'; // v16: teto de 15 s por cena (média 6-7 s, até 10 s se precisar)
 
 /** Páginas por chamada da edição (só texto): provedor grátis / Claude. */
 const EDIT_PAGES = 4;
@@ -633,11 +640,15 @@ function pageBlock(pg: StudioPage, n: number, total: number, note: PageNote, scr
     (q, k) =>
       `  ${k + 1}. ${q.what || '(sem descrição)'} [${q.kind}, impacto ${q.impact}, ${shape(pg, q.box)}${q.rotate ? ', desenhado de lado' : ''}${q.focus ? ', close disponível' : ''}${isSmallSource(pg, q.box) ? ', pequeno' : ''}${q.box.y1 - q.box.y0 > maxHeightFrac(q.box, pg) * 1.02 ? (scrollOn ? ', ALTO: bom para "scroll" (rola inteiro, sem cortes)' : ', ALTO: prefira outro quadro; este vira cortes rápidos') : ''}]`,
   );
+  const scriptSize = script ? script.split(/\s+/).length : 0;
   return [
     `PÁGINA ${n} (de ${total}, ${pg.chapter})`,
     note.events && `Acontece: ${note.events}`,
     note.dialogue && `Falas: ${note.dialogue}`,
-    script && `ROTEIRO NARRADO: "${script.slice(0, 900)}"`,
+    script && `ROTEIRO NARRADO: "${script.slice(0, 3000)}"`,
+    // roteiro longo num recorte só deixaria a mesma imagem parada por muito tempo (> 15 s)
+    scriptSize > sceneMaxWords(SCENE_TARGET_SEC) &&
+      `Roteiro longo (${scriptSize} palavras): divida em pelo menos ${Math.min(12, Math.ceil(scriptSize / sceneMaxWords(SCENE_TARGET_SEC)), Math.max(1, panels.length))} cenas/recortes, mirando ~${sceneMaxWords(SCENE_TARGET_SEC)} palavras (6–7 s) cada, até ~${sceneMaxWords(SCENE_EXTENDED_SEC)} palavras (10 s) se precisar e NUNCA passando de ${sceneMaxWords(SCENE_MAX_SEC)} palavras (${SCENE_MAX_SEC} s) numa única cena; reparta o roteiro INTEIRO entre eles.`,
     panels.length ? `Quadros:\n${panels.join('\n')}` : 'Quadros: nenhum com conteúdo (página sem história)',
   ]
     .filter(Boolean)
@@ -719,18 +730,18 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
   const reused = pages.filter((pg) => done.has(pg.id)).length;
   if (reused) ctx.log(`Retomando: ${reused} página(s) já editadas antes foram reaproveitadas`);
   const fixed =
-    `${memory}${p.context ? `Contexto da obra: ${obraTexto(p)}\n` : ''}` +
+    `${memory}${obraBloco(p)}` +
     `Tela do vídeo: ${w}x${h} (${p.format}). Modo de narração: ${voice ? 'voz' : 'texto'}. ` +
     `${capped ? `Orçamento de tempo: o vídeo inteiro tem no máximo ${Math.round(budget / 60)} min para ${pages.length} páginas (${Math.round(totalWeight(pages))} imagens originais); cada imagem original tem cerca de ${Math.max(1, Math.round(secPerUnit))} s em média. ${budgetHint(secPerUnit)}` : 'SEM teto de duração: o tempo de cada página é o que o roteiro pede. Páginas de capítulos importantes (apresentação, origem, poder, explicações) mostram tudo o que o capítulo traz; o que o roteiro não cita fica fora.'} ${minBudget(p) ? `DURAÇÃO MÍNIMA: o vídeo final precisa ter PELO MENOS ${Math.round(minBudget(p) / 60)} min: mostre mais quadros e reações, detalhe cenas importantes, dê mais tempo a cada parte e não pule o que o roteiro cita. ` : ''}Dê "impact" alto (8-10) só ao que é realmente marcante.
 `;
-  const system = `${EDIT_SYSTEM}\n\n${p.scrollEdit ? `${SCROLL_RULES}\n\n` : ''}${fixed}`;
+  const system = `${EDIT_SYSTEM}\n\n${fixed}`;
   let calls = 0;
   let stop = false;
   // Opus confere os recortes ao passar de 10% e 25% das páginas (e no fim, 100%) e corrige na hora
   const summaries = new Map<string, string | undefined>();
   const MARKS = [0.1, 0.25];
   const coach = makeCoach({
-    cortado: 'NÃO escolha quadro cujo recorte parte cabeça, cabelo, corpo, arma ou balão na borda; prefira o quadro vizinho que mostra a cena inteira ou o quadro maior que a contém.',
+    cortado: 'NÃO escolha quadro cujo recorte parte cabeça, cabelo, corpo ou arma na borda (balão cortado não é problema); prefira o quadro vizinho que mostra a cena inteira ou o quadro maior que a contém.',
     vazio: 'NÃO escolha quadro vazio (só branco, preto, sarjeta ou fundo sem desenho com informação).',
   }, { stage: 'edicao', work: p.series ?? p.title });
   let nextMark = 0;
@@ -744,7 +755,8 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
       const { changed, note, kinds, lessons } = await reviewEditWindow({
         projectId, llm, pages, result, from, to: upTo, max, signal: ctx.signal,
         refit: async (sh, pg) => {
-          const fit = softenShot(sh, pg, { w, h });
+          // abrir o recorte encosta a borda no meio da calha: a sobra lisa sai antes de dimensionar
+          const fit = softenShot({ ...sh, focus: await trimBorders(path.join(projectDir(p.id), pg.file), pg, sh.focus) }, pg, { w, h });
           fit.bgBand = await pickBgBand(path.join(projectDir(p.id), pg.file), pg, fit);
           return fit;
         },
@@ -758,28 +770,16 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
       ctx.log(`Conferência do Opus em ${label} não saiu (${(e as Error).message.slice(0, 120)}); segue sem ela`);
     }
   };
-  for (let i = 0; i < pages.length && !stop; ) {
-    if (ctx.signal?.aborted) throw new Error('cancelado');
-    const pg0 = pages[i];
-    const saved = done.get(pg0.id);
-    if (saved) {
-      result.set(pg0.id, withSpeech(saved.shots));
-      if (saved.summary) story += ' ' + saved.summary;
-      i++;
-      continue;
-    }
-    // página sem leitura (a leitura falhou): fica como estava; rodar de novo tenta ler outra vez
-    if (!notes[pg0.id]) {
-      failed.push(i + 1);
-      ctx.log(`Página ${i + 1}: sem leitura da imagem; mantida como estava`);
-      i++;
-      continue;
-    }
-    // lote: páginas seguidas, ainda não editadas, com leitura (mais por chamada quando a IA atual é o Claude)
-    const size = isClaude(llm) ? EDIT_PAGES_CLAUDE : EDIT_PAGES;
-    const batch: { pg: StudioPage; n: number }[] = [];
-    while (i < pages.length && batch.length < size && !done.has(pages[i].id) && notes[pages[i].id]) batch.push({ pg: pages[i], n: ++i });
-    ctx.progress(0.5 + (i / pages.length) * 0.5, `Editando páginas ${batch[0].n}–${batch.at(-1)!.n} de ${pages.length}`);
+  // Vários lotes ao mesmo tempo só quando há roteiro: a "história até aqui" de cada lote vem da narração das páginas
+  // anteriores (já escrita), e não do resumo que a chamada anterior devolve. Sem roteiro, segue um lote de cada vez.
+  const conc = concurrency('MANGA_EDIT_CONCURRENCY', 4);
+  const parallel = conc > 1 && Object.keys(script).length > 0;
+  if (parallel) ctx.log(`Editando até ${conc} lotes de páginas ao mesmo tempo`);
+  const opening = story; // resumo do último capítulo pronto (continuação)
+  const scriptStory = (upTo: number) => [opening, ...pages.slice(0, upTo).map((pg) => script[pg.id]).filter((t) => t && !t.startsWith('(sem roteiro'))].join(' ').trim();
+  type Batch = { pg: StudioPage; n: number }[];
+  let edited = 0; // páginas já resolvidas, para a barra de progresso
+  const editBatch = async (batch: Batch, story_: string) => {
     try {
       // JSON cortado/quebrado (o modelo às vezes gasta o limite raciocinando): uma segunda tentativa com mais espaço
       type Plan = { pages?: { page?: number; shots?: PlanShot[]; summary?: string }[] };
@@ -791,9 +791,11 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
           // então o provedor guarda em cache em vez de cobrar ~6 mil tokens de novo a cada lote de páginas
           system,
           prompt:
-            `${coach.prompt()}${p.chapterContexts?.[batch[0].pg.chapter] ? `Resumo do capítulo: ${p.chapterContexts[batch[0].pg.chapter]}\n` : ''}${story ? `História até aqui: ${story.slice(-1200)}\n` : ''}\n` +
-            batch.map(({ pg, n }) => pageBlock(pg, n, pages.length, notes[pg.id], script[pg.id], !!p.scrollEdit)).join('\n\n'),
-          maxTokens: (600 + batch.length * 700) * attempt,
+            // começo do vídeo, sem roteiro pronto: regras de abertura
+            `${!story_ && !lockedSet(p).size && partNumber(p) <= 1 && !batch.some(({ pg }) => script[pg.id]) ? `${partNumber(p) ? '' : `${OPENING_FIRST}\n`}${OPENING_PACE}\n` : ''}` +
+            `${coach.prompt()}${p.chapterContexts?.[batch[0].pg.chapter] ? `Resumo do capítulo: ${p.chapterContexts[batch[0].pg.chapter]}\n` : ''}${story_ ? `História até aqui: ${story_.slice(-1200)}\n` : ''}\n` +
+            batch.map(({ pg, n }) => pageBlock(pg, n, pages.length, notes[pg.id], script[pg.id], SCROLL_AUTO)).join('\n\n'),
+          maxTokens: (600 + batch.length * 700 + batch.reduce((t, { pg }) => t + (script[pg.id]?.length ?? 0), 0)) * attempt,
           temperature: 0.5,
           tier: 'small', // escolha do usuario: Haiku na edicao; Sonnet so no aprendizado
           signal: ctx.signal,
@@ -824,7 +826,7 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
           const b = s.close && q.focus ? q.focus : q.box;
           raws.push({ ...s, box: [b.x0, b.y0, b.x1, b.y1], rotate: q.rotate, kind: s.kind ?? q.kind, impact: s.impact ?? q.impact });
         }
-        const shots = toShots(pg, raws, voice, w / h, !!p.scrollEdit);
+        const shots = toShots(pg, raws, voice, w / h, SCROLL_AUTO);
         const img = path.join(projectDir(p.id), pg.file);
         const ads = adsOf.get(pg.id) ?? [];
         for (const sh of shots) {
@@ -877,12 +879,50 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
       failed.push(...batch.map((x) => x.n));
       ctx.log(`Páginas ${batch[0].n}–${batch.at(-1)!.n}: falhou (${(e as Error).message.slice(0, 200)}); mantidas como estavam`);
       // limite do plano/cota: as próximas também falhariam — para aqui (o feito fica salvo para retomar)
-      if (/limite|limit|quota|cota|429/i.test((e as Error).message)) {
-        for (let k = i + 1; k <= pages.length; k++) failed.push(k);
+      if (/limite|limit|quota|cota|429/i.test((e as Error).message) && !stop) {
         ctx.log(`Limite da IA atingido: parei na página ${batch[0].n}. Rode "Editar com IA" de novo depois — as páginas já feitas são reaproveitadas.`);
         stop = true;
       }
     }
+    edited += batch.length;
+    ctx.progress(0.5 + (edited / pages.length) * 0.5, `Editando páginas: ${edited} de ${pages.length}`);
+  };
+  for (let i = 0; i < pages.length && !stop; ) {
+    if (ctx.signal?.aborted) throw new Error('cancelado');
+    // onda: os lotes até o próximo marco do Opus. Ele confere antes da onda seguinte, então as lições dele valem como antes
+    const wave: { batch: Batch; story: string }[] = [];
+    while (i < pages.length) {
+      const pg0 = pages[i];
+      const saved = done.get(pg0.id);
+      if (saved) {
+        result.set(pg0.id, withSpeech(saved.shots));
+        if (saved.summary) story += ' ' + saved.summary;
+        i++;
+        edited++;
+        continue;
+      }
+      // página sem leitura (a leitura falhou): fica como estava; rodar de novo tenta ler outra vez
+      if (!notes[pg0.id]) {
+        failed.push(i + 1);
+        ctx.log(`Página ${i + 1}: sem leitura da imagem; mantida como estava`);
+        i++;
+        edited++;
+        continue;
+      }
+      // lote: páginas seguidas, ainda não editadas, com leitura (mais por chamada quando a IA atual é o Claude)
+      const size = isClaude(llm) ? EDIT_PAGES_CLAUDE : EDIT_PAGES;
+      const batch: Batch = [];
+      const before = parallel ? scriptStory(i) : story;
+      while (i < pages.length && batch.length < size && !done.has(pages[i].id) && notes[pages[i].id]) batch.push({ pg: pages[i], n: ++i });
+      wave.push({ batch, story: before });
+      if (!parallel || (nextMark < MARKS.length && i / pages.length >= MARKS[nextMark])) break;
+    }
+    await pool(wave, parallel ? conc : 1, async (w) => {
+      // limite atingido por outro lote: este nem começa
+      if (stop) failed.push(...w.batch.map((x) => x.n));
+      else await editBatch(w.batch, w.story);
+    }, ctx.signal);
+    if (stop) for (let k = i + 1; k <= pages.length; k++) failed.push(k);
     // marcos de 10% e 25% (o de 100% roda depois do laço)
     if (!stop && nextMark < MARKS.length && i / pages.length >= MARKS[nextMark]) {
       while (nextMark < MARKS.length && i / pages.length >= MARKS[nextMark]) nextMark++;
@@ -943,6 +983,10 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
     cur.shots = [...keep, ...fitted.shots];
     const twice = removeRepeats(cur, fallback);
     if (twice.length) budgetNote += `; ${twice.length} fala(s) repetida(s) tiradas`;
+    const recaps = removeBoundaryRecaps(cur, locked);
+    if (recaps.length) budgetNote += `; ${recaps.length} recap(s) de virada de capítulo tirados`;
+    const retold = removeRetold(cur, locked);
+    if (retold.length) budgetNote += `; ${retold.length} recontagem(ns) tiradas`;
     total = cur.shots.length - keep.length;
     // o roteiro (passo 1) já existe: a edição só reparte o texto nos recortes; o roteiro por página é refeito a partir deles
     const byPage: Record<string, string> = Object.fromEntries(Object.entries(cur.pageScript ?? {}).filter(([id]) => locked.has(id)));
@@ -970,6 +1014,15 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
     if (ctx.signal?.aborted) throw e;
     ctx.log(`Encaixe nos quadros não aplicado (${(e as Error).message.slice(0, 120)})`);
   }
+  // a edição reparte o roteiro, não o encurta: página que saiu bem menor que o roteiro é repartida de novo (lib/keep-script.ts)
+  updateProject(projectId, (cur) => {
+    const kept = keepScript(cur.shots, script, locked, viewOf);
+    if (!kept.pages) return;
+    cur.shots = kept.shots;
+    removeBoundaryRecaps(cur, locked);
+    removeRetold(cur, locked);
+    styleNote += ` · roteiro inteiro devolvido a ${kept.pages} página(s) (+${kept.words} palavras)`;
+  });
   // parte de série: gera abertura e fechamento novos no fim da edição (substituindo textos antigos antes do render)
   if (p.part?.number && total > 0) {
     try {

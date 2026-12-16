@@ -1,0 +1,64 @@
+{
+ "kim": {
+  "name": "Kim",
+  "file": "kim.jpg",
+  "score": 7,
+  "from": "7e6e0ab0-e17a-43a4-a42c-7392e9ee2f27"
+ },
+ "jinwoo": {
+  "name": "Jin-woo",
+  "file": "jinwoo.jpg",
+  "score": 8,
+  "from": "7e6e0ab0-e17a-43a4-a42c-7392e9ee2f27",
+  "v": 2
+ },
+ "juhee": {
+  "name": "Ju-hee",
+  "file": "juhee.jpg",
+  "score": 7,
+  "from": "7e6e0ab0-e17a-43a4-a42c-7392e9ee2f27",
+  "v": 2
+ },
+ "chiyul": {
+  "name": "Chi-Yul",
+  "file": "chiyul.jpg",
+  "score": 8,
+  "from": "7e6e0ab0-e17a-43a4-a42c-7392e9ee2f27",
+  "v": 2
+ },
+ "bak": {
+  "name": "Bak",
+  "file": "bak.jpg",
+  "score": 8,
+  "from": "7e6e0ab0-e17a-43a4-a42c-7392e9ee2f27",
+  "v": 2
+ },
+ "jinho": {
+  "name": "Jin-ho",
+  "file": "jinho.jpg",
+  "score": 7,
+  "from": "7e6e0ab0-e17a-43a4-a42c-7392e9ee2f27",
+  "v": 2
+ },
+ "sangshik": {
+  "name": "Sang-Shik",
+  "file": "sangshik.jpg",
+  "score": 8,
+  "from": "7e6e0ab0-e17a-43a4-a42c-7392e9ee2f27",
+  "v": 2
+ },
+ "dongsuk": {
+  "name": "Dong-suk",
+  "file": "dongsuk.jpg",
+  "score": 3.6,
+  "from": "7e6e0ab0-e17a-43a4-a42c-7392e9ee2f27",
+  "v": 2
+ },
+ "dongsu": {
+  "name": "Dong-su",
+  "file": "dongsu.jpg",
+  "score": 7,
+  "from": "7e6e0ab0-e17a-43a4-a42c-7392e9ee2f27",
+  "v": 2
+ }
+}

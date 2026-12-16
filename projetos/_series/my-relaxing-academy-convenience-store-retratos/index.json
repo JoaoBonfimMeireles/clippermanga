@@ -1,0 +1,70 @@
+{
+ "youngjin": {
+  "name": "Young-jin",
+  "file": "youngjin.jpg",
+  "score": 8,
+  "from": "f5b26a41-b066-4d38-841b-b1b8d8db86c4"
+ },
+ "eve": {
+  "name": "Eve",
+  "file": "eve.jpg",
+  "score": 8,
+  "from": "f5b26a41-b066-4d38-841b-b1b8d8db86c4",
+  "v": 2
+ },
+ "wolfram": {
+  "name": "Wolfram",
+  "file": "wolfram.jpg",
+  "score": 8,
+  "from": "f5b26a41-b066-4d38-841b-b1b8d8db86c4"
+ },
+ "ayla": {
+  "name": "Ayla",
+  "file": "ayla.jpg",
+  "score": 8,
+  "from": "f5b26a41-b066-4d38-841b-b1b8d8db86c4",
+  "v": 2
+ },
+ "nephterian": {
+  "name": "Nephterian",
+  "file": "nephterian.jpg",
+  "score": 8,
+  "from": "f5b26a41-b066-4d38-841b-b1b8d8db86c4",
+  "v": 2
+ },
+ "ludica": {
+  "name": "Ludica",
+  "file": "ludica.jpg",
+  "score": 7,
+  "from": "f5b26a41-b066-4d38-841b-b1b8d8db86c4",
+  "v": 2
+ },
+ "keltus": {
+  "name": "Keltus",
+  "file": "keltus.jpg",
+  "score": 7,
+  "from": "f5b26a41-b066-4d38-841b-b1b8d8db86c4",
+  "v": 2
+ },
+ "lantica": {
+  "name": "Lantica",
+  "file": "lantica.jpg",
+  "score": 5,
+  "from": "f5b26a41-b066-4d38-841b-b1b8d8db86c4",
+  "v": 2
+ },
+ "phil": {
+  "name": "Phil",
+  "file": "phil.jpg",
+  "score": 8,
+  "from": "f5b26a41-b066-4d38-841b-b1b8d8db86c4",
+  "v": 2
+ },
+ "jolph": {
+  "name": "Jolph",
+  "file": "jolph.jpg",
+  "score": 3,
+  "from": "f5b26a41-b066-4d38-841b-b1b8d8db86c4",
+  "v": 2
+ }
+}

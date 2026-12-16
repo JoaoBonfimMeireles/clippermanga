@@ -9,6 +9,7 @@ import { getAppSettings } from '@clipper/shared/server';
 import { extractJson } from '@clipper/editing-planner';
 import { runFfmpeg } from '@clipper/video-processing';
 import { meter } from './ai-meter';
+import { withClaudeAccounts } from './claude-accounts';
 import { createAntigravityVisionProvider, isModelUnavailableError, isQuotaError } from './llm';
 import { pool } from './pool';
 import { projectDir } from './store';
@@ -79,8 +80,12 @@ export function touchedBox(v: unknown, from: Rect): Rect | null {
 export async function touchCrops(p: StudioProject, items: TouchItem[], ctx: JobCtx): Promise<TouchResult> {
   const vision = createAntigravityVisionProvider();
   if (vision) vision.onNotice = ctx.log;
-  const fallbackClaude = () =>
-    ctx.noClaude ? null : createLLM({ ...getAppSettings(), aiProvider: 'claude-code', claudeCodeModel: 'haiku' }, 'edit');
+  const fallbackClaude = () => {
+    const c = ctx.noClaude ? null : createLLM({ ...getAppSettings(), aiProvider: 'claude-code', claudeCodeModel: 'haiku' }, 'edit');
+    if (!c) return null;
+    c.onNotice = ctx.log;
+    return withClaudeAccounts(c);
+  };
   const base = vision ?? fallbackClaude();
   if (!base) throw new Error('Provedor de IA para retoque não encontrado');
   const llm = meter(base);

@@ -1,0 +1,64 @@
+{
+ "sig": "cf2059cc9577d6d0",
+ "at": "2026-12-14T00:35:14.264Z",
+ "protagonist": {
+  "name": "Kang Jin-hoo",
+  "short": "Jin-hoo",
+  "aliases": [
+   "Kang Jinhu",
+   "Jinhu",
+   "Jin-hu",
+   "Jinhoo",
+   "Jin-hoo (pensamento)",
+   "Protagonista"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "Ex-namorada",
+   "to": "Sun-ah"
+  },
+  {
+   "from": "mulher de casaco bege",
+   "to": "Sun-ah",
+   "de": 295,
+   "ate": 309
+  },
+  {
+   "from": "Mulher do carro",
+   "to": "Sun-ah",
+   "de": 1011,
+   "ate": 1012
+  },
+  {
+   "from": "Kang Jinhu",
+   "to": "Jin-hoo"
+  },
+  {
+   "from": "Jinhu",
+   "to": "Jin-hoo"
+  },
+  {
+   "from": "Jin-hu",
+   "to": "Jin-hoo"
+  },
+  {
+   "from": "Taek-kyu",
+   "to": "Taek-gyu"
+  },
+  {
+   "from": "Hyun-joo Oh",
+   "to": "Hyun-joo"
+  },
+  {
+   "from": "Ex-namorada",
+   "to": "Sunah"
+  },
+  {
+   "from": "Ko Jun-hyung",
+   "to": "Jun-hyung"
+  }
+ ],
+ "wrong": []
+}

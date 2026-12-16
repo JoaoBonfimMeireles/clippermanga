@@ -132,12 +132,19 @@ const SCRAPE = `(async () => {
     return [...new Set(list.map(srcOf).filter(Boolean))];
   };
   for (let i = 0; i < 60 && pick().length < 2; i++) await sleep(250);
+  const startUrl = location.href.split('#')[0];
   const scrollers = () => [document.scrollingElement, ...[...document.querySelectorAll('body *')].filter((e) => { const c = getComputedStyle(e).overflowY; return /auto|scroll/.test(c) && e.scrollHeight > e.clientHeight + 200; })];
   let last = -1, stable = 0;
   for (let pass = 0; pass < 6 && stable < 2; pass++) {
     for (const m of scrollers()) {
-      for (let y = 0; y <= m.scrollHeight; y += 700) { m.scrollTop = y; m.dispatchEvent(new Event('scroll')); await sleep(120); }
+      for (let y = 0; y <= m.scrollHeight; y += 700) {
+        if (location.href.split('#')[0] !== startUrl) break;
+        m.scrollTop = y;
+        m.dispatchEvent(new Event('scroll'));
+        await sleep(120);
+      }
     }
+    if (location.href.split('#')[0] !== startUrl) break;
     const comixTotal = document.querySelectorAll('.rpage-page').length;
     for (let i = 0; i < 12 && comixTotal && pick().length < comixTotal; i++) await sleep(250);
     await sleep(800);

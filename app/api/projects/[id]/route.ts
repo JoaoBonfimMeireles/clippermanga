@@ -70,7 +70,7 @@ export async function PUT(req: Request, { params }: Ctx) {
         if (cur.part) syncHookShots(cur);
         else cur.shots = cur.shots.filter((s) => !s.hook);
       }
-      for (const k of ['title', 'context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'chapterContexts', 'shots', 'cutWords', 'bgm', 'targetMinutes', 'minMinutes', 'englishAudio', 'autoPaid', 'series', 'fullVideoUrl', 'doubts', 'lockedPages', 'lastImportUrl', 'ytTitle', 'publishedAt', 'partLabel', 'auto'] as const) {
+      for (const k of ['title', 'context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'chapterContexts', 'shots', 'cutWords', 'bgm', 'targetMinutes', 'minMinutes', 'englishAudio', 'autoPaid', 'series', 'fullVideoUrl', 'doubts', 'lockedPages', 'lastImportUrl', 'ytTitle', 'publishedAt', 'partLabel', 'auto', 'publishAfterRender'] as const) {
         if (body[k] === undefined) continue;
         // guarda a data anterior para poder voltar (trocar de lugar com a atual = desfazer/refazer)
         if (k === 'publishedAt' && (body[k] || undefined) !== cur.publishedAt) cur.prevPublishedAt = cur.publishedAt;

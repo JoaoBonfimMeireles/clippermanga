@@ -1,0 +1,152 @@
+[
+ {
+  "name": "Theo Ragnar",
+  "look": "cabelo grisalho, barba, olhos vermelhos brilhando, capa escura longa; chefe da família",
+  "aliases": [
+   "Theo",
+   "Theo (pensamento)",
+   "Theo (pensando)",
+   "Ragnar",
+   "Ray Theo",
+   "Jovem lorde Theo",
+   "Mestre Theo",
+   "jovem mestre"
+  ],
+  "short": "Theo",
+  "protagonist": true,
+  "identities": []
+ },
+ {
+  "name": "Wellington Narsio",
+  "short": "Wellington",
+  "look": "cabelo branco, gola alta azul-escura com detalhes dourados",
+  "aliases": [
+   "Wellington",
+   "Wel"
+  ]
+ },
+ {
+  "name": "Rendon Harvey",
+  "short": "Rendon",
+  "look": "cabelo grisalho, colete azul, espada na mão; mestre traidor",
+  "aliases": [
+   "Rendon"
+  ]
+ },
+ {
+  "name": "Evelyn Nerevil",
+  "short": "Evelyn",
+  "look": "cabelo rosado curto, choker preto, sorriso de canto, cigarro",
+  "aliases": [
+   "Evelyn"
+  ]
+ },
+ {
+  "name": "Cecília",
+  "short": "Cecília",
+  "look": "mulher de cabelo laranja longo, vestido vermelho, sorriso confiante",
+  "aliases": [
+   "mãe de Theo",
+   "Mulher de cabelo laranja"
+  ]
+ },
+ {
+  "name": "Kirson",
+  "short": "Kirson",
+  "look": "elfo de cabelo prateado, óculos de proteção, pele morena com sardas, avental marrom"
+ },
+ {
+  "name": "Julius",
+  "short": "Julius",
+  "look": "homem barbudo, armadura escura, capitão dos nove dragões",
+  "aliases": [
+   "Capitão Julius"
+  ]
+ },
+ {
+  "name": "Civile Dreigh",
+  "short": "Civile",
+  "look": "cabelo grisalho espetado, pulsos enfaixados, roupa preta de treino",
+  "aliases": [
+   "Civile"
+  ]
+ },
+ {
+  "name": "Wolfgang",
+  "short": "Wolfgang",
+  "look": "cabelo grisalho, barba, óculos, casaco escuro com gola de pele; presidente do Senado"
+ },
+ {
+  "name": "Holcus Ranke",
+  "short": "Holcus",
+  "look": "cabelo vermelho espetado, olhos vermelhos brilhando, roupa marrom com gola de pele; Urso Negro",
+  "aliases": [
+   "Holcus",
+   "Ranke"
+  ]
+ },
+ {
+  "name": "Emil",
+  "short": "Emil",
+  "look": "cabelo longo, vestido azul-escuro, princesa do Palácio Dongbaek",
+  "aliases": [
+   "Emil (fora do quadro)"
+  ]
+ },
+ {
+  "name": "Wolbaek",
+  "short": "Wolbaek",
+  "look": "grifo negro de olhos azuis brilhantes, espada amaldiçoada"
+ },
+ {
+  "name": "Vana",
+  "short": "Vana",
+  "look": "cabelo preto preso, bigode fino, uniforme escuro, bastão; juiz da cerimônia"
+ },
+ {
+  "name": "Ed",
+  "short": "Ed",
+  "look": "figura de luvas escuras, título Dragão do Mar",
+  "aliases": [
+   "Dragão do Mar"
+  ]
+ },
+ {
+  "name": "Ian Hanabi",
+  "short": "Ian",
+  "look": "cabelo loiro, roupa escura, sangue no rosto; terceiro jovem lorde Hanabi",
+  "aliases": [
+   "Ian"
+  ]
+ },
+ {
+  "name": "Hangryong",
+  "short": "Hangryong",
+  "look": "barba, cabelo castanho escuro, casaco de pele, armadura escura"
+ },
+ {
+  "name": "Osa",
+  "short": "Osa",
+  "look": "mulher de cabelo escuro, capuz e casaco com gola de pele"
+ },
+ {
+  "name": "Halkas",
+  "short": "Halkas",
+  "look": "cabelo ruivo, barba, armadura marrom, espada grande"
+ },
+ {
+  "name": "Hilda",
+  "short": "Hilda",
+  "look": "mulher de cabelo preso escuro, tiara dourada, colete com gola de pele"
+ },
+ {
+  "name": "Espada",
+  "short": "Espada",
+  "look": "lâmina longa e escura com ornamentos azuis; relíquia que fala"
+ },
+ {
+  "name": "Trovian",
+  "short": "Trovian",
+  "look": "cabelo castanho escuro, olhos vermelhos brilhando, cicatriz, gola de pele"
+ }
+]

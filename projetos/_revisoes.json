@@ -15,7 +15,7 @@
     ],
     "workers": {
       "claude-code/haiku": {
-        "calls": 14746,
+        "calls": 15873,
         "reviewed": 120,
         "redone": 72
       },
@@ -25,12 +25,17 @@
         "redone": 0
       },
       "antigravity/haiku": {
-        "calls": 943,
+        "calls": 1551,
         "reviewed": 0,
         "redone": 0
       },
       "antigravity-api/haiku": {
         "calls": 12,
+        "reviewed": 0,
+        "redone": 0
+      },
+      "claude-code": {
+        "calls": 123,
         "reviewed": 0,
         "redone": 0
       }
@@ -219,7 +224,7 @@
         ]
       }
     ],
-    "updatedAt": "2026-12-08T06:11:53.878Z"
+    "updatedAt": "2026-12-15T22:03:16.702Z"
   },
   "6d9f8ef9bd": {
     "label": "Você revisa descrições em texto de páginas de mangá (já lidas por outr",
@@ -254,18 +259,23 @@
         "redone": 0
       },
       "claude-code/haiku": {
-        "calls": 931,
+        "calls": 1197,
         "reviewed": 0,
         "redone": 0
       },
       "antigravity/haiku": {
-        "calls": 35,
+        "calls": 55,
+        "reviewed": 0,
+        "redone": 0
+      },
+      "claude-code": {
+        "calls": 19,
         "reviewed": 0,
         "redone": 0
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-08T06:15:28.324Z"
+    "updatedAt": "2026-12-15T22:08:48.150Z"
   },
   "a9216d5c4f": {
     "label": "Você é o protagonista desta história e narra o vídeo em primeira pesso",
@@ -277,7 +287,7 @@
         "redone": 0
       },
       "claude-code": {
-        "calls": 1283,
+        "calls": 2533,
         "reviewed": 0,
         "redone": 0
       },
@@ -297,13 +307,13 @@
         "redone": 0
       },
       "antigravity": {
-        "calls": 50,
+        "calls": 254,
         "reviewed": 0,
         "redone": 0
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-08T09:00:05.735Z"
+    "updatedAt": "2026-12-15T22:16:55.355Z"
   },
   "9e9bc46e3a": {
     "label": "Você mantém a MEMÓRIA de uma série de vídeos narrados de mangá (narrad",
@@ -323,65 +333,221 @@
         "calls": 1,
         "reviewed": 0,
         "redone": 0
+      },
+      "claude-code": {
+        "calls": 10,
+        "reviewed": 0,
+        "redone": 0
+      },
+      "antigravity": {
+        "calls": 1,
+        "reviewed": 0,
+        "redone": 0
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-08T09:00:44.112Z"
+    "updatedAt": "2026-12-15T13:27:21.447Z"
   },
   "stage-roteiro": {
     "label": "Revisão final: roteiro",
     "lessons": [
-      "Não cite detalhe como já conhecido ('o tal cavalo prometido') se ele não foi apresentado antes no texto; retome só o que já foi contado.",
-      "Quando houver duas mães ou dois pais (vida atual e vida antiga), sempre diferencie: 'minha mãe' é Jung Heesun; os pais de Hyunwoo são 'minha mãe de antes' ou 'meu pai daquela vida'.",
-      "O narrador é o protagonista (Hyunwoo no corpo de Dojun); nunca cite 'o Hyunwoo' como outra pessoa. Quem acompanha Dojun nos negócios é o Sehyeon, e o bilionário de óculos da lanchonete é o Martin.",
-      "Mantenha o mesmo papel para a mesma pessoa em toda a cena: se ela foi apresentada como 'meu colega', não passe a chamá-la de 'veterano' depois.",
-      "Fixe a grafia de nomes próprios (empresas e personagens) e apresente o nome atual do protagonista logo no início. Quando houver pergunta e resposta ou números, escreva a sequência completa e deixe cla",
-      "Não repita uma pergunta ou fala que já foi contada no trecho anterior. Se ela aparece de novo no início de capítulo, resuma em outras palavras ou avance a história.",
-      "Acompanhe onde está cada objeto importante (arma, item) de uma parte para a outra: se ele ficou cravado ou largado, não o coloque na mão do narrador sem contar que ele o pegou de volta.",
-      "Quando o quadro mostra o protagonista com roupa ou acessório (coroa, armadura), ele continua sendo 'eu'. Nunca o descreva como 'um jovem de...'. Mantenha também o mesmo nome para objetos e a grafia 'carma' em todo o texto.",
-      "Os espinhos e tentáculos escuros são da Fornalha Negra (a bainha). A Heukro é a lâmina na mão do Gaon: escreva 'a Heukro' e nunca 'a Espada'.",
-      "Sempre nomeie quem fala ou age quando o personagem é conhecido, evitando 'um colega' ou 'me avisavam'. Use um único nome fixo para entidades recorrentes como a Espada, e apresente qualquer apelido ant"
+      "Não repita o mesmo nome em várias partes seguidas: depois da primeira menção, alterne com \"ela/ele\" ou um papel simples, como \"a menina\" ou \"minha esposa\".",
+      "Nunca identifique pessoas por roupa ou cabelo nem use termos de leitura como \"figurante\", \"fora do quadro\" ou \"a cena\": use o nome da ficha ou um papel simples, como \"um conselheiro\", e alterne nomes repetidos com \"ele/ela\".",
+      "Não repita o mesmo nome em partes seguidas: alterne com \"ela/ele\", \"minha esposa\", \"a menina\" ou \"o chefe\", sem deixar dúvida de quem é, e nunca identifique ninguém por roupa.",
+      "Se um termo do balão não fizer sentido na cena (tradução literal, como 'prêmio do seguro' na venda de uma loja), troque pelo sentido real da conversa.",
+      "Na primeira vez que citar um parentesco (irmã, noiva), diga junto o nome da pessoa, para o ouvinte saber quem é.",
+      "Não narre letreiros ou títulos que aparecem no quadro (\"surgiu o título\"); transforme a informação em pensamento ou acontecimento do narrador.",
+      "Quando o mesmo personagem aparece em várias partes seguidas, diga o nome uma vez e depois alterne com \"ele/ela\" ou o papel dele na história, sem perder a clareza.",
+      "Ao relatar fala em discurso indireto, não junte 'que' com expressão de fala direta (ex.: 'garanti que claro que'); reorganize a frase.",
+      "Em partes seguidas sobre a mesma pessoa, use o nome uma vez e depois 'ele' ou um papel simples, sem identificar ninguém pela roupa (ex.: 'de roupão').",
+      "Em partes seguidas com o mesmo personagem, use o nome uma vez e depois alterne com 'ele' ou um papel já estabelecido ('o artista')."
     ],
     "workers": {
       "opus": {
-        "calls": 234,
-        "reviewed": 234,
-        "redone": 217
+        "calls": 304,
+        "reviewed": 304,
+        "redone": 274
       }
     },
     "recent": [
       {
-        "at": "2026-12-07T22:13:07.511Z",
+        "at": "2026-12-14T22:00:33.820Z",
+        "worker": "opus",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "at": "2026-12-14T22:05:02.970Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "contradicao",
-          "contradicao"
+          "outro",
+          "outro",
+          "outro"
         ]
       },
       {
-        "at": "2026-12-07T22:15:43.454Z",
+        "at": "2026-12-14T22:11:30.404Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "grafia_nome",
-          "nome_generico",
-          "nome_generico",
+          "outro",
+          "outro"
+        ]
+      },
+      {
+        "at": "2026-12-14T22:17:33.565Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
           "contradicao",
+          "outro"
+        ]
+      },
+      {
+        "at": "2026-12-14T22:26:51.873Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
           "nome_generico"
         ]
       },
       {
-        "at": "2026-12-07T22:18:52.237Z",
+        "at": "2026-12-15T06:25:54.893Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "grafia_nome",
+          "outro",
+          "outro",
+          "contradicao",
+          "outro",
+          "nome_generico"
+        ]
+      },
+      {
+        "at": "2026-12-15T06:28:12.252Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "nome_generico",
+          "nome_generico",
+          "so_descreve",
+          "so_descreve",
+          "so_descreve"
+        ]
+      },
+      {
+        "at": "2026-12-15T06:30:10.090Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "outro",
+          "contradicao",
+          "nome_generico",
+          "nome_generico",
           "contradicao"
         ]
       },
       {
-        "at": "2026-12-07T22:26:19.790Z",
+        "at": "2026-12-15T06:31:56.263Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "outro",
+          "outro",
+          "outro",
+          "contradicao",
+          "outro"
+        ]
+      },
+      {
+        "at": "2026-12-15T06:36:43.561Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "outro",
+          "outro",
+          "outro",
+          "outro",
+          "outro"
+        ]
+      },
+      {
+        "at": "2026-12-15T06:38:22.029Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "outro",
+          "outro",
+          "outro",
+          "outro",
+          "outro"
+        ]
+      },
+      {
+        "at": "2026-12-15T07:39:26.931Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "nome_generico",
+          "so_descreve",
+          "nome_generico",
+          "outro",
+          "outro"
+        ]
+      },
+      {
+        "at": "2026-12-15T07:42:23.115Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "outro",
+          "outro",
+          "outro",
+          "outro",
+          "outro"
+        ]
+      },
+      {
+        "at": "2026-12-15T13:24:05.184Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "portugues",
+          "contradicao",
+          "contradicao"
+        ]
+      },
+      {
+        "at": "2026-12-15T13:24:37.548Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "nome_generico",
+          "portugues"
+        ]
+      },
+      {
+        "at": "2026-12-15T13:25:42.574Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "portugues",
+          "so_descreve"
+        ]
+      },
+      {
+        "at": "2026-12-15T13:27:09.761Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "outro",
+          "outro"
+        ]
+      },
+      {
+        "at": "2026-12-15T22:10:21.519Z",
         "worker": "opus",
         "ok": false,
         "issues": [
@@ -389,168 +555,30 @@
         ]
       },
       {
-        "at": "2026-12-07T22:26:56.543Z",
-        "worker": "opus",
-        "ok": true,
-        "issues": [
-          "Cap. 7, pág. 351: 'mover dois corpos com estocadas idênticas é uma façanha' é uma frase confusa. Não fica claro se o oponente criou um duplo ou se moveu como se fosse dois.",
-          "Cap. 1, pág. 71-72: 'espada de formação de chamas' soa como tradução literal de um termo técnico. Vale padronizar o nome da técnica ou explicá-lo.",
-          "Cap. 13, pág. 632: repetição de 'dele' em 'o talismã de espada radiante dele e a mana que corria dentro do corpo dele' deixa a frase pesada.",
-          "Cap. 12, pág. 561: 'desviando pelo lado de um veículo' é genérico. Se o mangá mostra carroça, carro ou outro objeto, convém nomear.",
-          "Cap. 10, pág. 491: 'como filha dele' depende de contexto. Convém citar o nome do pai pelo menos uma vez perto dali para o espectador não se perder."
-        ]
-      },
-      {
-        "at": "2026-12-08T02:41:04.293Z",
-        "worker": "opus",
-        "ok": true,
-        "issues": []
-      },
-      {
-        "at": "2026-12-08T02:42:52.117Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "continuidade"
-        ]
-      },
-      {
-        "at": "2026-12-08T02:46:34.159Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "contradicao",
-          "contradicao",
-          "contradicao",
-          "contradicao",
-          "contradicao"
-        ]
-      },
-      {
-        "at": "2026-12-08T02:53:35.125Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "grafia_nome"
-        ]
-      },
-      {
-        "at": "2026-12-08T02:54:44.269Z",
-        "worker": "opus",
-        "ok": true,
-        "issues": [
-          "A narração alterna a pessoa do protagonista. Os caps. 1, 2, 3, 5 e 17 estão em primeira pessoa ('eu desço flutuando', 'Sorri satisfeito', 'Expliquei que...'), mas o cap. 11 passa para terceira ('O Prí",
-          "O mesmo gancho de suspense se repete: 'ninguém imaginava o que ainda estava por vir' (cap. 3, pág. 168) e 'ninguém ali fazia ideia do que estava prestes a acontecer' (cap. 5, pág. 251).",
-          "Há rótulos genéricos onde provavelmente existe nome: 'a Guerreira' (cap. 13), 'Herói Novato' (cap. 19) e 'quem escreveu' o relato (cap. 9). Se o mangá dá nome ou apelido a esses personagens, o roteiro",
-          "No cap. 19 a sequência confunde: o Coelho 'acabou com o Herói Novato' e logo depois 'o Herói Novato apareceu caído no chão'. Falta deixar claro que ele renasceu ou voltou, por exemplo: 'logo depois el",
-          "Convém conferir se os nomes de personagens menores são consistentes ao longo do projeto: Heina, Hagod, Helbi, Haebyul e Handol, que são parecidos e fáceis de trocar."
-        ]
-      },
-      {
-        "at": "2026-12-08T05:29:33.065Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "continuidade"
-        ]
-      },
-      {
-        "at": "2026-12-08T05:32:36.134Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "so_descreve",
-          "portugues",
-          "continuidade"
-        ]
-      },
-      {
-        "at": "2026-12-08T05:37:30.260Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "contradicao",
-          "contradicao",
-          "contradicao",
-          "contradicao",
-          "contradicao"
-        ]
-      },
-      {
-        "at": "2026-12-08T05:48:13.006Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "so_descreve",
-          "continuidade",
-          "continuidade",
-          "continuidade"
-        ]
-      },
-      {
-        "at": "2026-12-08T05:48:55.724Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Nome da empresa inconsistente: 'Grupo Soonyang' (cap. 1) e 'Grupo Sunyang' (cap. 6).",
-          "Identidade do narrador confusa: no cap. 1 ele se apresenta com 'Meu nome é Hyunwoo', e no cap. 4 Yoon Hyunwoo aparece como 'o que tinha sobrado da minha vida antiga'. Em nenhum trecho da amostra o nov",
-          "Cap. 9, págs. 522-523: ele avisa que faria duas perguntas, a primeira sobre os selos, e logo em seguida 'Ele mesmo respondeu que o dinheiro era pelo meu investimento...'. A resposta à pergunta some, a",
-          "Cap. 11, págs. 609-610: os números estão truncados ('22%' e depois 'seis vezes por ano, 600%... o menor retorno dele') e não fica claro quem é o 'ele' que garante o retorno.",
-          "'Representante da Fantasy' é usado como rótulo genérico (caps. 11 e 19) em vez do nome do personagem."
-        ]
-      },
-      {
-        "at": "2026-12-08T06:17:58.266Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-08T06:21:14.178Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "continuidade"
-        ]
-      },
-      {
-        "at": "2026-12-08T06:26:51.995Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "grafia_nome",
-          "continuidade",
-          "nome_generico",
-          "contradicao",
-          "grafia_nome"
-        ]
-      },
-      {
-        "at": "2026-12-08T09:00:25.387Z",
+        "at": "2026-12-15T22:12:31.080Z",
         "worker": "opus",
         "ok": false,
         "issues": [
           "contradicao",
           "nome_generico",
-          "grafia_nome",
-          "contradicao"
+          "outro",
+          "outro",
+          "outro"
         ]
       },
       {
-        "at": "2026-12-08T09:01:07.456Z",
+        "at": "2026-12-15T22:16:20.866Z",
         "worker": "opus",
-        "ok": true,
+        "ok": false,
         "issues": [
-          "Possível inconsistência no nome da arma: em quase todo o roteiro ela é chamada de 'a Espada', mas no Cap. 14 (pág. 752) aparece 'O Heukro desdenhou de tudo'. Se Heukro for a própria Espada, o nome pre",
-          "Sujeito genérico onde caberia um nome: 'um colega me aconselhou' (Cap. 3, pág. 215) e 'enquanto me avisavam que a gente precisava voltar logo' (Cap. 23, pág. 1180). Quem fala fica indefinido.",
-          "Salto de continuidade no Cap. 21 (pág. 1072→1073): logo depois do golpe que 'explodiu em luz e raios', o narrador já está 'com a Espada presa de volta no cinto', sem mostrar quando a guardou.",
-          "'Entrevistador' com inicial maiúscula (Cap. 2, pág. 109) soa como nome próprio sem ser. Use 'o entrevistador' ou o nome do personagem."
+          "outro",
+          "outro",
+          "outro",
+          "outro"
         ]
       }
     ],
-    "updatedAt": "2026-12-08T09:01:07.456Z"
+    "updatedAt": "2026-12-15T22:16:20.866Z"
   },
   "73c4b62ef1": {
     "label": "Você é editor de vídeo de um canal brasileiro de resumos narrados de m",
@@ -562,18 +590,18 @@
         "redone": 0
       },
       "claude-code/haiku": {
-        "calls": 4989,
+        "calls": 5972,
         "reviewed": 0,
         "redone": 0
       },
       "antigravity/haiku": {
-        "calls": 130,
+        "calls": 274,
         "reviewed": 0,
         "redone": 0
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-08T10:45:54.612Z"
+    "updatedAt": "2026-12-15T13:30:01.396Z"
   },
   "d8a18df68b": {
     "label": "Você escolhe os recortes de imagem de um vídeo de resumo de manhwa/web",
@@ -596,179 +624,25 @@
   "stage-leitura": {
     "label": "Revisão final: leitura das páginas",
     "lessons": [
-      "Mantenha uma grafia única para cada nome em toda a obra (Vera, Trevo, Renée) e traduza os honoríficos de forma consistente (Sir/Lord → Cavaleiro/Senhor). Sempre que o contexto permitir identificar que",
-      "Use sempre o nome do personagem já identificado na obra e nunca escreva rótulos como 'figurante' ou descrições físicas dentro do texto das falas. Atribua cada fala a quem realmente fala, traduza pelo ",
-      "Depois que um personagem tem nome conhecido, use sempre esse nome. Nunca use cargo ou função ('Professor', 'Aluno', 'guarda', '1') como se fosse nome, e mantenha o mesmo rótulo na descrição e nas fala",
-      "Personagem que já recebeu nome deve manter esse nome em todos os capítulos. Nunca use função ('Professor', 'Aluno') ou número ('1') como nome de locutor. Personagem recorrente sem nome deve ter um rót",
-      "Sempre que um personagem recorrente aparecer, use o nome próprio (o mesmo em toda a obra, conferindo legendas de apresentação). Nunca use 'Ele/Ela/Figura/Protagonista' como falante quando a identidade",
-      "Quando um personagem já foi nomeado em páginas anteriores, use sempre o nome com a mesma grafia. Rótulos genéricos ('figura', 'silhueta', 'antagonista', 'o protagonista') só valem para quem ainda não ",
-      "Mantenha uma lista fixa de nomes e títulos (grafia única, ex.: Fei/Pei, Madam/Madame) e use sempre o nome do personagem quando ele aparecer nas falas, em vez de 'um homem' ou 'o atendente'. Não atribu",
-      "Nunca aplique localizar e substituir em palavras comuns como 'com', e revise o texto final procurando nomes próprios fora de lugar. Use sempre o nome do personagem quando ele for conhecido e deixe exp",
-      "Fixe uma grafia única para cada nome (grupo Soonyang, avô Jin Yangcheol, protagonista Jin Dojun) e use sempre o nome, não 'homem de terno/óculos', quando o personagem já foi identificado. Atribua a na",
-      "Use sempre um único nome por personagem ou entidade (a Espada, o bicórnio), igual no campo 'acontece' e no rótulo das falas. Quando houver mais de um falante sem nome, diferencie-os ('Caçador 1', 'Caç"
+      "Atribua cada fala ao personagem que a diz e use 'Narração' só para caixas de narração (nunca para gritos ou frases com 'você'). Mantenha o mesmo nome em descrição e falas, troque rótulos genéricos pel",
+      "Antes de nomear um personagem, confirme se ele pode estar naquele mundo e cena e se a fala combina com o que ele já sabe; na dúvida, descreva a pessoa em vez de usar o nome de um protagonista, e mante",
+      "Antes de nomear quem fala, confira se o personagem cabe naquele mundo e naquela cena; na dúvida, descreva a aparência em vez de chutar um nome, e mantenha uma grafia única para cada personagem.",
+      "Antes de nomear um personagem, confira se o mundo (moderno ou pós-apocalíptico), a aparência e o que ele já sabe batem com as páginas anteriores; na dúvida, marque como não identificado, e mantenha um",
+      "Descrição e falas da mesma página devem concordar sobre quem age e quem fala; use o nome do personagem sempre que as páginas vizinhas permitirem, em vez de 'ele', 'uma voz' ou 'a mulher de vermelho', ",
+      "Use um glossário fixo com uma só grafia por nome, item e termo (Dong-suk, Jin-ho, Kasaka, Rank E), troque descrições genéricas pelo nome assim que ele for conhecido, transcreva sempre as janelas do si",
+      "Use sempre o nome do personagem já identificado, igual na descrição e na fala, com uma única grafia para cada pessoa e lugar; só use descrição física quando as páginas vizinhas não revelarem quem é.",
+      "Use uma única grafia para cada nome próprio, troque 'mulher de cabelo X', 'figura' ou 'alguém' pelo nome quando o contexto permitir, e marque propaganda, créditos e amostras de outras obras como fora ",
+      "Use um nome fixo e uma única grafia por personagem, clã e lugar, sem confundir o protagonista com o clã; identifique figuras genéricas pelas páginas vizinhas e releia todo balão cuja fala não faça sen",
+      "Use o nome do personagem sempre que ele já for conhecido ou aparecer nas falas, mantenha um rótulo único para quem ainda não tem nome, deixe claro quem age e quem fala, e nunca deixe narração cortada "
     ],
     "workers": {
       "opus": {
-        "calls": 61,
-        "reviewed": 61,
-        "redone": 58
+        "calls": 74,
+        "reviewed": 74,
+        "redone": 71
       }
     },
     "recent": [
-      {
-        "at": "2026-11-26T06:33:23.377Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Protagonista com identidade inconsistente: aparece como 'Skull' (págs. 221, 265, 352, 396), como 'Edward Benlira, mensageiro dos ossos' (pág. 747) e possivelmente como 'Aetvard' (pág. 1010). 'Venlyra'",
-          "Pág. 265: Skull e Venlyra conversam com o estalajadeiro como se fossem duas pessoas. Se Venlyra = Benlira = Skull, a cena foi dividida de forma errada.",
-          "Rótulos genéricos ou inventados no lugar de nomes, em excesso: 'Homem do cigarro', 'Garoto-espada', 'Figura-vazia', 'Garoto-de-costas', 'Guerreiro-costas', 'Guerreiro-sudorento', 'Figura-mão', 'Figura",
-          "Pág. 89: 'Cabelo aparece em close' usa 'Cabelo' como se fosse personagem. Pág. 308: 'Olhos brilhantes' aparece em maiúscula, como nome próprio.",
-          "Pág. 396: 'Skull zomba de um perdedor', mas a fala sobre 'perdedor' é do 'Careca'. A ação foi atribuída ao personagem errado."
-        ]
-      },
-      {
-        "at": "2026-11-26T06:34:04.466Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Protagonista com três nomes: 'Yoon narra/pensa/responde' (pág. 44, 305, 436), 'Dojun' (pág. 87, 131, 479, 523…) e 'Protagonista' (pág. 696). É preciso fixar Dojun e citar Yoon só como a vida passada.",
-          "Avô com nomes e grafias variadas: 'Jin Yeongcheol' (pág. 44), 'Yangcheol' (pág. 87, 218), 'Avô/Vovô' (pág. 305, 696) e 'Chairman' em inglês (pág. 913). Em pág. 349, 'Yang diz… cão que defende o grupo'",
-          "Empresa grafada de duas formas: 'Soonyang' (pág. 44, 826) e 'Sunyang' (pág. 349).",
-          "Rótulos visuais usados como nome de personagem: 'Rosto' (pág. 349, 523), 'Sorriso' e 'Torso de Sorriso' (pág. 957, 1000), 'Jovem' (pág. 653, 826), 'Homem da estante' (pág. 566), 'Mulher de blusa' (pág",
-          "Fala atribuída a um personagem no resumo e a outro nas falas: na pág. 305, o 'acontece' diz 'Joo-heon pergunta ao Vovô', mas a fala transcrita é 'Dojun: Vovô. Se pegarmos um cavalo…'."
-        ]
-      },
-      {
-        "at": "2026-11-27T05:30:59.448Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Rótulos genéricos no lugar dos nomes, em quase todo o projeto: 'Capa-escura', 'Perfil-escuro', 'Gritador', 'Voz-oculta', 'Figura-casaco-escuro', 'Mulher-do-coque', 'Homem-da-mesa', 'Falante-não-identi",
-          "Duplicação sem sentido: Cap. 1, pág. 51 diz 'Joo-heon e Joo-heon, de jaleco branco e de costas... de mãos dadas'.",
-          "Mesma personagem com três grafias: 'Na-gyeong' (Cap. 2), 'Na-kyeong' (Cap. 6) e 'Nakyeong' (Cap. 11).",
-          "Protagonista ora 'Sword' (Caps. 4 e 16), ora 'Joo-heon' (Caps. 14 e 22, este com 'Lorde da Espada'). Falta padronizar.",
-          "Qingwei recebe rótulo diferente entre 'acontece' e 'falas': Cap. 4 usa 'Mulher de vestido escuro' mesmo nomeando Qingwei; Cap. 22 usa 'a Moça' no 'acontece' e 'Qingwei' nas falas."
-        ]
-      },
-      {
-        "at": "2026-11-27T06:23:02.351Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Rótulos genéricos no lugar de personagens já apresentados: 'Figura', 'Guerreiro', 'Loira', 'Guerreiro-explicador', 'Figura-de-queixo', 'Figura-tatuada', 'Guerreiro-da-faixa-escura', 'Figura-de-elmo-re",
-          "Ainar e Erwen se confundem. Cap. 16: a legenda diz que Ainar fala, mas a fala está marcada como 'Elfa-ondulada' (Ainar é bárbara, não elfa). Cap. 17: 'Ainar (Erwen pela ficha; a legenda cita Ainar, en",
-          "Incerteza deixada no texto: 'Bjorn, provavelmente, grita' (pág. 55) e 'Cena ambígua' (pág. 549).",
-          "Fala em inglês sem tradução: 'Bjorn: F-fine.' (pág. 329). Onomatopeia 'STOP' mantida em inglês (pág. 549).",
-          "Narração sem sentido: 'Ele tem certeza de que a narração não vai pensar que isso é só um jogo.' (pág. 220)."
-        ]
-      },
-      {
-        "at": "2026-11-30T05:04:21.274Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Falante 'não identificada' é recorrente e cai justamente em falas importantes: Cap. 26 pág. 226 ('Eles devem participar da próxima competição de caça'), Cap. 27 pág. 283 ('Use magia para fugir com ela",
-          "Diálogo atribuído à Narração: Cap. 22 pág. 57, 'Vão mudar o sexo do nosso bebê?!' é claramente fala do Nobre ou da Mulher, não narração. O mesmo vale para a réplica 'É só uma figura de linguagem'. Cap",
-          "Rótulos genéricos em vez de nomes: 'Nobre', 'Mulher assustada', 'Cabeça' (Cap. 24 pág. 170), 'Assistente' (Cap. 33 pág. 565), 'Elfo' (Cap. 35 pág. 649), 'a criatura de cabelo branco' (Cap. 31 pág. 452",
-          "Descrição contradiz os campos: Cap. 24 pág. 142 fala em 'falas de contexto sobre a planta e a longevidade', mas falas está vazio e quadros = 0. Cap. 31 pág. 480 diz 'Ohjin grita de susto', mas não há ",
-          "Nomes soltos sem contexto, com risco de inconsistência: 'Dona e Pop' (Cap. 23 pág. 113) e 'Gato' / 'gato felpudo' / 'Gato-estrela' (Caps. 22, 23 e 33). Não fica claro se é o mesmo animal ou animais di"
-        ]
-      },
-      {
-        "at": "2026-12-02T01:03:08.443Z",
-        "worker": "opus",
-        "ok": true,
-        "issues": [
-          "Rótulos usados como nome próprio, sem artigo, deixam o português truncado: 'enquanto Pai de Oscar o ameaça' (cap. 6, pág. 114) e 'Pai de Oscar avança' (cap. 7, pág. 143). O natural seria 'o pai de Osc",
-          "Coadjuvantes genéricos aparecem com maiúscula, como se fossem personagens: 'Oscar, Aluno e Zazan ouvem atentamente' (cap. 19, pág. 628) e 'O Discípulo chora' (cap. 1, pág. 29). Vale checar se o discíp",
-          "'Oscar recusa a ordem em choque' (cap. 15, pág. 485): nenhuma ordem aparece na página. Ou o contexto da página anterior faltou, ou a ordem foi deduzida.",
-          "'Um feixe de luz sai do olho arregalado de Oscar' (cap. 7, pág. 143): parece leitura literal de um efeito visual (brilho no olho). Pode virar um fato estranho no roteiro.",
-          "'Homem de tapa-olho' (cap. 17, pág. 571): se ele recebe nome depois, a descrição deve ser trocada pelo nome."
-        ]
-      },
-      {
-        "at": "2026-12-04T16:02:58.546Z",
-        "worker": "opus",
-        "ok": true,
-        "issues": [
-          "Plural de 'Goblin' inconsistente: 'os Goblin sem ele' (pág. 400) e 'Vários Goblin olham' (pág. 519), enquanto outros trechos usam 'os Goblins' (págs. 240, 360, 559).",
-          "Falta artigo e o termo fica ambíguo em 'Hobgoblin para de pé ... diante de Goblin e Hyunmin' (pág. 200): não dá para saber se é um goblin genérico ou um personagem; deveria ser 'O Hobgoblin ... diante",
-          "'Touro se aproxima' (pág. 599) não deixa claro se é um animal ou o nome/apelido de um personagem; faltou artigo ou contexto ('Um touro' / 'O Touro')."
-        ]
-      },
-      {
-        "at": "2026-12-04T22:47:09.613Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "'Loiro' parece designar mais de um personagem. No cap. 27 o companheiro é chamado de 'Loiro' no acontece e de 'Edward' na fala. No cap. 33 Joo-heon ataca 'o loiro' com arma eletrizada. No cap. 35 pág.",
-          "Cap. 35 pág. 435: o acontece diz que Thomas está diante de Joo-heon, mas os pensamentos falam de 'Keira... enganá-la'. Personagem ou gênero trocado.",
-          "Cap. 36 pág. 486: o acontece diz que 'o outro responde que não é inimigo e oferece ajuda', mas a fala do Agente-terno é 'Cale a boca e me siga'. Além disso, a fala 'Vamos nos apresentar?' está atribuí",
-          "Cap. 24 pág. 102: a fala 'Ainda me lembro de você do lado dos humanos...' está atribuída a 'Ele', mas o acontece diz que é a serpente ('ela relembra').",
-          "Falantes genéricos ou anônimos onde caberia o nome ou uma descrição consistente: 'Figura de terno' (cap. 28, que pelo contexto parece ser o dono do escritório), 'Figurante' (caps. 29, 32, 39), 'Relíqu"
-        ]
-      },
-      {
-        "at": "2026-12-04T23:17:44.683Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Cap. 55: as falas estão atribuídas ao personagem errado. 'Leopardo segue Shiyu', mas Leopardo diz 'por favor, pare de me seguir' e Shiyu responde 'você disse que ia cuidar do meu ferimento'. Pelo cont",
-          "Cap. 56: a dedução se contradiz. 'Jiang deduz que ela tem namorado ao ver sapatos femininos no chão'. Sapatos femininos indicam colega de quarto ou que ela NÃO tem namorado.",
-          "Cap. 50: a frase 'tem fama de namorado' não faz sentido (provavelmente 'não tem namorado'). 'Jiang aparece para buscá-la' também fica estranho dentro de uma narração de passado.",
-          "Caps. 60 e 63: Bruce e Jiang já conversam no cap. 60, mas no cap. 63 'Blues traz Jiang para conhecer Bruce (chamado de Robert Smith)'. Não fica claro se Blues e Bruce são a mesma pessoa, e o reencontr",
-          "Caps. 62, 65 e 66: a 'mulher de cabelo cacheado' parece ser a Yao das férias, mas fica sem nome. Os nomes Yao e Yao-Yao (cap. 69, a irmã) se misturam sem distinção clara, e 'Ela (fora do quadro)' vira"
-        ]
-      },
-      {
-        "at": "2026-12-05T05:09:08.619Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Rótulos genéricos no lugar do nome: 'Ele'/'Ela' (cap. 18, pág. 265; cap. 23, pág. 343), 'Mulher de cabelo escuro' (cap. 8, pág. 109) e 'Protagonista' (cap. 1, pág. 31, que provavelmente é Xiang).",
-          "'Cavaleiro de elmo' se repete do cap. 5 ao 19 sem nome, mas no cap. 20 surge 'Eli' conduzindo o duelo. Falta verificar se são a mesma pessoa e unificar o nome.",
-          "Locutor trocado: no cap. 14, pág. 186, o texto diz 'Xiang fica sério, pensando...', mas a fala aparece como 'Narração'. No cap. 5, pág. 78, 'Esse cara está disposto a matar...' soa como pensamento de ",
-          "Cap. 19, pág. 281: o texto descreve duas garotas (uma de cabelo claro, outra de cabelo escuro), mas as duas falas aparecem como 'Figurante de cabelo escuro'.",
-          "Repetição: no cap. 1, pág. 16, 'Correntes brilhantes... Nenhum personagem visível.' aparece duas vezes."
-        ]
-      },
-      {
-        "at": "2026-12-05T08:35:18.630Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Nome do supervisor do templo muda: 'Trevo' nos caps. 4 e 6, 'Trebo' no cap. 18 ('Trebo: Igualar o Sir Bera...').",
-          "Nome do protagonista muda: 'Vera' em quase todo o projeto, 'Cavaleiro Bera' e 'Sir Bera' no cap. 18.",
-          "Honoríficos deixados em inglês e misturados: 'Lord Vera' (cap. 6), 'Sir Bera' (cap. 18), ao lado de 'Cavaleiro Bera'.",
-          "Rótulos genéricos onde o personagem provavelmente é identificável: 'Ele: ...Doran?!' (cap. 3, pág. 221), 'Ele: Com licença?' e 'um rosto de óculos' (cap. 6, possivelmente o Trevo), 'Uma figura de ócul",
-          "Cap. 1, pág. 55: usa 'o protagonista' e 'ela' em vez de nomear Vera e Renée."
-        ]
-      },
-      {
-        "at": "2026-12-05T14:15:45.717Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "Rótulo genérico vazou para dentro da fala: Cap. 47 'Jiang: figurante, distribua o que sobrou...'. O 'figurante' também é usado como locutor (Cap. 47, Cap. 67 'figurante: A bomba chega em 60 segundos')",
-          "Muitos personagens recorrentes ficam sem nome: 'Mulher loira' (Cap. 69, a responsável pelas reformas da mansão), 'Garota loira' (Cap. 74), 'Figura de uniforme' (Cap. 79), 'Camiseta' (Cap. 54), 'Ele' (",
-          "Fala atribuída a quem não disse: Cap. 46 'Gerente: Gerente, aquele garoto acabou de...'. O gerente está sendo chamado, não falando.",
-          "Codificação quebrada a partir do Cap. 71: 'Cap�tulo 71', 'Cap�tulo 72' até o 84.",
-          "Nome inconsistente: 'Yao' no Cap. 66 e 'Yao-Yao' no Cap. 71, sem deixar claro se é a mesma pessoa."
-        ]
-      },
-      {
-        "at": "2026-12-05T20:29:58.703Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "'Professor' vira nome próprio da metade para o fim, apesar de o professor ser chamado de 'professor Mike' no cap. 16 (pág. 227): 'Xiang pede ajuda para resgatar Professor' (pág. 557), 'confronta Yalu ",
-          "Rótulos genéricos no lugar de nome: 'Aluno: Ahhh! Xiang, presta atenção...' (pág. 557); falante '1:' (pág. 532); 'Figurante de faixa na testa', 'Figurante de cabelo escuro' (pág. 280); 'Um homem de ol",
-          "Falantes provavelmente trocados na pág. 152 (cap. 12): Xiang diz a Isabella 'Você é um cara legal', e Isabella diz 'Com certeza você vai reencontrar seu ir…'. As falas parecem dirigidas a outra pessoa",
-          "Nome inconsistente no mesmo trecho (pág. 127): a descrição diz 'O homem de capa com gola de pele recusa', mas a fala é atribuída a 'Torst'.",
-          "Título da monarca inconsistente: na pág. 127 é 'Mulher coroada' e 'Alteza'; na pág. 381, 'Torst pede a palavra ao Rei' mas diz 'Vossa Alteza'. Não fica claro se é rei, rainha ou princesa."
-        ]
-      },
       {
         "at": "2026-12-05T20:41:07.224Z",
         "worker": "opus",
@@ -852,16 +726,172 @@
           "Rótulos genéricos que podem esconder personagens já nomeados: 'companheiro de máscara' (cap. 3), 'Homem de sobretudo claro' e 'mulher de cabelo comprido' (cap. 8), 'Elfa'/'Elfa de lança' (caps. 10-11)",
           "A entidade que fala com Gaon aparece como 'Espada' (caps. 2 e 24), 'espada de nível catástrofe' e 'Objeto' (cap. 15, chamando Gaon de 'hospedeiro'). Falta deixar claro se é a mesma voz, e o nome preci"
         ]
+      },
+      {
+        "at": "2026-12-09T19:33:08.692Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Rótulos genéricos em vez de nomes: 'Figurante' (pág. 318) é usado para dois falantes diferentes num diálogo; 'Figura de costas' (pág. 353), 'Homem de capa vermelha' (pág. 388), 'Homem de casaco vermel",
+          "Pág. 666: o falante 'Ele: San?!' tem rótulo vazio e fala truncada (provavelmente um '-san' sem o nome). A descrição diz 'por causa dela', mas a fala é neutra ('Por sua causa'). Não fica claro quem é a",
+          "Pág. 353: a mesma fala aparece duplicada em dois falantes ('Figura de costas (pensamento): Heh... Sim...' e 'Shu: Hehe... sim.'). Parece repetição ou atribuição errada.",
+          "Pág. 528: o 'acontece' diz que Alfred explica a segunda categoria, mas nas falas quem diz 'A segunda se baseia em expectativas' é Farhad.",
+          "Pág. 70: o 'acontece' diz que David fala que lâmina comum não corta mana, mas essa linha está atribuída à Narração."
+        ]
+      },
+      {
+        "at": "2026-12-09T20:21:42.666Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Pág. 318: personagens com falas importantes ('A partir de agora, estou falando sério' / 'Você ainda tinha mais para mostrar') aparecem como 'Figurante'. Um deles tem ombro vermelho, provavelmente um p",
+          "Pág. 388: no 'acontece' é 'Homem de capa vermelha' (repetido duas vezes), mas nas falas é 'Glen'. Deveria usar o nome nos dois lugares.",
+          "Pág. 666: o rótulo 'Ele: San?!' é genérico e a fala parece um nome truncado. 'Homem de casaco vermelho' e 'a celebridade' não são identificados, e a atribuição a 'Shu (casaco escuro)' fica confusa.",
+          "Pág. 770: aparecem 'mulher de casaco vermelho' (em minúscula) e 'figura encapuzada' sem nome, apesar de haver personagens femininas nomeadas, como Melisande na pág. 805.",
+          "Pág. 528: o 'acontece' diz que Alfred explica a segunda categoria, mas a fala 'A segunda se baseia em expectativas' foi atribuída a Farhad. É uma contradição interna."
+        ]
+      },
+      {
+        "at": "2026-12-10T16:17:13.457Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Nome inconsistente do filhote: no Cap. 4, pág. 173 aparece como 'pássaro branco'; no Cap. 5, pág. 208 surge um 'Ry' sem explicação; do Cap. 7 em diante vira 'Beia' (com o artigo estranho 'O Beia'). Nã",
+          "Ação atribuída ao personagem errado no Cap. 10, pág. 381: a descrição diz 'observa Christina comendo seu lanche', mas a fala é 'Aquele ali já mergulhou de cabeça no lanche DELE', ou seja, um personage",
+          "Narração confusa no Cap. 13, pág. 519: 'Os anciãos estavam conseguindo fazê-lo perder um dos pais e esconder suas emoções...' não faz sentido em português. Além disso, a fala seguinte de Pasiyas fala ",
+          "Contradição interna no Cap. 15, pág. 588: 'eu fui o único que sobreviveu' e logo depois 'os que sobreviveram foram forçados a se esconder'.",
+          "Descrição vaga no Cap. 17, pág. 658: 'um prédio ou cúpula'. O leitor deveria decidir o que está vendo ou descrever de forma neutra."
+        ]
+      },
+      {
+        "at": "2026-12-10T23:05:31.802Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Cap. 3, pág. 119: a descrição diz 'A Mulher-raposa', mas as falas estão rotuladas 'Ele:', o que dá gênero e nome inconsistentes para o mesmo personagem.",
+          "Cap. 21, pág. 834: a descrição diz que Rune grita a magia, mas a fala está como 'Narração: Ressurreição!'. Deveria ser 'Rune:'.",
+          "Cap. 28, pág. 1132: 'Narração: Quando dominar esse treino, você poderá assimilar...' fala com 'você', então é diálogo de um personagem (provavelmente Christina ou Pasiyas), não narração.",
+          "Cap. 25, pág. 1013: a descrição atribui a frase a 'a figura' (rótulo genérico), mas a fala está como 'Narração'. Não fica claro quem diz 'ele não vale a pena sujar suas mãos'.",
+          "Cap. 6, pág. 238: aparece um 'Ry' que não surge em nenhum outro trecho. Pode ser nome truncado ou errado (Ferdicion? Beia?)."
+        ]
+      },
+      {
+        "at": "2026-12-13T07:30:06.426Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Cap. 49, pág. 173: 'Jiao vê as roupas de Chen e conclui que ele é rico', citando bolsas Hermès e 'Guo, meu padrinho'. Isso contradiz a história: Jiao é do mundo pós-apocalíptico, já conhece Chen e fic",
+          "Cap. 49, pág. 173: 'outra mulher diz a Chen que Jiao tem um corpo bem melhor que o dele' não faz sentido e parece derivar da mesma troca de identidade. Conferir quem fala e de quem.",
+          "Cap. 25, pág. 94: falas com falante provavelmente trocado ou faltando um terceiro personagem. 'Procure seu homem amanhã, na entrada da favela. Pague 1 cristal e escolha o que quiser' está atribuída a ",
+          "Cap. 6, pág. 28: 'Sua garota está aqui do lado. Por que não arrisca?' está atribuída a Jiao, embora ela pareça ser a própria garota citada. Conferir o falante.",
+          "Nomes ambíguos ou sem padrão: 'Yao-Yao' (pág. 107) e 'Yao Yao' (pág. 226); o gerente Yao aparece só como 'Yao cede e negocia' (pág. 160), confundível com Yao-Yao; 'Lei' dá as informações na pág. 81 e "
+        ]
+      },
+      {
+        "at": "2026-12-13T16:34:38.964Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Pág. 173: a fala sobre 'conquistar um rico', 'bolsas Hermès' e 'Guo, meu padrinho' foi atribuída a Jiao. Isso contradiz a personagem, que é a guerreira do mundo pós-apocalíptico e já conhece Chen inti",
+          "Págs. 81 e 292: 'Lei' é quem entrega informações e o cristal, e depois aparece uma 'secretária Lei' com Chen Wu. Conferir se são a mesma pessoa; se não forem, diferenciar os nomes.",
+          "Pág. 186: o resumo diz 'A garota recusa a proposta', mas a fala está identificada como Shiyu. Usar o nome no resumo.",
+          "Nome sem padrão: 'Yao-Yao' nas págs. 107, 120 e 147, mas 'Yao Yao' na fala da pág. 226. Na pág. 160, o resumo chama o gerente só de 'Yao', o que confunde com a menina; usar sempre 'gerente Yao'.",
+          "Pág. 107: registra 'quadros: 0', embora a página tenha ação e falas. A contagem ou a detecção de quadros falhou."
+        ]
+      },
+      {
+        "at": "2026-12-13T21:48:54.492Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Pág. 173: a mulher que pensa em 'bolsas Hermès, perfumes' e em 'Guo, meu padrinho' foi identificada como Jiao. Jiao é do mundo pós-apocalíptico e já conhece Chen, então quase certamente é outra person",
+          "Pág. 54: 'deixando o frango em pânico' e 'o frango exausto comemora ter sobrevivido até o amanhecer' ficam sem sentido na cena. Conferir se é um frango de verdade, uma piada visual ou uma metáfora par",
+          "Págs. 81 e 292: 'Lei' aparece como quem entrega informações e o cristal a Chen, e depois como 'secretária Lei', que chega com Chen Wu. Confirmar se são a mesma pessoa e, se não forem, diferenciar os n",
+          "Pág. 94: a fala 'Procure seu homem amanhã, na entrada da favela. Pague 1 cristal e escolha o que quiser' está atribuída a Jiao, mas não combina com o resumo, em que ela e Chen combinam agir separados.",
+          "Nomes sem padrão: 'Yao-Yao' (págs. 107, 120, 147) e 'Yao Yao' (pág. 226). Na pág. 160, o 'Gerente Yao' vira só 'Yao' no resumo, o que confunde com a garota."
+        ]
+      },
+      {
+        "at": "2026-12-14T02:30:57.989Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Cap. 3, pág. 127: a descrição contradiz as falas. Diz que 'a mulher de cabelo castanho estende um maço de dinheiro' e exige desculpas 'à mãe de Jin-hoo', mas as falas são atribuídas a Jin-hoo ('peça d",
+          "Possível falta de capítulos: a amostra vai do cap. 12 (pág. 550) ao cap. 16 (pág. 592), só 42 páginas depois, quando cada capítulo tem em média cerca de 40 páginas. Verificar se os caps. 13 a 15 não f",
+          "Cap. 18, pág. 677: personagem genérico em cena de reencontro ('um conhecido', falas de 'Ele: Faz um tempo.'). Identificar pelo nome usando as páginas vizinhas.",
+          "Cap. 21, pág. 846: falante não identificado ('Uma voz questiona o mistério', falas de 'Ele'). Definir quem fala pelo contexto da cena.",
+          "Cap. 23, pág. 930: a descrição diz 'um homem de jaqueta marrom' e 'uma mulher de cabelo longo', mas a fala é atribuída a Hyun-soo. Se o homem é Hyun-soo, usar o nome na descrição; identificar também a"
+        ]
+      },
+      {
+        "at": "2026-12-14T12:30:09.038Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Nome do mesmo personagem com grafias diferentes: 'Dongsuk' (cap. 19 e 23) e 'Dong-suk' (cap. 20).",
+          "Nome do mesmo personagem com grafias diferentes: 'Jinho' (cap. 21, 'Jinho grita \"Hyung!\"') e 'Jin-ho' (cap. 26).",
+          "Nome da serpente e do item inconsistente: 'Kasaka azul gigante' (cap. 16, pág. 424) e 'adaga de presa de Basaka' (cap. 16, pág. 463); o correto é Kasaka.",
+          "Cap. 11, pág. 270: a descrição diz 'o homem de terno', mas as falas da mesma página já o identificam como Jin-cheul.",
+          "Cap. 4, pág. 77: atribuição de fala duvidosa. Sang-Shik pergunta 'Você tá bem?', Jin-woo responde 'Sim... tô.' e logo depois 'Bak: Tô bem.', personagem que não aparece na descrição da página."
+        ]
+      },
+      {
+        "at": "2026-12-14T18:03:29.509Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Pág. 85: nome duplicado, 'Iron Axe Axe diz que as espécies mistas...'. O certo é 'Iron Axe'.",
+          "Pág. 232: 'A mulher loira anuncia que vai levar Anna e Nana embora', mas a fala da mesma página é creditada a Nightingale. Usar o nome.",
+          "Pág. 379: 'a mulher de capa branca, de costas, pergunta quem é ele', mas a fala 'Quem...?' é de Nightingale. Usar o nome.",
+          "Pág. 253: 'A Mulher de capuz branco diz que só quer ficar ao lado de Rola…' aparece como terceira pessoa numa conversa entre Roland e Anna. Pelo contexto, parece ser a própria Anna; conferir na página",
+          "Pág. 253: o resumo diz que 'Anna foi convidada a voltar à academia do professor Carl como Nana', mas na fala Roland lembra uma pergunta sobre ela querer ser como Nana e estudar com as outras crianças."
+        ]
+      },
+      {
+        "at": "2026-12-14T23:16:48.969Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Nome da academia inconsistente: 'Todos os alunos de Zephyr' (cap. 1, pág. 38) e 'Os alunos de Zephryn' (cap. 7, pág. 304). Conferir a grafia na obra e usar uma só em todo o projeto.",
+          "Personagem com fala e papel na cena sem nome: 'Mulher de cabelo vermelho' (cap. 4, pág. 190). Conferir nas páginas vizinhas se ela já tem nome e usá-lo.",
+          "Personagens vagos na descrição: 'Um personagem de capa branca' (cap. 1, pág. 38), 'uma figura reage com estranheza' / 'Figurante' (cap. 7, pág. 304) e 'os olhos de alguém são lindos' (cap. 11, pág. 53",
+          "Páginas que parecem não ser da história lidas como cena: 'Amostra de outra obra, seguida de prédio da academia' (cap. 16, pág. 722) e 'Tela VOCÊ MORREU e título Ludica Hassan Shadow' (cap. 12, pág. 57",
+          "Descrições redundantes ou confusas: 'Wolfram reconhece a Ayla: é Ayla' (cap. 3, pág. 114) e 'Wolfram aparece com a mão no topo' (cap. 14, pág. 646). Reescrever dizendo o que acontece de fato."
+        ]
+      },
+      {
+        "at": "2026-12-15T08:54:32.312Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Theo aparece como pessoa e como clã/família: 'Eu também sou herdeiro legítimo de Theo', 'insulto ao nome Theo' (parte 5) e 'um dos seis pilares que sustentam os Theo' (parte 12). Como está, Theo é her",
+          "Grafia inconsistente do mesmo nome: 'reunião Gyeoryong' (parte 10) e 'sociedade Gyoryong' (parte 12). Padronizar a grafia e o termo (reunião ou sociedade).",
+          "Personagens com fala ou destaque identificados só pela aparência: 'Mulher de cabelo escuro' (5), 'Homem de jaqueta branca' e 'Figura de cabelo claro' (6), 'figura de perfil' (7), 'Homem de cabelo escu",
+          "Parte 10: o 'Homem de cabelo escuro' confirma presença na reunião e aparece junto da janela da missão tutorial #04, o que sugere que seja Theo. Conferir e nomear.",
+          "Parte 9: a fala sobre a Cerimônia de Iniciação está atribuída só a 'Ele', sem dizer quem fala nem quem é a figura de capa."
+        ]
+      },
+      {
+        "at": "2026-12-15T09:05:39.934Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "Cap. 2, pág. 153: a ação diz 'O homem de colete verde', mas a fala da mesma página é atribuída a Gus; usar o nome Gus se for ele.",
+          "Cap. 2, pág. 153: 'puxa Juhwan até Lizzie; ela se levanta de um salto, com a Lizzie ao lado' é contraditório, pois Lizzie aparece como quem se levanta e como quem está ao lado; conferir quem se levant",
+          "Cap. 8, pág. 561: a narração termina cortada em 'vivi entre eles por', sem '…' da amostra; completar com o texto da página ou da seguinte.",
+          "Cap. 8, pág. 561: 'Homem loiro' narra o próprio passado de vingança contra os goblins e segue sem nome; identificar se a obra já o nomeou.",
+          "Cap. 7, pág. 510: 'Juhwan sugere como chamá-la: querida, amor ou marido' não faz sentido, porque 'marido' não serve para Lizzie; conferir se as opções são de como ela deve chamá-lo."
+        ]
       }
     ],
-    "updatedAt": "2026-12-08T11:16:18.580Z"
+    "updatedAt": "2026-12-15T09:05:39.934Z"
   },
   "687aac4053": {
     "label": "Você confere os recortes de um vídeo de resumo de mangá/webtoon. Receb",
     "lessons": [],
     "workers": {
       "claude-code/haiku": {
-        "calls": 13511,
+        "calls": 14799,
         "reviewed": 0,
         "redone": 0
       },
@@ -877,14 +907,14 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-08T11:32:48.338Z"
+    "updatedAt": "2026-12-15T09:23:39.180Z"
   },
   "b1d24372b0": {
     "label": "Você escolhe a imagem certa para uma frase narrada de um vídeo de mang",
     "lessons": [],
     "workers": {
       "claude-code/haiku": {
-        "calls": 435,
+        "calls": 521,
         "reviewed": 0,
         "redone": 0
       },
@@ -900,14 +930,14 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-08T11:26:03.304Z"
+    "updatedAt": "2026-12-15T09:17:45.661Z"
   },
   "161d1fb8b8": {
     "label": "Você cria o material de publicação de um vídeo do YouTube que resume/n",
     "lessons": [],
     "workers": {
       "claude-code": {
-        "calls": 37,
+        "calls": 43,
         "reviewed": 0,
         "redone": 0
       },
@@ -923,7 +953,7 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-09T06:36:20.442Z"
+    "updatedAt": "2026-12-15T21:13:21.775Z"
   },
   "ce933839b3": {
     "label": "Você é o Diretor de Shorts de um canal de YouTube que narra mangás/man",
@@ -943,268 +973,277 @@
         "calls": 3,
         "reviewed": 0,
         "redone": 0
+      },
+      "claude-code": {
+        "calls": 12,
+        "reviewed": 0,
+        "redone": 0
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-09T06:31:46.547Z"
+    "updatedAt": "2026-12-15T21:07:49.198Z"
   },
   "visual-short": {
     "label": "Revisão visual dos shorts (quadros)",
     "lessons": [
-      "Abra com o personagem do título em tela cheia, nunca com um painel que a narração não cita. Feche com o painel da última frase (a ameaça ou o cliffhanger), ampliado sem faixas borradas, e recorte fora",
-      "Quando a narração termina numa revelação (ex.: 'era uma armadilha'), feche com um painel próprio ampliado em tela cheia, como o rosto de quem percebe. Nunca estique o mesmo painel por três quadros nem",
-      "Amplie cada painel até preencher a vertical e recorte fora todos os balões, sobretudo os cortados e em língua estrangeira. Feche com o close do rosto que reage à última frase (aqui, o protagonista ass",
-      "Quando o título promete uma transformação ou um ser (ex.: esposa demônia), abra com esse painel ampliado em tela cheia, nunca com um painel de diálogo. Não repita o mesmo painel em quadros seguidos e ",
-      "Quando o título cita um gigante ou mecha, abra com esse painel ampliado em tela cheia, nunca com uma tira de rostos em reação. Não repita a mesma tira em quadros seguidos e recorte fora balões cortado",
-      "Quando o título cita um lugar (ex.: lago sem nome), mostre esse painel ampliado no início e no fechamento. Nunca segure o mesmo painel por mais de um quadro, e recorte fora onomatopeias estrangeiras, ",
-      "Quando o título cita dinheiro ou um lugar (terra, mapa, cidade), abra com esse painel ampliado em tela cheia. Feche com um painel próprio do protagonista, nunca em tela preta, e não repita o mesmo pai",
-      "Nunca termine em tela preta nem repita o mesmo painel em quadros seguidos. Feche com um painel próprio da última frase (aqui, o Martin fazendo a proposta), ampliado em tela cheia, e recorte fora os ba",
-      "Amplie cada painel até preencher toda a vertical, sem faixas de fundo borrado em cima ou embaixo. Recorte fora balões cortados e textos em inglês ou coreano. Abra com o momento de maior reação (ex.: o",
-      "Nunca termine em tela preta. Feche com o painel do personagem citado na última frase (ex.: o avô presidente) ampliado em tela cheia. Não use painéis que a narração não cita, como o avião. Recorte fora"
+      "Nunca termine em tela preta nem escureça o clímax: feche com o painel da transformação (aqui, o protagonista explodindo em luz) em tela cheia e brilho total até o último segundo. Telas de sistema deve",
+      "Abra com o rosto do personagem em pânico ou com o impacto em tela cheia e nunca use o mesmo painel na abertura e no final. Amplie cada painel até eliminar faixas brancas, cinza e borradas, e feche com",
+      "Amplie o rosto do vilão ou do protagonista até preencher a tela, sem faixas brancas nem borradas, e troque de painel a cada frase. Mostre o monstro do título pelo menos uma vez e feche com o protagoni",
+      "Não segure o painel de abertura por mais de uma frase: alterne vilão, rosto do protagonista e detalhe da arma a cada frase, e amplie cada painel até eliminar faixas borradas, cinza e balões vazios.",
+      "Abra com o chefe ou o rosto do protagonista em ação em tela cheia, nunca com ele de costas e parado. Não corte a cabeça do personagem, mostre o monstro e a arma citados e feche com o rosto do protagon",
+      "Cubra a narração até o último segundo, sem tela preta, e feche com o rosto da personagem revelada (aqui, a bruxa na cela) em tela cheia e com brilho suficiente. Recorte fora sobras de outros painéis, ",
+      "Mostre o elemento do título (aqui, a bruxa em chamas) em tela cheia já na abertura e feche com o rosto de quem diz a última frase, sem tela preta, sem repetir painel e sem cortar a cabeça do personage",
+      "Abra com o rosto do invasor ou o olhar de pânico do protagonista em tela cheia, nunca com objeto de cenário, e amplie cada painel até eliminar faixas brancas, cinza e borradas e sobras de outros painé",
+      "Abra com a explosão ou o rosto do protagonista em tela cheia, sem faixas borradas. Quando um painel tiver vários rostos, recorte e amplie cada um na frase correspondente em vez de repetir o painel int",
+      "Abra com o monstro do título em tela cheia, não com paisagem, e feche com o rosto de quem reage à revelação, ampliado até eliminar áreas brancas e balões vazios, sem repetir painel nem terminar em tel"
     ],
     "workers": {
       "opus": {
-        "calls": 101,
-        "reviewed": 101,
-        "redone": 101
+        "calls": 135,
+        "reviewed": 135,
+        "redone": 135
       }
     },
     "recent": [
       {
-        "at": "2026-12-02T01:17:24.627Z",
+        "at": "2026-12-12T05:50:30.091Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadro 1: o painel do bebê fica pequeno e solto no meio da tela, com uma faixa borrada em cima, uma margem cinza embaixo e um balão branco cortado na borda inferior. O gancho visual sai fraco.",
-          "Quadros 2, 4 e 5: o painel ocupa só a faixa central, e o resto da tela é preenchido por um zoom borrado e pixelado do próprio painel.",
-          "Quadros 4 e 5: o mesmo painel (o bebê assustado de perto) aparece repetido em seguida.",
-          "Quadro 6: o short fecha em tela preta, sem nenhum painel. A pergunta final ('quem fez isso comigo?') fica sem imagem.",
-          "O quadro 3 (o homem das 10 estrelas atrás do bebê suando) é o painel mais forte e combina com o título, mas está enterrado no meio em vez de abrir o short."
+          "Quadros 5 e 6 totalmente pretos: o short parece terminar em tela preta, sem fechar no braço blindado da agente",
+          "Quadro 3: textos em inglês visíveis e cortados nas bordas ('WAIT, IT ACTUALLY WORKED???' e 'WHY DID THIS ACTUALLY WORK??')",
+          "Quadro 4: marca d'água do site de scan (en-thunderscans.com) visível no topo",
+          "Quadro 1: balões vazios cortados no topo e na base da imagem"
         ]
       },
       {
-        "at": "2026-12-02T01:18:01.129Z",
+        "at": "2026-12-12T05:51:05.730Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadros 4 e 5 mostram exatamente o mesmo painel (close do bebê ensanguentado) em sequência",
-          "Quadro 1 abre com um plano geral pequeno das criadas, no meio da tela entre faixas borradas, em vez do painel mais impactante (o goblin explodindo do quadro 2)",
-          "Quadro 1 tem um balão em inglês cortado na borda ('WHY IS THERE A...')",
-          "Quadros 1 e 2 têm o painel encolhido no centro, com grandes faixas borradas em cima e embaixo",
-          "O título promete 'sangue de dragão', mas nenhum quadro nem a narração dizem que o líquido é sangue de dragão"
+          "Quadros 1 e 4 são o mesmo painel repetido no short",
+          "Quadro 1 é um gancho fraco: rosto cortado acima do nariz, sem olhos, dividido com a espada e com área branca em volta",
+          "Balão em inglês cortado na borda inferior dos quadros 1 e 4 ('THAT'S BECAUSE...')",
+          "Quadro 2 mostra a espada numa faixa no meio da tela, com grandes áreas borradas em cima e embaixo",
+          "Quadros 3 e 5 têm faixas borradas no topo e na base, e o quadro 5 ainda mostra a borda de um balão cortado"
         ]
       },
       {
-        "at": "2026-12-02T01:18:38.931Z",
+        "at": "2026-12-12T05:51:46.583Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadros 2 e 3 são o mesmo painel repetido, com faixa amarela/cinza no topo e uma sobra borrada do painel vizinho embaixo",
-          "Quadros 4 e 5 são o mesmo painel repetido, com balão de fala vazio cortado no topo e faixa borrada na base",
-          "Quadro 1 mantém o texto estrangeiro 'LIGHTNING GREAT SWORD' sobre a arte"
+          "Quadros 1 e 2 usam o mesmo painel da elfa quase sem mudança, deixando a abertura parada",
+          "Quadros 5 e 6 repetem o mesmo painel do golpe, sem imagem nova para a última frase",
+          "Balão em inglês 'AN ELF?!' visível nos quadros 1 e 2",
+          "Quadro 1 é calmo e mostra o protagonista só de costas e cortado na base, sem sinal da espadada prometida no título",
+          "Quadro 3 tem marca d'água 'DUSKSCANS.COM', balão cortado no topo e faixa de outro painel na borda superior"
         ]
       },
       {
-        "at": "2026-12-02T01:19:14.499Z",
+        "at": "2026-12-12T05:52:32.047Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Os quadros 3 e 4 repetem o mesmo painel ('No interest in family matters') em seguida.",
-          "Os quadros 2 e 5 são painéis pequenos soltos no meio da tela, com faixas borradas em cima e embaixo. O quadro 5, da faca cravada na mesa, é o momento de ação e ficou miúdo.",
-          "Os quadros 3 e 4 mostram marcas d'água do scan ('reset-scan.co', 'toon') e um balão cortado no topo ('NO...'). O quadro 3 ainda tem margem cinza embaixo.",
-          "Os quadros 1 e 2 trazem balões brancos vazios cortados na borda inferior.",
-          "O gancho do quadro 1 é um plano geral dos dois parados, sem rosto nem ação. O painel da faca ou o rosto do quadro 6 prenderiam mais."
+          "Quadro 6 totalmente preto: o final fica sem painel justamente no cliffhanger da espada",
+          "Quadro 4 com texto em inglês cortado no topo ('BECOME ADULTS-'), sobra de balão",
+          "Quadro 5 com balão cortado na base e o efeito vermelho da espada cortado na borda direita",
+          "Quadro 3 com pedaço de balão vazio cortado na base e o espeto cortado na lateral",
+          "Quadro 2 com faixas borradas no topo e na base, sem preencher a tela, e crianças cortadas na borda esquerda"
         ]
       },
       {
-        "at": "2026-12-02T01:19:51.165Z",
+        "at": "2026-12-12T05:53:09.235Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadro 1: o título promete o dragão de aura, mas o short abre com a Freya gritando. Um balão branco vazio e cortado ocupa o canto superior e a borda esquerda.",
-          "Quadro 5: o close do protagonista não preenche a vertical. Sobra uma faixa clara/borrada no topo, vinda de outro painel.",
-          "Quadro 6: o final é um plano geral pequeno do escritório, espremido entre faixas borradas em cima e embaixo, com balão cortado no topo. Termina fraco, sem rosto nem reação em destaque."
+          "Quadro 1 é uma conversa calma na rua, sem ação nem perigo, e não mostra as armas prometidas no título",
+          "Quadros 1 e 2 são o mesmo painel em seguida, quase sem mudança",
+          "Quadros 1 e 2 têm um balão grande em inglês no centro e outro balão cortado na borda inferior",
+          "O balão dos quadros 1 e 2 diz 'karma over 5,000', mas a narração fala em 9.000",
+          "Quadro 3 junta painéis pequenos com grandes áreas brancas, personagens minúsculos, protagonista cortado na borda e marca d'água do site EN-THUNDERSCANS.COM"
         ]
       },
       {
-        "at": "2026-12-05T02:47:56.218Z",
+        "at": "2026-12-14T09:35:38.192Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadros 4, 5 e 6 usam o mesmo painel (chuva de pedras com onomatopeias coreanas) em sequência, sem troca de imagem nem de zoom",
-          "Os quadros 4 a 6 não preenchem a vertical: aparecem faixas borradas vermelhas nas laterais",
-          "O quadro 6 é o mesmo painel escurecido, quase sumindo. O final fica fraco e não mostra a reação do Hobgoblin nem do protagonista para o 'ficou para outro dia'",
-          "Quadro 3: onomatopeia vermelha cortada na borda superior",
-          "Quadro 2: braço e clava borrados em primeiro plano tomam metade da tela, e o protagonista fica pequeno no canto"
+          "Quadros 5 e 6 são tela preta: a narração continua sem imagem e o final não tem impacto",
+          "O filho que enfrenta a madame não aparece em nenhum quadro, apesar de ser o centro do título e da narração",
+          "Quadro 1 é parado: a mãe cabisbaixa, sozinha, sem a madame nem a ordem de se ajoelhar",
+          "Quadros 1 e 2 mostram a mesma personagem em pose e enquadramento quase iguais, o que deixa o começo repetitivo",
+          "Quadro 4 tem o painel solto, com faixas borradas em cima e embaixo, área branca e marca d'água visível"
         ]
       },
       {
-        "at": "2026-12-05T02:49:06.322Z",
+        "at": "2026-12-14T09:36:17.847Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadros 4 e 5 mostram o mesmo painel (goblin sobre o isqueiro com o homem pensativo) em sequência, sem zoom ou corte diferente.",
-          "Quadro 6 é tela preta: o short fecha sem imagem e sem impacto.",
-          "Quadro 2 mostra marcas d'água visíveis ('LikeManga' e '...rascans.com') e onomatopeia coreana grande ocupando o painel.",
-          "Quadro 1 tem texto coreano cortado na borda de cima.",
-          "Quadro 3 tem balão em inglês ('M-my lord...') no canto, enquanto a narração é em português."
+          "Quadros 5 e 6 totalmente pretos: o final fica sem imagem (tela preta no vídeo ou falha na captura dos quadros; conferir o arquivo)",
+          "Quadro 2: cabeças dos dois personagens cortadas no topo, figuras pequenas e um balão branco vazio ocupando boa parte da imagem",
+          "Quadro 4: só texto em inglês ('MOUNTAINHILL. BANKRUPTCY'), sem personagem e sem relação clara com a narração",
+          "A águia dourada na janela, virada final da narração, não aparece em nenhum quadro",
+          "Nenhum quadro mostra a fortuna do título (moedas, chave, conta de jogo ou valor)"
         ]
       },
       {
-        "at": "2026-12-05T02:50:01.770Z",
+        "at": "2026-12-14T09:36:38.276Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadros 1, 2, 3 e 4 repetem exatamente o mesmo painel (close do olho), sem zoom nem troca, enquanto a narração fala da fruta e da janela",
-          "Gancho visual fraco: abre num close estático de meio rosto, sem ação, e a fruta do título não aparece",
-          "Onomatopeia coreana '떠링' grande e visível em todos os quatro primeiros quadros",
-          "Quadro 6: balões 'TICK-TOCK' cortados no topo e na base, e o texto da janela está em inglês",
-          "A arte não mostra a fruta nem o 'Reino Demoníaco' prometidos no título"
+          "Quadro 1 abre com um morteiro estático, sem rosto, ação ou impacto, e não mostra o poder de prever explosões prometido no título",
+          "Quadros 1 e 2 mostram o mesmo painel do morteiro em seguida, quase sem mudança",
+          "Quadros 1 e 2 têm faixas pretas em cima e embaixo, e a arte não preenche a tela",
+          "Marca d'água do site de scans visível no canto superior direito dos quadros 1 e 2",
+          "Quadros 4 e 5 repetem o mesmo painel do soldado se jogando, com o rosto cortado na borda esquerda no quadro 5"
         ]
       },
       {
-        "at": "2026-12-05T02:51:07.429Z",
+        "at": "2026-12-14T09:37:20.377Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadro 4: balão de fala vermelho cortado na borda de cima e marca d'água 'ASURASCANS' no canto inferior esquerdo",
-          "Quadro 2: marca d'água 'LikeManga' visível no topo",
-          "Quadro 6: o fechamento não mostra o gancho da narração ('as teias me agarraram'). É um plano geral do herói correndo com a tocha, com onomatopeia coreana 'ㅋ' solta",
-          "Onomatopeias coreanas grandes nos quadros 1 a 3 e 6 sem recorte nem tradução, contrariando a regra de recortar texto estrangeiro"
+          "Quadro 6 totalmente preto: o final fica sem imagem, justo na pergunta de cliffhanger",
+          "Quadros 4 e 5 usam o mesmo painel (protagonista com as mãos no rosto), sem troca de recorte",
+          "Quadro 1 é uma cena calma, com dois rapazes olhando um monitor; não mostra perda, pânico nem dinheiro",
+          "Quadro 3 tem uma grande caixa branca vazia na parte de baixo do painel",
+          "Marca d'água 'EN-THUNDERSCANS.COM' visível nos quadros 4 e 5, com o aviso 'VÍDEO COMPLETO NO LINK ABAIXO' encostado no texto coreano no quadro 5"
         ]
       },
       {
-        "at": "2026-12-05T02:51:52.345Z",
+        "at": "2026-12-14T09:37:45.072Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadros 1 e 2 mostram o mesmo painel, sem zoom nem corte diferente, e o vídeo fica parado no começo",
-          "Quadro 4: o painel da mão soltando o estilingue fica pequeno no meio da tela, entre faixas borradas em cima e embaixo",
-          "Quadro 5: o painel não preenche a largura e deixa faixas borradas nas laterais",
-          "O Capitão Orc do título só aparece pequeno ao fundo do quadro 3 e nunca em destaque",
-          "Onomatopeias coreanas aparecem em quase todos os quadros (1, 2, 3, 5 e 6)"
+          "Imagem repetida em seguida: os quadros 1-2, 3-4 e 5-6 mostram o mesmo painel quase sem mudança de recorte",
+          "Quadros 3 a 6 não preenchem a tela: há faixas borradas/cinzas no topo e na base",
+          "Final fraco: o último quadro é o mesmo painel do 5, com o protagonista de perfil olhando para fora da tela e o amigo cortado na borda esquerda, sem impacto para a frase final",
+          "Nenhum quadro mostra a investigação dos EUA/SEC prometida no título; só aparecem pessoas conversando",
+          "O número 672 está cortado no canto do quadro 1 e mais ainda no quadro 2, perdendo a força da fortuna citada na narração"
         ]
       },
       {
-        "at": "2026-12-08T01:45:30.834Z",
+        "at": "2026-12-14T18:59:54.432Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadro 1 abre com um monstro gritando 'RAAAA' que não aparece no título nem na narração. A onomatopeia está cortada na borda e há faixas borradas em cima e embaixo. A rainha do título só aparece no qu",
-          "Quadro 3: o close corta o rosto na altura do nariz e fica solto entre faixas borradas largas.",
-          "Quadro 4: o painel da rainha com o encapuzado está pequeno no meio da tela, entre faixas borradas, e o encapuzado está cortado na lateral.",
-          "Quadro 5: o balão 'useless trash' está cortado na lateral esquerda e há uma marca d'água chinesa de scan no topo.",
-          "Quadro 6: o balão 'I'm the victim' está cortado na direita e o painel não preenche a vertical."
+          "Quadro 6 totalmente preto: o short termina sem imagem, sem o impacto da luz que engole tudo",
+          "Quadro 4 é só um balão de texto em inglês sobre fundo preto, com outro balão branco cortado no canto e nenhuma arte ou personagem",
+          "Quadro 3 tem uma grande faixa preta no topo, cerca de um terço da tela, e a arte não preenche o vertical",
+          "Quadro 2 mostra dois painéis cortados com grandes áreas brancas: o rosto aparece só pela metade, com um olho, e o corpo está cortado",
+          "Quadro 5 está escurecido, com a arte pequena no centro e faixas borradas em cima e embaixo, o que apaga o clímax da transformação"
         ]
       },
       {
-        "at": "2026-12-08T01:46:03.337Z",
+        "at": "2026-12-14T19:00:20.844Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadro 2: o painel das correntes está pequeno no meio da tela, entre faixas borradas, e mostra a onomatopeia 'ARGH!' em inglês",
-          "Quadros 4, 5 e 6: o mesmo painel do homem ruivo aparece três vezes seguidas, sem zoom diferente",
-          "Quadros 4 e 5: o painel ocupa só a faixa central, com blocos borrados grandes em cima e embaixo",
-          "Quadro 6: o final é o mesmo painel escurecido, quase preto. Fecha fraco e sem impacto na frase do cliffhanger (Sophisas percebe a armadilha)",
-          "Quadro 1: aparecem margem branca e respingos de sangue nas bordas de cima e de baixo, sobras do painel vizinho"
+          "Quadro 1: abre com um objeto parado (tridente) ocupando só cerca de metade da altura, com faixas brancas em cima e embaixo, barra cinza e topo borrado",
+          "Quadro 1 não combina com a narração de abertura, que fala do caçador perdendo a cabeça, e entrega a arma antes da hora",
+          "Quadro 6: repete exatamente o painel e o recorte do quadro 1, com as mesmas margens brancas e cinza, e o final fica fraco",
+          "A estátua sombria erguendo o tridente, citada no fim da narração, não aparece em destaque em nenhum quadro",
+          "Quadro 4: dois painéis cortados juntos, com faixa branca diagonal no meio e faixas lisa e borrada em cima e embaixo, deixando o golpe confuso"
         ]
       },
       {
-        "at": "2026-12-08T01:46:34.194Z",
+        "at": "2026-12-14T19:00:50.326Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadro 1: o gancho do orbe aparece pequeno, espremido entre faixas borradas, e o balão 'MAGIC TO BECOME THE PEACE BRINGER' está cortado na esquerda",
-          "Quadro 2: o painel é quase vazio (fundo de pedra, multidão em silhueta), com o braço do examinador cortado, os balões cortados no topo e uma faixa cinza sobrando embaixo",
-          "Quadro 3: o balão 'THERE'S NOT EVEN A BIT O...' está cortado na lateral direita e o balão do topo também está cortado",
-          "Quadro 4: as pontas de balões vazios estão cortadas no topo do painel e há faixas borradas em cima e embaixo",
-          "Quadro 5: o balão 'LUMBER?' está cortado no topo e o texto 'THE WOOD CANNOT BE USED' está cortado embaixo"
+          "Quadro 1: grande faixa branca com resto de balão ocupa cerca de 40% da tela, e o rosto do vilão fica espremido embaixo, o que enfraquece o gancho",
+          "Quadros 3 e 4: mesmo painel das pedras caindo ('T... THE ENTRANCE!!') repetido em seguida, com o mesmo recorte",
+          "Quadro 5: rosto do protagonista pequeno no meio da tela, com faixa branca grande embaixo e faixas borradas em cima e embaixo",
+          "A aranha gigante e os cristais prometidos no título não aparecem em nenhum dos 6 quadros",
+          "Quadro 6: fecha com a silhueta de um lagarto, que ilustra a fala mas não mostra o protagonista nem a ameaça, deixando o final sem tensão"
         ]
       },
       {
-        "at": "2026-12-08T01:47:41.823Z",
+        "at": "2026-12-14T19:01:11.523Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Gancho fraco: o quadro 1 é a Isabella de olhos fechados falando, sem ação nem o elemento 'demônia' do título",
-          "Os quadros 1 e 2 mostram exatamente o mesmo painel em sequência",
-          "Balões em inglês legíveis nos quadros 1 e 2, que não batem com a narração em português",
-          "Balões cortados na borda superior dos quadros 3, 4 e 6",
-          "Nenhum painel preenche a vertical: todos ficam soltos no meio, com faixas borradas grandes em cima e embaixo"
+          "Quadros 1, 2 e 3 mostram o mesmo painel do vilão com escudo, quase sem mudança de enquadramento, deixando a primeira metade do short parada",
+          "O protagonista só aparece no quadro 4, embora a narração fale dele esgotado e escutando em silêncio desde o começo",
+          "Quadros 1 a 3 têm faixa borrada no topo e faixa preta/cinza na base, com pedaços de balões brancos vazios ocupando a tela",
+          "Quadro 5 tem faixas borradas grandes em cima e embaixo, e o close do olho entre os dedos fica solto no meio da tela e difícil de entender"
         ]
       },
       {
-        "at": "2026-12-08T01:48:14.171Z",
+        "at": "2026-12-14T19:01:57.211Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadro 1 abre com uma tira de 4 painéis pequenos de rostos em reação, entre faixas borradas e com balão em inglês ('Is that a demon...'). O gigante mecânico do título não aparece no gancho.",
-          "Quadro 2 repete a mesma tira do quadro 1, só com um pouco mais de zoom, e gasta o início do short.",
-          "Quadro 4 tem onomatopeias em língua estrangeira na tela, e o rosto aparece inclinado e cortado no canto.",
-          "Quadro 6 fecha com o balão 'Xiang Ye's voice!' cortado no topo, o balão 'You're alright!' visível e o painel sem preencher a vertical, com margens borradas em cima e embaixo."
+          "Quadro 6 totalmente preto: o final fica sem imagem justo na revelação do nível do protagonista",
+          "Quadro 1 é gancho fraco: protagonista de costas e parado olhando um raio distante, com faixas borradas em cima e embaixo, enquanto a narração fala em correr direto pro monstro",
+          "Quadro 4 corta a cabeça do protagonista: só aparece o tronco, com balão vazio, área branca e faixas borradas",
+          "Quadro 5 é uma tela de status em inglês, escurecida, com texto encostado nas bordas e o aviso 'vídeo completo' cobrindo os atributos",
+          "Quadro 2 tem grande área branca vazia à direita, e o painel diagonal fica espremido no lado esquerdo"
         ]
       },
       {
-        "at": "2026-12-09T06:32:27.623Z",
+        "at": "2026-12-15T21:08:25.923Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadro 1 é um prédio estático (Grupo Soonyang): não há ação nem rosto, e há uma faixa borrada na base da tela",
-          "Quadros 2, 3 e 4 são o mesmo painel do carro com faróis, repetido sem zoom nem mudança",
-          "Onomatopeias coreanas ('끼익', '탁', '이') ficaram na tela nos quadros 2 a 4 e 6",
-          "Quadro 5 tem tiras borradas em cima e embaixo do painel e o balão em inglês 'WAIT, CAN I' está cortado",
-          "Quadro 6 fecha numa silhueta de árvores com riscos verticais e um '이' gigante. Termina fraco e não mostra o lago nem a reação do protagonista"
+          "Quadros 5 e 6 são tela preta total: cerca de um terço da amostra fica sem imagem e o final termina sem impacto",
+          "Quadro 4 está escuro demais: a garota na cela, que é a revelação do final, quase não se vê, e as costas do príncipe ocupam a base da tela",
+          "Quadro 3 tem recorte ruim: faixa de outro painel no topo com um torso sem cabeça, faixa branca e dois balões vazios grandes, com os personagens pequenos no meio",
+          "Quadro 2 mantém texto grande em inglês ('Witch!') e a legenda 'O crime dela?' fica em cima dele, difícil de ler",
+          "A bruxa do título não aparece com o rosto visível em nenhum dos quadros, só como vulto no escuro"
         ]
       },
       {
-        "at": "2026-12-09T06:33:08.559Z",
+        "at": "2026-12-15T21:09:01.710Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadro 6 é tela preta: o short fecha sem imagem nenhuma, no momento do cliffhanger 'ainda estava no ensino fundamental'",
-          "Quadros 4 e 5 repetem o mesmo painel (menino de costas na escrivaninha) em sequência",
-          "Quadros 4 e 5 têm um balão de fala cortado no topo do painel",
-          "Em todos os quadros o painel ocupa só o meio da tela, com faixas borradas e ampliadas em cima e embaixo; ele não preenche a vertical",
-          "Nenhum painel mostra o elemento do título e da narração (terreno, mapa de Bundang, 140 bilhões). O gancho do quadro 1 é só o menino parado segurando um papel"
+          "Quadro 6 é tela preta total: o final não tem imagem nem impacto",
+          "Quadros 4 e 5 usam o mesmo painel em seguida, com a cabeça do personagem cortada acima da boca",
+          "Quadros 4 e 5 mostram o príncipe enquanto a narração fala de Anna se encolhendo e perguntando se ele pode matá-la",
+          "Quadro 1 abre com o colar parado, sem rosto, com faixas branca e cinza no topo e um grande balão vazio",
+          "Quadro 3 tem o painel pequeno no meio da tela, com sobra de outro painel em cima e faixas branca e cinza embaixo"
         ]
       },
       {
-        "at": "2026-12-09T06:33:56.430Z",
+        "at": "2026-12-15T21:09:32.937Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadros 4 e 5 mostram o mesmo painel (balão 'WHAT?' e cartaz de café) em sequência",
-          "Quadro 6 é tela preta: o final não tem impacto e não mostra a 'proposta que ninguém esperava'",
-          "Quadro 2 tem balões cortados em cima e embaixo, com texto em inglês",
-          "Quadros 4 e 5 têm um balão cortado no topo e o 'WHAT?' em inglês",
-          "Quadro 3 tem onomatopeia coreana cortada no canto"
+          "Quadro 1: gancho parado, só duas velas e um pedaço de balão vazio no canto, sem rosto, ameaça ou ação",
+          "Quadro 3: o olho assustado ocupa só uma faixa no meio da tela, cortado pela borda, com grande área branca e balão vazio em cima, faixa cinza embaixo e sobra borrada de outro painel no topo",
+          "Quadro 4: faixas cinza e branca no topo e sobra borrada embaixo; o protagonista aparece pequeno e de costas, no canto direito",
+          "Quadro 5: painel estreito com faixas borradas nas laterais e muito branco na metade de baixo; a lâmina dourada fica cortada e pouco legível"
         ]
       },
       {
-        "at": "2026-12-09T06:34:30.533Z",
+        "at": "2026-12-15T21:10:19.803Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Painéis não preenchem a vertical: nos quadros 1, 3, 4, 5 e 6 há faixas de fundo borrado ampliado em cima e embaixo (sobrancelhas e olhos desfocados, '100' borrado).",
-          "Balões cortados: no topo dos quadros 1, 2 e 6, e no rodapé do quadro 6 ('WOULD...').",
-          "Textos em língua estrangeira que não foram recortados: onomatopeias coreanas nos quadros 1 ('가웃') e 4 ('읍!'), e balões em inglês nos quadros 3 ('WHAT?!') e 5 ('100 TIMES.').",
-          "O gancho abre com o tio, e não com o adolescente do título. O quadro 1 é uma expressão de desdém parada, não o momento de impacto (o susto do quadro 3 seria mais forte)."
+          "Quadros 3, 4 e 5 usam o mesmo painel da fumaça com os três rostos, praticamente sem mudança, enquanto a narração passa por marca vermelha, espanto do Carter e trovão dos deuses",
+          "Quadros 1 e 2 mostram a arte só numa faixa central, com grandes áreas borradas em cima e embaixo, o que enfraquece o impacto da explosão",
+          "Quadro 2 é uma paisagem vazia e parada, com caixa branca vazia e margem branca no topo, sem nenhum personagem",
+          "Quadros 3, 4 e 5 têm faixas borradas nas laterais e rostos pequenos nos cantos, com o homem de cabelo azul cortado na borda",
+          "A cratera do título e da narração não aparece em nenhum dos 6 quadros"
         ]
       },
       {
-        "at": "2026-12-09T06:35:11.559Z",
+        "at": "2026-12-15T21:10:58.236Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "Quadro 6 é tela totalmente preta: o short termina sem imagem, justo na frase de cliffhanger sobre o avô presidente",
-          "Quadro 1 tem balões em inglês cortados no topo e embaixo ('THAT'S WHY...')",
-          "Quadro 2 é um close extremo cortado no meio do rosto (sem testa e sem boca), com faixas de fundo borrado em cima e embaixo e um balão cortado na lateral",
-          "Quadro 3 tem balões cortados em cima e embaixo e onomatopeia em coreano",
-          "Quadro 4 mostra um avião na pista, que a narração não cita em nenhum momento, com faixas borradas e onomatopeia coreana"
+          "Quadro 1: paisagem de neve com personagens minúsculos e de costas, sem rosto, ação ou monstro; o gancho visual é parado",
+          "Quadros 4 e 5: o mesmo painel aparece em seguida, só escurecido no segundo",
+          "Quadros 4 e 5: quase metade da tela é área branca/cinza com um balão vazio, e os personagens ficam pequenos na parte de baixo",
+          "Quadro 6: tela totalmente preta, sem imagem de fechamento para o cliffhanger dos feridos",
+          "Quadro 3: a narração fala da espada descendo, mas a imagem mostra o caçador com um arco"
         ]
       }
     ],
-    "updatedAt": "2026-12-09T06:35:11.559Z"
+    "updatedAt": "2026-12-15T21:10:58.236Z"
   },
   "e3fb837b56": {
     "label": "Você reescreve frases narradas ruins de um vídeo de resumo de mangá/we",
@@ -1224,7 +1263,7 @@
     "lessons": [],
     "workers": {
       "claude-code": {
-        "calls": 44,
+        "calls": 50,
         "reviewed": 0,
         "redone": 0
       },
@@ -1240,14 +1279,14 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-08T11:15:57.481Z"
+    "updatedAt": "2026-12-15T09:05:19.165Z"
   },
   "f0ce5b70be": {
     "label": "Você escolhe a imagem de cada fala de um vídeo de resumo de manhwa/web",
     "lessons": [],
     "workers": {
       "claude-code/haiku": {
-        "calls": 33939,
+        "calls": 42115,
         "reviewed": 0,
         "redone": 0
       },
@@ -1257,13 +1296,13 @@
         "redone": 0
       },
       "antigravity/haiku": {
-        "calls": 462,
+        "calls": 765,
         "reviewed": 0,
         "redone": 0
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-08T11:03:12.867Z"
+    "updatedAt": "2026-12-15T13:32:04.576Z"
   },
   "55b2e9c024": {
     "label": "Você encurta a narração de um vídeo de resumo de mangá/manhwa, em port",
@@ -1286,63 +1325,37 @@
   "edit-crops": {
     "label": "Conferência dos recortes durante a edição",
     "lessons": [
-      "Evite recortes que terminem no meio de um balão de fala ou do corpo de um personagem; prefira a borda inferior logo após o balão completo.",
-      "Evite recortes em que pernas, cabeças ou corpos de personagens encostam na borda superior ou inferior do quadro.",
-      "Evite quadros cuja borda inferior corta cabeça, ombro ou corpo de personagem; prefira o recorte que termina em sarjeta ou espaço vazio.",
-      "Evite recortes que terminem no meio de um corpo, braço, cabelo ou criatura; inclua a parte que sai pela borda.",
-      "Evite recortes em close-up em que a cabeça ou o cabelo encostam na borda superior ou lateral do quadro; prefira enquadramentos com folga acima e aos lados.",
-      "Ao escolher o quadro, priorize o que mostra o balão de fala inteiro; evite recortes em que o texto encosta na borda lateral ou inferior.",
-      "Ao escolher quadros, evite recortes que terminem no meio de um balão de fala; inclua o balão inteiro.",
-      "Evite quadros em que a cabeça ou o corpo do personagem encosta na borda inferior do recorte; prefira quadros com a figura inteira visível.",
-      "Ao escolher quadros, prefira recortes que incluam o balão inteiro; balão ou texto cortado na borda reprova o quadro.",
-      "Evite quadros em que personagem, criatura ou arma seja cortado na borda; prefira o quadro com a figura inteira ou o rosto completo."
+      "Evite quadros em que o personagem é cortado na borda inferior; prefira enquadramentos que mostrem o corpo inteiro ou até a cintura com folga.",
+      "Evite recortes em que a cabeça do personagem encosta na borda superior; prefira quadros com a cabeça inteira visível.",
+      "Evite quadros em que o corpo ou a cabeça de algum personagem encosta na borda inferior ou lateral do recorte; prefira enquadramentos com a figura inteira.",
+      "Evite quadros em que a cabeça ou o rosto do personagem encosta na borda superior ou inferior do recorte.",
+      "Evite quadros em que o objeto principal (garfo, arma) ou a cabeça de um personagem toque a borda superior ou inferior do recorte.",
+      "Evite quadros em que a cabeça ou o corpo principal encosta na borda superior ou inferior do recorte; prefira enquadramentos com a figura inteira.",
+      "Evite quadros em que o rosto ou a cabeça encostam na borda superior ou inferior do recorte; prefira quadros com a cabeça inteira dentro do enquadramento.",
+      "Evitar recortes em que a cabeça ou o corpo do personagem encosta na borda inferior do quadro; preferir quadros com a figura inteira.",
+      "Evite recortes que terminam no meio do corpo ou da cabeça de um personagem na borda inferior; prefira quadros em que a figura inteira ou a parte principal esteja contida.",
+      "Ao escolher quadros de personagem, comece o recorte acima da cabeça para não cortar o cabelo ou o rosto na borda superior."
     ],
     "workers": {
       "opus": {
-        "calls": 152,
-        "reviewed": 152,
-        "redone": 142
+        "calls": 194,
+        "reviewed": 194,
+        "redone": 176
       }
     },
     "recent": [
       {
-        "at": "2026-12-05T20:31:20.473Z",
-        "worker": "opus",
-        "ok": true,
-        "issues": []
-      },
-      {
-        "at": "2026-12-05T20:31:41.656Z",
+        "at": "2026-12-14T01:02:55.806Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "cortado",
-          "cortado",
           "cortado",
           "cortado",
           "vazio"
         ]
       },
       {
-        "at": "2026-12-07T20:18:30.767Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado",
-          "cortado",
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-07T20:20:50.881Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-07T20:31:30.542Z",
+        "at": "2026-12-14T01:59:31.855Z",
         "worker": "opus",
         "ok": false,
         "issues": [
@@ -1353,7 +1366,23 @@
         ]
       },
       {
-        "at": "2026-12-07T22:36:51.981Z",
+        "at": "2026-12-14T11:42:14.218Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "cortado",
+          "cortado"
+        ]
+      },
+      {
+        "at": "2026-12-14T11:45:52.571Z",
+        "worker": "opus",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "at": "2026-12-14T12:02:04.466Z",
         "worker": "opus",
         "ok": false,
         "issues": [
@@ -1364,115 +1393,43 @@
         ]
       },
       {
-        "at": "2026-12-07T22:47:05.430Z",
+        "at": "2026-12-14T17:40:53.321Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "cortado",
-          "cortado",
           "cortado"
         ]
       },
       {
-        "at": "2026-12-07T23:38:47.943Z",
+        "at": "2026-12-14T17:42:54.750Z",
         "worker": "opus",
         "ok": false,
         "issues": [
           "cortado",
           "cortado",
-          "cortado",
-          "cortado",
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-08T02:41:30.987Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
           "vazio",
-          "cortado",
-          "cortado",
           "cortado"
         ]
       },
       {
-        "at": "2026-12-08T02:46:34.533Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado",
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-08T03:05:22.749Z",
+        "at": "2026-12-14T17:51:42.508Z",
         "worker": "opus",
         "ok": false,
         "issues": [
           "cortado",
           "cortado",
           "cortado",
-          "cortado",
           "cortado"
         ]
       },
       {
-        "at": "2026-12-08T03:10:45.611Z",
+        "at": "2026-12-14T22:34:07.933Z",
         "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado",
-          "cortado",
-          "cortado",
-          "cortado",
-          "cortado"
-        ]
+        "ok": true,
+        "issues": []
       },
       {
-        "at": "2026-12-08T03:14:37.919Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado",
-          "cortado",
-          "cortado",
-          "cortado",
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-08T04:02:17.101Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado",
-          "cortado",
-          "cortado",
-          "cortado",
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-08T06:00:50.688Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado",
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-08T06:13:28.948Z",
-        "worker": "opus",
-        "ok": false,
-        "issues": [
-          "cortado",
-          "cortado"
-        ]
-      },
-      {
-        "at": "2026-12-08T09:15:46.375Z",
+        "at": "2026-12-14T22:37:10.869Z",
         "worker": "opus",
         "ok": false,
         "issues": [
@@ -1482,7 +1439,47 @@
         ]
       },
       {
-        "at": "2026-12-08T09:30:16.705Z",
+        "at": "2026-12-14T22:50:54.539Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "cortado",
+          "cortado",
+          "cortado"
+        ]
+      },
+      {
+        "at": "2026-12-15T07:52:38.172Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "cortado",
+          "cortado",
+          "cortado"
+        ]
+      },
+      {
+        "at": "2026-12-15T07:55:56.727Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "cortado"
+        ]
+      },
+      {
+        "at": "2026-12-15T07:55:59.174Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "cortado"
+        ]
+      },
+      {
+        "at": "2026-12-15T08:00:25.509Z",
         "worker": "opus",
         "ok": false,
         "issues": [
@@ -1494,7 +1491,16 @@
         ]
       },
       {
-        "at": "2026-12-08T09:34:58.708Z",
+        "at": "2026-12-15T08:13:33.969Z",
+        "worker": "opus",
+        "ok": false,
+        "issues": [
+          "cortado",
+          "cortado"
+        ]
+      },
+      {
+        "at": "2026-12-15T08:21:13.118Z",
         "worker": "opus",
         "ok": false,
         "issues": [
@@ -1506,26 +1512,34 @@
         ]
       },
       {
-        "at": "2026-12-08T10:46:25.913Z",
+        "at": "2026-12-15T13:28:45.534Z",
+        "worker": "opus",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "at": "2026-12-15T13:29:09.510Z",
+        "worker": "opus",
+        "ok": true,
+        "issues": []
+      },
+      {
+        "at": "2026-12-15T13:30:19.460Z",
         "worker": "opus",
         "ok": false,
         "issues": [
-          "cortado",
-          "cortado",
-          "cortado",
-          "cortado",
           "cortado"
         ]
       }
     ],
-    "updatedAt": "2026-12-08T10:46:25.913Z"
+    "updatedAt": "2026-12-15T13:30:19.460Z"
   },
   "14d3bc15eb": {
     "label": "Um vídeo narrado de mangá vai CONTINUAR com novos capítulos. Recebe as",
     "lessons": [],
     "workers": {
       "claude-code/haiku": {
-        "calls": 2,
+        "calls": 3,
         "reviewed": 0,
         "redone": 0
       },
@@ -1536,14 +1550,14 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-07T20:10:17.862Z"
+    "updatedAt": "2026-12-10T21:45:09.844Z"
   },
   "265a4777fe": {
     "label": "Você confere o enquadramento dos recortes de um vídeo de resumo de man",
     "lessons": [],
     "workers": {
       "claude-code/haiku": {
-        "calls": 2437,
+        "calls": 4207,
         "reviewed": 0,
         "redone": 0
       },
@@ -1559,7 +1573,7 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-08T11:15:12.893Z"
+    "updatedAt": "2026-12-15T13:32:50.566Z"
   },
   "2d0a24cf10": {
     "label": "Você revisa a emenda entre a ABERTURA de um vídeo narrado e as primeir",
@@ -1571,7 +1585,7 @@
         "redone": 0
       },
       "claude-code": {
-        "calls": 27,
+        "calls": 33,
         "reviewed": 0,
         "redone": 0
       },
@@ -1582,7 +1596,7 @@
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-08T11:16:02.515Z"
+    "updatedAt": "2026-12-15T09:05:21.410Z"
   },
   "40b97c4aae": {
     "label": "Responda somente em JSON.",
@@ -1633,13 +1647,18 @@
     "lessons": [],
     "workers": {
       "claude-code": {
-        "calls": 41,
+        "calls": 71,
+        "reviewed": 0,
+        "redone": 0
+      },
+      "antigravity": {
+        "calls": 2,
         "reviewed": 0,
         "redone": 0
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-08T23:44:38.677Z"
+    "updatedAt": "2026-12-15T22:05:25.694Z"
   },
   "d683146d5e": {
     "label": "Você corrige nomes em anotações de mangá. Seja conservador: na dúvida,",
@@ -1659,12 +1678,110 @@
     "lessons": [],
     "workers": {
       "claude-code/haiku": {
-        "calls": 84,
+        "calls": 474,
+        "reviewed": 0,
+        "redone": 0
+      },
+      "antigravity/haiku": {
+        "calls": 10,
         "reviewed": 0,
         "redone": 0
       }
     },
     "recent": [],
-    "updatedAt": "2026-12-09T05:34:26.052Z"
+    "updatedAt": "2026-12-15T22:06:42.058Z"
+  },
+  "895e4b9a38": {
+    "label": "Você separa CAPA DE ABERTURA DE CAPÍTULO de história em webtoon. Cada ",
+    "lessons": [],
+    "workers": {
+      "claude-code/haiku": {
+        "calls": 47,
+        "reviewed": 0,
+        "redone": 0
+      },
+      "antigravity/haiku": {
+        "calls": 6,
+        "reviewed": 0,
+        "redone": 0
+      }
+    },
+    "recent": [],
+    "updatedAt": "2026-12-15T21:42:55.675Z"
+  },
+  "f7f555884d": {
+    "label": "Você resume a narração de um vídeo de mangá em português do Brasil, em",
+    "lessons": [],
+    "workers": {
+      "claude-code/haiku": {
+        "calls": 21,
+        "reviewed": 0,
+        "redone": 0
+      }
+    },
+    "recent": [],
+    "updatedAt": "2026-12-13T16:24:13.828Z"
+  },
+  "86eec76227": {
+    "label": "Você edita um vídeo narrado de webtoon. Cada imagem é um recorte que h",
+    "lessons": [],
+    "workers": {
+      "claude-code/haiku": {
+        "calls": 70,
+        "reviewed": 0,
+        "redone": 0
+      },
+      "antigravity/haiku": {
+        "calls": 79,
+        "reviewed": 0,
+        "redone": 0
+      }
+    },
+    "recent": [],
+    "updatedAt": "2026-12-13T19:43:51.122Z"
+  },
+  "363fb3ea89": {
+    "label": "Você enquadra quadros largos de webtoon para um vídeo 16:9: só uma jan",
+    "lessons": [],
+    "workers": {
+      "claude-code/haiku": {
+        "calls": 9,
+        "reviewed": 0,
+        "redone": 0
+      },
+      "antigravity/haiku": {
+        "calls": 101,
+        "reviewed": 0,
+        "redone": 0
+      }
+    },
+    "recent": [],
+    "updatedAt": "2026-12-13T20:12:21.499Z"
+  },
+  "e654ce9df9": {
+    "label": "Você ajusta narração de vídeo de mangá em português do Brasil depois q",
+    "lessons": [],
+    "workers": {
+      "claude-code/haiku": {
+        "calls": 1,
+        "reviewed": 0,
+        "redone": 0
+      }
+    },
+    "recent": [],
+    "updatedAt": "2026-12-14T17:51:13.694Z"
+  },
+  "b4e8a90da9": {
+    "label": "Você troca UM título de um vídeo do YouTube que resume/narra um mangá,",
+    "lessons": [],
+    "workers": {
+      "claude-code": {
+        "calls": 7,
+        "reviewed": 0,
+        "redone": 0
+      }
+    },
+    "recent": [],
+    "updatedAt": "2026-12-15T21:20:24.544Z"
   }
 }

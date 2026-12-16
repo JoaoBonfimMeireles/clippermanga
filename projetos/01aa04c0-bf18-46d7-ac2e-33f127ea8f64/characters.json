@@ -1,0 +1,134 @@
+[
+ {
+  "name": "Eve",
+  "look": "loira, capa branca, armadura azul com detalhes dourados"
+ },
+ {
+  "name": "Phil",
+  "short": "Phil",
+  "look": "cabelo castanho curto, barba por fazer, avental verde, gravata amarela",
+  "aliases": [
+   "Phil da mercearia",
+   "Phil (no jogo)"
+  ]
+ },
+ {
+  "name": "Gerente",
+  "look": "homem de cabelo castanho curto, barba rala, jaqueta verde"
+ },
+ {
+  "name": "Regina Siella",
+  "short": "Regina",
+  "look": "elfa de família rica, aluna do 3º ano de Magia",
+  "aliases": [
+   "Regina",
+   "Regina Ciela"
+  ]
+ },
+ {
+  "name": "Keltus",
+  "short": "Keltus",
+  "look": "cabelo vermelho espetado, uniforme branco com dourado e ombreiras",
+  "aliases": [
+   "Keltus (provável)"
+  ]
+ },
+ {
+  "name": "Sylvia",
+  "short": "Sylvia",
+  "look": "elfa de cabelo cinza em rabo de cavalo alto, olhos verdes, uniforme branco"
+ },
+ {
+  "name": "Jolph",
+  "short": "Jolph",
+  "look": "cabelo roxo-escuro bagunçado, uniforme branco com detalhes dourados"
+ },
+ {
+  "name": "Funcionário",
+  "look": "uniforme vermelho com boné, luvas brancas"
+ },
+ {
+  "name": "Mothman",
+  "short": "Mothman",
+  "look": "mariposa humanoide, olhos vermelhos brilhantes, antenas emplumadas, pelo azul-escuro"
+ },
+ {
+  "name": "Ayla Tristar",
+  "short": "Ayla",
+  "look": "cabelo roxo longo com franja, dólmã branco e dourado, laço roxo",
+  "aliases": [
+   "Ayla",
+   "Ayla (pensamento)",
+   "bruxa do Cristal Negro"
+  ]
+ },
+ {
+  "name": "Lantica Grace",
+  "short": "Lantica",
+  "look": "cabelo verde-água em rabo, óculos redondos, casaco laranja e verde-azulado",
+  "aliases": [
+   "Lantica",
+   "Lantica (fora de quadro)",
+   "Lantica (provável)"
+  ]
+ },
+ {
+  "name": "Nephterian",
+  "short": "Nephterian",
+  "look": "cabelo castanho com ahoge, olhos verdes, uniforme branco, laço laranja",
+  "aliases": [
+   "Nephthy",
+   "Nephthy (pensamento)",
+   "Pensamento de Nephterian"
+  ]
+ },
+ {
+  "name": "Ludica",
+  "short": "Ludica",
+  "look": "cabelo branco curto, franja sobre um olho, olhos azuis, uniforme branco"
+ },
+ {
+  "name": "Sleepy",
+  "short": "Sleepy",
+  "look": "verme longo, espiral vermelha na cabeça, boca circular dentada"
+ },
+ {
+  "name": "Mooble",
+  "short": "Mooble",
+  "look": "citado na lista de reprovados; aparência não vista"
+ },
+ {
+  "name": "Riffery",
+  "short": "Riffery",
+  "look": "citado na lista de reprovados; aparência não vista"
+ },
+ {
+  "name": "Hyen",
+  "short": "Hyen",
+  "look": "citado na lista de reprovados; aparência não vista"
+ },
+ {
+  "name": "Endor",
+  "short": "Endor",
+  "look": "citado na lista de reprovados; aparência não vista"
+ },
+ {
+  "name": "Quark",
+  "short": "Quark",
+  "look": "citado na lista de reprovados; aparência não vista"
+ },
+ {
+  "name": "Ludric",
+  "short": "Ludric",
+  "look": "citado na lista de reprovados; aparência não vista"
+ },
+ {
+  "name": "Maneul",
+  "short": "Maneul",
+  "look": "citado na lista de reprovados; aparência não vista"
+ },
+ {
+  "name": "Arauto",
+  "look": "figurante que anuncia nomes, cabelo loiro, uniforme de cerimônia"
+ }
+]

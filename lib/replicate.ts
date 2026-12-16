@@ -11,6 +11,7 @@ import { getAppSettings } from '@clipper/shared/server';
 import { extractJson } from '@clipper/editing-planner';
 import { runFfmpeg } from '@clipper/video-processing';
 import { meter, type MeteredLLM } from './ai-meter';
+import { withClaudeAccounts } from './claude-accounts';
 import { createAntigravityVisionProvider } from './llm';
 import { QUALITY } from './crop-quality';
 import { logFile } from './learning';
@@ -101,7 +102,7 @@ function claude(model: StudyModel): MeteredLLM {
   if (vision) return meter(vision);
   const llm = createLLM({ ...getAppSettings(), aiProvider: 'claude-code', claudeCodeModel: model }, 'edit');
   if (!llm) throw new Error('Claude Code não encontrado neste computador');
-  return meter(llm);
+  return meter(withClaudeAccounts(llm));
 }
 
 const FORMAT = `As páginas são tiras verticais. Coordenadas são frações da página (0 a 1). Os tracinhos azuis na borda esquerda marcam cada 10% da altura (o mais comprido é 50%). As imagens vêm na ordem em que são citadas.

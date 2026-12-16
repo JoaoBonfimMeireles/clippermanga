@@ -1,0 +1,37 @@
+{
+ "sig": "54bd74526560ab68",
+ "at": "2026-12-10T22:00:30.037Z",
+ "vagas": 141,
+ "changed": [
+  {
+   "page": 786,
+   "from": "Voz de homem",
+   "to": "Rune",
+   "conf": 4
+  },
+  {
+   "page": 786,
+   "from": "Voz de homem",
+   "to": "Rune",
+   "conf": 4
+  },
+  {
+   "page": 1295,
+   "from": "Anão de óculos",
+   "to": "Kuan",
+   "conf": 4
+  },
+  {
+   "page": 1295,
+   "from": "Anão de óculos",
+   "to": "Kuan",
+   "conf": 4
+  },
+  {
+   "page": 1295,
+   "from": "Anão de óculos",
+   "to": "Kuan",
+   "conf": 4
+  }
+ ]
+}

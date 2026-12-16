@@ -37,6 +37,9 @@ export function chaptersText(p: StudioProject): string {
 /** Descrição de um short: a dele + o link do vídeo completo. */
 export const shortDescription = (desc: string, url?: string) => (url?.trim() ? `${desc.trim()}\n\n▶ Assista ao vídeo completo: ${url.trim()}` : desc.trim());
 
+/** Tira o "[1-30]" (capítulos) do fim de títulos gerados antes: o título não leva mais capítulo. */
+export const cleanTitle = (t: string) => t.replace(/\s*\[\s*\d[\d\s,–-]*\]\s*$/, '');
+
 /** Descrição completa do vídeo principal: a da IA (ou uma padrão) + a minutagem. */
 export function fullDescription(p: StudioProject): string {
   const head = p.publish?.description?.trim() || `${p.series || p.title}: a história narrada em português, capítulo por capítulo. Se curtiu, deixa o like, comenta o que achou e se inscreve para não perder os próximos capítulos!`;

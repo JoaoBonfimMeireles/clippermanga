@@ -1,0 +1,58 @@
+{
+ "jinwoo": {
+  "name": "Jin-woo",
+  "file": "jinwoo.jpg",
+  "score": 5.8,
+  "from": "748234fe-fa1e-4f81-94aa-148273264b7e",
+  "v": 2
+ },
+ "jogadores": {
+  "name": "Jogadores",
+  "file": "jogadores.jpg",
+  "score": 7,
+  "from": "748234fe-fa1e-4f81-94aa-148273264b7e",
+  "v": 2
+ },
+ "haebyul": {
+  "name": "Haebyul",
+  "file": "haebyul.jpg",
+  "score": 7,
+  "from": "748234fe-fa1e-4f81-94aa-148273264b7e",
+  "v": 2
+ },
+ "helbi": {
+  "name": "Helbi",
+  "file": "helbi.jpg",
+  "score": 8,
+  "from": "748234fe-fa1e-4f81-94aa-148273264b7e",
+  "v": 2
+ },
+ "avo": {
+  "name": "Avô",
+  "file": "avo.jpg",
+  "score": 7,
+  "from": "748234fe-fa1e-4f81-94aa-148273264b7e",
+  "v": 2
+ },
+ "yongseon": {
+  "name": "Yongseon",
+  "file": "yongseon.jpg",
+  "score": 8,
+  "from": "748234fe-fa1e-4f81-94aa-148273264b7e",
+  "v": 2
+ },
+ "lich": {
+  "name": "Lich",
+  "file": "lich.jpg",
+  "score": 7,
+  "from": "748234fe-fa1e-4f81-94aa-148273264b7e",
+  "v": 2
+ },
+ "deris": {
+  "name": "Deris",
+  "file": "deris.jpg",
+  "score": 5.7,
+  "from": "748234fe-fa1e-4f81-94aa-148273264b7e",
+  "v": 2
+ }
+}

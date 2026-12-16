@@ -1,0 +1,267 @@
+[
+ {
+  "name": "Sung Jin-woo",
+  "look": "Sung Jin-woo, Rank E; cabelo castanho escuro, moletom cinza com capuz, mochila verde, calça jeans azul",
+  "aliases": [
+   "Jin-woo",
+   "Jinwoo",
+   "Sung Jinwoo",
+   "Sung Jin-Woo",
+   "Sr. Sung",
+   "caçador Jin-woo",
+   "caçador Sung Jin-woo",
+   "Jin-woo (pensamento)",
+   "Pensamento de Jin-woo",
+   "Protagonista"
+  ],
+  "short": "Jin-woo",
+  "protagonist": true,
+  "identities": [
+   {
+    "name": "Sung Jin-woo",
+    "from": 1
+   }
+  ]
+ },
+ {
+  "name": "Kim Sang-shik",
+  "short": "Sang-Shik",
+  "look": "caçador veterano, colega de incursões de Jin-woo",
+  "aliases": [
+   "Sang-Shik",
+   "Sang-shik",
+   "Sangshik",
+   "Sr. Sang-Shik",
+   "Kim"
+  ]
+ },
+ {
+  "name": "Lee Ju-hee",
+  "short": "Ju-hee",
+  "look": "curandeira de longo cabelo laranja, cachecol rosa, casaco marrom",
+  "aliases": [
+   "Ju-hee",
+   "Joohee",
+   "Juhee",
+   "Lee Joohee"
+  ]
+ },
+ {
+  "name": "Song Chi-Yul",
+  "short": "Chi-Yul",
+  "look": "veterano de cabelo castanho curto espetado, jaqueta marrom; perde um braço",
+  "aliases": [
+   "Chi-Yul",
+   "Chi-yul",
+   "Chiyul",
+   "Sr. Chi-Yul",
+   "Sr. Song"
+  ]
+ },
+ {
+  "name": "Yoo Jin-ho",
+  "short": "Jin-ho",
+  "look": "jovem de cabelo castanho, sorridente, armadura laranja e branca brilhante",
+  "aliases": [
+   "Jin-ho",
+   "Jinho",
+   "Yoo Jinho"
+  ]
+ },
+ {
+  "name": "Hwang Dong-suk",
+  "short": "Dong-suk",
+  "look": "homem barbudo, camisa preta, espada nas costas, líder de mercenários",
+  "aliases": [
+   "Dong-suk",
+   "Dongsuk",
+   "Hwang Dongsuk",
+   "Líder Dongsuk",
+   "Dongsuk (pensamento)",
+   "Sr. Hwang",
+   "Hwang Dong-su",
+   "Dong-su",
+   "Dong-soo",
+   "Hwang Dong-soo"
+  ]
+ },
+ {
+  "name": "Bak",
+  "short": "Bak",
+  "look": "jaqueta verde acolchoada, cabelo castanho curto, sorriso largo",
+  "aliases": [
+   "Park",
+   "Sr. Bak",
+   "Bak (lembrança)"
+  ]
+ },
+ {
+  "name": "Raikan",
+  "short": "Raikan",
+  "look": "lobo vermelho com presas e armadura de aço",
+  "aliases": [
+   "Baikan",
+   "Steel Fang",
+   "Steel Fang Raikan"
+  ]
+ },
+ {
+  "name": "Guardião-estátua",
+  "look": "figura sombria de manto e chifres, olho laranja brilhante, partes verdes no corpo"
+ },
+ {
+  "name": "Gong",
+  "short": "Gong",
+  "look": "cabelo curto avermelhado, jaqueta marrom listrada"
+ },
+ {
+  "name": "Kang Tae-shik",
+  "short": "Tae-shik",
+  "look": "terno preto, cabelo azul-escuro espetado; inspetor do Departamento de Monitoramento",
+  "aliases": [
+   "Tae-shik",
+   "Gang Tae-shik",
+   "Taeshik",
+   "Tae-shik (pensamento)"
+  ]
+ },
+ {
+  "name": "Sung Jin-ah",
+  "short": "Jin-ah",
+  "look": "irmã de Jin-woo, cabelo castanho escuro, blazer azul de uniforme",
+  "aliases": [
+   "Jin-ah",
+   "Jinah",
+   "Sung Jinah",
+   "Jin-ah (pensamento)"
+  ]
+ },
+ {
+  "name": "Kasaka",
+  "short": "Kasaka",
+  "look": "cobra azul gigante, olhos laranja, presas venenosas",
+  "aliases": [
+   "Rasaka"
+  ]
+ },
+ {
+  "name": "Deus",
+  "short": "Deus",
+  "look": "Figura colossal no trono do templo, olhos brilhantes"
+ },
+ {
+  "name": "Gyu-hwan",
+  "short": "Gyu-hwan",
+  "look": "mago de cabelo escuro longo, capuz verde, luz dourada",
+  "aliases": [
+   "Gyu-wan",
+   "Gyu-hyan"
+  ]
+ },
+ {
+  "name": "Woo Jin-cheul",
+  "short": "Jin-cheul",
+  "look": "cabelo loiro-acastanhado penteado, terno escuro",
+  "aliases": [
+   "Jin-cheul",
+   "Jin-chul",
+   "Woo Jin-chul"
+  ]
+ },
+ {
+  "name": "Basilisco",
+  "look": "serpente azul gigante, escamas com marcas vermelhas, presas, olhos vermelhos brilhantes"
+ },
+ {
+  "name": "Migg",
+  "short": "Migg",
+  "look": "cabelo loiro, jaqueta amarela, círculo de cura dourado"
+ },
+ {
+  "name": "Tanque",
+  "look": "armadura cinza-azulada, espada, cabelo escuro"
+ },
+ {
+  "name": "Laura",
+  "short": "Laura",
+  "look": "mulher loira de coque, terno cinza, gravata vermelha, olhos azuis",
+  "aliases": [
+   "Lola"
+  ]
+ },
+ {
+  "name": "Gorro-laranja",
+  "look": "gorro laranja, costas à câmera, jaqueta escura"
+ },
+ {
+  "name": "Golem-chefe",
+  "look": "golem azul de cristal gigante, derrotado, rochas azuis brilhantes"
+ },
+ {
+  "name": "Aranha",
+  "look": "aranha gigante azulada, muitas patas longas, olhos vermelhos brilhantes"
+ },
+ {
+  "name": "Jun-tae",
+  "short": "Jun-tae",
+  "look": "cabelo castanho-avermelhado espetado, armadura escura, rank D",
+  "aliases": [
+   "Jun-te"
+  ]
+ },
+ {
+  "name": "Cérbero",
+  "short": "Cérbero",
+  "look": "cão infernal de três cabeças, olhos vermelhos, em chamas",
+  "aliases": [
+   "Kerberos"
+  ]
+ },
+ {
+  "name": "Cheul-bin",
+  "short": "Cheul-bin",
+  "look": "jaqueta escura com alça, do grupo de Dong-suk"
+ },
+ {
+  "name": "Proprietário",
+  "look": "voz masculina no telefone, senhorio de Jin-woo, fora do quadro"
+ },
+ {
+  "name": "Kendoísta",
+  "look": "armadura de kendo azul, máscara men, shinai de bambu"
+ },
+ {
+  "name": "Esposa",
+  "look": "voz em balões rosa; sem aparência desenhada"
+ },
+ {
+  "name": "Yoo Myeong-han",
+  "short": "Myeong-han",
+  "look": "presidente de construtora, pai de Jin-ho; visto em foto de jornal",
+  "aliases": [
+   "Myeong-han",
+   "Presidente Yoo"
+  ]
+ },
+ {
+  "name": "Centopeia",
+  "look": "centopeia gigante marrom de presas venenosas, corpo segmentado"
+ },
+ {
+  "name": "Min Beom-gyu",
+  "short": "Beom-gyu",
+  "look": "caçador de Rank S aposentado, apenas citado",
+  "aliases": [
+   "Beom-gyu"
+  ]
+ },
+ {
+  "name": "Suk-min",
+  "short": "Suk-min",
+  "look": "membro do grupo de Dong-suk"
+ },
+ {
+  "name": "Outros",
+  "look": "(aparência ainda não vista) Woo Jin-cheul, Laura, Gyu-hwan (mago), Migg, Tanque, Gorro-laranja, Kendoísta, o senhorio (Proprietário), Espo"
+ }
+]

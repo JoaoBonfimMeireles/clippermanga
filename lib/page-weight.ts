@@ -8,6 +8,13 @@ import type { StudioPage } from './types';
 
 /** Proporção altura/largura de uma página original de mangá (ex.: 1000×1526). */
 export const ORIGINAL_RATIO = 1.5;
+/** Palavras por segundo da voz do narrador, medidas nos vídeos renderizados. Usar menos que isso encurta o vídeo final. */
+export const SPEECH_WPS = 3.7;
+/** Duração média ideal por cena (segundos), limite estendido quando necessário e teto máximo absoluto. */
+export const SCENE_TARGET_SEC = 6.5;
+export const SCENE_EXTENDED_SEC = 10;
+export const SCENE_MAX_SEC = 15;
+export const sceneMaxWords = (sec = SCENE_MAX_SEC) => Math.round(sec * SPEECH_WPS);
 /** Piso: página muito pequena (banner, quadro solto) ainda conta um pouco. */
 const MIN_WEIGHT = 0.5;
 

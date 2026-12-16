@@ -1,0 +1,85 @@
+{
+ "sig": "7a67a261f4f3bd5e",
+ "at": "2026-12-13T04:44:03.477Z",
+ "protagonist": {
+  "name": "Jiang Chen",
+  "short": "Chen",
+  "aliases": [
+   "Jiang",
+   "Sr. Jiang",
+   "Sr. Chen",
+   "Boss Jiang",
+   "Boss Chen",
+   "Jiang (pensamento)",
+   "Jiang (pensa)"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "Atendente",
+   "to": "Jiu Cai",
+   "de": 166,
+   "ate": 168
+  },
+  {
+   "from": "Lei",
+   "to": "Secretária Lei",
+   "de": 292,
+   "ate": 300
+  },
+  {
+   "from": "Sr. Jiang",
+   "to": "Chen"
+  },
+  {
+   "from": "Sr. Chen",
+   "to": "Chen"
+  },
+  {
+   "from": "Boss Jiang",
+   "to": "Chen"
+  },
+  {
+   "from": "Boss Chen",
+   "to": "Chen"
+  },
+  {
+   "from": "Yao-Yao Jiayu",
+   "to": "Yao-Yao"
+  },
+  {
+   "from": "Jiayu",
+   "to": "Yao-Yao"
+  },
+  {
+   "from": "Irmão Lei",
+   "to": "Lei"
+  },
+  {
+   "from": "Sr. Zhao",
+   "to": "Chen Wu"
+  },
+  {
+   "from": "Capitão Wang",
+   "to": "Shi Wu"
+  },
+  {
+   "from": "Mr Blues",
+   "to": "Blues"
+  },
+  {
+   "from": "Sr. Yao",
+   "to": "Gerente Yao"
+  },
+  {
+   "from": "Ze Jiu Cai",
+   "to": "Jiu Cai"
+  },
+  {
+   "from": "Príncipe Nayef",
+   "to": "Nayef"
+  }
+ ],
+ "wrong": []
+}

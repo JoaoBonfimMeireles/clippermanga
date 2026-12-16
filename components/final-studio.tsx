@@ -2,6 +2,7 @@
 // Etapa 3 em página própria (/p/<id>/final): vídeo final, partes clicáveis (pula no vídeo e edita o texto/duração),
 // polir com IA, palavras cortadas, imagem inicial, renderizar de novo, o material de publicação e, embaixo, os shorts.
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { DownloadMp4 } from './download-mp4';
 import { useStickBottom } from './use-stick-bottom';
 import type { JobInfo, StudioProject } from '@/lib/types';
 import { baseOf, shotsDelta, type ShotsBase } from '@/lib/shots-merge';
@@ -113,9 +114,7 @@ export function FinalStudio({ id }: { id: string }) {
         <span className="ml-auto flex flex-wrap items-center gap-2">
           <PublishedButton id={id} p={p} onChanged={load} />
           {p.lastRender && (
-            <a className="btn" href={`/api/file?project=${p.id}&video=1&download=1`}>
-              Baixar MP4
-            </a>
+            <DownloadMp4 project={p} className="btn" />
           )}
           {p.lastRender && (
             <a className="btn-primary" href={`/p/${id}/publicar`}>

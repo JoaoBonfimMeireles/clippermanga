@@ -16,6 +16,7 @@ import { estimateSpeechSeconds } from './voice';
 import { projectDir, readProject, updateProject } from './store';
 import { autoFill, cropPx, effSize } from './camera';
 import { renderProject } from './render';
+import { shortSrt } from './subs';
 import { toVertical as toVerticalPages } from './vertical';
 const toVertical = (s: Shot, p: StudioProject, aspect: number, frame?: Rect) => toVerticalPages(s, p.pages, aspect, frame);
 import { runFfmpeg } from '@clipper/video-processing';
@@ -111,6 +112,7 @@ async function renderPlan(projectId: string, items: PlanItem[], ctx: JobCtx, sig
     // enquadramento 9:16 das tiras altas (lib/vertical-framing.ts) e imagem extra das falas longas; calculado uma vez por short
     const partShots = it.parts.map((pt) => p.shots[idx.get(pt.shot)!]);
     const { frames, extra } = computeVerticalFrames(p, it.parts.map((pt, j) => ({ shot: partShots[j], secs: partSeconds(dur[idx.get(pt.shot)!], pt.text), others: partShots.filter((_, q) => q !== j) })));
+    let srt = ''; // legenda .srt do render que ficou valendo
     const renderParts = async (parts: ShortPart[], tag: string) => {
       const slice0 = parts.map((pt, j) => {
         const s0 = p.shots[idx.get(pt.shot)!];
@@ -129,9 +131,10 @@ async function renderPlan(projectId: string, items: PlanItem[], ctx: JobCtx, sig
       if (it.bannerText && slice.length) slice[0] = { ...slice[0], shortBanner: it.bannerText };
       const lastShot = p.shots[idx.get(parts[parts.length - 1].shot)!];
       const shots = withCta(p, slice, lastShot, w / h, frames[lastShot.id], ctaFor(it.id));
-      const variant: StudioProject = { ...p, format: 'vertical', shots, endSilence: SHORT_END_SILENCE };
+      // short sempre sai com a legenda pt-BR na imagem, mesmo com a legenda desligada no vídeo principal
+      const variant: StudioProject = { ...p, format: 'vertical', subtitles: true, shots, endSilence: SHORT_END_SILENCE };
       const name = `short_${stamp}_${k + 1}_${it.mode}${tag}`;
-      return renderProject(projectId, { ...ctx, progress: (x, m) => ctx.progress(lo + x * span, `Short ${k + 1}/${items.length}: ${m ?? ''}`) }, signal, { extra: { project: variant, outDir, name, tail: true } });
+      return renderProject(projectId, { ...ctx, progress: (x, m) => ctx.progress(lo + x * span, `Short ${k + 1}/${items.length}: ${m ?? ''}`) }, signal, { extra: { project: variant, outDir, name, tail: true, onSegments: (g) => void (srt = shortSrt(shots, g, p.cutWords)) } });
     };
     const secsOf = (parts: ShortPart[]) => parts.reduce((a, pt) => a + partSeconds(dur[idx.get(pt.shot)!], pt.text), 0);
     let file = await renderParts(it.parts, '');
@@ -184,6 +187,7 @@ async function renderPlan(projectId: string, items: PlanItem[], ctx: JobCtx, sig
       tags: it.tags,
       file: path.relative(projectDir(projectId), file).replace(/\\/g, '/'),
       duration: real,
+      srt,
       at: new Date().toISOString(),
     });
   }
@@ -221,8 +225,10 @@ export async function renderOneShort(projectId: string, shortId: string, from: n
   const outDir = path.join('videos', 'shorts');
   const name = `short_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}_${from + 1}-${to + 1}`;
   ctx.log(`Short "${sh.title}": partes ${from + 1}–${to + 1} (${Math.round(total)} s)`);
+  const shots = withCta(p, keep.map((i) => toVerticalPages(p.shots[i], p.pages, w / h, frames[p.shots[i].id])), p.shots[keep[keep.length - 1]], w / h, undefined, ctaFor(sh.id)).map((s, k) => (k === 0 && sh.bannerText ? { ...s, shortBanner: sh.bannerText } : s));
+  let srt = '';
   const file = await renderProject(projectId, ctx, signal, {
-    extra: { project: { ...p, format: 'vertical', endSilence: SHORT_END_SILENCE, shots: withCta(p, keep.map((i) => toVerticalPages(p.shots[i], p.pages, w / h, frames[p.shots[i].id])), p.shots[keep[keep.length - 1]], w / h, undefined, ctaFor(sh.id)).map((s, k) => (k === 0 && sh.bannerText ? { ...s, shortBanner: sh.bannerText } : s)) }, outDir, name, tail: true },
+    extra: { project: { ...p, format: 'vertical', subtitles: true, endSilence: SHORT_END_SILENCE, shots }, outDir, name, tail: true, onSegments: (g) => void (srt = shortSrt(shots, g, p.cutWords, cuts)) },
   });
   // pedaços cortados em segundos: tira do vídeo e do áudio do short já renderizado
   let finalDur = (await audioDuration(file)) || total;
@@ -240,7 +246,7 @@ export async function renderOneShort(projectId: string, shortId: string, from: n
     const s = cur.shorts?.find((x) => x.id === shortId);
     if (!s) return;
     old = s.file;
-    Object.assign(s, { from, to, fromId: p.shots[from].id, toId: p.shots[to].id, skip: [...skip].filter((x) => keep.every((i) => p.shots[i].id !== x)), cuts, frames, file: rel, duration: Math.round(finalDur * 10) / 10, at: new Date().toISOString() });
+    Object.assign(s, { from, to, fromId: p.shots[from].id, toId: p.shots[to].id, skip: [...skip].filter((x) => keep.every((i) => p.shots[i].id !== x)), cuts, frames, srt, file: rel, duration: Math.round(finalDur * 10) / 10, at: new Date().toISOString() });
   });
   if (old && old !== rel) fs.rmSync(path.join(projectDir(projectId), old), { force: true });
   return `Short "${sh.title}" renderizado: ${Math.round(total)} s`;

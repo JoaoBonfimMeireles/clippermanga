@@ -363,7 +363,7 @@ function ShortEditor({
                   pages={p.pages}
                   selected={Math.max(0, kept.indexOf(cur))}
                   onSelect={() => {}}
-                  subtitles={!!p.subtitles}
+                  subtitles
                   externalTime={Math.max(0, rel - (relStart.get(cur) ?? 0))}
                   hideControls
                 />
@@ -606,6 +606,19 @@ function ShortEditor({
   );
 }
 
+/** Nome de arquivo do short (o vídeo e a legenda saem com o mesmo nome). */
+const fileName = (title: string, k: number) => title.replace(/[<>:"/\\|?*#]/g, '').trim().slice(0, 60) || `short_${k + 1}`;
+
+function downloadText(name: string, text: string) {
+  setTimeout(() => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'application/x-subrip;charset=utf-8' }));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }, 500);
+}
+
 export function ShortsPanel({
   p,
   jobs,
@@ -784,9 +797,10 @@ export function ShortsPanel({
                     <CopyBtn text={s.title} label="Título" />
                     <CopyBtn text={shortDescription(s.description, p.fullVideoUrl)} label="Descrição" />
                     <CopyBtn text={tags} label="Tags" />
-                    <a className="btn px-2 py-0.5 text-xs" href={fileUrl(p.id, s.file, s.at)} download={`${s.title.replace(/[<>:"/\\|?*#]/g, '').trim().slice(0, 60) || `short_${k + 1}`}.mp4`}>
+                    <a className="btn px-2 py-0.5 text-xs" href={fileUrl(p.id, s.file, s.at)} download={`${fileName(s.title, k)}.mp4`} onClick={() => s.srt && downloadText(`${fileName(s.title, k)}.pt-BR.srt`, s.srt)}>
                       ⬇ Baixar
                     </a>
+                    {!s.srt && <span className="text-[11px] text-amber-500" title="Feito antes das legendas: renderize o short de novo">sem legenda .srt</span>}
                   </div>
                 </div>
               </article>

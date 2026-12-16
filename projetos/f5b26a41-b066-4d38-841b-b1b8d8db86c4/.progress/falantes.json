@@ -1,0 +1,624 @@
+{
+ "sig": "8b1e49b3391ef064",
+ "at": "2026-12-14T21:55:44.448Z",
+ "vagas": 97,
+ "changed": [],
+ "unsure": [
+  {
+   "page": 23,
+   "label": "Estudante enfurecido",
+   "text": "Você disse que tudo que eu precisava fazer era confiar.",
+   "candidates": []
+  },
+  {
+   "page": 30,
+   "label": "Oficial da corte",
+   "text": "Sim, vou repetir uma vez mais. Por decreto imperial, toda a sua autoridade como presidente do conselho estudantil e seus privilégios são retirados neste momento",
+   "candidates": []
+  },
+  {
+   "page": 30,
+   "label": "Oficial da corte",
+   "text": "Sim, retirados.",
+   "candidates": []
+  },
+  {
+   "page": 32,
+   "label": "Homem loiro gritando",
+   "text": "Destituído!!!",
+   "candidates": []
+  },
+  {
+   "page": 36,
+   "label": "Figura de manto branco",
+   "text": "Quem é o veterano que decorou as regras da academia Zephryn que ninguém lê?",
+   "candidates": []
+  },
+  {
+   "page": 37,
+   "label": "Loira de trança",
+   "text": "Hã? Espera... Artigo 1, Seção 8 é...",
+   "candidates": []
+  },
+  {
+   "page": 39,
+   "label": "Loira de trança",
+   "text": "Que bobagem é essa...!",
+   "candidates": []
+  },
+  {
+   "page": 42,
+   "label": "Elfa de cabelo prateado",
+   "text": "Eu consigo sobreviver.",
+   "candidates": []
+  },
+  {
+   "page": 46,
+   "label": "Voz de mulher",
+   "text": "Espera!",
+   "candidates": [
+    "Eve"
+   ]
+  },
+  {
+   "page": 50,
+   "label": "Voz de homem",
+   "text": "Mestre Wolfram!!",
+   "candidates": []
+  },
+  {
+   "page": 59,
+   "label": "Voz de homem",
+   "text": "Wolfram, seu idiota sem cérebro.",
+   "candidates": []
+  },
+  {
+   "page": 59,
+   "label": "Voz de homem",
+   "text": "Como você torrou tanto dinheiro?",
+   "candidates": []
+  },
+  {
+   "page": 84,
+   "label": "Voz de homem",
+   "text": "Você vê as árvores, mas não a floresta.",
+   "candidates": []
+  },
+  {
+   "page": 84,
+   "label": "Voz de homem",
+   "text": "Você esqueceu que aqui em Zephryn, só...",
+   "candidates": []
+  },
+  {
+   "page": 84,
+   "label": "homem de bandana laranja",
+   "text": "O presidente do conselho estudantil está acima de nós?",
+   "candidates": []
+  },
+  {
+   "page": 112,
+   "label": "Dono da propriedade",
+   "text": "Estou um pouco atrasado.",
+   "candidates": []
+  },
+  {
+   "page": 151,
+   "label": "Voz de homem",
+   "text": "Vou ficar de olho em você.",
+   "candidates": []
+  },
+  {
+   "page": 158,
+   "label": "Voz de mulher",
+   "text": "Ele realmente só entrega...",
+   "candidates": []
+  },
+  {
+   "page": 164,
+   "label": "Loiro de jaqueta vermelha",
+   "text": "Qual é o seu próximo plano?",
+   "candidates": []
+  },
+  {
+   "page": 182,
+   "label": "mulher ruiva",
+   "text": "Olá, princesa. Parabéns por se tornar presidente do conselho estudantil.",
+   "candidates": []
+  },
+  {
+   "page": 183,
+   "label": "mulher ruiva",
+   "text": "Estou ansiosa pela sua pesquisa sobre teoria da magia da luz.",
+   "candidates": []
+  },
+  {
+   "page": 184,
+   "label": "mulher ruiva",
+   "text": "Aliás, princesa, você é magnífica. Fiquei profundamente tocada pela sua graça.",
+   "candidates": []
+  },
+  {
+   "page": 200,
+   "label": "Voz de pessoa fora do quadro",
+   "text": "Fiquei me perguntando o que vocês estavam aprontando...",
+   "candidates": []
+  },
+  {
+   "page": 201,
+   "label": "figura de cima",
+   "text": "O que você está tramando?",
+   "candidates": []
+  },
+  {
+   "page": 215,
+   "label": "Voz de homem",
+   "text": "Eve von Lohengrin.",
+   "candidates": []
+  },
+  {
+   "page": 217,
+   "label": "Elfa de rabo de cavalo",
+   "text": "Não está com cheiro estranhamente doce na sala do conselho estudantil?",
+   "candidates": [
+    "Lantica"
+   ]
+  },
+  {
+   "page": 218,
+   "label": "Mulher de cabelo castanho",
+   "text": "Vamos dissolver isso em silêncio e comer.",
+   "candidates": [
+    "Nephterian"
+   ]
+  },
+  {
+   "page": 219,
+   "label": "Mulher de cabelo castanho",
+   "text": "Vou te deixar viver mais um pouco, Wolfram. Quando eu comer todos esses doces e levar seus bens à falência...",
+   "candidates": [
+    "Nephterian"
+   ]
+  },
+  {
+   "page": 219,
+   "label": "Mulher de cabelo castanho",
+   "text": "Esse será o seu fim, Wolfram.",
+   "candidates": [
+    "Nephterian"
+   ]
+  },
+  {
+   "page": 295,
+   "label": "Voz de homem",
+   "text": "Bom trabalho.",
+   "candidates": []
+  },
+  {
+   "page": 297,
+   "label": "Garota de cabelo laranja",
+   "text": "Sinceramente... nunca vi uma técnica dessas na vida.",
+   "candidates": []
+  },
+  {
+   "page": 299,
+   "label": "Homem de cabelo branco",
+   "text": "...nunca nem tentou?",
+   "candidates": [
+    "Ludica"
+   ]
+  },
+  {
+   "page": 314,
+   "label": "Ele",
+   "text": "Wolfram, seu louco desgraçado! Como você gastou dinheiro desse jeito?!",
+   "candidates": []
+  },
+  {
+   "page": 315,
+   "label": "Garota de cabelo rosa",
+   "text": "Se você arruinar as finanças assim... o que devo fazer com o orçamento deste ano?!",
+   "candidates": []
+  },
+  {
+   "page": 328,
+   "label": "figura de capa clara",
+   "text": "Acho que consigo juntar a proposta de orçamento com isso.",
+   "candidates": [
+    "Eve"
+   ]
+  },
+  {
+   "page": 328,
+   "label": "figura de casaco escuro",
+   "text": "Que bom ouvir isso. Boa sorte!",
+   "candidates": []
+  },
+  {
+   "page": 344,
+   "label": "Voz de mulher",
+   "text": "Você já bateu a cota de hoje?",
+   "candidates": [
+    "Ayla"
+   ]
+  },
+  {
+   "page": 349,
+   "label": "garoto de cabelo rosa",
+   "text": "Hehe...",
+   "candidates": []
+  },
+  {
+   "page": 350,
+   "label": "garoto de cabelo rosa",
+   "text": "Um golpe...",
+   "candidates": []
+  },
+  {
+   "page": 350,
+   "label": "garoto de cabelo rosa",
+   "text": "Acertei um golpe... veterano...",
+   "candidates": []
+  },
+  {
+   "page": 364,
+   "label": "Voz de homem",
+   "text": "Vou derrubar esse plebeu com um único golpe.",
+   "candidates": []
+  },
+  {
+   "page": 367,
+   "label": "Voz de homem",
+   "text": "Você não vai pagar pelo shake?",
+   "candidates": []
+  },
+  {
+   "page": 377,
+   "label": "Voz de homem",
+   "text": "Nephterian.",
+   "candidates": [
+    "Keltus"
+   ]
+  },
+  {
+   "page": 442,
+   "label": "Ele",
+   "text": "Ayla.",
+   "candidates": []
+  },
+  {
+   "page": 451,
+   "label": "Voz de homem",
+   "text": "Você terminou de pré-aquecer a fritadeira?",
+   "candidates": []
+  },
+  {
+   "page": 452,
+   "label": "Voz de mulher",
+   "text": "'Isso'...? Vamos mesmo fazer isso?",
+   "candidates": [
+    "Nephterian"
+   ]
+  },
+  {
+   "page": 452,
+   "label": "Voz de mulher",
+   "text": "Isso é perigoso demais!",
+   "candidates": [
+    "Nephterian"
+   ]
+  },
+  {
+   "page": 452,
+   "label": "Voz de homem",
+   "text": "Vou dar um bônus de desempenho para vocês.",
+   "candidates": []
+  },
+  {
+   "page": 463,
+   "label": "mulher de cabelo castanho",
+   "text": "Não param de chegar!",
+   "candidates": []
+  },
+  {
+   "page": 463,
+   "label": "loira de olhar bravo",
+   "text": "Nephterian!",
+   "candidates": []
+  },
+  {
+   "page": 466,
+   "label": "Aluno",
+   "text": "O que é esse pão com furo?",
+   "candidates": []
+  },
+  {
+   "page": 466,
+   "label": "Aluno",
+   "text": "Esse cheiro também está absurdo!",
+   "candidates": []
+  },
+  {
+   "page": 466,
+   "label": "Aluno",
+   "text": "Espera, eles fritaram pão...?",
+   "candidates": []
+  },
+  {
+   "page": 466,
+   "label": "Aluno",
+   "text": "Que ideia maluca!",
+   "candidates": []
+  },
+  {
+   "page": 466,
+   "label": "Aluno",
+   "text": "Me dá esse também!!",
+   "candidates": []
+  },
+  {
+   "page": 466,
+   "label": "Aluno",
+   "text": "Eu também! Quero dez!",
+   "candidates": []
+  },
+  {
+   "page": 475,
+   "label": "Torcedor de uniforme branco",
+   "text": "Amamos você, bruxa do Cristal Negro!",
+   "candidates": []
+  },
+  {
+   "page": 475,
+   "label": "Torcedor de uniforme branco",
+   "text": "Vice-campeão acima do melhor aluno!",
+   "candidates": []
+  },
+  {
+   "page": 475,
+   "label": "Torcedor de uniforme branco",
+   "text": "Nosso eterno número dois!",
+   "candidates": []
+  },
+  {
+   "page": 481,
+   "label": "Voz de mulher",
+   "text": "Mencionar 'Abaixo Wolfram' só uma vez...",
+   "candidates": []
+  },
+  {
+   "page": 492,
+   "label": "Garoto de cabelo rosa",
+   "text": "Entendido, senior!",
+   "candidates": []
+  },
+  {
+   "page": 494,
+   "label": "Garoto de cabelo rosa",
+   "text": "Então...",
+   "candidates": []
+  },
+  {
+   "page": 494,
+   "label": "Garoto de cabelo rosa",
+   "text": "Aqui eu vou!",
+   "candidates": []
+  },
+  {
+   "page": 511,
+   "label": "Voz de homem",
+   "text": "Impressionante. Você tem um truque na manga.",
+   "candidates": []
+  },
+  {
+   "page": 517,
+   "label": "Mulher de cabelo prateado",
+   "text": "O v-vencedor é...!",
+   "candidates": []
+  },
+  {
+   "page": 567,
+   "label": "Aldeão de cabelo castanho",
+   "text": "Por quê...?",
+   "candidates": []
+  },
+  {
+   "page": 568,
+   "label": "Ele",
+   "text": "Você já fez coisas ruins demais.",
+   "candidates": []
+  },
+  {
+   "page": 571,
+   "label": "Loiro de uniforme branco",
+   "text": "Então, o Wolfram consegue...?",
+   "candidates": [
+    "Arauto"
+   ]
+  },
+  {
+   "page": 573,
+   "label": "Figura de cabelo preto",
+   "text": "Oh, é Ludica.",
+   "candidates": []
+  },
+  {
+   "page": 612,
+   "label": "Ela",
+   "text": "Como disse o Wolfram, a Ludica não está com sono nenhum.",
+   "candidates": []
+  },
+  {
+   "page": 613,
+   "label": "Ele",
+   "text": "Eu nunca imaginei...",
+   "candidates": []
+  },
+  {
+   "page": 614,
+   "label": "Ele",
+   "text": "Nephterian, você não está com sono?",
+   "candidates": []
+  },
+  {
+   "page": 615,
+   "label": "Ele",
+   "text": "Então, vamos limpá-los de verdade?",
+   "candidates": []
+  },
+  {
+   "page": 642,
+   "label": "homem de cabelo loiro",
+   "text": "Entendi...",
+   "candidates": []
+  },
+  {
+   "page": 752,
+   "label": "Voz de mulher",
+   "text": "...Wolfram,",
+   "candidates": [
+    "Ayla"
+   ]
+  },
+  {
+   "page": 753,
+   "label": "Voz fora do quadro",
+   "text": "Isso também faz parte do seu grande plano?",
+   "candidates": [
+    "Lantica"
+   ]
+  },
+  {
+   "page": 780,
+   "label": "Voz de fora da fatia",
+   "text": "...aceito quando nossa rebelião vencer.",
+   "candidates": []
+  },
+  {
+   "page": 794,
+   "label": "Criatura branca",
+   "text": "Eeeek...! N-não!",
+   "candidates": []
+  },
+  {
+   "page": 795,
+   "label": "Voz de estudante",
+   "text": "Por favor...!",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Loira de tranças",
+   "text": "Dois donuts de morango, por favor.",
+   "candidates": []
+  },
+  {
+   "page": 855,
+   "label": "Loira de tranças",
+   "text": "Obrigada pelos donuts!",
+   "candidates": []
+  },
+  {
+   "page": 858,
+   "label": "Mulher de cabelo loiro-alaranjado",
+   "text": "Não está chocado?",
+   "candidates": []
+  },
+  {
+   "page": 858,
+   "label": "Mulher de cabelo loiro-alaranjado",
+   "text": "Você se esforça tanto para virar a página, mas continua marcado.",
+   "candidates": []
+  },
+  {
+   "page": 863,
+   "label": "Falante fora do quadro",
+   "text": "Certo, foi isso.",
+   "candidates": [
+    "Eve"
+   ]
+  },
+  {
+   "page": 863,
+   "label": "Falante fora do quadro",
+   "text": "Bem... não faço ideia do que ele está fazendo.",
+   "candidates": [
+    "Eve"
+   ]
+  },
+  {
+   "page": 869,
+   "label": "Figura de cabelo escuro",
+   "text": "Mas sem uma vitória decisiva...",
+   "candidates": []
+  },
+  {
+   "page": 869,
+   "label": "Figura de cabelo escuro",
+   "text": "Eu talvez tivesse olhado para ele de outro jeito do que olho agora.",
+   "candidates": []
+  },
+  {
+   "page": 869,
+   "label": "Figura de cabelo escuro",
+   "text": "Isso vai ser visto como vergonha para Ayla.",
+   "candidates": []
+  },
+  {
+   "page": 870,
+   "label": "Ele",
+   "text": "Me desculpe, Keltus...",
+   "candidates": []
+  },
+  {
+   "page": 870,
+   "label": "Ele",
+   "text": "Foi tudo por minha causa...",
+   "candidates": []
+  },
+  {
+   "page": 871,
+   "label": "Garota de tranças",
+   "text": "Olá, Donut Senior~!",
+   "candidates": []
+  },
+  {
+   "page": 871,
+   "label": "Garota de tranças",
+   "text": "A presidente Eve disse que podíamos falar casualmente com você!",
+   "candidates": []
+  },
+  {
+   "page": 872,
+   "label": "Garota de cabelo vermelho",
+   "text": "Não, sério, é isso que eles disseram! Não é hilário?",
+   "candidates": []
+  },
+  {
+   "page": 890,
+   "label": "Garota de trança loira",
+   "text": "Obrigada, veterano do donut!",
+   "candidates": []
+  },
+  {
+   "page": 890,
+   "label": "Garota de trança loira",
+   "text": "Morango é o melhor!",
+   "candidates": []
+  },
+  {
+   "page": 892,
+   "label": "Voz de homem",
+   "text": "Príncipe...!",
+   "candidates": []
+  },
+  {
+   "page": 908,
+   "label": "figura de cabelo castanho",
+   "text": "Bem... isso é verdade.",
+   "candidates": [
+    "Nephterian"
+   ]
+  }
+ ]
+}

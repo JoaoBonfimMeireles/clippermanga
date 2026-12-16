@@ -19,6 +19,7 @@ import { projectDir, readProject, updateProject } from './store';
 import type { JobCtx } from './jobs';
 import { joinTimelineText } from './join-timeline';
 import type { PublishInfo, Rect, StudioProject } from './types';
+import { cleanTitle } from './youtube';
 
 const W = 1280;
 const H = 720;
@@ -31,7 +32,7 @@ const IMAGE_MODELS = () =>
 
 const SYSTEM_META = `Você cria o material de publicação de um vídeo do YouTube que resume/narra um mangá, em português do Brasil.
 Responda só JSON: {"titles": string[3], "description": string, "tags": string[]}.
-- titles: EXATAMENTE 3 títulos DIFERENTES para teste A/B (ângulos diferentes do gancho: ex. poder/ação, mistério/curiosidade, personagem/conflito), SEM colchetes e sem número de capítulo (o app acrescenta). Cada um com até 85 caracteres.
+- titles: EXATAMENTE 3 títulos DIFERENTES para teste A/B (ângulos diferentes do gancho: ex. poder/ação, mistério/curiosidade, personagem/conflito), SEM colchetes, sem número de capítulo e sem "Parte N" (a parte o app acrescenta). Cada um com até 85 caracteres.
 - Regras de cada título: MUITO chamativo: descubra o GANCHO de interesse principal da obra (o que faz o público desse gênero clicar: harém/romance com várias garotas, dinheiro/fortuna/ficar rico/milionário, poder/força/influência/subir de nível, guerra/batalhas/exército, vingança, sobrevivência no apocalipse, etc.) e foque o título NELE, de forma bem chamativa e exagerada no bom sentido (ex.: obra sobre ter uma mansão no apocalipse e ficar rico → "Ele ficou MILIONÁRIO no fim do mundo com uma mansão secreta"). Use palavras fortes, números e MAIÚSCULAS em 1-2 palavras-chave; fiel à história, sem mentir nem prometer o que não acontece.
 - description: 3 a 5 parágrafos curtos em pt-BR: gancho inicial sem spoiler do final, do que se trata o vídeo (obra e capítulos), 2 a 4 linhas com marcos da história, convite para comentar/curtir/se inscrever, e no fim 3 a 5 hashtags. Natural, sem exagero de emojis.
 - tags: 15 a 25 tags curtas (nome da obra, personagens, gênero, "mangá", "resumo de mangá", "anime", variações em inglês quando comuns), sem "#", total abaixo de 480 caracteres.`;
@@ -43,6 +44,18 @@ Responda só JSON: {"page": number, "focus": {"x0": n, "y0": n, "x1": n, "y1": n
 - focus: recorte desse quadro em frações da página (0..1), preferindo região sem balões de fala, mais largo que alto se possível.
 - text: 2 a 5 palavras em MAIÚSCULAS, pt-BR, que dão vontade de clicar (sem spoiler do final).
 - imagePrompt: em inglês, descrição de uma thumbnail 16:9 no estilo das referências e do pedido (composição, cores, personagem, expressão, estilo mangá/anime), incluindo o texto grande "<text>" escrito na imagem.`;
+
+const SYSTEM_TITLE = `Você troca UM título de um vídeo do YouTube que resume/narra um mangá, em português do Brasil.
+Responda só JSON: {"title": string}.
+- Escreva um título NOVO, diferente de todos os já existentes (outra frase e outro ângulo do gancho, não só palavras trocadas), SEM colchetes, sem número de capítulo e sem "Parte N". Até 85 caracteres.
+- MUITO chamativo: use o gancho de interesse principal da obra, palavras fortes e MAIÚSCULAS em 1-2 palavras-chave; fiel à história, sem mentir nem prometer o que não acontece.`;
+
+/** Título da IA sem colchetes, com o " - Parte N" da série e no limite de 100 caracteres do YouTube. */
+function withPart(title: string, p: StudioProject): string {
+  const tag = p.part?.number ? ` - Parte ${p.part.number}` : '';
+  const t = title.replace(/\s*\[[^\]]*\]\s*$/, '').replace(/\s*-\s*Parte\s+\d+\s*$/i, '').trim();
+  return `${t.length + tag.length > 100 ? t.slice(0, 100 - tag.length).replace(/\s+\S*$/, '').trim() : t}${tag}`;
+}
 
 const hash = (s: string) => createHash('sha1').update(s).digest('hex').slice(0, 12);
 const clamp = (x: unknown, d: number) => (typeof x === 'number' && isFinite(x) ? Math.min(1, Math.max(0, x)) : d);
@@ -156,8 +169,33 @@ export interface PublishInput {
   prompt: string;
   /** Imagens de referência enviadas agora (nome + conteúdo). Sem nenhuma, reaproveita as da última vez. */
   refs: { name: string; data: Buffer }[];
-  /** Capítulos que o vídeo cobre (ex.: "1-2"): vai entre colchetes no fim de cada título. */
-  chapters?: string;
+}
+
+/** Outra sugestão para UM dos títulos A/B/C; os outros dois, a descrição e as tags ficam como estão. */
+export async function regenerateTitle(projectId: string, index: number, prompt: string, ctx: JobCtx, signal: AbortSignal): Promise<string> {
+  const p = readProject(projectId);
+  if (!p?.publish) throw new Error('Gere o título, a descrição e as tags primeiro');
+  const titles = (p.publish.titles?.length ? p.publish.titles : [p.publish.title]).map(cleanTitle);
+  if (!(index >= 0 && index < titles.length)) throw new Error('Título inválido');
+  const llm = createMangaLLM({ paidGate: ctx.paid, noClaude: ctx.noClaude });
+  llm.onNotice = ctx.log;
+  ctx.progress(0.1, `Escrevendo outro título ${'ABC'[index]}`);
+  const raw = await llm.complete({
+    system: SYSTEM_TITLE,
+    prompt: `${projectContext(p)}\n\nTítulos que já existem (não repita):\n${titles.map((t) => `- ${t}`).join('\n')}\n\nTítulo a trocar: ${titles[index]}${prompt.trim() ? `\n\nPedido do usuário (tom do título, o que destacar): ${prompt.trim()}` : ''}`,
+    maxTokens: 600,
+    temperature: 0.9,
+    signal,
+  });
+  const fresh = String((extractJson(raw) as { title?: unknown }).title ?? '').trim();
+  if (!fresh) throw new Error('A IA não devolveu o título; tente de novo');
+  updateProject(projectId, (cur) => {
+    if (!cur.publish) return;
+    const list = (cur.publish.titles?.length ? cur.publish.titles : [cur.publish.title]).map(cleanTitle);
+    list[index] = withPart(fresh, cur);
+    cur.publish = { ...cur.publish, titles: list, title: list[0], prompt };
+  });
+  return `Título ${'ABC'[index]} trocado`;
 }
 
 export async function generatePublish(projectId: string, input: PublishInput, ctx: JobCtx, signal: AbortSignal): Promise<string> {
@@ -216,13 +254,10 @@ export async function generatePublish(projectId: string, input: PublishInput, ct
 
 ${timeline}` };
   updateProject(projectId, (cur) => {
-    // [capítulos] no fim de cada título (o app acrescenta, a IA não): 1 capítulo = [1]; vários = [1-2]
-    const tag = `${cur.part?.number ? ` - Parte ${cur.part.number}` : ''}${input.chapters?.trim() ? ` [${input.chapters.trim()}]` : ''}`;
-    const cut = (t: string) => `${t.length + tag.length > 100 ? t.slice(0, 100 - tag.length).replace(/\s+\S*$/, '').trim() : t}${tag}`;
-    const titles = (meta!.titles?.length ? meta!.titles : [meta!.title]).map(cut);
+    const titles = (meta!.titles?.length ? meta!.titles : [meta!.title]).map((t) => withPart(t, cur));
     // parte de série: o link das partes anteriores entra na descrição (o gancho de abertura manda a pessoa procurar ali)
     if (cur.part?.recapUrl?.trim() && !meta!.description.includes(cur.part.recapUrl.trim())) meta!.description = `▶ Assista às partes anteriores: ${cur.part.recapUrl.trim()}\n\n${meta!.description}`;
-    cur.publish = { ...(cur.publish ?? { thumbs: [], thumbText: '', at: '' }), ...meta!, title: titles[0], titles, chapters: input.chapters?.trim() || undefined, prompt: input.prompt, refs, at: new Date().toISOString() };
+    cur.publish = { ...(cur.publish ?? { thumbs: [], thumbText: '', at: '' }), ...meta!, title: titles[0], titles, prompt: input.prompt, refs, at: new Date().toISOString() };
   });
 
   // a thumb não é mais gerada aqui (sem modelo de imagem no plano): só título, descrição e tags

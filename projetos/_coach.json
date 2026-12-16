@@ -2,12 +2,12 @@
   "edicao": {
     "kinds": {
       "cortado": {
-        "hits": 92,
-        "at": 1796726785910
+        "hits": 124,
+        "at": 1797341419457
       },
       "vazio": {
-        "hits": 6,
-        "at": 1796726785910
+        "hits": 8,
+        "at": 1797341419457
       }
     },
     "works": {
@@ -17,7 +17,7 @@
       },
       "": {
         "lessons": [],
-        "at": 1796726785910
+        "at": 1797322873116
       },
       "Kidnapped Dragons": {
         "lessons": [],
@@ -53,64 +53,68 @@
       },
       "I have a Mansion in the Post-Apocalyptic World": {
         "lessons": [],
-        "at": 1796478936146
+        "at": 1797146138264
+      },
+      "TESTE Sonnet - My Relaxing Academy (cap 1-2)": {
+        "lessons": [],
+        "at": 1797341419457
       }
     },
     "global": {
       "lessons": [
-        "Ao escolher quadros, evite recortes que terminem no meio de um balão de fala; inclua o balão inteiro.",
-        "Quando a cabeça ou o corpo de um personagem estiver na borda do quadro, expanda o recorte para incluir a figura completa antes de aceitá-lo.",
-        "Evite quadros em que a cabeça ou o corpo do personagem encosta na borda inferior do recorte; prefira quadros com a figura inteira visível.",
-        "Ao escolher quadros, verifique se o balão de fala está completo e não cortado na borda superior ou inferior.",
-        "Evite quadros em que personagem, criatura ou arma seja cortado na borda; prefira o quadro com a figura inteira ou o rosto completo.",
-        "Quando o balão de fala ou o SFX estiver na borda, inclua o elemento inteiro no recorte.",
-        "Evite recortes que cortam a cabeça ou o topo do personagem na borda superior; prefira quadros com a cabeça inteira.",
-        "Não aceite recortes em que balão ou legenda fica partido na borda inferior; escolha quadros com o texto completo."
+        "Prefira quadros com personagem ou ação visível; evite fundos escuros cheios de linhas e efeitos sem figura reconhecível.",
+        "Evite quadros em que o rosto ou a cabeça encostam na borda superior ou inferior do recorte; prefira quadros com a cabeça inteira dentro do enquadramento.",
+        "Quadros em que o personagem está de costas ou com o cabelo na lateral costumam ser cortados na borda lateral; evite esse tipo de enquadramento em páginas altas.",
+        "Evite recortes que terminam no meio do corpo ou da cabeça de um personagem na borda inferior; prefira quadros em que a figura inteira ou a parte principal esteja contida.",
+        "Quando a narração cita um objeto ou ação específica (faca, bolsa, lobo), escolha o quadro que mostre esse elemento, não só o rosto do personagem.",
+        "Evite close-ups de rosto que cortem a cabeça na borda superior; inclua testa e cabelo inteiros.",
+        "Em cenas de personagem de pé com luz ou efeito, inclua até os pés; não termine o recorte no meio do corpo.",
+        "Ao escolher quadros de personagem, comece o recorte acima da cabeça para não cortar o cabelo ou o rosto na borda superior."
       ],
-      "at": 1796726785910
+      "at": 1797341419457
     }
   },
   "roteiro": {
     "kinds": {
       "portugues": {
-        "hits": 62,
-        "at": 1796720425385
+        "hits": 78,
+        "at": 1797372980863
       },
       "nome_generico": {
-        "hits": 68,
-        "at": 1796720425385
+        "hits": 84,
+        "at": 1797372980863
       },
       "so_descreve": {
-        "hits": 40,
-        "at": 1796720425385
+        "hits": 44,
+        "at": 1797372980863
       },
       "contradicao": {
-        "hits": 107,
-        "at": 1796720425385
+        "hits": 125,
+        "at": 1797372980863
       },
       "continuidade": {
-        "hits": 51,
-        "at": 1796720425385
+        "hits": 58,
+        "at": 1797372980863
       },
       "grafia_nome": {
-        "hits": 32,
-        "at": 1796720425385
+        "hits": 39,
+        "at": 1797372980863
       },
       "cortado": {
-        "hits": 51,
-        "at": 1796720425385
+        "hits": 60,
+        "at": 1797372980863
       }
     },
     "works": {
       "": {
         "lessons": [
-          "O presente do Yangcheol só se revela como cavalinho de carrossel na porta do quarto; antes disso chame apenas de 'presente'.",
-          "Quando houver duas mães ou dois pais (vida atual e vida antiga), sempre diferencie: 'minha mãe' é Jung Heesun; os pais de Hyunwoo são 'minha mãe de antes' ou 'meu pai daquela vida'.",
-          "O narrador é o protagonista (Hyunwoo no corpo de Dojun); nunca cite 'o Hyunwoo' como outra pessoa. Quem acompanha Dojun nos negócios é o Sehyeon, e o bilionário de óculos da lanchonete é o Martin.",
-          "Nesta obra, Gaon já é caçador nível 2 desde o capítulo 11. O objeto de velocidade se chama 'Coração de Corrente Veloz' e as criaturas blindadas de chifre são bicórnios.",
-          "Os espinhos e tentáculos escuros são da Fornalha Negra (a bainha). A Heukro é a lâmina na mão do Gaon: escreva 'a Heukro' e nunca 'a Espada'."
+          "Se o nome de um personagem já apareceu na parte anterior, alterne com \"ela/ele\" ou com o papel (Ayla = \"minha noiva\", Nephterian = \"a espadachim\").",
+          "Se o nome já apareceu nas partes vizinhas, alterne com 'ela/ele' ou um papel simples, como 'a assassina' para Ludica.",
+          "O homem misterioso da montanha deve ser chamado de \"o velho\", nunca de \"homem de capuz\" ou \"velho de capa\".",
+          "O mercador que tenta enganar a Lizzie na venda da pele não é o Gus: Gus é só o chefe da vila; chame o outro sempre de \"o mercador\".",
+          "A briga do capítulo 3 acontece na escola, não num quarto. Só o quarto de Hyeon-su tem cama e câmeras."
         ],
-        "at": 1796720425385
+        "at": 1797372980863
       },
       "Kidnapped Dragons": {
         "lessons": [
@@ -184,27 +188,31 @@
       },
       "I have a Mansion in the Post-Apocalyptic World": {
         "lessons": [
-          "Nesta obra, o segurança do príncipe na festa é o Blues, e o Bruce é o antigo patrão dele, intermediário de petróleo, ouro e armas. Não troque os dois.",
-          "Escreva sempre 'Bloco Seis' para o distrito (nunca 'Sexto Bloco', 'sexto bloco' ou 'Sexta Quadra'); as latas são vendidas por unidade, a cinquenta e depois sessenta cristais cada.",
-          "O capanga da camiseta cinza não tem nome: chame-o de 'um dos capangas', nunca de 'Camiseta', e não o confunda com o Leopardo.",
           "O Hotel Sheraton fica em Sanya; Jiang só vai para lá depois de se despedir da Shiyu.",
-          "O chefe que comeu a última lata no Bloco Seis se chama chefe Ding; use o nome dele, não 'o chefe de lá'."
+          "O chefe que comeu a última lata no Bloco Seis se chama chefe Ding; use o nome dele, não 'o chefe de lá'.",
+          "Ao recontar uma cena já narrada, mantenha o que o protagonista sabia: Chen e Jiao perceberam que eram seguidos na Sexta Rua, então não diga que não desconfiavam de nada.",
+          "Escreva a moeda sempre como \"yuans\" e chame a antiga gerente da loja de Shiyu.",
+          "Para variar o nome, use papéis da história: Shiyu é a ex-gerente, Jiao é a minha parceira, Yao-Yao é a especialista em computadores, Shi Wu é o capitão e Leopardo é o cobrador."
         ],
-        "at": 1796477103224
+        "at": 1797143713861
+      },
+      "TESTE Sonnet - My Relaxing Academy (cap 1-2)": {
+        "lessons": [],
+        "at": 1797341229758
       }
     },
     "global": {
       "lessons": [
-        "Não transforme posição de quadro ('de costas', 'em close') em ação da história, e não emende duas frases com vírgula; use ponto.",
-        "Quando a ficha e a descrição do quadro discordarem, siga o que o enredo já contou e use o nome do personagem, nunca um apelido como 'o bilionário'.",
-        "Mantenha o mesmo papel para a mesma pessoa em toda a cena: se ela foi apresentada como 'meu colega', não passe a chamá-la de 'veterano' depois.",
-        "Não feche uma fala com descrição do desenho (ex.: 'a moeda parecia rolar pela mesa'); conte a reação ou o resultado da cena.",
-        "Não repita uma pergunta ou fala que já foi contada no trecho anterior. Se ela aparece de novo no início de capítulo, resuma em outras palavras ou avance a história.",
-        "Acompanhe onde está cada objeto importante (arma, item) de uma parte para a outra: se ele ficou cravado ou largado, não o coloque na mão do narrador sem contar que ele o pegou de volta.",
-        "Quando o quadro mostra o protagonista com roupa ou acessório (coroa, armadura), ele continua sendo 'eu'. Nunca o descreva como 'um jovem de...'. Mantenha também o mesmo nome para objetos e a grafia 'carma' em todo o text",
-        "Rótulos da ficha que são só a espécie (ex.: 'Monstro' para lobo) não entram em nomes de tribos, roupas ou objetos. Use a palavra real: lobo, pele de lobo, tribo Lobo Vermelho."
+        "Na primeira vez que citar um parentesco (irmã, noiva), diga junto o nome da pessoa, para o ouvinte saber quem é.",
+        "Não repita a mesma palavra ou expressão na mesma frase (ex.: \"de qualquer jeito, arrumar um jeito\"); troque uma delas.",
+        "Não narre letreiros ou títulos que aparecem no quadro (\"surgiu o título\"); transforme a informação em pensamento ou acontecimento do narrador.",
+        "Em fala indireta no passado, mantenha o verbo no passado: \"garanti que conseguiria\", não \"garanti que consigo\".",
+        "Quando o mesmo personagem aparece em várias partes seguidas, diga o nome uma vez e depois alterne com \"ele/ela\" ou o papel dele na história, sem perder a clareza.",
+        "Ao relatar fala em discurso indireto, não junte 'que' com expressão de fala direta (ex.: 'garanti que claro que'); reorganize a frase.",
+        "Em partes seguidas sobre a mesma pessoa, use o nome uma vez e depois 'ele' ou um papel simples, sem identificar ninguém pela roupa (ex.: 'de roupão').",
+        "Em partes seguidas com o mesmo personagem, use o nome uma vez e depois alterne com 'ele' ou um papel já estabelecido ('o artista')."
       ],
-      "at": 1796720425385
+      "at": 1797372980863
     }
   }
 }

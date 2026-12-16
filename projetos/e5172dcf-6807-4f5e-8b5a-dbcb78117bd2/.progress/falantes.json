@@ -1,0 +1,642 @@
+{
+ "sig": "199c81b21b09a3ef",
+ "at": "2026-12-13T04:44:26.944Z",
+ "vagas": 105,
+ "changed": [],
+ "unsure": [
+  {
+   "page": 12,
+   "label": "Voz de homem",
+   "text": "Filho, e o trabalho, tudo bem?",
+   "candidates": []
+  },
+  {
+   "page": 12,
+   "label": "Voz de homem",
+   "text": "Tudo bem? Está bom ou não está?",
+   "candidates": []
+  },
+  {
+   "page": 12,
+   "label": "Voz de homem",
+   "text": "Você está ligando pedindo dinheiro de novo, não é?",
+   "candidates": []
+  },
+  {
+   "page": 12,
+   "label": "Voz de homem",
+   "text": "A última vez! Você se formou há quase um ano e ainda pede dinheiro para casa.",
+   "candidates": []
+  },
+  {
+   "page": 12,
+   "label": "Voz de homem",
+   "text": "Quem disse? Olhe seu primo mais velho: foi contratado por uma empresa de alta tecnologia logo após a formatura e ainda ganha salário anual.",
+   "candidates": []
+  },
+  {
+   "page": 13,
+   "label": "Voz de homem",
+   "text": "E olhe seu segundo primo...",
+   "candidates": []
+  },
+  {
+   "page": 13,
+   "label": "Voz de homem",
+   "text": "O que você disse?",
+   "candidates": []
+  },
+  {
+   "page": 13,
+   "label": "Voz de homem",
+   "text": "Escute sua mãe. Não é fácil sobreviver nas grandes cidades. Volte para casa se não der certo. Seu pai podia usar uma ajuda na granja de porcos.",
+   "candidates": []
+  },
+  {
+   "page": 13,
+   "label": "Voz de homem",
+   "text": "O que tem de ruim em criar porcos? De onde você acha que tirei dinheiro para criar você e pagar sua escola?",
+   "candidates": []
+  },
+  {
+   "page": 13,
+   "label": "Voz de homem",
+   "text": "Você devia agradecer aos porcos!",
+   "candidates": []
+  },
+  {
+   "page": 60,
+   "label": "Soldado",
+   "text": "O que diabos é isso?",
+   "candidates": []
+  },
+  {
+   "page": 67,
+   "label": "Velho de jaqueta verde",
+   "text": "Quanto ao negociante, ele deve ser da força que está tomando o Abrigo 101.",
+   "candidates": []
+  },
+  {
+   "page": 67,
+   "label": "Velho de jaqueta verde",
+   "text": "A filosofia era padronizar processos e o comportamento das pessoas. Nossas vidas eram padronizadas, mas felizes.",
+   "candidates": []
+  },
+  {
+   "page": 68,
+   "label": "Líder da tribo",
+   "text": "Ho ho, ao que parece, ele usou procedimentos de segurança para eliminar todos os homens, deixando só mulheres como escravas sexuais.",
+   "candidates": []
+  },
+  {
+   "page": 87,
+   "label": "gerente do hotel",
+   "text": "Senhora, mais uma vez peço desculpas pelo descuido de segurança do hotel. Gostaria de convidá-la para um jantar de cortesia no restaurante, por conta do hotel.",
+   "candidates": []
+  },
+  {
+   "page": 87,
+   "label": "gerente do hotel",
+   "text": "Lamento muito.",
+   "candidates": []
+  },
+  {
+   "page": 112,
+   "label": "Soldado calvo",
+   "text": "Como os três descobriram?",
+   "candidates": []
+  },
+  {
+   "page": 112,
+   "label": "Soldado",
+   "text": "Impossível!",
+   "candidates": []
+  },
+  {
+   "page": 112,
+   "label": "Soldado calvo",
+   "text": "Estou acampado aqui desde ontem à noite.",
+   "candidates": []
+  },
+  {
+   "page": 112,
+   "label": "Soldado calvo",
+   "text": "O que diabos vocês estão fazendo aqui! Persigam!",
+   "candidates": []
+  },
+  {
+   "page": 112,
+   "label": "Soldado calvo",
+   "text": "Se estragarmos isso, o chefe vai ficar furioso!",
+   "candidates": []
+  },
+  {
+   "page": 135,
+   "label": "Figura de cabelo claro",
+   "text": "Mmm... Yao Yao",
+   "candidates": []
+  },
+  {
+   "page": 171,
+   "label": "Voz de homem",
+   "text": "Um milhão de dólares? Você nem consegue pagar uma casa!",
+   "candidates": []
+  },
+  {
+   "page": 172,
+   "label": "Mulher de biquíni",
+   "text": "Bonitão.",
+   "candidates": []
+  },
+  {
+   "page": 172,
+   "label": "Mulher de biquíni",
+   "text": "Quer brincar junto?",
+   "candidates": []
+  },
+  {
+   "page": 173,
+   "label": "Figura de terno",
+   "text": "Você deveria guardar sua juventude para alguém mais importante.",
+   "candidates": []
+  },
+  {
+   "page": 174,
+   "label": "Voz de mulher",
+   "text": "Uma estrela feminina?",
+   "candidates": []
+  },
+  {
+   "page": 177,
+   "label": "Figura masculina de terno",
+   "text": "Oi, querida, vim te buscar!",
+   "candidates": []
+  },
+  {
+   "page": 185,
+   "label": "capanga de terno",
+   "text": "Garota, quer nos atender? Depois cobramos o dinheiro na semana que vem.",
+   "candidates": []
+  },
+  {
+   "page": 213,
+   "label": "Mulher de cabelo ruivo",
+   "text": "Aqui, aqui, vem, querido! Me pega, se conseguir eu deixo você...",
+   "candidates": []
+  },
+  {
+   "page": 213,
+   "label": "Mulher de cabelo azul",
+   "text": "Ai, não!",
+   "candidates": []
+  },
+  {
+   "page": 214,
+   "label": "Loira de óculos escuros",
+   "text": "Olá, querido.",
+   "candidates": []
+  },
+  {
+   "page": 215,
+   "label": "Homem de túnica branca",
+   "text": "Obrigado a todos por terem vindo.",
+   "candidates": []
+  },
+  {
+   "page": 215,
+   "label": "Mulher de vinho",
+   "text": "Ei, moço, você está livre hoje à noite?",
+   "candidates": []
+  },
+  {
+   "page": 218,
+   "label": "Guarda",
+   "text": "Entendido.",
+   "candidates": []
+  },
+  {
+   "page": 218,
+   "label": "Guarda",
+   "text": "Entendido.",
+   "candidates": []
+  },
+  {
+   "page": 218,
+   "label": "Guarda",
+   "text": "Entendido.",
+   "candidates": []
+  },
+  {
+   "page": 234,
+   "label": "homem de colete",
+   "text": "Deve ser umas toneladas.",
+   "candidates": []
+  },
+  {
+   "page": 236,
+   "label": "Homem mascarado",
+   "text": "Menos eficaz e atrai menos atenção, mas é a opção mais segura.",
+   "candidates": []
+  },
+  {
+   "page": 236,
+   "label": "Homem mascarado",
+   "text": "O plano original era dividir o ouro e vender aos poucos para lojas de ouro.",
+   "candidates": []
+  },
+  {
+   "page": 243,
+   "label": "Homem de cabelo verde",
+   "text": "Sinais de vida conferem, está naquele prédio. Equipe um pede permissão para atacar.",
+   "candidates": []
+  },
+  {
+   "page": 244,
+   "label": "Homem de capacete",
+   "text": "Me leve para a base.",
+   "candidates": []
+  },
+  {
+   "page": 244,
+   "label": "Homem de traje preto",
+   "text": "Aqui é a equipe Black Rider. Estamos em cima do alvo, situação atual desconhecida, pedimos apoio de artilharia.",
+   "candidates": []
+  },
+  {
+   "page": 244,
+   "label": "Comandante de tapa-olho",
+   "text": "Preparar para lançar.",
+   "candidates": []
+  },
+  {
+   "page": 245,
+   "label": "Operadora de visor",
+   "text": "Equipe Black Rider, o disparo chega em 60 segundos. Aumentem a altitude.",
+   "candidates": []
+  },
+  {
+   "page": 245,
+   "label": "Voz do sistema",
+   "text": "Munição carregada. Carregamento completo. Alvo a 310203 metros, reto à frente.",
+   "candidates": []
+  },
+  {
+   "page": 246,
+   "label": "Operadora de visor",
+   "text": "Equipe Two, Equipe Two, confirmem o status!",
+   "candidates": []
+  },
+  {
+   "page": 246,
+   "label": "Voz do sistema",
+   "text": "Estamos caindo. Pedindo apoio.",
+   "candidates": []
+  },
+  {
+   "page": 246,
+   "label": "Piloto de armadura",
+   "text": "Capitão! O EMP atingiu! Os controles não respondem!",
+   "candidates": []
+  },
+  {
+   "page": 247,
+   "label": "Soldado de óculos luminosos",
+   "text": "Capitão, este é o objeto que disparou o EMP.",
+   "candidates": []
+  },
+  {
+   "page": 247,
+   "label": "Soldado de capacete",
+   "text": "Acertamos a bolada desta vez...",
+   "candidates": []
+  },
+  {
+   "page": 247,
+   "label": "Soldado de óculos luminosos",
+   "text": "Leitura de energia de cristal: 90141. Está tudo certo.",
+   "candidates": []
+  },
+  {
+   "page": 247,
+   "label": "Recruta de boné vermelho",
+   "text": "Capitão... tenho uma pergunta.",
+   "candidates": []
+  },
+  {
+   "page": 247,
+   "label": "Recruta de boné vermelho",
+   "text": "Quanto mais alta a energia de cristal, mais perigoso é o organismo, não é?",
+   "candidates": []
+  },
+  {
+   "page": 247,
+   "label": "Recruta de boné vermelho",
+   "text": "Por que um novato como eu foi designado para esta missão?",
+   "candidates": []
+  },
+  {
+   "page": 248,
+   "label": "Recruta de boné vermelho",
+   "text": "É verdade que organismos com índice acima de 5000 são mutantes extremos.",
+   "candidates": []
+  },
+  {
+   "page": 248,
+   "label": "Recruta de boné vermelho",
+   "text": "Mas quem pesa 500 kg não vence quem pesa 300 kg. Quem está inchado nem levanta um dedo.",
+   "candidates": []
+  },
+  {
+   "page": 248,
+   "label": "Soldado de óculos luminosos",
+   "text": "Capitão, algo não está certo...",
+   "candidates": []
+  },
+  {
+   "page": 249,
+   "label": "Soldado de capacete",
+   "text": "Não tem nada no céu, o que ele está atirando?",
+   "candidates": []
+  },
+  {
+   "page": 249,
+   "label": "Operadora de visor",
+   "text": "Capitão. Black Rider... ficou offline.",
+   "candidates": []
+  },
+  {
+   "page": 250,
+   "label": "Voz do sistema",
+   "text": "As leituras de energia de cristal oscilaram. O alvo se dividiu. Detectamos 12 formas de vida.",
+   "candidates": []
+  },
+  {
+   "page": 250,
+   "label": "Comandante de tapa-olho",
+   "text": "Entendido. Toda a equipe, preparar para partir.",
+   "candidates": []
+  },
+  {
+   "page": 250,
+   "label": "Comandante de tapa-olho",
+   "text": "Mesmo que a elite seja eliminada, pode ser substituída, mas são 220 mil cristais de energia em equipamento... um desperdício.",
+   "candidates": []
+  },
+  {
+   "page": 265,
+   "label": "Homem de cabelo escuro",
+   "text": "Chefe, só pegamos coisa inútil.",
+   "candidates": []
+  },
+  {
+   "page": 266,
+   "label": "Mercenário loiro-alaranjado",
+   "text": "Garotinha, você está separada da sua família, sabe.",
+   "candidates": []
+  },
+  {
+   "page": 266,
+   "label": "Mercenário loiro-alaranjado",
+   "text": "Chefe, parece que queimamos um abrigo de refugiados inútil. Dizem que são pacíficos.",
+   "candidates": []
+  },
+  {
+   "page": 266,
+   "label": "Homem de cabelo escuro",
+   "text": "Chefe, mesmo se vendêssemos para traficantes humanos, não valem nem o dinheiro da gasolina.",
+   "candidates": []
+  },
+  {
+   "page": 266,
+   "label": "Homem de cabelo escuro",
+   "text": "Se são inúteis, dê para os zumbis.",
+   "candidates": []
+  },
+  {
+   "page": 266,
+   "label": "Chefe barbudo de cachecol",
+   "text": "Andem rápido, não esqueçam que tem encrenca vindo.",
+   "candidates": []
+  },
+  {
+   "page": 267,
+   "label": "Mercenário de tapa-olho",
+   "text": "Achamos! Achamos!",
+   "candidates": []
+  },
+  {
+   "page": 267,
+   "label": "Chefe barbudo de cachecol",
+   "text": "Sudoeste! Abram fogo!",
+   "candidates": []
+  },
+  {
+   "page": 267,
+   "label": "Mulher mascarada",
+   "text": "Hmph, um bando de amadores.",
+   "candidates": []
+  },
+  {
+   "page": 268,
+   "label": "Mulher mascarada",
+   "text": "Lenta demais.",
+   "candidates": []
+  },
+  {
+   "page": 268,
+   "label": "Homem de cabelo verde",
+   "text": "Droga! Quando você...?",
+   "candidates": []
+  },
+  {
+   "page": 268,
+   "label": "Careca de colete",
+   "text": "Vá morrer!!!",
+   "candidates": []
+  },
+  {
+   "page": 268,
+   "label": "Mulher mascarada",
+   "text": "O poder dele não é ruim, mas... ele fala demais.",
+   "candidates": []
+  },
+  {
+   "page": 268,
+   "label": "Mulher mascarada",
+   "text": "Tá tudo bem agora, pode sair.",
+   "candidates": []
+  },
+  {
+   "page": 268,
+   "label": "Mulher mascarada",
+   "text": "De 0?! Interessante... quer vir comigo?",
+   "candidates": []
+  },
+  {
+   "page": 268,
+   "label": "Mulher mascarada",
+   "text": "Eles são só um bando de traficantes humanos. Estou perseguindo eles há dias.",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "Guarda",
+   "text": "Vai, próximo! Rápido!",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "Homem idoso de chapéu cinza",
+   "text": "O horizonte sem limites é meu amor...",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "Homem idoso de chapéu cinza",
+   "text": "De que tamanho é o contêiner? Preencha este formulário.",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "Homem idoso de chapéu cinza",
+   "text": "Prepare seu EP, termine e eu levo você até lá; pague depois que receber as mercadorias.",
+   "candidates": []
+  },
+  {
+   "page": 286,
+   "label": "Homem idoso de chapéu cinza",
+   "text": "Siga-me.",
+   "candidates": []
+  },
+  {
+   "page": 286,
+   "label": "Homem idoso de chapéu cinza",
+   "text": "Carga geral, uma chave, depósito de três cristais.",
+   "candidates": []
+  },
+  {
+   "page": 286,
+   "label": "Homem idoso de chapéu cinza",
+   "text": "Depósito recebido, não tenho mais nada a ver com isso; não perca a chave e confira o número.",
+   "candidates": []
+  },
+  {
+   "page": 294,
+   "label": "Empregada",
+   "text": "Sim, mestre.",
+   "candidates": []
+  },
+  {
+   "page": 294,
+   "label": "Empregada",
+   "text": "Frutas enlatadas são a especialidade da nossa empresa.",
+   "candidates": []
+  },
+  {
+   "page": 299,
+   "label": "Figura de cabelo rosa",
+   "text": "Isto é...",
+   "candidates": []
+  },
+  {
+   "page": 299,
+   "label": "Figura de cabelo roxo",
+   "text": "um local de testes de armas dedicado.",
+   "candidates": []
+  },
+  {
+   "page": 301,
+   "label": "Voz de homem",
+   "text": "Chen!",
+   "candidates": [
+    "Bruce"
+   ]
+  },
+  {
+   "page": 302,
+   "label": "Velho de cabelo grisalho",
+   "text": "Eu e minha esposa acordamos.",
+   "candidates": []
+  },
+  {
+   "page": 303,
+   "label": "Velho de cabelo grisalho",
+   "text": "Sinceramente, o engraçado é que não consegui o emprego por ter sido engenheiro sênior.",
+   "candidates": []
+  },
+  {
+   "page": 303,
+   "label": "Velho de cabelo grisalho",
+   "text": "Mas por ter cara de quem aguenta trabalho pesado.",
+   "candidates": []
+  },
+  {
+   "page": 304,
+   "label": "Velho de cabelo grisalho",
+   "text": "Eu e minha esposa fomos levados ao Sexto Bloco.",
+   "candidates": []
+  },
+  {
+   "page": 304,
+   "label": "Velho de cabelo grisalho",
+   "text": "Acabaríamos como segurança privada de alguém, ou material para experimentação humana.",
+   "candidates": []
+  },
+  {
+   "page": 304,
+   "label": "Velho de cabelo grisalho",
+   "text": "Olhando quem foi escolhido hoje, achei que este lote viraria exército privado.",
+   "candidates": []
+  },
+  {
+   "page": 304,
+   "label": "Velho de cabelo grisalho",
+   "text": "Por que escolheram mulheres também? Como Jie Xi também foi escolhida?",
+   "candidates": []
+  },
+  {
+   "page": 305,
+   "label": "Velha de cabelo grisalho",
+   "text": "Para ser sincera, não sei o que nos espera...",
+   "candidates": []
+  },
+  {
+   "page": 305,
+   "label": "Garota de cabelo roxo",
+   "text": "Para onde diabos estão nos levando...",
+   "candidates": []
+  },
+  {
+   "page": 305,
+   "label": "Velha de cabelo grisalho",
+   "text": "Há também muita gente como eu, com habilidades em alta tecnologia, que agora é considerada inútil.",
+   "candidates": []
+  },
+  {
+   "page": 309,
+   "label": "Velha de cabelo grisalho",
+   "text": "Sim! Estou cheio!",
+   "candidates": []
+  },
+  {
+   "page": 314,
+   "label": "Voz de homem",
+   "text": "Quem?",
+   "candidates": [
+    "Nick"
+   ]
+  },
+  {
+   "page": 317,
+   "label": "Homem do carro",
+   "text": "Lidar com um grupo inteiro de terroristas é um pouco impraticável...",
+   "candidates": []
+  },
+  {
+   "page": 318,
+   "label": "Homem da mão",
+   "text": "Você chegou, Chen.",
+   "candidates": []
+  }
+ ]
+}

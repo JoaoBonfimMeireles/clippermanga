@@ -1,0 +1,123 @@
+[
+ {
+  "name": "Ryu Kang-min",
+  "look": "codinome Spade A; cabelo escuro ondulado, camisa xadrez sobre camiseta clara",
+  "aliases": [
+   "Kang-min",
+   "Kangmin",
+   "Ryu Kangmin",
+   "Spade A"
+  ],
+  "short": "Kang-min",
+  "protagonist": true,
+  "identities": []
+ },
+ {
+  "name": "Seol-ah",
+  "short": "Seol-ah",
+  "look": "Menina de longos cabelos brancos, olhos amarelos, suéter bege",
+  "aliases": [
+   "Seolah",
+   "LC-077"
+  ]
+ },
+ {
+  "name": "Yong-su",
+  "short": "Yong-su",
+  "look": "Ator mais velho, cabelo grisalho penteado para trás, terno escuro",
+  "aliases": [
+   "Yongsu"
+  ]
+ },
+ {
+  "name": "Ji-hun",
+  "short": "Ji-hun",
+  "look": "Ator de cabelo castanho longo, paletó claro, camisa escura",
+  "aliases": [
+   "Jihun"
+  ]
+ },
+ {
+  "name": "Ha-yeon",
+  "short": "Ha-yeon",
+  "look": "Cabelo preto longo com franja, camisa clara, gravata vermelha",
+  "aliases": [
+   "Hayeon"
+  ]
+ },
+ {
+  "name": "Hyeon-su",
+  "short": "Hyeon-su",
+  "look": "Jovem loiro de cabelo curto, camisa branca; aluno repetente",
+  "aliases": [
+   "Hyeonsu"
+  ]
+ },
+ {
+  "name": "Daniel",
+  "short": "Daniel",
+  "look": "Loiro repicado, olhos verdes, roupa vermelha, acorrentado"
+ },
+ {
+  "name": "Veterana",
+  "look": "cabelo preto longo com franja, pinta sob a boca, traje de banho floral"
+ },
+ {
+  "name": "Alto-falante",
+  "look": "cornetas enferrujadas num poste na ilha; voz dos anúncios da prova"
+ },
+ {
+  "name": "Lee San",
+  "short": "San",
+  "look": "Cabelo repicado volumoso, olhos vermelhos, sorriso largo",
+  "aliases": [
+   "San"
+  ]
+ },
+ {
+  "name": "Manuel Santos",
+  "short": "Manuel",
+  "look": "Cabelo escuro penteado para trás, bigode, camisa azul-clara",
+  "aliases": [
+   "Manuel",
+   "Deputado Manuel Santos"
+  ]
+ },
+ {
+  "name": "Recrutador",
+  "look": "Cabelo preto, óculos, terno azul-escuro com broche, gravata; recruta para a Network"
+ },
+ {
+  "name": "Varinha",
+  "look": "varinha-brinquedo falante em forma de coração, solta bolhas"
+ },
+ {
+  "name": "Cinegrafista",
+  "look": "homem de cabelo grisalho, óculos, casaco cinza, opera câmera de filmagem"
+ },
+ {
+  "name": "Franklin",
+  "short": "Franklin",
+  "look": "Homem mais velho, cabelo raspado grisalho, terno marrom"
+ },
+ {
+  "name": "Polvo",
+  "look": "pequeno polvo vermelho"
+ },
+ {
+  "name": "Contato",
+  "look": "interlocutor de Kang-min, só voz, não aparece"
+ },
+ {
+  "name": "Viúva",
+  "look": "cabelo castanho longo, olhos claros, blusa cinza; perdeu o marido"
+ },
+ {
+  "name": "Impostora",
+  "look": "Figura feminina de longos cabelos brancos, corpo com músculos alaranjados expostos"
+ },
+ {
+  "name": "Funcionário",
+  "look": "figurante do cassino: cabelo preto, terno cinza, gravata"
+ }
+]

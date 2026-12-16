@@ -1,0 +1,869 @@
+{
+ "sig": "09f86eabefcd022d",
+ "at": "2026-12-15T06:22:52.183Z",
+ "vagas": 140,
+ "changed": [
+  {
+   "page": 13,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 14,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 17,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 4
+  },
+  {
+   "page": 18,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 19,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 20,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 24,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 24,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 25,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 25,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 26,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 26,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 28,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 29,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 51,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 70,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 142,
+   "from": "Mulher de cabelo longo",
+   "to": "Lizzie",
+   "conf": 4
+  },
+  {
+   "page": 143,
+   "from": "Mulher de cabelo longo",
+   "to": "Lizzie",
+   "conf": 4
+  },
+  {
+   "page": 144,
+   "from": "Mulher de cabelo longo",
+   "to": "Lizzie",
+   "conf": 4
+  },
+  {
+   "page": 158,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 158,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 5
+  },
+  {
+   "page": 271,
+   "from": "Papai Noel Noel",
+   "to": "Papai Noel",
+   "conf": 4
+  },
+  {
+   "page": 657,
+   "from": "Voz de mulher",
+   "to": "Lizzie",
+   "conf": 4
+  },
+  {
+   "page": 730,
+   "from": "figura de cabelo grisalho",
+   "to": "Gus",
+   "conf": 5
+  }
+ ],
+ "unsure": [
+  {
+   "page": 3,
+   "label": "Homem de jaqueta azul",
+   "text": "Você se divertiu hoje?",
+   "candidates": []
+  },
+  {
+   "page": 3,
+   "label": "Menina de touca branca",
+   "text": "Sim!! Foi o melhor!!",
+   "candidates": []
+  },
+  {
+   "page": 4,
+   "label": "Menina de touca branca",
+   "text": "Hã? Ele é enorme!",
+   "candidates": []
+  },
+  {
+   "page": 43,
+   "label": "guarda",
+   "text": "fala em língua desconhecida",
+   "candidates": []
+  },
+  {
+   "page": 48,
+   "label": "Homem de verde",
+   "text": "Os vivos precisam continuar vivendo.",
+   "candidates": []
+  },
+  {
+   "page": 58,
+   "label": "Voz de homem",
+   "text": "(fala em língua desconhecida, sem tradução)",
+   "candidates": []
+  },
+  {
+   "page": 59,
+   "label": "Soldado",
+   "text": "(fala em língua desconhecida, sem tradução)",
+   "candidates": []
+  },
+  {
+   "page": 67,
+   "label": "Voz de mulher",
+   "text": "Juhwan, trabalhe duro em tudo que fizer, aconteça o que for.",
+   "candidates": []
+  },
+  {
+   "page": 68,
+   "label": "Mulher de cabelo longo",
+   "text": "Entendeu?",
+   "candidates": []
+  },
+  {
+   "page": 90,
+   "label": "Homem da janela",
+   "text": "Ao amanhecer, venha à entrada da vila com comida para os soldados.",
+   "candidates": []
+  },
+  {
+   "page": 117,
+   "label": "Homem de roupa escura",
+   "text": "Sua inútil! Você não consegue fazer nada direito!",
+   "candidates": []
+  },
+  {
+   "page": 119,
+   "label": "Figura escura",
+   "text": "Você está me fazendo perder o apetite.",
+   "candidates": []
+  },
+  {
+   "page": 124,
+   "label": "Voz de homem",
+   "text": "Você está aqui.",
+   "candidates": []
+  },
+  {
+   "page": 131,
+   "label": "Voz de homem",
+   "text": "Vamos começar.",
+   "candidates": []
+  },
+  {
+   "page": 133,
+   "label": "Ele",
+   "text": "Que magia é essa?",
+   "candidates": []
+  },
+  {
+   "page": 134,
+   "label": "Cavaleiro de elmo",
+   "text": "fala em língua desconhecida, sem tradução",
+   "candidates": []
+  },
+  {
+   "page": 140,
+   "label": "Mulher da vila",
+   "text": "Para ser honesta, ninguém na vila gostava do seu falecido marido.",
+   "candidates": []
+  },
+  {
+   "page": 140,
+   "label": "Mulher da vila",
+   "text": "Só o toleramos porque precisávamos de um guardião da montanha.",
+   "candidates": []
+  },
+  {
+   "page": 140,
+   "label": "Mulher da vila",
+   "text": "Mas o homem com quem você vai se casar agora é diferente.",
+   "candidates": []
+  },
+  {
+   "page": 141,
+   "label": "Mulher da vila",
+   "text": "Os soldados disseram que ele pode ser plebeu.",
+   "candidates": []
+  },
+  {
+   "page": 141,
+   "label": "Mulher da vila",
+   "text": "Ele pode parecer intimidador... mas dizem que suas mãos são macias como as de um nobre.",
+   "candidates": []
+  },
+  {
+   "page": 142,
+   "label": "Mulher da vila",
+   "text": "Dá para ver que essas mãos nunca bateram em ninguém, então não se preocupe.",
+   "candidates": []
+  },
+  {
+   "page": 142,
+   "label": "Mulher da vila",
+   "text": "E como só os guardiões da montanha podem caçar... você vai viver bem se ele for bom no trabalho!",
+   "candidates": []
+  },
+  {
+   "page": 147,
+   "label": "Mulher de coque",
+   "text": "Sim, chefe!",
+   "candidates": []
+  },
+  {
+   "page": 168,
+   "label": "Ele",
+   "text": "fala em idioma desconhecido (runas)",
+   "candidates": [
+    "Ju-hwan"
+   ]
+  },
+  {
+   "page": 168,
+   "label": "Ele",
+   "text": "fala em idioma desconhecido (runas)",
+   "candidates": [
+    "Ju-hwan"
+   ]
+  },
+  {
+   "page": 171,
+   "label": "Loiro de camisa azul",
+   "text": "O quê...? Esse aperto que esmaga os ossos é o cumprimento padrão daqui?",
+   "candidates": []
+  },
+  {
+   "page": 184,
+   "label": "Menino de cabelo cinza",
+   "text": "fala em língua local, sem tradução",
+   "candidates": []
+  },
+  {
+   "page": 184,
+   "label": "Voz de mulher",
+   "text": "fala em língua local, sem tradução",
+   "candidates": []
+  },
+  {
+   "page": 187,
+   "label": "Voz de homem",
+   "text": "esta mulher... é minha noiva.",
+   "candidates": [
+    "Ju-hwan"
+   ]
+  },
+  {
+   "page": 208,
+   "label": "Voz de mulher",
+   "text": "fala em idioma local, ilegível",
+   "candidates": [
+    "Lizzie"
+   ]
+  },
+  {
+   "page": 357,
+   "label": "Homem de terno",
+   "text": "Isso tudo é culpa sua!!!",
+   "candidates": []
+  },
+  {
+   "page": 358,
+   "label": "Homem gritando",
+   "text": "Meu único irmão e meu pai morreram porque moravam com você!",
+   "candidates": []
+  },
+  {
+   "page": 367,
+   "label": "Ela",
+   "text": "Tigela!",
+   "candidates": [
+    "Lizzie"
+   ]
+  },
+  {
+   "page": 533,
+   "label": "Voz de homem",
+   "text": "Quem está aí?",
+   "candidates": []
+  },
+  {
+   "page": 539,
+   "label": "Homem de capuz",
+   "text": "Vou ter que checar para ter certeza.",
+   "candidates": []
+  },
+  {
+   "page": 542,
+   "label": "Homem de capuz",
+   "text": "Isso é...",
+   "candidates": []
+  },
+  {
+   "page": 542,
+   "label": "Homem de capuz",
+   "text": "Pelo formato da ferida, são dentes de lobo, com certeza.",
+   "candidates": []
+  },
+  {
+   "page": 542,
+   "label": "Homem de capuz",
+   "text": "Mas por que a ferida está tão limpa?",
+   "candidates": []
+  },
+  {
+   "page": 543,
+   "label": "Homem de capuz",
+   "text": "Se tivesse sido mordido assim, normalmente morreria de febre.",
+   "candidates": []
+  },
+  {
+   "page": 543,
+   "label": "Homem de capuz",
+   "text": "Se o osso está à vista, vasos e músculos deveriam estar totalmente dilacerados.",
+   "candidates": []
+  },
+  {
+   "page": 543,
+   "label": "Homem de capuz",
+   "text": "Ele não deveria conseguir se mover normalmente.",
+   "candidates": []
+  },
+  {
+   "page": 547,
+   "label": "Velho de capuz",
+   "text": "Enfim, minha chance chegou.",
+   "candidates": []
+  },
+  {
+   "page": 548,
+   "label": "Velho de capuz",
+   "text": "A chance de vingança que eu achava que nunca viria antes de eu morrer!",
+   "candidates": []
+  },
+  {
+   "page": 571,
+   "label": "Homem de capuz verde",
+   "text": "A partir de hoje, vou te ensinar tudo que eu sei.",
+   "candidates": []
+  },
+  {
+   "page": 572,
+   "label": "Homem de capuz verde",
+   "text": "Você vai ser um excelente caçador.",
+   "candidates": []
+  },
+  {
+   "page": 574,
+   "label": "Homem de capuz verde",
+   "text": "Não queria que ele entrasse na casa.",
+   "candidates": []
+  },
+  {
+   "page": 574,
+   "label": "Homem de capuz verde",
+   "text": "Pensando no que acontece quando eu não estou por perto...",
+   "candidates": []
+  },
+  {
+   "page": 575,
+   "label": "Homem de capuz verde",
+   "text": "Não quero que vire costume alguém entrar numa casa onde só Lizzie e Dorothy moram.",
+   "candidates": []
+  },
+  {
+   "page": 577,
+   "label": "Homem de terno",
+   "text": "nosso Juhwan voltou?",
+   "candidates": []
+  },
+  {
+   "page": 609,
+   "label": "Velho de capa verde",
+   "text": "Não abra sua marmita aqui!",
+   "candidates": []
+  },
+  {
+   "page": 611,
+   "label": "Velho de capa verde",
+   "text": "O cheiro da comida preparada se destaca demais no ambiente.",
+   "candidates": []
+  },
+  {
+   "page": 611,
+   "label": "Velho de capa verde",
+   "text": "O cheiro se espalha fácil pela floresta; os animais vão notar na hora.",
+   "candidates": []
+  },
+  {
+   "page": 618,
+   "label": "Velho arqueiro",
+   "text": "Pegue este arco e me siga.",
+   "candidates": []
+  },
+  {
+   "page": 619,
+   "label": "Velho arqueiro",
+   "text": "Parece que puxar um arco enorme desses exige força incrível.",
+   "candidates": []
+  },
+  {
+   "page": 623,
+   "label": "Velho de capuz verde",
+   "text": "Uau, então é assim que se atira com arco...!",
+   "candidates": []
+  },
+  {
+   "page": 625,
+   "label": "Velho de capuz verde",
+   "text": "Como ele não se mexe nada?",
+   "candidates": []
+  },
+  {
+   "page": 640,
+   "label": "Homem de camisa azul",
+   "text": "Se você fosse menino, a gente te criaria para trabalhar. Mas você é uma inútil que só desperdiça comida.",
+   "candidates": []
+  },
+  {
+   "page": 643,
+   "label": "Voz de homem",
+   "text": "O que você acha que está escondendo?!",
+   "candidates": []
+  },
+  {
+   "page": 647,
+   "label": "Voz de homem",
+   "text": "Eu te disse para responder direito, não disse? Estou perguntando que cheiro é esse~",
+   "candidates": []
+  },
+  {
+   "page": 647,
+   "label": "Voz de homem",
+   "text": "Vocês roubaram nossa carne, não foi?",
+   "candidates": []
+  },
+  {
+   "page": 649,
+   "label": "Homem ruivo",
+   "text": "Encontramos um novo marido para você sobreviver, e agora está roubando da gente?",
+   "candidates": []
+  },
+  {
+   "page": 650,
+   "label": "Voz de homem",
+   "text": "Vamos entrar e conferir. Vamos ver o que mais você roubou.",
+   "candidates": []
+  },
+  {
+   "page": 655,
+   "label": "Loiro de colete verde",
+   "text": "Revistem cada canto!",
+   "candidates": []
+  },
+  {
+   "page": 660,
+   "label": "Soldado loiro",
+   "text": "Olhem só essa vadia.",
+   "candidates": []
+  },
+  {
+   "page": 660,
+   "label": "Soldado loiro",
+   "text": "Não faz muito tempo, ela nem conseguia emitir um som...",
+   "candidates": []
+  },
+  {
+   "page": 661,
+   "label": "Soldado loiro",
+   "text": "Agora que ela tem marido, está mostrando os dentes!",
+   "candidates": []
+  },
+  {
+   "page": 665,
+   "label": "Voz de homem",
+   "text": "Ei, olha o rosto dela. Ela acha que a vida vale a pena agora que tem outro marido?",
+   "candidates": []
+  },
+  {
+   "page": 666,
+   "label": "Loiro de túnica verde",
+   "text": "E se aquele guardião da montanha descobrir?",
+   "candidates": []
+  },
+  {
+   "page": 666,
+   "label": "Voz de homem",
+   "text": "Descobrir o quê? Ele nem entende nossa língua. Enquanto ficarmos de boca fechada, estamos bem.",
+   "candidates": []
+  },
+  {
+   "page": 667,
+   "label": "Voz de homem",
+   "text": "Vai dar problema se nos pegarem.",
+   "candidates": []
+  },
+  {
+   "page": 667,
+   "label": "Voz de homem",
+   "text": "E guardiões da montanha são difíceis de achar. Seria um problema se aquele cara fosse embora.",
+   "candidates": []
+  },
+  {
+   "page": 667,
+   "label": "Loiro de túnica verde",
+   "text": "Então podemos ir só para a floresta.",
+   "candidates": []
+  },
+  {
+   "page": 668,
+   "label": "Loiro de túnica verde",
+   "text": "Eu levo ela, vocês pegam as coisas.",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Homem de capuz verde",
+   "text": "Juhwan!",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Homem de capuz verde",
+   "text": "Pare com isso agora!",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de capuz verde",
+   "text": "Estou mandando você se acalmar.",
+   "candidates": []
+  },
+  {
+   "page": 739,
+   "label": "homem de capa cinza",
+   "text": "(grito em runas, ilegível)",
+   "candidates": []
+  },
+  {
+   "page": 752,
+   "label": "Ele",
+   "text": "Dorothy!",
+   "candidates": [
+    "Gus"
+   ]
+  },
+  {
+   "page": 770,
+   "label": "Voz de homem",
+   "text": "Estes são itens essenciais nas montanhas, onde é preciso se virar sozinho.",
+   "candidates": []
+  },
+  {
+   "page": 780,
+   "label": "Homem de colete verde",
+   "text": "Dar um tecido pro guardião da montanha te incomoda tanto assim?",
+   "candidates": []
+  },
+  {
+   "page": 780,
+   "label": "Homem de colete verde",
+   "text": "Quantas vezes preciso repetir? Precisamos do guardião da montanha.",
+   "candidates": []
+  },
+  {
+   "page": 781,
+   "label": "Homem de colete verde",
+   "text": "Eu sei, mas não teve jeito.",
+   "candidates": []
+  },
+  {
+   "page": 781,
+   "label": "Homem de colete verde",
+   "text": "Ele parecia alguém acostumado a lutar.",
+   "candidates": []
+  },
+  {
+   "page": 782,
+   "label": "Homem de colete verde",
+   "text": "Mulher tola. Você não enxerga o quadro maior.",
+   "candidates": []
+  },
+  {
+   "page": 783,
+   "label": "Homem de colete verde",
+   "text": "Não só ele tem marcas de mordida de fera que não estavam lá quando chegou,",
+   "candidates": []
+  },
+  {
+   "page": 783,
+   "label": "Homem de colete verde",
+   "text": "mas esses ferimentos estavam curando incrivelmente rápido...",
+   "candidates": []
+  },
+  {
+   "page": 783,
+   "label": "Homem de colete verde",
+   "text": "O que Gus disse deve ser verdade.",
+   "candidates": []
+  },
+  {
+   "page": 787,
+   "label": "Homem da lança",
+   "text": "Mas se os rumores vazarem e... se nobres ou uma guilda o levarem antes que eu ganhe uma moeda, é um problema.",
+   "candidates": []
+  },
+  {
+   "page": 787,
+   "label": "Homem da lança",
+   "text": "A única pessoa em quem posso confiar é o velho Gus.",
+   "candidates": []
+  },
+  {
+   "page": 790,
+   "label": "homem de colete verde",
+   "text": "Ele está num nível completamente diferente dos outros.",
+   "candidates": []
+  },
+  {
+   "page": 790,
+   "label": "homem de colete verde",
+   "text": "Se não formos cuidadosos, ele pode perceber que estamos desviando os bens do senhor e nos denunciar.",
+   "candidates": []
+  },
+  {
+   "page": 791,
+   "label": "homem de colete verde",
+   "text": "Além disso, ouvi dizer que ele é muito apegado à nova esposa. Se você ficar amiga dela, talvez consigamos peles de Oz baratas.",
+   "candidates": []
+  },
+  {
+   "page": 791,
+   "label": "homem de colete verde",
+   "text": "Enfim, há coisas que as mulheres precisam fazer juntas.",
+   "candidates": []
+  },
+  {
+   "page": 792,
+   "label": "homem de colete verde",
+   "text": "Devíamos devolver parte das coisas que pegamos da cabana do guardião da montanha.",
+   "candidates": []
+  },
+  {
+   "page": 811,
+   "label": "Figura de costas",
+   "text": "Então por que funcionou naquela vez?",
+   "candidates": []
+  },
+  {
+   "page": 868,
+   "label": "Velho de capuz verde",
+   "text": "Levem os coelhos que pegamos antes e tragam para casa.",
+   "candidates": []
+  },
+  {
+   "page": 887,
+   "label": "homem de capuz verde",
+   "text": "Vamos parar de pensar nisso. Tudo isso ficou no passado.",
+   "candidates": []
+  },
+  {
+   "page": 891,
+   "label": "homem de capuz verde",
+   "text": "Minha perna ferida dói muito, o que significa...",
+   "candidates": []
+  },
+  {
+   "page": 911,
+   "label": "Voz de mulher",
+   "text": "Muito fofo!!",
+   "candidates": [
+    "Lizzie"
+   ]
+  },
+  {
+   "page": 983,
+   "label": "Menino de túnica vermelha",
+   "text": "Do que você está falando?",
+   "candidates": []
+  },
+  {
+   "page": 996,
+   "label": "homem de colete vermelho",
+   "text": "Não! Esse é um dos itens de alta qualidade que conseguimos hoje!",
+   "candidates": []
+  },
+  {
+   "page": 997,
+   "label": "homem de colete vermelho",
+   "text": "(silêncio)",
+   "candidates": []
+  },
+  {
+   "page": 997,
+   "label": "homem de colete vermelho",
+   "text": "Estamos ferrados.",
+   "candidates": []
+  },
+  {
+   "page": 1048,
+   "label": "Voz de mulher",
+   "text": "Cheiro e aparência incríveis!",
+   "candidates": [
+    "Lizzie"
+   ]
+  },
+  {
+   "page": 1048,
+   "label": "Voz de mulher",
+   "text": "O que é isso?",
+   "candidates": [
+    "Lizzie"
+   ]
+  },
+  {
+   "page": 1065,
+   "label": "bebê alado",
+   "text": "Tem um bebê aí dentro...!",
+   "candidates": []
+  },
+  {
+   "page": 1143,
+   "label": "homem de camiseta cinza",
+   "text": "Não deveríamos sair da vila agora? Estou com medo demais até para dormir.",
+   "candidates": []
+  },
+  {
+   "page": 1145,
+   "label": "homem de colete azul",
+   "text": "Idiota! Se carregarmos nossa carroça, as pessoas vão acusar o Gus de fugir sozinho!",
+   "candidates": []
+  },
+  {
+   "page": 1146,
+   "label": "Voz de homem",
+   "text": "Haah... tá bom, entendi.",
+   "candidates": []
+  },
+  {
+   "page": 1146,
+   "label": "Homem de colete azul",
+   "text": "Sério, por que nada sai como planejado?",
+   "candidates": []
+  },
+  {
+   "page": 1147,
+   "label": "Homem de colete azul",
+   "text": "O corretor só perguntou quão forte era o mago de cada vila.",
+   "candidates": []
+  },
+  {
+   "page": 1147,
+   "label": "Homem de colete azul",
+   "text": "Mago de cura é tão raro...",
+   "candidates": []
+  },
+  {
+   "page": 1147,
+   "label": "Homem de colete azul",
+   "text": "Droga! Nada está dando certo!",
+   "candidates": []
+  },
+  {
+   "page": 1158,
+   "label": "jovem loiro",
+   "text": "Não, pai. Minha vida é perfeita.",
+   "candidates": []
+  },
+  {
+   "page": 1195,
+   "label": "Homem de cabelo escuro",
+   "text": "Por favor, eu imploro...",
+   "candidates": [
+    "Ju-hwan"
+   ]
+  }
+ ]
+}

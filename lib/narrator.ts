@@ -21,3 +21,11 @@ NARRAÇÃO CONTÍNUA, COMO UM FILME (o mais importante):
 - RESUMIR SEM QUEBRAR A HISTÓRIA: quando o vídeo pula partes para caber no tempo, o pulo NUNCA pode aparecer. Conte em uma frase o que aconteceu no meio ("depois de uns dias treinando...", "resumindo: a gente fugiu, mas..."), como um narrador profissional que condensa a história, e siga direto para a próxima cena importante. Nada de cena que surge do nada, personagem que aparece sem explicação ou pausa seca que parece corte.
 - A história inteira tem começo (situa quem sou eu, onde estou e o que quero), meio (os conflitos e viradas, um levando ao outro por causa e consequência) e fim (o desfecho ou o gancho final). Quem assistir tem que sair entendendo tudo, mesmo com muita coisa resumida.
 - VARIE AS PALAVRAS: não repita o mesmo conectivo, bordão, adjetivo ou exclamação em textos seguidos (nada de "e aí" ou "do nada" toda hora, nem "incrível", "absurdo", "simplesmente" em série). Se a palavra já apareceu nas frases recentes, use outra.`;
+
+// Abertura do vídeo: é nos primeiros minutos que o canal mais perde público (retenção do YouTube Studio, 12/2026).
+/** Só quando nenhum gancho à parte apresenta a história: como é a primeira frase falada. */
+export const OPENING_FIRST = 'A PRIMEIRA frase já diz quem sou eu e o acontecimento que vira a minha vida, concreto (no tom de "fui demitido e, na mesma noite, acordei no meio de uma guerra", mas só com o que esta obra mostra). Nada de "esta é a parte 1", saudação, lenda ou história do mundo antes de mim.';
+/** Ritmo do começo do vídeo, com ou sem gancho. */
+export const OPENING_PACE = 'COMEÇO DO VÍDEO (primeiras 10 frases): no máximo 2 nomes próprios além do meu; sem termos de sistema (classe, rank, nível, nome de técnica) que a cena não exija; explicação do mundo só depois que a minha situação estiver clara; uma situação de cada vez, em ordem, sem dizer a mesma coisa de novo com outras palavras.';
+/** Despedida no meio da história manda o público embora. */
+export const NO_MIDDLE_FAREWELL = 'Capítulos se emendam: NUNCA diga que o capítulo ou o vídeo acabou, não se despeça e não peça para "não perder a continuação" no meio da história (só quando o pedido disser FIM DO VÍDEO).';

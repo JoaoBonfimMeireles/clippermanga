@@ -10,6 +10,8 @@ import { touchCrops, type TouchResult } from './crop-touch';
 import { readJsonRetry, writeJsonAtomic } from './json-file';
 import { bulkSaves, logFile } from './learning';
 import { lockedSet } from './lock';
+import { readNotes } from './page-notes';
+import { dedupeScenes } from './scene-dedupe';
 import { projectDir, readProject, updateProject } from './store';
 import type { JobCtx } from './jobs';
 import type { Rect, Shot, StudioPage } from './types';
@@ -40,7 +42,7 @@ function aiFocus(list: Applied[] | undefined, focus: Rect): Rect {
 }
 
 /** Por parte: o primeiro recorte antes das mãos do dono e o último que ele deixou (salvamentos em lote são do app e não contam). */
-function manualEdits(projectId: string): Map<string, { from?: Rect; to: Rect; swapped: boolean }> {
+export function manualEdits(projectId: string): Map<string, { from?: Rect; to: Rect; swapped: boolean }> {
   const out = new Map<string, { from?: Rect; to: Rect; swapped: boolean }>();
   let raw = '';
   try {
@@ -76,7 +78,7 @@ export function keptCrops(projectId: string): (shotId: string, focus: Rect) => b
 }
 
 /** Esticar e encaixe para a caixa nova, sem passar do teto de esticar. */
-function fitView(focus: Rect, page: StudioPage, cur: Shot, horizontal: boolean): View {
+export function fitView(focus: Rect, page: StudioPage, cur: Shot, horizontal: boolean): View {
   const w = (focus.x1 - focus.x0) * page.width, h = (focus.y1 - focus.y0) * page.height;
   let stretch = Math.min(cur.stretch ?? 1, QUALITY.maxStretch);
   if (h / w >= 1.4) stretch = Math.max(stretch, QUALITY.tallStretch);
@@ -247,8 +249,17 @@ export async function applyLocalModel(projectId: string, ctx: JobCtx, opts: { fr
     if (touch) writeJsonAtomic(touchedFile(projectId), seen);
     syncDoubts(cur, done);
   });
+  const pAfter = readProject(projectId);
+  let dedupeNote = '';
+  if (pAfter) {
+    const deduped = await dedupeScenes(pAfter.shots, { locked, notes: readNotes(projectId) });
+    if (deduped.removedShots > 0 || deduped.reallocatedPanels > 0) {
+      updateProject(projectId, (cur) => { cur.shots = deduped.shots; });
+      dedupeNote = ` · ${deduped.removedShots} cena(s) duplicada(s) fundidas${deduped.reallocatedPanels ? `, ${deduped.reallocatedPanels} realocadas` : ''}`;
+    }
+  }
   const finish = touch ? ` · retoque com IA: ${touch.boxes.size} conferidos, ${touch.changed} retocados${touch.failed ? `, ${touch.failed} falharam` : ''}${touch.limit ? ' · o limite do Claude acabou antes do fim: rode de novo depois para retocar o resto' : ''}` : '';
-  const msg = `Modelo local: ${done.size} de ${rows.length} recortes ajustados (dá para desfazer na aba IA do editor)${finish}`;
+  const msg = `Modelo local: ${done.size} de ${rows.length} recortes ajustados (dá para desfazer na aba IA do editor)${dedupeNote}${finish}`;
   ctx.log(msg);
   return result.learning ? `${msg} · ${learnedText(result.learning)}` : msg;
 }

@@ -157,6 +157,7 @@ const available = (v: Voice) => (v.engine === 'gemini' ? !geminiExhausted() : !(
  * uma por provedor) a partir deste trecho, e avisa por `onNotice`, em vez de derrubar o render.
  */
 const noticed = new Set<string>();
+const SPEECH_TRIES = 5;
 
 /** A fala já está no cache (com a voz escolhida ou alguma da fila)? Usado para renderizar sem gastar voz. */
 export function cachedSpeechFile(text: string, voice: string | undefined, cacheDir: string): string | null {
@@ -182,7 +183,7 @@ export async function synthesizeSpeech(text: string, out: string, opts: { signal
       fs.copyFileSync(cached, out);
       return (await audioDuration(out)) || estimateSpeechSeconds(text);
     }
-    for (let paused = false; ; ) {
+    for (let paused = false, failures = 0; ; ) {
       try {
         await synthesizeWith(chosen, text, out, opts.signal);
         if (paused) opts.onNotice?.('Fish Audio voltou; continuando a narração');
@@ -192,7 +193,14 @@ export async function synthesizeSpeech(text: string, out: string, opts: { signal
         }
         return (await audioDuration(out)) || estimateSpeechSeconds(text);
       } catch (e) {
-        if (opts.signal?.aborted || !(e instanceof GeminiQuotaError)) throw e;
+        if (opts.signal?.aborted) throw e;
+        if (!(e instanceof GeminiQuotaError)) {
+          // falha passageira (rede, servidor): chama de novo na mesma voz antes de desistir do render
+          if (++failures >= SPEECH_TRIES) throw e;
+          opts.onNotice?.(`Voz falhou (${(e as Error).message.slice(0, 120)}); chamando de novo (${failures + 1}/${SPEECH_TRIES})`);
+          await sleep(5000 * failures, opts.signal);
+          continue;
+        }
         paused = true;
         opts.onNotice?.(`Fish Audio sem crédito/limite (${(e as Error).message.slice(0, 120)}). Pausado: compre créditos na Fish; testo de novo às ${new Date(Date.now() + 5 * 60_000).toLocaleTimeString('pt-BR')}. Nada muda de voz.`);
         await sleep(5 * 60_000, opts.signal);

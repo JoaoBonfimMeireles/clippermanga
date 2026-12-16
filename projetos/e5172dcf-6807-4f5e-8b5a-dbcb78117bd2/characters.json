@@ -1,0 +1,247 @@
+[
+ {
+  "name": "Jiang Chen",
+  "look": "Protagonista de 23 anos, cabelo castanho espetado, moletom vermelho, formado há um ano sem emprego",
+  "aliases": [
+   "Chen",
+   "Jiang",
+   "Sr. Jiang",
+   "Sr. Chen",
+   "Boss Jiang",
+   "Boss Chen",
+   "Jiang (pensamento)",
+   "Jiang (pensa)"
+  ],
+  "short": "Chen",
+  "protagonist": true,
+  "identities": []
+ },
+ {
+  "name": "Sun Jiao",
+  "short": "Jiao",
+  "look": "Loira, jaqueta preta, mochila de deserto, pistola e chicote",
+  "aliases": [
+   "Jiao",
+   "Garota loira",
+   "Mulher loira"
+  ]
+ },
+ {
+  "name": "Yao-Yao",
+  "short": "Yao-Yao",
+  "look": "Cabelo azul-claro, olhos verdes, tímida, manto verde, pulseira elétrica",
+  "aliases": [
+   "Yao Yao",
+   "Yao-Yao Jiayu",
+   "Jiayu",
+   "010342"
+  ]
+ },
+ {
+  "name": "Xia Shiyu",
+  "short": "Shiyu",
+  "look": "Cabelo azul-turquesa preso, paletó amarelo, camisa branca, expressão séria",
+  "aliases": [
+   "Shiyu",
+   "Shiyu (pensa)",
+   "Dama de Gelo"
+  ]
+ },
+ {
+  "name": "Hu Lei",
+  "short": "Lei",
+  "look": "Cabelo crespo, suado e assustado, roupas simples",
+  "aliases": [
+   "Lei",
+   "Irmão Lei"
+  ]
+ },
+ {
+  "name": "Leopardo",
+  "short": "Leopardo",
+  "look": "Homem loiro, camisa com estampa de leopardo, fumando"
+ },
+ {
+  "name": "Moicano",
+  "look": "Moicano espetado, óculos escuros, ombreiras com espinhos, roupa camuflada"
+ },
+ {
+  "name": "Zhao Chen Wu",
+  "short": "Chen Wu",
+  "look": "Terno escuro, cabelo penteado, cavanhaque",
+  "aliases": [
+   "Chen Wu",
+   "Zhao",
+   "Sr. Zhao"
+  ]
+ },
+ {
+  "name": "Liu Yao",
+  "short": "Liu Yao",
+  "look": "Cabelo verde comprido, óculos escuros, atriz"
+ },
+ {
+  "name": "Roberts",
+  "short": "Roberts",
+  "look": "Homem barbudo de cabelo castanho, camisa, empresário"
+ },
+ {
+  "name": "Bruce Miller",
+  "short": "Bruce",
+  "look": "Homem barbudo, terno escuro, expressão séria e experiente",
+  "aliases": [
+   "Bruce"
+  ]
+ },
+ {
+  "name": "Wang Shi Wu",
+  "short": "Shi Wu",
+  "look": "Barba, bandana vermelha, fones de rádio, cabelo escuro",
+  "aliases": [
+   "Shi Wu",
+   "Wang",
+   "Capitão Wang"
+  ]
+ },
+ {
+  "name": "Lu Renjia",
+  "short": "Renjia",
+  "look": "Óculos de proteção, faixa na testa, barba por fazer, sorriso malicioso",
+  "aliases": [
+   "Renjia"
+  ]
+ },
+ {
+  "name": "Nick",
+  "short": "Nick",
+  "look": "Guarda-costas careca de terno escuro"
+ },
+ {
+  "name": "Blues",
+  "short": "Blues",
+  "look": "Terno escuro, bigode e óculos, tom irônico",
+  "aliases": [
+   "Mr Blues",
+   "senhor Blues"
+  ]
+ },
+ {
+  "name": "Frango",
+  "look": "frango amarelo com crista vermelha; vira gigante dourado em fúria"
+ },
+ {
+  "name": "Gerente Yao",
+  "short": "Gerente Yao",
+  "look": "Homem gordo, barba no queixo, terno escuro, suado",
+  "aliases": [
+   "Sr. Yao"
+  ]
+ },
+ {
+  "name": "Hua Ze Jiu Cai",
+  "short": "Jiu Cai",
+  "look": "Cabeleireira de cabelo longo castanho, sorridente",
+  "aliases": [
+   "Jiu Cai",
+   "Ze Jiu Cai",
+   "Hua",
+   "Ze Jiu Cai (pensamento)"
+  ]
+ },
+ {
+  "name": "Óculos",
+  "look": "cabelo ruivo curto, óculos de proteção sobre a testa, rosto sujo de barba por fazer"
+ },
+ {
+  "name": "Lao Li",
+  "short": "Lao Li",
+  "look": "Avaliador de ouro, óculos, cabelo para trás, terno escuro"
+ },
+ {
+  "name": "Nayef",
+  "short": "Nayef",
+  "look": "Príncipe saudita, anfitrião de banquete",
+  "aliases": [
+   "Príncipe Nayef",
+   "Príncipe"
+  ]
+ },
+ {
+  "name": "Robô",
+  "look": "braço robótico cinza com raquete sobre mesa de ping-pong"
+ },
+ {
+  "name": "Xu Liping",
+  "short": "Liping",
+  "look": "Gerente atual da loja",
+  "aliases": [
+   "Liping"
+  ]
+ },
+ {
+  "name": "Xiao Li",
+  "short": "Xiao Li",
+  "look": "Funcionário da loja"
+ },
+ {
+  "name": "Camiseta",
+  "look": "homem de cabelo escuro, camiseta cinza, expressão assustada"
+ },
+ {
+  "name": "Xadrez",
+  "look": "Bandana xadrez preta e branca, camuflado, rosto suado e tenso"
+ },
+ {
+  "name": "Entrevistador",
+  "look": "homem de terno à direita, faz perguntas a Shiyu no café"
+ },
+ {
+  "name": "Garçonete",
+  "look": "cabelo castanho, blusa rosa, curvada em reverência"
+ },
+ {
+  "name": "Perdedor",
+  "look": "homem de cabelo rosa-roxo, camiseta, agachado e assustado"
+ },
+ {
+  "name": "Lai An Shan",
+  "short": "An Shan",
+  "look": "Homem ao telefone",
+  "aliases": [
+   "An Shan"
+  ]
+ },
+ {
+  "name": "Hui Gu",
+  "short": "Hui Gu",
+  "look": "Ligado ao grupo do Sexto Bloco"
+ },
+ {
+  "name": "Guo Guo",
+  "short": "Guo Guo",
+  "look": "Citado por Jiao como padrinho"
+ },
+ {
+  "name": "Jie Xi",
+  "short": "Jie Xi",
+  "look": "Mencionada na página 6"
+ },
+ {
+  "name": "Lin",
+  "short": "Lin",
+  "look": "Homem de terno, sorridente, cabelo penteado, contato de negócios"
+ },
+ {
+  "name": "Keke",
+  "short": "Keke",
+  "look": "Empresário interessado em negócios"
+ },
+ {
+  "name": "Bolinho",
+  "look": "Personagem cômico de cara emburrada; aparece nas falas da página 283"
+ },
+ {
+  "name": "Louro",
+  "look": "cabelo louro longo, roupa escura, abaixado de costas sob tiros"
+ }
+]

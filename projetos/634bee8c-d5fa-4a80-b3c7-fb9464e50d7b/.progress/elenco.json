@@ -1,0 +1,76 @@
+{
+ "sig": "f484939fd29c751c",
+ "at": "2026-12-15T07:39:59.547Z",
+ "protagonist": {
+  "name": "Theo Ragnar",
+  "short": "Theo",
+  "aliases": [
+   "Theo (pensamento)",
+   "Theo (pensando)",
+   "Ragnar",
+   "Ray Theo",
+   "Jovem lorde Theo",
+   "Mestre Theo",
+   "jovem mestre"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "Ele",
+   "to": "Wolfgang",
+   "de": 218,
+   "ate": 218
+  },
+  {
+   "from": "Seo Joo-heon",
+   "to": "Theo"
+  },
+  {
+   "from": "Joo-heon",
+   "to": "Theo"
+  },
+  {
+   "from": "Jooheon",
+   "to": "Theo"
+  },
+  {
+   "from": "Ragnar",
+   "to": "Theo"
+  },
+  {
+   "from": "Ray Theo",
+   "to": "Theo"
+  },
+  {
+   "from": "Mestre Theo",
+   "to": "Theo"
+  },
+  {
+   "from": "Wel",
+   "to": "Wellington"
+  },
+  {
+   "from": "Capitão Julius",
+   "to": "Julius"
+  },
+  {
+   "from": "Ranke",
+   "to": "Holcus"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": "Theo"
+  },
+  {
+   "name": "Joo-heon",
+   "to": "Theo"
+  },
+  {
+   "name": "Jooheon",
+   "to": "Theo"
+  }
+ ]
+}

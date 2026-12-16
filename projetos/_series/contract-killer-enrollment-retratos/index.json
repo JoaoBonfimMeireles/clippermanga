@@ -1,0 +1,32 @@
+{
+ "manuel": {
+  "name": "Manuel",
+  "file": "manuel.jpg",
+  "score": 7,
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8"
+ },
+ "kangmin": {
+  "name": "Kang-min",
+  "file": "kangmin.jpg",
+  "score": 8,
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8"
+ },
+ "hayeon": {
+  "name": "Ha-yeon",
+  "file": "hayeon.jpg",
+  "score": 7,
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8"
+ },
+ "hyeonsu": {
+  "name": "Hyeon-su",
+  "file": "hyeonsu.jpg",
+  "score": 6,
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8"
+ },
+ "altofalante": {
+  "name": "Alto-falante",
+  "file": "altofalante.jpg",
+  "score": 8,
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8"
+ }
+}

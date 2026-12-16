@@ -8,9 +8,11 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { getEnvValue, runProcess } from '@clipper/shared/server';
 import { probe, runFfmpeg } from '@clipper/video-processing';
-import { projectDir, updateProject } from './store';
+import { projectDir, readProject, updateProject } from './store';
 import type { JobCtx } from './jobs';
 import { addPagesToTimeline } from './timeline';
+import { lockedSet } from './lock';
+import { findDuplicatePages, stripDuplicatePages } from './page-dedupe';
 import { mapPool } from './pool';
 import { stitchChapter } from './stitch';
 import { needsReader, readerImagesFromHtml, readerOpenChapter } from './reader';
@@ -96,12 +98,24 @@ async function saveAsJpeg(src: string, dst: string): Promise<{ width: number; he
   return { width: p.width, height: p.height };
 }
 
-// as páginas novas já entram na linha do tempo, na ordem cronológica dos capítulos
-const addPages = (projectId: string, pages: StudioPage[]) =>
+// as páginas novas já entram na linha do tempo, na ordem cronológica dos capítulos, já filtrando páginas/capítulos duplicados
+async function addPages(projectId: string, pages: StudioPage[], ctx: JobCtx): Promise<number> {
   updateProject(projectId, (p) => {
     p.pages.push(...pages);
     addPagesToTimeline(p, pages);
   });
+  const cur = readProject(projectId);
+  if (!cur) return pages.length;
+  const dups = await findDuplicatePages(projectDir(projectId), cur.pages);
+  if (!dups.length) return pages.length;
+  let removed = 0;
+  updateProject(projectId, (p) => {
+    const res = stripDuplicatePages(p, dups, lockedSet(p));
+    removed = res.removedPages.length;
+  });
+  if (removed) ctx.log(`Blindagem de importação: ${removed} página(s) duplicada(s) de capítulo anterior descartadas automaticamente`);
+  return Math.max(0, pages.length - removed);
+}
 
 /**
  * Acha as imagens do capítulo no link (ou no HTML colado): HTML colado → HTML do servidor → leitor no Chrome invisível
@@ -209,8 +223,7 @@ export async function importFromUrl(projectId: string, url: string, chapter: str
   }
   fs.rmSync(tmp, { recursive: true, force: true });
   if (!pages.length) throw new Error('As imagens desse link não puderam ser baixadas. Envie as imagens do capítulo.');
-  addPages(projectId, pages);
-  return pages.length;
+  return await addPages(projectId, pages, ctx);
 }
 
 export async function importFromFiles(projectId: string, files: { name: string; data: Buffer }[], chapter: string, ctx: JobCtx): Promise<number> {
@@ -243,6 +256,5 @@ export async function importFromFiles(projectId: string, files: { name: string; 
     }
   }
   if (!pages.length) throw new Error('Nenhuma imagem válida');
-  addPages(projectId, pages);
-  return pages.length;
+  return await addPages(projectId, pages, ctx);
 }

@@ -129,7 +129,9 @@ function spoken(p: StudioProject) {
     .filter((x) => x.text);
 }
 
-export function buildSrt(parts: { start: number; dur: number; text: string }[], cjk: boolean): string {
+export function buildSrt(parts: { start: number; dur: number; text: string }[], cjk: boolean, cuts: [number, number][] = []): string {
+  // pedaços cortados do vídeo depois do render (editor de short): os tempos andam para trás e o que sumiu não entra
+  const at = (t: number) => t - cuts.reduce((n, [x, y]) => n + Math.max(0, Math.min(t, y) - x), 0);
   const out: string[] = [];
   for (const part of parts) {
     const cs = chunks(part.text, cjk);
@@ -137,11 +139,22 @@ export function buildSrt(parts: { start: number; dur: number; text: string }[], 
     let t = part.start;
     for (const c of cs) {
       const d = (c.length / total) * part.dur;
-      out.push(`${out.length + 1}\n${srtTime(t)} --> ${srtTime(t + d - 0.02)}\n${c}\n`);
+      const a = at(t), z = at(t + d - 0.02);
+      if (z - a >= 0.05) out.push(`${out.length + 1}\n${srtTime(a)} --> ${srtTime(z)}\n${c}\n`);
       t += d;
     }
   }
   return out.join('\n');
+}
+
+/** SRT de um short: as falas dele (com a chamada final) nos tempos do render vertical. */
+export function shortSrt(shots: { id: string; text: string }[], segments: { id: string; start: number; dur: number }[], cutWords: string[] = [], cuts: [number, number][] = []): string {
+  const byId = new Map(shots.map((s) => [s.id, s.text]));
+  const parts = segments.map((g) => {
+    const text = byId.get(g.id) ?? '';
+    return { start: g.start, dur: g.dur, text: (cutWords.length ? stripWords(text, cutWords) : text).trim() };
+  });
+  return buildSrt(parts.filter((x) => x.text), false, cuts);
 }
 
 /** SRT em pt-BR montado na hora a partir do último render. */

@@ -1,0 +1,32 @@
+{
+ "pasiyas": {
+  "name": "Pasiyas",
+  "file": "pasiyas.jpg",
+  "score": 8,
+  "from": "3377b43c-e5e4-4b1c-89dc-37ad6a004cfa"
+ },
+ "rune": {
+  "name": "Rune",
+  "file": "rune.jpg",
+  "score": 8,
+  "from": "3377b43c-e5e4-4b1c-89dc-37ad6a004cfa"
+ },
+ "christina": {
+  "name": "Christina",
+  "file": "christina.jpg",
+  "score": 8,
+  "from": "3377b43c-e5e4-4b1c-89dc-37ad6a004cfa"
+ },
+ "beia": {
+  "name": "Beia",
+  "file": "beia.jpg",
+  "score": 8,
+  "from": "3377b43c-e5e4-4b1c-89dc-37ad6a004cfa"
+ },
+ "ferdicion": {
+  "name": "Ferdicion",
+  "file": "ferdicion.jpg",
+  "score": 7,
+  "from": "3377b43c-e5e4-4b1c-89dc-37ad6a004cfa"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "gaon": {
+  "name": "Gaon",
+  "file": "gaon.jpg",
+  "score": 8,
+  "from": "43d6d2f0-7907-406c-979b-89d87cdf7a8d",
+  "v": 2
+ },
+ "heukro": {
+  "name": "Heukro",
+  "file": "heukro.jpg",
+  "score": 5.8,
+  "from": "43d6d2f0-7907-406c-979b-89d87cdf7a8d",
+  "v": 2
+ },
+ "chunghwa": {
+  "name": "Chung-hwa",
+  "file": "chunghwa.jpg",
+  "score": 8,
+  "from": "43d6d2f0-7907-406c-979b-89d87cdf7a8d",
+  "v": 2
+ },
+ "joonsik": {
+  "name": "Joon-sik",
+  "file": "joonsik.jpg",
+  "score": 8,
+  "from": "43d6d2f0-7907-406c-979b-89d87cdf7a8d",
+  "v": 2
+ },
+ "taeshik": {
+  "name": "Tae-shik",
+  "file": "taeshik.jpg",
+  "score": 8,
+  "from": "43d6d2f0-7907-406c-979b-89d87cdf7a8d",
+  "v": 2
+ },
+ "yuri": {
+  "name": "Yuri",
+  "file": "yuri.jpg",
+  "score": 8,
+  "from": "43d6d2f0-7907-406c-979b-89d87cdf7a8d",
+  "v": 2
+ },
+ "lagarto": {
+  "name": "Lagarto",
+  "file": "lagarto.jpg",
+  "score": 4,
+  "from": "43d6d2f0-7907-406c-979b-89d87cdf7a8d",
+  "v": 2
+ }
+}

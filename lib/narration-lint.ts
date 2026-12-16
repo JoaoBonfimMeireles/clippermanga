@@ -1,3 +1,4 @@
+import { SPEECH_WPS } from './page-weight';
 /**
  * Conferência automática do roteiro, sem IA: olha TODAS as partes escritas e marca as que têm um problema objetivo.
  * O gestor (Opus) recebe só as marcadas (mais uma amostra pequena), em vez de só as 40 últimas de cada marco.
@@ -73,8 +74,8 @@ export function lintNarration(rows: LintRow[], cast: CharacterEntry[], banned: s
         }
       }
     }
-    // fala atropelada: mais de 3,2 palavras por segundo
-    if (r.duration > 0 && words(t).length / r.duration > 3.2) flag(i, '⚠ DENSO DEMAIS (encurte)');
+    // fala atropelada: bem acima do ritmo da voz
+    if (r.duration > 0 && words(t).length / r.duration > SPEECH_WPS * 1.25) flag(i, '⚠ DENSO DEMAIS (encurte)');
   });
   return out;
 }

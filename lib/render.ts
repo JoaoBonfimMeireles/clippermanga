@@ -12,19 +12,27 @@ import { continuityMap, cropPx, effSize, frameAt, isPan, rotateFilter, bgBandRan
 import { projectDir, readProject, updateProject } from './store';
 import { dropSilentShots, hasSpeech } from './speech-only';
 import { needsPanelCrops, wholeTallPageShots } from './crop-guard';
-import { cachedSpeechFile, isSpeechCached, synthesizeSpeech } from './voice';
+import { cachedSpeechFile, synthesizeSpeech } from './voice';
 import { narrateInBlocks } from './voice-blocks';
 import { processedRecording } from './narration';
 import { cutWordsFromAudio, hasCutWord, prepareWordCuts, stripWords } from './wordcut';
 import type { JobCtx } from './jobs';
 import type { ShotView, StudioPage, StudioProject } from './types';
 import { renderSig } from './sig';
+import { applyRenderDefaults } from './render-defaults';
 import { syncProjectHooks } from './parts';
 import { mapPool, renderConcurrency, serial } from './pool';
 import { planSpeechGains, polishSpeech } from './speech-polish';
 import { cleanSpeechText } from './speech-text';
 import { removeRepeats, replaceTexts } from './repeats';
-import { findRetold } from './retell';
+import { findRetold, removeBoundaryRecaps } from './retell';
+import { findDuplicatePages, stripDuplicatePages } from './page-dedupe';
+import { cleanPages, isClean, shownPage } from './balloons';
+import { readNotes } from './page-notes';
+import { hasPendingNames, smoothNames } from './name-review';
+import { jobLLM } from './ai-meter';
+import { dedupeScenes } from './scene-dedupe';
+import { lockedSet } from './lock';
 import { mixBackground } from './bgm';
 import { assForVertical } from './subs';
 import { speechPeakAt } from './hook-energy';
@@ -74,6 +82,8 @@ export interface RenderExtra {
   name: string;
   /** Com o final suave (silêncio de `project.endSilence` s com a última imagem). Os shorts do Diretor usam. */
   tail?: boolean;
+  /** Recebe o início e a duração de cada parte no vídeo pronto (para a legenda .srt do short). */
+  onSegments?: (segments: { id: string; start: number; dur: number }[]) => void;
 }
 
 /** Corta o silêncio do começo (se não há cortes manuais, cujos tempos dependem do áudio original) e do fim da fala; devolve a duração da parte: fala + respiro de 0,06 s, nunca a duração "planejada". */
@@ -144,7 +154,7 @@ async function pruneAfterRender(segCache: string, outDir: string, out: string, u
 }
 
 /** Render com limpeza garantida da pasta de trabalho, mesmo se falhar ou for cancelado. */
-export async function renderProject(projectId: string, ctx: JobCtx, signal?: AbortSignal, opts: { cacheOnly?: boolean; extra?: RenderExtra } = {}): Promise<string> {
+export async function renderProject(projectId: string, ctx: JobCtx, signal?: AbortSignal, opts: { extra?: RenderExtra } = {}): Promise<string> {
   const track: { work?: string } = {};
   void sweepStaleWork();
   try {
@@ -154,11 +164,17 @@ export async function renderProject(projectId: string, ctx: JobCtx, signal?: Abo
   }
 }
 
-async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortSignal | undefined, opts: { cacheOnly?: boolean; extra?: RenderExtra }, track: { work?: string }): Promise<string> {
+async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortSignal | undefined, opts: { extra?: RenderExtra }, track: { work?: string }): Promise<string> {
   if (!opts.extra) syncProjectHooks(projectId); // parte de série: abertura e fechamento na linha do tempo (texto editado vale)
   const p = opts.extra?.project ?? readProject(projectId);
   if (!p) throw new Error('Projeto não encontrado');
   if (!p.shots.length) throw new Error('A linha do tempo está vazia');
+  // vídeo principal: 1,1x e a trilha padrão (shorts e inglês, que vêm em opts.extra, não passam por aqui)
+  if (!opts.extra) {
+    const missing = applyRenderDefaults(p);
+    if (missing) ctx.log(missing);
+    updateProject(projectId, (cur) => void applyRenderDefaults(cur));
+  }
   if (p.narration !== 'mic' && !Object.keys(p.pageScript ?? {}).length) throw new Error('Faça os passos 1 (Gerar roteiro) e 2 (Editar com IA) antes de renderizar.');
   if (needsPanelCrops(p)) {
     throw new Error(`${wholeTallPageShots(p)} de ${p.shots.length} partes mostram a página inteira (tiras de webtoon ficam ilegíveis). Rode "Gerar roteiro": ele recorta por quadro (edição com IA) antes de escrever a narração.`);
@@ -186,8 +202,42 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
       if (!opts.extra) updateProject(projectId, (cur) => cur.shots.forEach((s) => cleaned.has(s.id) && (s.text = cleaned.get(s.id)!)));
     }
   }
-  // regra fixa: nenhuma fala se repete (última trava antes da voz; pega também texto editado à mão ou por outra etapa)
+  // nomes trocados pelo dono no editor: ajuste mínimo de fluidez só nessas partes (uma chamada pequena por lote)
+  if (!opts.extra && p.narration === 'voice' && hasPendingNames(projectId)) {
+    try {
+      if ((await smoothNames(projectId, jobLLM(ctx), { log: ctx.log, signal })) > 0) {
+        const fresh = new Map((readProject(projectId)?.shots ?? []).map((s) => [s.id, s.text] as const));
+        for (const s of p.shots) if (fresh.has(s.id)) s.text = fresh.get(s.id)!;
+      }
+    } catch (e) {
+      if (signal?.aborted) throw e;
+      ctx.log(`Ajuste de nomes não rodou (${(e as Error).message.slice(0, 120)}); segue com os textos como estão`);
+    }
+  }
+  // regra fixa: nenhuma página/cena/fala duplicada entra no render final
+  if (!opts.extra) {
+    const locked = lockedSet(p);
+    const dupPages = await findDuplicatePages(projectDir(projectId), p.pages);
+    if (dupPages.length) {
+      const stripped = stripDuplicatePages(p, dupPages, locked);
+      if (stripped.removedPages.length) {
+        ctx.log(`Blindagem pré-render: ${stripped.removedPages.length} página(s) duplicada(s) e ${stripped.removedShots} parte(s) removidas`);
+        updateProject(projectId, (cur) => void stripDuplicatePages(cur, dupPages, lockedSet(cur)));
+      }
+    }
+    const deduped = await dedupeScenes(p.shots, { locked, notes: readNotes(projectId) });
+    if (deduped.removedShots > 0 || deduped.reallocatedPanels > 0) {
+      p.shots = deduped.shots;
+      updateProject(projectId, (cur) => { cur.shots = deduped.shots; });
+      ctx.log(`Blindagem pré-render: ${deduped.removedShots} cena(s) duplicada(s) fundidas, ${deduped.reallocatedPanels} quadro(s) realocados`);
+    }
+  }
   if (p.narration !== 'mic' && !opts.extra) {
+    const recaps = removeBoundaryRecaps(p, lockedSet(p));
+    if (recaps.length) {
+      ctx.log(`${recaps.length} recap(s) de virada de capítulo tirados antes da voz`);
+      updateProject(projectId, (cur) => void removeBoundaryRecaps(cur, lockedSet(cur)));
+    }
     const twice = removeRepeats(p);
     if (twice.length) {
       ctx.log(`${twice.length} fala(s) repetida(s) tiradas antes da voz: ${twice.slice(0, 5).map((r) => `"${r.text}"`).join(', ')}`);
@@ -215,12 +265,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
 
   // Narração com voz do Gemini: gerada antes, em blocos de ~5 min (poucas chamadas), e cortada uma fala por parte
   const ttsCache = path.join(projectDir(p.id), '.progress', 'tts');
-  // só reaproveitar a voz já gerada: se faltar alguma fala no cache, para antes de gastar
-  if (opts.cacheOnly && p.narration === 'voice') {
-    const missing = p.shots.filter((s) => s.text.trim() && !isSpeechCached(s.text, p.voice, ttsCache)).length;
-    if (missing) throw new Error(`${missing} fala(s) não estão no cache de voz; renderizar agora gastaria voz. Nada foi feito.`);
-    ctx.log('Usando só a voz já gerada (cache): nenhuma chamada de voz');
-  }
+  // fala nova (texto editado ou ajustado aqui no render) é gerada agora, só ela; o resto vem do cache
   const narrated =
     p.narration === 'voice'
       ? await narrateInBlocks(
@@ -260,6 +305,13 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
   };
   type SegOut = { seg: string; D: number; wordCuts: number; cached: boolean; sp: number } | null;
 
+  // balões em branco: cópia das páginas usadas, sem o texto (falhou: segue com as originais)
+  const used = p.shots.flatMap((s) => [s, ...(s.extra ?? [])].flatMap((v) => pageById.get(v.pageId)?.file ?? []));
+  await cleanPages(p.id, used, ctx, signal).catch((e) => {
+    if (signal?.aborted) throw e;
+    ctx.log(`Balões: não consegui tampar o texto (${(e as Error).message.slice(0, 200)}); usando as páginas originais`);
+  });
+
   // imagem reaproveitada em partes seguidas: o zoom é um movimento só, dividido entre elas (lib/camera.ts)
   // no scroll dividido entre partes conta o tempo real da fala (voz já gerada, com a velocidade da parte)
   const cont = continuityMap(p.shots, (s) => { const d = narrated.get(s.id)?.dur; return d ? d / Math.min(4, Math.max(0.25, s.speed ?? 1)) : s.duration; });
@@ -271,7 +323,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
     const pg = pageById.get(shot.pageId);
     if (!pg) return null;
     const n = String(i).padStart(4, '0');
-    const img = path.join(projectDir(p.id), pg.file);
+    const img = shownPage(p.id, pg.file);
     const sp = Math.min(4, Math.max(0.25, shot.speed ?? 1));
     const isLast = i === p.shots.length - 1;
     const endPad = Math.min(10, Math.max(0, p.endTalkPad ?? 0.8));
@@ -281,8 +333,9 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
     // (antes processedRecording rodava duas vezes por parte, cada uma com um ffprobe)
     const mine = p.narration === 'mic' ? await processedRecording(p.id, shot.id) : null;
     const audioSig = [pre?.file, mine?.file].filter((f): f is string => !!f && fs.existsSync(f)).map(fileHash).join(',') // mesmo sha1 do conteúdo, mas lembrado entre renders;
+    const clean = [shot, ...(shot.extra ?? [])].some((v) => isClean(p.id, (pageById.get(v.pageId) ?? pg).file));
     const segKey = createHash('sha1')
-      .update(JSON.stringify({ v: 3, ...(isLast ? { endPad } : {}), ...(p.format === 'vertical' ? { vAss: 1, pn: (shot.impact ?? 5) >= 8 ? 1 : 0, ...(process.env.MANGA_SHORT_PARALLAX === '1' && i === 0 ? { par: 1 } : {}) } : {}),...([...cont].some(([k]) => k.startsWith(`${i}:`)) ? { cont: [...cont].filter(([k]) => k.startsWith(`${i}:`)) } : {}), ...(gains.get(shot.id) ? { gain: gains.get(shot.id) } : {}), W, H, sub: !!p.subtitles, nar: p.narration, voice: p.voice, page: [pg.file, pg.width, pg.height], audioSig, cut: hasCutWord(shot.text, cutWords) ? cutWords : [], s: { ...shot, id: undefined, kind: undefined, impact: undefined, newImage: undefined } }))
+      .update(JSON.stringify({ v: 3, ...(clean ? { limpo: 1 } : {}), ...(isLast ? { endPad } : {}), ...(p.format === 'vertical' ? { vAss: 1, pn: (shot.impact ?? 5) >= 8 ? 1 : 0, ...(process.env.MANGA_SHORT_PARALLAX === '1' && i === 0 ? { par: 1 } : {}) } : {}),...([...cont].some(([k]) => k.startsWith(`${i}:`)) ? { cont: [...cont].filter(([k]) => k.startsWith(`${i}:`)) } : {}), ...(gains.get(shot.id) ? { gain: gains.get(shot.id) } : {}), W, H, sub: !!p.subtitles, nar: p.narration, voice: p.voice, page: [pg.file, pg.width, pg.height], audioSig, cut: hasCutWord(shot.text, cutWords) ? cutWords : [], s: { ...shot, id: undefined, kind: undefined, impact: undefined, newImage: undefined } }))
       .digest('hex')
       .slice(0, 24);
     const cachedSeg = path.join(segCache, `${segKey}.mp4`);
@@ -300,7 +353,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
     const prepared: { canvas: string; pan: boolean; vpg: StudioPage; v: ShotView; adj: { rotate?: number; stretch?: number; zoom?: number; reverse?: boolean; scroll?: boolean; span?: [number, number] }; motion: ShotView['motion'] }[] = [];
     for (const [k, v] of views.entries()) {
       const vpg = pageById.get(v.pageId) ?? pg;
-      const vimg = path.join(projectDir(p.id), vpg.file);
+      const vimg = shownPage(p.id, vpg.file);
       const c = cropPx(v.focus, vpg.width, vpg.height);
       const ct = cont.get(`${i}:${k}`);
       const adj = { rotate: v.rotate, stretch: v.stretch, zoom: v.zoom, reverse: v.scroll === 'up', scroll: !!v.scroll, ...(ct ? { span: ct.span } : {}) };
@@ -433,12 +486,15 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
       }
       return `zoompan=z='1/${lerp(a.w, b.w)}':x='${lerp(a.x, b.x)}*iw':y='${lerp(a.y, b.y)}*ih':d=1:s=${W}x${H}:fps=${FPS}`;
     };
-    let vf = prepared.map((x, k) => (parallaxFile && k === 0 ? `[0:v]format=yuv420p,setsar=1[p0]` : `[${k}:v]${camOf(x, k === 0 ? punchT : undefined)},format=yuv420p,setsar=1[p${k}]`)).join(';') + `;${prepared.map((_, k) => `[p${k}]`).join('')}concat=n=${prepared.length}:v=1:a=0`;
+    // a tela pronta é decodificada UMA vez e repetida na memória: com -loop 1 o ffmpeg relia o mesmo JPEG em 2x a cada quadro,
+    // e isso era metade do tempo da parte. Os quadros são os mesmos (mesma quantidade, mesmos tempos).
+    const still = `loop=loop=${Math.ceil(Dk * FPS) + 1}:size=1,setpts=N/(${FPS}*TB),trim=duration=${Dk.toFixed(3)},`;
+    let vf = prepared.map((x, k) => (parallaxFile && k === 0 ? `[0:v]format=yuv420p,setsar=1[p0]` : `[${k}:v]${still}${camOf(x, k === 0 ? punchT : undefined)},format=yuv420p,setsar=1[p${k}]`)).join(';') + `;${prepared.map((_, k) => `[p${k}]`).join('')}concat=n=${prepared.length}:v=1:a=0`;
     const subText = cutWords.length ? stripWords(shot.text, cutWords) : shot.text;
     if (p.format === 'vertical' && (p.subtitles || shot.shortBanner || shot.shortBadge)) {
       // short vertical: legenda .ass (2-4 palavras, zona segura), manchete do topo e selo do link. Só este ramo muda o vertical.
       const sub = p.subtitles ? subText : '';
-      fs.writeFileSync(path.join(work, `sub_${n}.ass`), assForVertical(sub, D, { bannerText: shot.shortBanner, bannerDur: 2.8, ctaBadge: !!shot.shortBadge }), 'utf8');
+      fs.writeFileSync(path.join(work, `sub_${n}.ass`), assForVertical(sub, D, { bannerText: shot.shortBanner, bannerDur: 2.8, ctaBadge: !!shot.shortBadge, avoidBottomBand: !!shot.shortBadge }), 'utf8');
       vf += `,ass=sub_${n}.ass`;
     } else if (p.subtitles && subText.trim()) {
       fs.writeFileSync(path.join(work, `sub_${n}.srt`), srtFor(subText, D), 'utf8');
@@ -446,7 +502,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
       vf += `,subtitles=sub_${n}.srt:force_style='${style}'`;
     }
     vf += `[v];[${prepared.length}:a]apad,aformat=sample_rates=48000:channel_layouts=stereo[aud]`;
-    const imgIn = prepared.flatMap((x, k) => (parallaxFile && k === 0 ? ['-i', parallaxFile] : ['-loop', '1', '-framerate', String(FPS), '-t', Dk.toFixed(3), '-i', x.canvas]));
+    const imgIn = prepared.flatMap((x, k) => (parallaxFile && k === 0 ? ['-i', parallaxFile] : ['-framerate', String(FPS), '-i', x.canvas]));
     const seg = path.join(work, `seg_${n}.mp4`);
     const args = (venc: string[]) => [...imgIn, ...audioIn, '-filter_complex', vf, '-map', '[v]', '-map', '[aud]', ...venc, '-r', String(FPS), '-c:a', 'aac', '-b:a', '160k', '-t', D.toFixed(3), seg];
     try {
@@ -514,6 +570,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
   if (!opts.extra) await mixBackground(p, out, ctx, signal);
   const dur = (await audioDuration(out)) || total;
   if (opts.extra) {
+    opts.extra.onSegments?.(segments);
     fs.rmSync(work, { recursive: true, force: true, maxRetries: 3 });
     return out;
   }

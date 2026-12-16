@@ -1,0 +1,104 @@
+{
+ "sig": "fd266f609312bfb0",
+ "at": "2026-12-14T17:13:41.180Z",
+ "protagonist": {
+  "name": "Roland Wimbledon",
+  "short": "Roland",
+  "aliases": [
+   "Cheng Yan",
+   "Príncipe Roland",
+   "Quarto Príncipe",
+   "Quarto príncipe",
+   "Vossa Alteza",
+   "Sua Alteza",
+   "Alteza",
+   "Vossa... Roland",
+   "o protagonista",
+   "Roland (pensamento)",
+   "Roland (pensa)",
+   "Roland (narração)"
+  ],
+  "identities": [
+   {
+    "name": "Cheng Yan",
+    "from": 1
+   },
+   {
+    "name": "Roland Wimbledon",
+    "from": 2
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Ele",
+   "to": "Petrov",
+   "de": 184,
+   "ate": 184
+  },
+  {
+   "from": "Mulher de trança cinza",
+   "to": "Roland",
+   "de": 196,
+   "ate": 196
+  },
+  {
+   "from": "Cheng Yan",
+   "to": "Roland"
+  },
+  {
+   "from": "Príncipe Roland",
+   "to": "Roland"
+  },
+  {
+   "from": "Quarto Príncipe",
+   "to": "Roland"
+  },
+  {
+   "from": "Vossa Alteza",
+   "to": "Roland"
+  },
+  {
+   "from": "Sua Alteza",
+   "to": "Roland"
+  },
+  {
+   "from": "Alteza",
+   "to": "Roland"
+  },
+  {
+   "from": "Vossa... Roland",
+   "to": "Roland"
+  },
+  {
+   "from": "Veronica Gilen",
+   "to": "Nightingale"
+  },
+  {
+   "from": "Veronica",
+   "to": "Nightingale"
+  },
+  {
+   "from": "Lady Anna",
+   "to": "Anna"
+  },
+  {
+   "from": "Terceira Princesa",
+   "to": "Garcia"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Jooheon",
+   "to": ""
+  }
+ ]
+}

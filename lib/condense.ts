@@ -1,4 +1,5 @@
-import { obraTexto } from './obra';
+import { SPEECH_WPS } from './page-weight';
+import { obraBloco } from './obra';
 // Encurta o roteiro já escrito até caber na duração-alvo do vídeo (só texto, sem reler páginas).
 // Trabalha em trechos seguidos do mesmo capítulo: a IA reescreve as falas do trecho com um teto de palavras,
 // mantendo a ordem, a continuidade e uma fala por parte (parte sem importância pode ficar vazia).
@@ -15,7 +16,7 @@ import { dropSilentShots } from './speech-only';
 import { lockedSet } from './lock';
 import type { JobCtx } from './jobs';
 
-const WPS = 2.5; // o mesmo ritmo da narração (voice-blocks.ts)
+const WPS = SPEECH_WPS; // ritmo real da voz
 const CHUNK = 30;
 const CK = 'condense-v3';
 /** Teto da duração: pedida × 1,2. */
@@ -97,7 +98,7 @@ export async function condenseScript(projectId: string, ctx: JobCtx): Promise<st
       try {
         const raw = await llm.complete({
           system: SYSTEM,
-          prompt: `${p.context ? `Obra: ${obraTexto(p)}\n` : ''}${p.chapterContexts?.[chapterOf.get(chunk[0].pageId) ?? ''] ? `Resumo do capítulo: ${p.chapterContexts[chapterOf.get(chunk[0].pageId)!].slice(0, 400)}
+          prompt: `${obraBloco(p)}${p.chapterContexts?.[chapterOf.get(chunk[0].pageId) ?? ''] ? `Resumo do capítulo: ${p.chapterContexts[chapterOf.get(chunk[0].pageId)!].slice(0, 400)}
 ` : ''}${prevTail ? `Narração logo antes deste trecho (contexto, não reescreva): "${prevTail.slice(-300)}"\n` : ''}TETO OBRIGATÓRIO: ${cap} palavras no total (hoje são ${have}, corte para ~${Math.round(ratio * 100)}%). Respeite o "máx" de cada parte.${feedback} ${spoken.length} partes:\n${list}`,
           maxTokens: 400 + cap * 3,
           temperature: 0.3,

@@ -6,6 +6,7 @@ import { jobEta, type JobInfo, type StudioProject } from '@/lib/types';
 import { fullDescription, shortDescription } from '@/lib/youtube';
 import { CoverBox } from './cover-box';
 import { PublishedButton } from './published-button';
+import { cleanTitle } from '@/lib/youtube';
 
 interface Status { clientId: string; hasKeys: boolean; connected: boolean; channel: string; captions: boolean; connectedAt: string; redirectUri: string }
 const CATEGORIES = [['1', 'Filmes e desenhos'], ['24', 'Entretenimento'], ['20', 'Jogos'], ['22', 'Pessoas e blogs']] as const;
@@ -32,6 +33,8 @@ interface ShortDraft { send?: boolean; title?: string; description?: string; tag
 /** O que o dono mexeu nesta tela (fica guardado no navegador, por projeto). O dia não fica: começa sempre em hoje. */
 interface Draft {
   titles?: string[];
+  /** Títulos da publicação quando o dono mexeu: se um deles for gerado de novo, vale o novo. */
+  titlesFrom?: string[];
   thumbs?: string[];
   pick?: number;
   description?: string;
@@ -81,7 +84,8 @@ export function YoutubePanel({ id }: { id: string }) {
     void loadStatus();
     setDay(dayOf(new Date()));
     try {
-      setDraft(JSON.parse(localStorage.getItem(`yt-draft-${id}`) ?? '{}') as Draft);
+      const saved = JSON.parse(localStorage.getItem(`yt-draft-${id}`) ?? '{}') as Draft;
+      setDraft(saved.titles ? { ...saved, titles: saved.titles.map(cleanTitle) } : saved);
     } catch {
       setDraft({});
     }
@@ -110,7 +114,8 @@ export function YoutubePanel({ id }: { id: string }) {
 
   // vídeo longo: três opções de título + thumbnail
   const images = [...covers.map((c) => `preview/${c}`), ...(p.publish?.thumbs.map((t) => t.file) ?? [])];
-  const titles = LETTERS.map((_, i) => draft.titles?.[i] ?? p.publish?.titles?.[i] ?? (i === 0 ? (p.publish?.title ?? p.title) : ''));
+  const generated = LETTERS.map((_, i) => cleanTitle(p.publish?.titles?.[i] ?? (i === 0 ? (p.publish?.title ?? p.title) : '')));
+  const titles = LETTERS.map((_, i) => (!draft.titlesFrom || draft.titlesFrom[i] === generated[i] ? (draft.titles?.[i] ?? generated[i]) : generated[i]));
   const thumbs = LETTERS.map((_, i) => {
     const v = draft.thumbs?.[i];
     return v === '' || (v && images.includes(v)) ? v : (images[i] ?? '');
@@ -159,8 +164,8 @@ export function YoutubePanel({ id }: { id: string }) {
     const when = (d: Date) => (mode === 'schedule' ? d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : MODES.find((m) => m[0] === mode)![1].toLowerCase());
     const lines = [
       ...(main ? [`Vídeo longo (${when(longAt)}), título ${LETTERS[pick]}: ${titles[pick]}`] : []),
-      ...(captions && canCaption ? ['Legenda pt-BR'] : []),
-      ...chosen.map((x) => `Short (${when(at(x.date, x.time))}): ${x.title}`),
+      ...(captions && canCaption ? ['Legenda pt-BR do vídeo longo'] : []),
+      ...chosen.map((x) => `Short (${when(at(x.date, x.time))}${x.s.srt && st?.captions ? ', com legenda pt-BR' : ', SEM faixa de legenda'}): ${x.title}`),
     ];
     if (!confirm(`Enviar para o canal ${st?.channel || 'conectado'}?\n\n${lines.join('\n')}`)) return;
     const upload = {
@@ -304,7 +309,7 @@ export function YoutubePanel({ id }: { id: string }) {
                 <input type="radio" name="opcao" checked={pick === i} onChange={() => set({ pick: i })} />
                 Opção {letter}{pick === i ? ' · vai no envio' : ' · para o teste A/B no Studio'}
               </label>
-              <textarea className="field h-16" aria-label={`Título ${letter}`} value={titles[i]} onChange={(e) => set({ titles: titles.map((t, k) => (k === i ? e.target.value : t)) })} />
+              <textarea className="field h-16" aria-label={`Título ${letter}`} value={titles[i]} onChange={(e) => set({ titles: titles.map((t, k) => (k === i ? e.target.value : t)), titlesFrom: generated })} />
               <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 <span className={[...titles[i]].length > 100 ? 'text-destructive' : ''}>{[...titles[i]].length}/100</span>
                 <CopyButton text={titles[i]} />
@@ -349,11 +354,12 @@ export function YoutubePanel({ id }: { id: string }) {
             <input className="field" value={videoLink} onChange={(e) => setLink(e.target.value)} />
           </label>
         )}
-        {shorts.length > 0 && <p className="text-xs text-muted-foreground">{main ? 'O vídeo longo sobe primeiro, e o link dele entra sozinho no fim da descrição de cada short. ' : ''}O campo “vídeo relacionado” do short só dá para escolher no YouTube Studio.</p>}
+        {shorts.length > 0 && <p className="text-xs text-muted-foreground">{main ? 'O vídeo longo sobe primeiro, e o link dele entra sozinho no fim da descrição de cada short. ' : ''}Cada short vai com a legenda pt-BR (na imagem e como faixa de legenda). O campo “vídeo relacionado” do short só dá para escolher no YouTube Studio.</p>}
         {shorts.map((x, i) => (
           <div key={x.s.id} className={`flex flex-col gap-3 rounded-lg border p-2 sm:flex-row ${x.send || x.done ? '' : 'opacity-60'}`}>
             <video src={`/api/file?project=${id}&f=${encodeURIComponent(x.s.file)}`} controls preload="metadata" className="aspect-[9/16] w-36 shrink-0 self-center rounded bg-black sm:self-start" />
             <div className="min-w-0 flex-1 space-y-2">
+              {!x.done && !x.s.srt && <p className="text-xs text-amber-300">Short feito antes das legendas: renderize de novo na página do vídeo final para ele ir com legenda.</p>}
               <div className="flex flex-wrap items-center gap-3">
                 {x.done ? (
                   <span className="text-green-500">✔ Short {i + 1} enviado{x.s.youtube!.publishAt ? ` para ${new Date(x.s.youtube!.publishAt).toLocaleString('pt-BR')}` : ''} · <a className="underline" href={`https://studio.youtube.com/video/${x.s.youtube!.videoId}/edit`} target="_blank" rel="noreferrer">abrir no Studio</a></span>

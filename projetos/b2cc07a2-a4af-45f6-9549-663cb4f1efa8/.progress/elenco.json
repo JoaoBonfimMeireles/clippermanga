@@ -1,0 +1,41 @@
+{
+ "sig": "526694b2b9b7d7ef",
+ "at": "2026-12-15T22:05:25.772Z",
+ "protagonist": {
+  "name": "Ryu Kang-min",
+  "short": "Kang-min",
+  "aliases": [
+   "Kangmin",
+   "Ryu Kangmin",
+   "Spade A"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "homem de terno marrom",
+   "to": "Franklin",
+   "de": 22,
+   "ate": 26
+  },
+  {
+   "from": "jogador de terno marrom",
+   "to": "Franklin",
+   "de": 14,
+   "ate": 26
+  },
+  {
+   "from": "Ryu Kangmin",
+   "to": "Kang-min"
+  },
+  {
+   "from": "Spade A",
+   "to": "Kang-min"
+  },
+  {
+   "from": "Deputado Manuel Santos",
+   "to": "Manuel"
+  }
+ ],
+ "wrong": []
+}

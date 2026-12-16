@@ -1,0 +1,152 @@
+[
+ {
+  "name": "Rune",
+  "look": "menino de cabelo preto bagunçado, olhos vermelhos, avental rosa, casaco preto com detalhe vermelho (forma humana)",
+  "aliases": [
+   "Lune",
+   "Lord Lune",
+   "Imugi",
+   "Dragão Negro",
+   "o protagonista",
+   "Protagonista"
+  ],
+  "short": "Rune",
+  "protagonist": true,
+  "identities": [
+   {
+    "name": "Imugi",
+    "from": 1
+   },
+   {
+    "name": "Rune",
+    "from": 47
+   }
+  ]
+ },
+ {
+  "name": "Pasiyas",
+  "short": "Pasiyas",
+  "look": "Homem ruivo, olhos vermelhos, roupa preta e dourada; dragão vermelho",
+  "aliases": [
+   "Phasias",
+   "Lorde Pasiyas",
+   "Lord Pasiyas"
+  ]
+ },
+ {
+  "name": "Christina",
+  "short": "Christina",
+  "look": "Mulher loira de cabelos longos e vestido branco; dragão dourado",
+  "aliases": [
+   "irmã Christina"
+  ]
+ },
+ {
+  "name": "Beia",
+  "short": "Beia",
+  "look": "Passarinho branco, pequeno e fofo",
+  "aliases": [
+   "Baekya"
+  ]
+ },
+ {
+  "name": "Heukmi",
+  "short": "Heukmi",
+  "look": "Garota com orelhas de raposa, cabelo escuro, hanbok rosa e branco",
+  "aliases": [
+   "Black Rice"
+  ]
+ },
+ {
+  "name": "Ferdicion",
+  "short": "Ferdicion",
+  "look": "Fênix nascida de um ovo vermelho, vive no covil de Christina"
+ },
+ {
+  "name": "Berdin",
+  "short": "Berdin",
+  "look": "Anão ruivo e careca, barba vermelha, luvas pretas; ferreiro"
+ },
+ {
+  "name": "Ry",
+  "short": "Ry",
+  "look": "Espírito fofoqueiro que vigia Rune no covil"
+ },
+ {
+  "name": "Muk",
+  "short": "Muk",
+  "look": "Homem de hanbok branco, em lembrança do passado oriental"
+ },
+ {
+  "name": "Baekmi",
+  "short": "Baekmi",
+  "look": "Mulher de hanbok azul e lilás, cabelo em coque, franja"
+ },
+ {
+  "name": "Kuan",
+  "short": "Kuan",
+  "look": "Anão de barba vermelha, óculos de proteção, luvas pretas; mestre da forja"
+ },
+ {
+  "name": "Raposa",
+  "look": "figura de raposa de orelhas marrons com interior rosa, vista de baixo, em meio às chamas"
+ },
+ {
+  "name": "Rosa",
+  "look": "rosa escura de pétalas roxas com rosto, alma demoníaca que fala por balão"
+ },
+ {
+  "name": "Anões",
+  "look": "grupo de anões ruivos de barba vermelha, vestes marrons, ajoelhados"
+ },
+ {
+  "name": "Gorban",
+  "short": "Gorban",
+  "look": "Anão ruivo de barba vermelha"
+ },
+ {
+  "name": "Wood Phelan",
+  "short": "Wood",
+  "look": "Anão ruivo de barba vermelha",
+  "aliases": [
+   "Wood"
+  ]
+ },
+ {
+  "name": "Rai",
+  "short": "Rai",
+  "look": "Mencionada por Christina; aparência não vista"
+ },
+ {
+  "name": "Ceifador",
+  "look": "Figura de manto branco com capuz, sob a chuva, segura Rune"
+ },
+ {
+  "name": "Buck",
+  "short": "Buck",
+  "look": "Anão de barba vermelha, cabelo castanho-avermelhado, avental"
+ },
+ {
+  "name": "Humbert",
+  "short": "Humbert",
+  "look": "Anão supervisor da mina do Palácio Real"
+ },
+ {
+  "name": "Fel",
+  "short": "Fel",
+  "look": "Apenas citado por Rune; aparência não vista",
+  "aliases": [
+   "Pel"
+  ]
+ },
+ {
+  "name": "Riz",
+  "short": "Riz",
+  "look": "Jovem dragão muito talentosa, citada em conversa"
+ },
+ {
+  "name": "Lizue",
+  "short": "Lizue",
+  "look": "Membro do clã da floresta que fez um remédio"
+ }
+]

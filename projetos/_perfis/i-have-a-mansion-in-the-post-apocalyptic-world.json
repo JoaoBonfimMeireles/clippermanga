@@ -1,0 +1,43 @@
+{
+  "key": "i-have-a-mansion-in-the-post-apocalyptic-world",
+  "title": "I have a Mansion in the Post-Apocalyptic World",
+  "tags": ["webtoon colorido", "quadros com moldura branca", "diálogo frequente"],
+  "rules": [
+    {
+      "id": "man-cena",
+      "text": "Recorte é UMA cena: o quadro inteiro que mostra o que a fala conta, de moldura a moldura. Não junte 2 ou 3 quadros diferentes na mesma parte.",
+      "confidence": "alta",
+      "seen": 1,
+      "evidence": ["pedido do dono em 13/12/2026: nos recortes antigos apareciam 2-3 quadros juntos"],
+      "at": "2026-12-13T12:00:00.000Z"
+    },
+    {
+      "id": "man-inteiro",
+      "text": "Nunca devolva só um pedaço do quadro (faixa dos olhos, meio rosto, só o tronco, só a mão): abra até o quadro inteiro, com a cabeça e o rosto de quem fala ou age.",
+      "confidence": "alta",
+      "seen": 1,
+      "evidence": ["cap. 1 antigo: 66 recortes abertos pelo dono contra 34 fechados (ex.: partes 36, 30, 82, 892, 922)"],
+      "at": "2026-12-13T12:00:00.000Z"
+    },
+    {
+      "id": "man-sobra",
+      "text": "Tire de cima e de baixo a tira do quadro vizinho, a sarjeta branca e o balão solto: a borda do recorte é a borda do quadro.",
+      "confidence": "media",
+      "seen": 1,
+      "evidence": ["cap. 1 antigo: partes 18, 24, 64, 690, 1067"],
+      "at": "2026-12-13T12:00:00.000Z"
+    },
+    {
+      "id": "man-rosto",
+      "text": "Quadro dominado por balão ou texto não vale: use o quadro vizinho do mesmo momento que mostra a pessoa ou a ação.",
+      "confidence": "media",
+      "seen": 1,
+      "evidence": ["cap. 1 antigo: partes 36, 38, 564"],
+      "at": "2026-12-13T12:00:00.000Z"
+    }
+  ],
+  "tests": [
+    { "at": "2026-12-13T12:00:00.000Z", "chapters": ["Capítulo 1"], "summary": "Regras tiradas à mão dos ajustes do dono no capítulo 1 do projeto antigo (951ad47c) e do pedido dele de mostrar só a cena." }
+  ],
+  "updatedAt": "2026-12-13T12:00:00.000Z"
+}

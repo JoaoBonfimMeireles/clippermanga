@@ -1,0 +1,48 @@
+{
+ "sig": "21369bcab216e889",
+ "at": "2026-12-15T07:42:47.678Z",
+ "protagonist": {
+  "name": "Kim Ju-hwan",
+  "short": "Ju-hwan",
+  "aliases": [
+   "Juhwan",
+   "Ju-hwan",
+   "Juan",
+   "Kimone",
+   "Protagonista",
+   "o protagonista"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "Coelho",
+   "to": "Oz"
+  },
+  {
+   "from": "Juan",
+   "to": "Ju-hwan"
+  },
+  {
+   "from": "Kimone",
+   "to": "Ju-hwan"
+  },
+  {
+   "from": "Liz",
+   "to": "Lizzie"
+  },
+  {
+   "from": "Lizzy",
+   "to": "Lizzie"
+  },
+  {
+   "from": "Ridge",
+   "to": "Lizzie"
+  },
+  {
+   "from": "Coelho",
+   "to": "Oz"
+  }
+ ],
+ "wrong": []
+}

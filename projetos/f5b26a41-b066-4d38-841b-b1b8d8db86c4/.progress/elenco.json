@@ -1,0 +1,74 @@
+{
+ "sig": "7208d69668b60687",
+ "at": "2026-12-14T21:54:30.831Z",
+ "protagonist": {
+  "name": "Wolfram von Lohengrin",
+  "short": "Wolfram",
+  "aliases": [
+   "Lee Young-jin",
+   "Young-jin",
+   "Príncipe Wolfram",
+   "Lorde Lohengrin",
+   "Protagonista",
+   "Donut Senior",
+   "veterano do donut"
+  ],
+  "identities": [
+   {
+    "name": "Lee Young-jin",
+    "from": 1
+   },
+   {
+    "name": "Wolfram von Lohengrin",
+    "from": 17
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "figurante de avental verde",
+   "to": "Phil",
+   "de": 96,
+   "ate": 162
+  },
+  {
+   "from": "mulher de cabelo verde-azulado",
+   "to": "Lantica",
+   "de": 797,
+   "ate": 832
+  },
+  {
+   "from": "Mulher de cabelo verde-azulado",
+   "to": "Lantica",
+   "de": 822,
+   "ate": 830
+  },
+  {
+   "from": "mulher de cabelo verde",
+   "to": "Lantica",
+   "de": 833,
+   "ate": 836
+  },
+  {
+   "from": "mulher de cabelo verde (pensamento)",
+   "to": "Lantica",
+   "de": 833,
+   "ate": 836
+  },
+  {
+   "from": "Ele (fora do quadro)",
+   "to": "Wolfram",
+   "de": 613,
+   "ate": 615
+  },
+  {
+   "from": "Nephthy",
+   "to": "Nephterian"
+  },
+  {
+   "from": "Regina Ciela",
+   "to": "Regina"
+  }
+ ],
+ "wrong": []
+}

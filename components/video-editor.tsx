@@ -2,11 +2,12 @@
 // Editor do vídeo final (/p/<id>/editor): prévia da parte no centro, ferramentas à esquerda, vídeo renderizado à direita
 // e a linha do tempo embaixo (régua, partes, narração por fala, cortes, imagens). Edita os shots do projeto;
 // o render reaproveita a voz em cache. A linha do tempo só desenha o que está visível (projetos com centenas de partes).
+import { DownloadMp4 } from './download-mp4';
+import { NamesPanel, nameRe } from './names-panel';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { JobInfo, Shot, ShotView, StudioProject } from '@/lib/types';
 import { MOTIONS, jobEta, quotaFromLogs, quotaText } from '@/lib/types';
 import { baseOf, shotsDelta, type ShotsBase } from '@/lib/shots-merge';
-import { needsScroll } from '@/lib/camera';
 import { codeOf, commandOf, keyOf } from '@/lib/hotkeys';
 import { CropStep, FocusEditor } from './focus-editor';
 import { BgmPanel } from './bgm-panel';
@@ -81,7 +82,6 @@ export function VideoEditor({ id }: { id: string }) {
   const [range, setRange] = useState<{ i: number; a: number; b: number } | null>(null); // seleção na narração (tempo global)
   const [filter, setFilter] = useState('');
   const [hit, setHit] = useState(0);
-  const [cacheOnly, setCacheOnly] = useState(true);
   const [aiPrompt, setAiPrompt] = useState('');
   // zoom da página do mangá (escolha do recorte): Ctrl + rolagem aproxima onde está o mouse
   const [pageZoom, setPageZoom] = useState(1);
@@ -103,7 +103,6 @@ export function VideoEditor({ id }: { id: string }) {
   const arrowKey = useRef<(dir: 1 | -1) => void>(() => {}); // setas: usar a imagem anterior / posterior
   const rotateKey = useRef<() => void>(() => {}); // tecla +: gira a imagem 90°
   const beforeScroll = useRef(new Map<string, Partial<Shot>>()); // como a imagem estava antes do scroll
-  const autoOn = useRef(new Set<string>()); // imagens em que o scroll foi ligado sozinho (recorte alto)
   // aprendizado: regras que a IA tirou das suas correções e perguntas dela
   const [learn, setLearn] = useState<Learning | null>(null);
   const [newRule, setNewRule] = useState('');
@@ -124,6 +123,7 @@ export function VideoEditor({ id }: { id: string }) {
     keepAdjusting.current = false;
   }, [sel]);
   const stage = useRef<HTMLDivElement>(null);
+  const [nameFlag, setNameFlag] = useState(false); // painel de nomes: a fala desta parte usa termo genérico
   const [stageSize, setStageSize] = useState({ w: 800, h: 450 });
   useEffect(() => {
     const el = stage.current;
@@ -591,7 +591,7 @@ export function VideoEditor({ id }: { id: string }) {
     history.current = [...history.current.slice(-99), p.shots];
     dirty.current = false;
     setP({ ...p, shots, doubts: [] });
-    if (render) start({ kind: 'render', cacheOnly: true });
+    if (render) start({ kind: 'render' });
   });
   // hooks da música de fundo ficam antes do retorno antecipado (ordem de hooks fixa)
   const [bgmTracks, setBgmTracks] = useState<{ id: string; title: string; duration: number }[]>([]);
@@ -767,23 +767,11 @@ export function VideoEditor({ id }: { id: string }) {
     setTab('parte');
   };
   scrollKey.current = toggleScroll;
-  // recorte que ficou alto demais ganha scroll (de cima para baixo) sozinho; se voltar a ser baixo, o scroll automático sai.
-  // Só na passagem de baixo para alto: quem desligar com S não vê ele voltar ao mexer no mesmo recorte alto.
-  // Pelas teclas A e Z o recorte sempre sai SEM scroll; para ter, é a tecla S.
-  const autoScroll = (focus: Shot['focus'], before: Shot['focus'], byKey?: boolean) => {
+  // O scroll NUNCA liga sozinho: só pela tecla S (ou o botão). Aqui fica apenas o caminho inverso: pelas teclas A e Z o recorte sai SEM scroll.
+  const autoScroll = (_focus: Shot['focus'], _before: Shot['focus'], byKey?: boolean) => {
     if (!shot || !curView || !pg) return;
-    const aspect = p.format === 'vertical' ? 9 / 16 : 16 / 9;
     const key = `${shot.id}:${viewIdx}`;
-    const tall = needsScroll(focus, pg.width, pg.height, aspect);
-    if (!byKey && tall && !curView.scroll && !needsScroll(before, pg.width, pg.height, aspect)) {
-      beforeScroll.current.set(key, { fit: curView.fit, motion: curView.motion, zoom: curView.zoom, stretch: curView.stretch, rotate: curView.rotate });
-      autoOn.current.add(key);
-      setLinked({ scroll: 'down', fit: 'cover', motion: 'pan', zoom: 1, stretch: 1, rotate: 0 });
-      setAdjusting(false);
-    } else if (curView.scroll && (byKey || (!tall && autoOn.current.has(key)))) {
-      autoOn.current.delete(key);
-      setLinked({ fit: 'contain', motion: 'zoom-in', zoom: 1, stretch: 1, rotate: 0, ...beforeScroll.current.get(key), scroll: undefined });
-    }
+    if (curView.scroll && byKey) setLinked({ fit: 'contain', motion: 'zoom-in', zoom: 1, stretch: 1, rotate: 0, ...beforeScroll.current.get(key), scroll: undefined });
   };
   // vizinhas da imagem que está passando agora: a de antes e a de depois (dentro da mesma fala ou nas falas ao lado)
   const spokenShot = (x: Shot) => p.narration === 'mic' || !!x.text.trim();
@@ -867,7 +855,7 @@ export function VideoEditor({ id }: { id: string }) {
       s.audioCuts = undefined;
       d.shots.splice(sel + 1, 0, b);
     });
-    setErr('Parte dividida: as duas falas novas precisam de voz nova (desmarque "só voz em cache" ao renderizar).');
+    setErr('Parte dividida: as duas falas novas ganham voz nova no próximo render.');
   };
   const merge = () => {
     if (sel >= p.shots.length - 1) return;
@@ -878,7 +866,7 @@ export function VideoEditor({ id }: { id: string }) {
       a.audioCuts = undefined;
       d.shots.splice(sel + 1, 1);
     });
-    setErr('Partes juntadas: a fala nova precisa de voz nova (desmarque "só voz em cache" ao renderizar).');
+    setErr('Partes juntadas: a fala nova ganha voz nova no próximo render.');
   };
   const move = (dir: -1 | 1) => {
     const j = sel + dir;
@@ -1177,9 +1165,7 @@ export function VideoEditor({ id }: { id: string }) {
         </button>
         {p.lastRender && (
           <>
-            <a className="btn text-xs" href={`/api/file?project=${p.id}&video=1&download=1`} title={`Último render: ${fmtDuration(p.lastRender.duration)} · ${new Date(p.lastRender.at).toLocaleString('pt-BR')}`}>
-              Baixar MP4
-            </a>
+            <DownloadMp4 project={p} className="btn text-xs" title={`Último render: ${fmtDuration(p.lastRender.duration)} · ${new Date(p.lastRender.at).toLocaleString('pt-BR')} · baixa o vídeo e a legenda pt-BR`} />
             <a className="btn text-xs" href={`/p/${id}/final`}>
               Publicação →
             </a>
@@ -1198,10 +1184,7 @@ export function VideoEditor({ id }: { id: string }) {
             folga da última fala
             <input className="field w-14 py-0.5" type="number" min={0} max={10} step={0.5} value={p.endTalkPad ?? 0.8} onChange={(e) => edit((d) => (d.endTalkPad = Math.min(10, Math.max(0, Number(e.target.value) || 0))), false)} />s
           </label>
-          <label className="flex items-center gap-1 text-xs" title="Usa só a voz já gerada; se faltar alguma fala, para sem gastar">
-            <input type="checkbox" checked={cacheOnly} onChange={(e) => setCacheOnly(e.target.checked)} /> só voz em cache
-          </label>
-          <button className="btn-primary" disabled={running || starting || !p.shots.length} onClick={() => start({ kind: 'render', cacheOnly })}>
+          <button className="btn-primary" disabled={running || starting || !p.shots.length} onClick={() => start({ kind: 'render' })}>
             {starting ? 'Enviando…' : running ? 'Renderizando…' : 'Renderizar vídeo'}
           </button>
         </div>
@@ -1262,7 +1245,11 @@ export function VideoEditor({ id }: { id: string }) {
 
       {/* meio: ferramentas · prévia · vídeo final */}
       {/* área de edição (menu + imagem) = 1,5x o tamanho anterior; a linha do tempo abaixo tem altura pelo conteúdo */}
-      <div className="grid shrink-0 grid-cols-[460px_1fr] gap-2" style={{ height: 'min(calc((100vh - 4.5rem - 298px) * 1.5), 800px)' }}>
+      <div
+        className="grid shrink-0 grid-cols-[460px_minmax(0,1fr)_var(--names-w)] gap-2"
+        // o painel de nomes pode passar do limite de largura da página, só do lado do preview (usa a sobra da direita)
+        style={{ '--names-w': 'clamp(270px, calc((100vw - 1600px) / 2 - 12px), 420px)', width: 'calc(100% + min(var(--names-w), max(0px, (100vw - 100%) / 2 - 12px)))', height: 'min(calc((100vh - 4.5rem - 298px) * 1.5), 800px)' } as React.CSSProperties}
+      >
         <aside className="flex min-h-0 flex-col rounded-lg border bg-card p-2">
           <div className="mb-2 flex gap-1">
             {tabBtn('ia', '✨ IA')}
@@ -1695,7 +1682,7 @@ export function VideoEditor({ id }: { id: string }) {
           </div>
         </aside>
 
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-lg border bg-black/40 p-2">
+        <section className={`flex min-h-0 flex-col overflow-hidden rounded-lg border bg-black/40 p-2 ${nameFlag ? 'border-amber-300 ring-2 ring-amber-300/70' : ''}`} title={nameFlag ? 'Esta fala usa um termo genérico para alguém (ou a IA ficou em dúvida de quem fala): veja o painel de nomes' : undefined}>
           {p.lastRender ? (
             <>
               <div ref={stage} className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
@@ -1803,6 +1790,24 @@ export function VideoEditor({ id }: { id: string }) {
             <p className="m-auto text-muted-foreground">Ainda não renderizado: clique em Renderizar vídeo.</p>
           )}
         </section>
+        {shot ? (
+          <NamesPanel
+            projectId={p.id}
+            shot={shot}
+            shots={p.shots}
+            pages={p.pages}
+            disabled={running}
+            onFlag={setNameFlag}
+            onReplace={(ids, from, to) => {
+              const re = nameRe(from, 'gu');
+              edit((d) => {
+                for (const s of d.shots) if (ids.includes(s.id)) s.text = s.text.replace(re, to);
+              });
+            }}
+          />
+        ) : (
+          <div />
+        )}
 
       </div>
 

@@ -1,10 +1,12 @@
 // Inicia jobs do projeto: importar (link ou arquivos), gerar roteiro, renderizar. GET lista os jobs do projeto.
 import { autoEdit } from '@/lib/autoedit';
 import { importFromFiles, importFromUrl } from '@/lib/importer';
+import { stripOpeningArt } from '@/lib/opening-art';
+import { runBalloonTrim } from '@/lib/balloon-trim';
 import { answerPaid, cancelJob, projectJobs, resumeJob, startJob } from '@/lib/jobs';
 import { candidates, learnTemplate } from '@/lib/patterns';
 import { renderProject } from '@/lib/render';
-import { learnFromEdits } from '@/lib/learning';
+import { learnInBackground } from '@/lib/learning';
 import { finishTest, healTest, learnCutProfile, parkChapters, replaceOldCopies, snapshotBaseline, startTest } from '@/lib/cut-profiles';
 import { auditProject, noteEditDone, recordSnapshot } from '@/lib/manager';
 import { reviewStage } from '@/lib/stage-review';
@@ -17,6 +19,7 @@ import { enforceProject } from '@/lib/crop-enforce';
 import { restyleProject } from '@/lib/restyle';
 import { replicateEdits, undoReplicate } from '@/lib/replicate';
 import { checkUpload, uploadToYoutube } from '@/lib/youtube-upload';
+import { onePanelPerShot } from '@/lib/one-panel';
 import { applyLocalModel, undoLocalModel } from '@/lib/local-model';
 import { readPagesOnly } from '@/lib/read-pages';
 import { lockRendered } from '@/lib/lock';
@@ -102,7 +105,7 @@ export async function POST(req: Request, { params }: Ctx) {
     );
   }
 
-  const body = (await req.json()) as { kind: 'import' | 'resume'; job?: string; skip?: boolean } & { kind: 'import' | 'script' | 'edit' | 'render' | 'english' | 'context' | 'polish' | 'shorts'; count?: number; pauseForNarration?: boolean; approvePlan?: boolean; plan?: import('@/lib/types').PlanItem[]; textOnly?: boolean; shortId?: string; skip?: string[]; cuts?: [number, number][]; frames?: Record<string, { x0: number; y0: number; x1: number; y1: number }>; prompt?: string; from?: number; to?: number; cacheOnly?: boolean; url?: string; html?: string; chapter?: string; chapters?: string; pages?: string; testCount?: number; skipLearning?: boolean };
+  const body = (await req.json()) as { kind: 'import' | 'resume'; job?: string; skip?: boolean } & { kind: 'import' | 'script' | 'edit' | 'render' | 'english' | 'context' | 'polish' | 'shorts'; count?: number; pauseForNarration?: boolean; approvePlan?: boolean; plan?: import('@/lib/types').PlanItem[]; textOnly?: boolean; shortId?: string; skip?: string[]; cuts?: [number, number][]; frames?: Record<string, { x0: number; y0: number; x1: number; y1: number }>; prompt?: string; from?: number; to?: number; url?: string; html?: string; chapter?: string; chapters?: string; pages?: string; testCount?: number; skipLearning?: boolean };
   if (body.kind === 'import') {
     let list, pageSel: number[];
     try {
@@ -188,6 +191,8 @@ export async function POST(req: Request, { params }: Ctx) {
         }
         if (total && body.url?.trim()) updateProject(id, (cur) => { cur.lastImportUrl = body.url!.trim(); });
         if (!total) updateProject(id, (cur) => { cur.lockedPages = lockBefore; });
+        // capa/arte de abertura de capítulo (título e créditos) sai da imagem antes de qualquer leitura ou roteiro
+        if (total) await stripOpeningArt(id, new Set((readProject(id)?.pages ?? []).filter((pg) => !before.has(pg.id)).map((pg) => pg.id)), ctx);
         // modo teste: com um teste em andamento os capítulos novos esperam; senão, o lote começa um teste (1-2 capítulos) e o resto espera
         const testCount = Math.max(0, Math.min(2, Math.floor(Number(body.testCount) || 0)));
         if (total && okChapters.length && (testCount > 0 || readProject(id)?.test)) {
@@ -205,7 +210,7 @@ export async function POST(req: Request, { params }: Ctx) {
         }
         if (!total) throw new Error(`Nenhum capítulo baixado${skipped.length ? ` (pulados: ${skipped.join(', ')})` : ''}.`);
         return `${total} páginas importadas${list.length > 1 ? ` de ${done}/${list.length} capítulos` : ''}${skipped.length ? ` — pulados: ${skipped.join(', ')}` : ''}`;
-      }),
+      }, { chain: true }),
     );
   }
   // resposta da tela: "OmniRoute fora: usar o Claude?"
@@ -219,7 +224,7 @@ export async function POST(req: Request, { params }: Ctx) {
   }
   // trava: etapas que regravam cortes/roteiro/dúvidas nunca rodam juntas (nem durante um render) no mesmo projeto
   {
-    const MUTATING = ['read', 'edit', 'script', 'check', 'restyle', 'enforce', 'condense', 'polish', 'context', 'audit', 'finalizeTest', 'replicate', 'replicateUndo', 'model', 'modelUndo'];
+    const MUTATING = ['read', 'edit', 'script', 'check', 'restyle', 'enforce', 'condense', 'polish', 'context', 'audit', 'finalizeTest', 'replicate', 'replicateUndo', 'model', 'modelUndo', 'balloons', 'onepanel'];
     const k = (body as { kind: string }).kind;
     if (MUTATING.includes(k)) {
       const busy = projectJobs(id).find((j) => j.status === 'running' && (MUTATING.includes(j.kind) || j.kind === 'render'));
@@ -324,9 +329,14 @@ export async function POST(req: Request, { params }: Ctx) {
   }
   if ((body as { kind: string }).kind === 'model') {
     const b = body as unknown as { from?: number; to?: number; touch?: boolean };
-    // passo 4: encadeamento com render desativado
-    return Response.json(startJob('model', id, async (ctx) => { const r = await applyLocalModel(id, ctx, { from: b.from, to: b.to, touch: !!b.touch });snapshotBaseline(id); return r; }, { chain: false }));
+    // passo 4: no automático, emenda o render
+    return Response.json(startJob('model', id, async (ctx) => { const r = await applyLocalModel(id, ctx, { from: b.from, to: b.to, touch: !!b.touch });snapshotBaseline(id); return r; }, { chain: true }));
   }
+  // tira os balões das bordas dos recortes (detector local, sem IA); entra no histórico do modelo local, dá para desfazer
+  if ((body as { kind: string }).kind === 'balloons') return Response.json(startJob('restyle', id, async (ctx) => { const r = await runBalloonTrim(id, ctx); snapshotBaseline(id); return r; }));
+  // um quadro por parte: separa recortes que mostram 2+ quadros (a fala é dividida, nunca reescrita)
+  if ((body as { kind: string }).kind === 'onepanel')
+    return Response.json(startJob('restyle', id, async (ctx) => { const r = await onePanelPerShot(id, ctx); snapshotBaseline(id); return r; }));
   if ((body as { kind: string }).kind === 'modelUndo') {
     try {
       const r = undoLocalModel(id, { last: !!(body as unknown as { last?: boolean }).last });
@@ -413,11 +423,11 @@ export async function POST(req: Request, { params }: Ctx) {
         // rede de segurança: nenhum recorte abaixo do piso de tamanho entra no vídeo (zero exceções)
         // junção: o piso de tamanho não mexe nos recortes (eles já foram ajustados à mão nas partes e são travados)
         if (!readProject(id)?.joinOf) await enforceProject(id, ctx).catch((e) => ctx.log(`Piso de tamanho falhou: ${(e as Error).message.slice(0, 160)}`));
-        const r = await renderProject(id, ctx, signal, { cacheOnly: !!body.cacheOnly });
-        // aprende com as correções feitas no editor (nunca derruba o render)
+        const r = await renderProject(id, ctx, signal);
+        // aprende com as correções feitas no editor (em segundo plano: o vídeo já está pronto)
         // placar que vale: medido no render, quando você já corrigiu à mão o que quis (sem IA)
         recordSnapshot(id, 'render');
-        await learnFromEdits(id, ctx, signal).catch((e) => ctx.log(`Aprendizado falhou: ${(e as Error).message.slice(0, 160)}`));
+        learnInBackground(id, ctx);
         return r;
       }, { chain: true }),
     );

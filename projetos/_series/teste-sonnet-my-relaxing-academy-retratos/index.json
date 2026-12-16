@@ -1,0 +1,32 @@
+{
+ "eve": {
+  "name": "Eve",
+  "file": "eve.jpg",
+  "score": 7,
+  "from": "01aa04c0-bf18-46d7-ac2e-33f127ea8f64"
+ },
+ "youngjin": {
+  "name": "Young-jin",
+  "file": "youngjin.jpg",
+  "score": 7,
+  "from": "01aa04c0-bf18-46d7-ac2e-33f127ea8f64"
+ },
+ "wolfram": {
+  "name": "Wolfram",
+  "file": "wolfram.jpg",
+  "score": 8,
+  "from": "01aa04c0-bf18-46d7-ac2e-33f127ea8f64"
+ },
+ "phil": {
+  "name": "Phil",
+  "file": "phil.jpg",
+  "score": 8,
+  "from": "01aa04c0-bf18-46d7-ac2e-33f127ea8f64"
+ },
+ "gerente": {
+  "name": "Gerente",
+  "file": "gerente.jpg",
+  "score": 8,
+  "from": "01aa04c0-bf18-46d7-ac2e-33f127ea8f64"
+ }
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "name": "Roland",
+  "look": "quarto príncipe de Graycastle; cabelo escuro preso, colarinho branco, casaco escuro com detalhes dourados"
+ },
+ {
+  "name": "Anna",
+  "look": "cabelo longo laranja-claro, olhos azuis, vestido rasgado ou capa escura com capuz"
+ },
+ {
+  "name": "Ansgar",
+  "look": "cabelo castanho-claro curto, roupa azul e preta, tio de Anna"
+ },
+ {
+  "name": "Barov",
+  "look": "careca, barba grisalha, roupa clara simples, ministro-chefe"
+ },
+ {
+  "name": "Carter",
+  "look": "cavaleiro-chefe, armadura branca, cabelo loiro espetado, barba por fazer"
+ },
+ {
+  "name": "Tyre",
+  "look": "criada que preparou as roupas de reserva (não aparece na página)"
+ },
+ {
+  "name": "Garcia",
+  "look": "cabelo longo acinzentado, tapa-olho preto com caveira, blusa branca, calça escura, cinto dourado"
+ },
+ {
+  "name": "Karl",
+  "look": "batina preta, cabelo escuro curto, óculos de armação fina; ex-membro da Associação dos Pedreiros, professor na Vila da Fronteira"
+ },
+ {
+  "name": "Grey Dog",
+  "look": "guarda da Torre do Farol, armadura e capacete"
+ },
+ {
+  "name": "Brian",
+  "look": "guarda da Torre do Farol, armadura e capacete; agora capitão da patrulha, gravemente ferido"
+ },
+ {
+  "name": "Iron Axe",
+  "look": "homem barbudo de cabelo azul espetado, cicatriz no rosto, sorriso bruto; caçador da vila"
+ },
+ {
+  "name": "Aiko",
+  "look": "menina loira de orelhas de gato, roupa clara, abraça Roland"
+ },
+ {
+  "name": "Nana",
+  "look": "jovem de família nobre da Vila da Fronteira; desperta poder de cura"
+ },
+ {
+  "name": "Duque Ryan",
+  "look": "não aparece nestas páginas; líder de uma das 6 grandes famílias"
+ },
+ {
+  "name": "Nightingale",
+  "look": "cabelo loiro longo, olhos roxos, capa clara, luvas marrons"
+ },
+ {
+  "name": "Petrov",
+  "look": "cabelo ruivo curto, terno marrom com detalhe dourado, gola branca"
+ },
+ {
+  "name": "Fierce Scar",
+  "look": "mercenário condenado à forca; não aparece nestas páginas"
+ },
+ {
+  "name": "Van'er",
+  "look": "menino loiro de cabelo espetado, olhos castanhos, túnica marrom e cachecol cinza"
+ },
+ {
+  "name": "Pine",
+  "look": "cabelo e barba brancos, casaco de pele marrom, velho de traços firmes"
+ },
+ {
+  "name": "Tigui",
+  "look": "gigante grisalho, cabelo e barba brancos, casaco de pele marrom; pai de Nana"
+ }
+]

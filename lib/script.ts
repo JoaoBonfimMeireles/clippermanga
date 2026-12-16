@@ -1,4 +1,4 @@
-import { OBRA_MAX, obraTexto, temSinopse } from './obra';
+import { OBRA_MAX, obraBloco, temSinopse } from './obra';
 // Roteiro pela IA, economizando tokens:
 //  0) Leitura das páginas (lib/page-notes.ts): a IA de visão vê cada página UMA vez e guarda uma descrição em texto
 //     (com cache em disco). Daqui para frente nada mais manda imagem.
@@ -12,11 +12,10 @@ import type { LLMProvider } from '@clipper/ai-providers';
 import { extractJson } from '@clipper/editing-planner';
 import { isClaude, jobLLM } from './ai-meter';
 import { clearCheckpoint, loadCheckpoint, saveCheckpoint } from './checkpoint';
-import { condenseScript, MAX_OVER, SCRIPT_WPS, scriptWords } from './condense';
 import { dropSilentShots } from './speech-only';
-import { budgetHint, minBudget, videoBudget } from './autoedit';
-import { durationWarnings, pageWeight, stitchRatio, totalWeight } from './page-weight';
-import { NARRATOR_STYLE } from './narrator';
+import { minBudget } from './autoedit';
+import { pageWeight, SCENE_EXTENDED_SEC, SCENE_MAX_SEC, SCENE_TARGET_SEC, sceneMaxWords, SPEECH_WPS, stitchRatio, totalWeight } from './page-weight';
+import { NARRATOR_STYLE, NO_MIDDLE_FAREWELL, OPENING_FIRST, OPENING_PACE } from './narrator';
 import { cleanSpeechText } from './speech-text';
 import { makeCoach } from './coach';
 import { noteReview } from './review';
@@ -24,6 +23,7 @@ import { castFor, ensurePageNotes, pageText, panelsIn, type PageNote } from './p
 import { readSeries, seriesPrompt, updateSeriesMemory } from './series';
 import { generateHooks, isHook, partNumber } from './parts';
 import { findRepeats } from './repeats';
+import { removeBoundaryRecaps, removeRetold } from './retell';
 import { firstPersonNote, leakedNames, nameReport } from './cast-sheet';
 import { lintNarration } from './narration-lint';
 import { readCast } from './page-notes';
@@ -56,12 +56,13 @@ Escreva UM texto por parte contando o que acontece ali, sem descrever o desenho.
 - "Vem depois" é o que aparece em seguida: o último texto deve deixar o gancho pronto para isso, sem contar antes da hora.
 - Leia os textos deste trecho em sequência antes de responder: precisam soar como um único parágrafo corrido, dividido em pedaços.
 ${NARRATOR_STYLE}
-Tamanho máximo por parte: {LIMIT}.
+Tamanho por parte: {LIMIT}.
 - EU: nas descrições, "eu (Nome)" é VOCÊ, o narrador; conte em primeira pessoa ("eu ativo", nunca "o Nome ativa"). Diga o seu nome na abertura do vídeo e quando passar a uma identidade nova (troca de corpo, regressão).
 - NOMES: chame cada personagem pelo NOME CURTO da ficha (protagonista, aliados e vilões). Só descreva ("um homem") quem a ficha e as páginas realmente não nomeiam; nunca identifique alguém pelo cabelo, roupa ou corpo se o nome é conhecido. Não invente nomes.
 - NARRE O QUE ACONTECE NAS IMAGENS (personagem, ação, cenário, o que o personagem faz ou mostra), não leia balões: a fala de um balão vira narração do que a cena mostra. Cada frase deve poder ser ilustrada por um desenho da própria página.
 - FIDELIDADE: use SÓ o que está nas páginas do capítulo em questão; nunca invente nem adiante o que vem nos próximos capítulos.
 - RELEVÂNCIA do capítulo (vem no pedido): "alta" = destrinche tudo o que o capítulo traz (quem é, de onde vem, como o poder funciona, o que muda), com todos os detalhes importantes; "media" = resuma a trama sem detalhe por detalhe; "baixa" = capítulo resumido menor, sem destaque, em poucas frases que mostram o que há nele (as partes seguem com fala curta, nunca vazia). NUNCA pule um capítulo nem uma página: todos entram no vídeo.
+- ${NO_MIDDLE_FAREWELL}
 Responda SOMENTE JSON: {"texts":["...","..."]} com exatamente um texto por parte, na mesma ordem.`;
 
 /** Texto das páginas de um capítulo para o resumo (todas, encurtadas se passar do limite). */
@@ -107,10 +108,9 @@ export async function generateChapterContexts(projectId: string, ctx: JobCtx, op
     try {
       const raw = await llm.complete({
         system: SYSTEM_CONTEXT,
-        prompt: `${memory}${p.context ? `Obra: ${obraTexto(p)}\n` : ''}${prev ? `Capítulo anterior: ${prev}\n` : ''}Capítulo: ${ch}\nPáginas:\n${pagesText}`,
+        prompt: `${memory}${obraBloco(p)}${prev ? `Capítulo anterior: ${prev}\n` : ''}Capítulo: ${ch}\nPáginas:\n${pagesText}`,
         maxTokens: 400,
-        temperature: 0.3,
-        tier: 'small',
+        temperature: 0.3, // sem tier: o resumo do capítulo alimenta o redator, vai no Sonnet
         signal: ctx.signal,
       });
       const out = extractJson(raw) as { summary?: string; relevance?: string };
@@ -135,7 +135,7 @@ export async function generateChapterContexts(projectId: string, ctx: JobCtx, op
 }
 
 /** Muda quando o prompt/formato do roteiro muda, para não reaproveitar progresso antigo incompatível. */
-const CK_VERSION = 'script-v8'; // v8: progresso salvo por parte (id do shot → texto), lotes de tamanho variável
+const CK_VERSION = 'script-v11'; // v11: no roteiro por página o teto de 15 s é de cada cena, não da página; progresso salvo por parte
 
 /** Frases completas de um JSON {"texts":[...]} cortado no meio (as que fecharam as aspas). */
 function partialTexts(raw: string): string[] {
@@ -205,11 +205,11 @@ async function trimOldOutro(projectId: string, llm: LLMProvider, ctx: JobCtx): P
   return tailOf(text);
 }
 
-const CHECK_SYSTEM = `Você é o GESTOR (Opus) de uma empresa de edição de vídeos de resumo de mangá/manhwa para YouTube (canal brasileiro). Um redator (Haiku) escreveu a narração em primeira pessoa e você confere o que já está pronto, só pelo texto.
-Procure e corrija SÓ problemas claros: pessoa identificada por roupa, cabelo ou corpo (troque pelo nome ou por um papel simples como "o menino" ou "a caçadora"; toda parte marcada com ⚠ ROUPA precisa ser reescrita); o próprio narrador citado pelo nome como se fosse outra pessoa (parte marcada com ⚠ EU EM 3ª PESSOA: confira e, se for o protagonista, passe para "eu"); o próprio narrador contado como se fosse outra pessoa ("vi um garoto caído" quando quem caiu fui eu);nome de personagem trocado por apelido/descrição ("o de terno", "alguém", "um homem") quando o nome está na ficha ou no resumo; grafia diferente do mesmo nome; fato que contradiz o resumo, a ficha ou outra parte; frase que só descreve quadro sem contar a história; texto cortado, repetido ou sem sentido; português ruim; quebra de continuidade com o texto vizinho; despedida/encerramento fora do fim.
+const CHECK_SYSTEM = `Você é o GESTOR (Opus) de uma empresa de edição de vídeos de resumo de mangá/manhwa para YouTube (canal brasileiro). Um redator de IA escreveu a narração em primeira pessoa e você confere o que já está pronto, só pelo texto.
+Procure e corrija SÓ problemas claros: pessoa identificada por roupa, cabelo ou corpo (troque pelo nome ou por um papel simples como "o menino" ou "a caçadora"; toda parte marcada com ⚠ ROUPA precisa ser reescrita); o próprio narrador citado pelo nome como se fosse outra pessoa (parte marcada com ⚠ EU EM 3ª PESSOA: confira e, se for o protagonista, passe para "eu"); o próprio narrador contado como se fosse outra pessoa ("vi um garoto caído" quando quem caiu fui eu);nome de personagem trocado por apelido/descrição ("o de terno", "alguém", "um homem") quando o nome está na ficha ou no resumo; grafia diferente do mesmo nome; a mesma pessoa chamada por dois nomes diferentes, ou dois parentes de nome parecido trocados (quando vir, corrija em TODAS as partes do trecho); fato que contradiz o resumo, a ficha ou outra parte; frase que só descreve quadro sem contar a história; texto cortado, repetido ou sem sentido; português ruim; quebra de continuidade com o texto vizinho; despedida/encerramento fora do fim.
 Avisos automáticos também pedem correção: ⚠ RÓTULO DE LEITURA e ⚠ NOME DE OUTRA OBRA (troque pelo nome certo da ficha ou por um papel simples); ⚠ ABERTURA REPETIDA (comece a frase de outro jeito); ⚠ QUASE IGUAL (tire a informação repetida e conte o que é novo na parte); ⚠ NOME REPETIDO (troque algumas menções por "ele/ela" ou pelo papel); ⚠ DENSO DEMAIS (encurte o texto). Partes sem aviso são amostra: corrija só se houver erro claro.
 Regras da correção: mantenha primeira pessoa, o tom e o tamanho (mesmo número de palavras, no máximo 30% a mais); mude o mínimo necessário; não invente acontecimento que o resumo e a descrição não sustentem; parte com texto vazio fica vazia. Não corrija gosto de estilo.
-Para cada correção diga o TIPO do erro em "kind": "nome_generico" (apelido/descrição no lugar do nome), "grafia_nome", "contradicao", "so_descreve" (só descreve o quadro), "cortado" (texto cortado/repetido/sem sentido), "continuidade", "portugues" ou "outro". Em "lessons" escreva até 2 regras curtas para o redator (Haiku) não repetir esses erros nas partes que ainda faltam, no formato {"rule":"texto","global":true|false}: global=true quando a regra serve para QUALQUER obra (jeito de escrever, formato, tipo de erro); global=false quando é só desta obra (nome de personagem, enredo).
+Para cada correção diga o TIPO do erro em "kind": "nome_generico" (apelido/descrição no lugar do nome), "grafia_nome", "contradicao", "so_descreve" (só descreve o quadro), "cortado" (texto cortado/repetido/sem sentido), "continuidade", "portugues" ou "outro". Em "lessons" escreva até 2 regras curtas para o redator não repetir esses erros nas partes que ainda faltam, no formato {"rule":"texto","global":true|false}: global=true quando a regra serve para QUALQUER obra (jeito de escrever, formato, tipo de erro); global=false quando é só desta obra (nome de personagem, enredo).
 Responda SOMENTE JSON: {"summary":"parecer em 1 frase","fixes":[{"n":número da parte,"kind":"tipo","text":"texto corrigido completo"}],"lessons":[{"rule":"regra curta","global":true}]}. Sem problemas: "fixes": [], "lessons": [].`;
 
 const SCRIPT_RULES: Record<string, string> = {
@@ -238,7 +238,10 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
     p = readProject(projectId) as StudioProject;
   }
   const part = partNumber(p);
-  const draft = !p.shots.length;
+  // a importação já cria uma parte vazia de 5 s por página: partes que ninguém tocou contam como linha do tempo vazia,
+  // senão o roteiro herda os 5 s e sai com poucas palavras por página
+  const untouched = (s: Shot) => !s.text.trim() && !s.hook && !s.extra?.length && s.focus.x0 === 0 && s.focus.y0 === 0 && s.focus.x1 === 1 && s.focus.y1 === 1;
+  const draft = p.shots.every(untouched);
   const locked = lockedSet(p);
   const llm = jobLLM(ctx);
   ctx.log(`Roteiro com ${llm.name} (${llm.model})`);
@@ -264,43 +267,47 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
   if (memory) ctx.log('Usando a memória da série (vídeos anteriores) para manter nomes, jeito de contar e continuidade');
 
   // 2) texto das partes, em lotes do mesmo capítulo
-  const limit = p.narration !== 'text' ? 'cerca de 2 palavras por segundo de duração' : '12 palavras (legenda)';
+  const voiced = p.narration !== 'text';
+  // REGRA: duração média de 6–7 s por cena (~22–26 palavras), até 10 s (~37 palavras) se precisar, e MÁXIMO ABSOLUTO de 15 s (~55 palavras).
+  const targetWords = sceneMaxWords(SCENE_TARGET_SEC);
+  const extWords = sceneMaxWords(SCENE_EXTENDED_SEC);
+  const maxWords = sceneMaxWords(SCENE_MAX_SEC);
+  const limit = voiced
+    ? draft
+      ? `aqui cada parte é uma PÁGINA INTEIRA com várias cenas, e o tamanho do texto é a SOMA das cenas: siga o total pedido em cada parte (ex.: 8 cenas = ~${8 * targetWords} palavras, 3 cenas = ~${3 * targetWords}). Os tempos a seguir valem para CADA CENA, NUNCA para a página: 6 a 7 segundos de fala em média (~${targetWords} palavras), ~10 s (~${extWords} palavras) se precisar muito, no máximo ${SCENE_MAX_SEC} s (~${maxWords} palavras). Uma página com várias cenas passa de ${maxWords} palavras no total, e é o esperado: uma ou duas frases para cada cena, sem pular nenhuma e sem enrolar`
+      : `DURAÇÃO POR PARTE (CENA): mire em torno de 6 a 7 segundos de fala (~${targetWords} palavras) por parte em média. Se precisar muito, vá até ~10 segundos (~${extWords} palavras). TETO MÁXIMO ABSOLUTO: ${SCENE_MAX_SEC} segundos (~${maxWords} palavras) por parte — só na exceção da exceção, NUNCA escreva um bloco longo que passe de ${SCENE_MAX_SEC} s numa única cena. Use o espaço necessário para contar o que acontece com ritmo ágil, sem encheção nem repetição`
+    : '12 palavras (legenda)';
   const system = SYSTEM_SCRIPT.replace('{LIMIT}', limit);
-  const budget = videoBudget(p);
-  const capped = Number.isFinite(budget);
-  // o tempo é medido em IMAGENS ORIGINAIS (lib/page-weight.ts): uma tira emendada vale as imagens que contém
+  // o tamanho é medido em IMAGENS ORIGINAIS (lib/page-weight.ts): uma tira emendada vale as imagens que contém
   const units = totalWeight(p.pages);
-  const secPerUnit = capped ? budget / units : 8;
   const weightOf = new Map(p.pages.map((pg) => [pg.id, pageWeight(pg)]));
   ctx.log(`Imagens originais: ${Math.round(units)} em ${p.pages.length} páginas (${stitchRatio(p.pages).toFixed(1)} imagem por página)`);
-  ctx.log(capped ? `Duração-alvo: até ${Math.round(budget / 60)} min (~${secPerUnit.toFixed(1)} s por imagem original)` : 'Duração automática: sem teto por capítulo; a IA decide pela relevância de cada capítulo');
-  // segundos por imagem original conforme a relevância do capítulo (sem teto): alta destrincha, baixa/pular quase nada
   const relOf = (ch: string): 'alta' | 'media' | 'baixa' => (p!.chapterRelevance?.[ch] === 'pular' ? 'baixa' : p!.chapterRelevance?.[ch]) ?? 'media';
-  const baseSec = (ch: string) => (capped ? secPerUnit : { alta: 14, media: 7, baixa: 3.5 }[relOf(ch)]);
-  // duração mínima: se a soma dos tempos não alcança o mínimo, estica todas as imagens na mesma proporção
-  const minSec = Math.min(minBudget(p), capped ? budget : Infinity);
-  const baseTotal = p.pages.reduce((n, pg) => n + baseSec(pg.chapter) * pageWeight(pg), 0);
-  const stretch = minSec > 0 && baseTotal > 0 ? Math.max(1, minSec / baseTotal) : 1;
-  if (stretch > 1) ctx.log(`Duração mínima: ${Math.round(minSec / 60)} min · história esticada ${stretch.toFixed(1)}x (mais detalhe por imagem)`);
-  // segundos de UMA imagem original do capítulo
-  const secFor = (ch: string) => baseSec(ch) * stretch;
-  ctx.log(`Duração estimada pelo roteiro: ~${Math.round((baseTotal * stretch) / 60)} min`);
-  for (const w of durationWarnings(p.pages, secFor)) ctx.log(w);
+  const minSec = minBudget(p);
+  ctx.log(`Duração por cena: média ~6–7 s (até ${SCENE_EXTENDED_SEC} s se precisar · máx. ${SCENE_MAX_SEC} s)${minSec ? ` · mínimo pedido: ${Math.round(minSec / 60)} min` : ''}`);
+  // tempo provisório das partes ainda sem texto: o definitivo sai do texto escrito
+  const DRAFT_SEC = 8;
   // toda página pronta para o vídeo tem parte no roteiro: as que faltam na linha do tempo entram aqui, na ordem
   if (!draft) {
-    const added = coverAllPages(projectId, (id, ch) => secFor(ch) * (weightOf.get(id) ?? 1));
+    const added = coverAllPages(projectId, (id) => DRAFT_SEC * (weightOf.get(id) ?? 1));
     if (added) {
       ctx.log(`Linha do tempo: ${added} página(s) sem parte entraram no roteiro (agora cada página tem a sua)`);
       p = readProject(projectId) as StudioProject;
     }
   }
   const shots = draft
-    ? p.pages.map((pg): Shot => ({ id: `pg-${pg.id}`, pageId: pg.id, duration: Math.max(1, Math.round(secFor(pg.chapter) * pageWeight(pg) * 10) / 10), focus: FULL, motion: 'zoom-in', text: '' }))
-    : p.shots.filter((s) => pageOf.has(s.pageId) && !locked.has(s.pageId));
+    ? p.pages.map((pg): Shot => ({ id: `pg-${pg.id}`, pageId: pg.id, duration: Math.max(1, Math.round(DRAFT_SEC * pageWeight(pg) * 10) / 10), focus: FULL, motion: 'zoom-in', text: '' }))
+    : p.shots
+        .filter((s) => pageOf.has(s.pageId) && !locked.has(s.pageId))
+        .map((s) => ({ ...s }));
   if (locked.size && !shots.length) return 'Nenhum capítulo novo para escrever: os capítulos prontos estão protegidos';
   if (locked.size) ctx.log(`Continuando a história: ${shots.length} parte(s) novas; ${p.shots.length - shots.length} parte(s) prontas ficam como estão`);
   if (draft) ctx.log(`Linha do tempo vazia: roteiro escrito por página (${shots.length}) para guiar a edição com IA`);
   const chOf = (s: Shot) => pageOf.get(s.pageId)!.chapter;
+  // peso de cada parte: as imagens originais da página, divididas entre as partes dela
+  const partsOf = new Map<string, number>();
+  for (const s of shots) partsOf.set(s.pageId, (partsOf.get(s.pageId) ?? 0) + 1);
+  const weightPart = (s: Shot) => (weightOf.get(s.pageId) ?? 1) / (partsOf.get(s.pageId) ?? 1);
   const numOf = (s: Shot) => p!.pages.indexOf(pageOf.get(s.pageId)!) + 1;
   const texts = new Map<string, string>();
   // progresso salvo por parte: rodar de novo reaproveita o que já foi escrito, qualquer que seja o tamanho do lote
@@ -314,10 +321,20 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
     const bible = readSeries(p!)?.bible;
     return bible && !memory ? `PERSONAGENS DA OBRA (chame cada um pelo nome): ${bible.split(/\n(?=TERMOS|HIST)/)[0].slice(0, 3000)}\n` : '';
   };
+  const spoken = (t: string) => Math.max(1.5, Math.round((wordsIn(t) / SPEECH_WPS) * 10) / 10);
   let recent: string[] = tail; // últimas frases narradas, para a próxima parte continuar delas
   const remember = (got: string[]) => (recent = [...recent, ...got.filter(Boolean)].slice(-3));
-  const focusNote = (ch: string) =>
-    `${capped ? `Duração-alvo do vídeo: ${Math.round(budget / 60)} min no total. ${budgetHint(secPerUnit)} ` : 'SEM teto de duração: o tamanho de cada texto acompanha o tempo da parte. '}${minBudget(p!) ? `DURAÇÃO MÍNIMA do vídeo: ${Math.round(minBudget(p!) / 60)} min. Escreva textos mais completos (cerca de ${secFor(ch).toFixed(0)} s por imagem original do capítulo): detalhe cenas, emoções e contexto, estique a história sem enrolar nem repetir. ` : ''}Relevância deste capítulo: ${relOf(ch)}. Toda parte tem narração (nunca texto vazio ""): parte menos importante fica mais curta, mas não some, e a das importantes pode ser um pouco maior. O que foi pulado tem que ser costurado: o texto seguinte resume em poucas palavras o que aconteceu no meio e liga com naturalidade à cena atual, para a narração soar contínua, linear e sem saltos.
+  // o mínimo vale para o vídeo inteiro: o que já está pronto e o que já foi escrito contam, o resto é média (não cota)
+  const lockedSec = p.shots.filter((s) => locked.has(s.pageId)).reduce((n, s) => n + s.duration, 0);
+  const wordsIn = (t: string) => t.split(/\s+/).filter(Boolean).length;
+  const neededAvg = (from: number) => {
+    if (!minSec) return 0;
+    const written = shots.slice(0, from).reduce((n, s) => n + wordsIn(texts.get(s.id) ?? ''), 0);
+    const left = shots.slice(from).reduce((n, s) => n + weightPart(s), 0);
+    return left > 0 ? Math.max(0, ((minSec - lockedSec) * SPEECH_WPS - written) / left) : 0;
+  };
+  const focusNote = (ch: string, avg: number) =>
+    `Relevância deste capítulo: ${relOf(ch)} (orientação; dentro do capítulo cada momento vale o que ele tem de interessante). ${avg > 0 ? `DURAÇÃO MÍNIMA do vídeo: ${Math.round(minSec / 60)} min. Para alcançar, o que falta pede em média pelo menos ~${Math.round(avg)} palavras por imagem original: é média, não cota, então dê bem mais aos momentos fortes e menos à ligação, detalhando cenas, emoções e contexto sem enrolar nem repetir. ` : ''}Toda parte tem narração (nunca texto vazio ""): parte menos importante fica curta, mas não some. O que foi pulado tem que ser costurado: o texto seguinte resume em poucas palavras o que aconteceu no meio e liga com naturalidade à cena atual, para a narração soar contínua, linear e sem saltos.
 `;
   let calls = 0;
   // Opus confere o texto escrito ao chegar em 10%, 25%, 50% e 100% e corrige na hora o que estiver errado (só texto, 1 chamada por marco)
@@ -325,12 +342,11 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
   let nextMark = 0;
   let reviewedTo = 0;
   const coach = makeCoach(SCRIPT_RULES, { stage: 'roteiro', work: p!.series ?? p!.title });
-  const wordsOf = (t: string) => t.split(/\s+/).filter(Boolean).length;
   const opusCheck = async (upTo: number, label: string) => {
     // conferência automática em TODAS as partes desde o último marco: o Opus recebe as marcadas (com a anterior, para costura)
     // e uma amostra curta das últimas, que calibra as lições. Antes ele só via as 40 últimas de cada marco (~10% do vídeo).
     const span = shots.slice(reviewedTo, upTo).map((sh, k) => ({ n: reviewedTo + k + 1, sh, t: texts.get(sh.id) ?? '' }));
-    const lint = lintNarration(span.map((r) => ({ text: r.t, duration: r.sh.duration })), castNow, leakedNames(p!));
+    const lint = lintNarration(span.map((r) => ({ text: r.t, duration: 0 })), castNow, leakedNames(p!));
     const pick = new Set<number>();
     for (const k of lint.keys()) {
       pick.add(k);
@@ -350,11 +366,11 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
     if (!rows.length) return;
     ctx.progress(0.45 + (upTo / shots.length) * 0.55, `Gestor (Opus): conferindo o roteiro em ${label}`);
     const before = from > 0 ? shots.slice(Math.max(0, from - 3), from).map((sh) => texts.get(sh.id)).filter(Boolean).join(' ') : '';
-    const list = rows.map((r) => `[${r.n}] (${r.sh.duration}s, ${chOf(r.sh)}) mostra: ${shotDesc(r.sh, notes[r.sh.pageId]).slice(0, 160)}\n    texto: ${r.t}${r.flags.length ? `  ${r.flags.join('  ')}` : ''}`).join('\n');
+    const list = rows.map((r) => `[${r.n}] (${chOf(r.sh)}) mostra: ${shotDesc(r.sh, notes[r.sh.pageId]).slice(0, 160)}\n    texto: ${r.t}${r.flags.length ? `  ${r.flags.join('  ')}` : ''}`).join('\n');
     try {
       const raw = await llm.complete({
         system: CHECK_SYSTEM,
-        prompt: `${memory.slice(0, 2500)}${p!.context ? `Obra: ${obraTexto(p!, 6000)}\n` : ''}${castFor(projectId, rows.flatMap((r) => notes[r.sh.pageId]?.characters ?? []))}${before ? `Texto logo antes deste trecho: "${before.slice(-400)}"\n` : ''}\nPARTES JÁ ESCRITAS (${label}):\n${list}`.slice(0, 28000),
+        prompt: `${memory.slice(0, 2500)}${obraBloco(p!, 6000)}${castFor(projectId, rows.flatMap((r) => notes[r.sh.pageId]?.characters ?? []))}${before ? `Texto logo antes deste trecho: "${before.slice(-400)}"\n` : ''}\nPARTES JÁ ESCRITAS (${label}):\n${list}`.slice(0, 28000),
         maxTokens: 2500,
         temperature: 0.2,
         tier: 'manager',
@@ -369,15 +385,16 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
         const text = typeof f?.text === 'string' ? cleanSpeechText(f.text.trim()) : '';
         if (!r || !text || text === r.t) continue;
         // a correção não pode estourar o tempo da parte: no máximo 30% mais palavras (+3) que o texto original
-        if (wordsOf(text) > Math.ceil(wordsOf(r.t) * 1.3) + 3) continue;
+        if (wordsIn(text) > Math.ceil(wordsIn(r.t) * 1.3) + 3) continue;
         texts.set(r.sh.id, text);
+        r.sh.duration = spoken(text);
         saveCheckpoint(projectId, 'script', CK_VERSION, r.sh.id, text);
         applied++;
       }
       const lessons: unknown[] = Array.isArray(v.lessons) ? v.lessons : [];
       coach.record(kinds, lessons);
       noteReview('stage-roteiro', 'Conferência do roteiro durante a escrita', 'opus', !kinds.length, kinds.slice(0, 5), String((lessons[0] as { rule?: unknown })?.rule ?? lessons[0] ?? ''));
-      ctx.log(`Gestor (Opus) conferiu o roteiro em ${label}: ${applied ? `${applied} parte(s) corrigida(s)` : 'tudo certo'}${v.summary ? ` — ${String(v.summary).slice(0, 160)}` : ''}${coach.summary() ? ` · regras para o Haiku: ${coach.summary()}` : ''}`);
+      ctx.log(`Gestor (Opus) conferiu o roteiro em ${label}: ${applied ? `${applied} parte(s) corrigida(s)` : 'tudo certo'}${v.summary ? ` — ${String(v.summary).slice(0, 160)}` : ''}${coach.summary() ? ` · regras para o redator: ${coach.summary()}` : ''}`);
     } catch (e) {
       if (ctx.signal?.aborted) throw e;
       ctx.log(`Conferência do Opus em ${label} não saiu (${(e as Error).message.slice(0, 120)}); segue sem ela`);
@@ -387,7 +404,10 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
     if (ctx.signal?.aborted) throw new Error('Cancelado');
     const saved = done.get(shots[i].id);
     if (saved !== undefined) {
-      if (saved) texts.set(shots[i].id, saved);
+      if (saved) {
+        texts.set(shots[i].id, saved);
+        shots[i].duration = spoken(saved);
+      }
       remember([saved]);
       i++;
       continue;
@@ -397,7 +417,16 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
     const ch = chOf(shots[i]);
     const first = i + 1;
     const batch: Shot[] = [];
-    while (i < shots.length && batch.length < size && chOf(shots[i]) === ch && !done.has(shots[i].id)) batch.push(shots[i++]);
+    const avg = neededAvg(i);
+    // roteiro por página: a página tem várias cenas (quadros com conteúdo), e o texto dela é a soma das cenas. Sem isto o
+    // limite de 6–7 s era lido como limite da PÁGINA e o vídeo saía com um terço do tamanho.
+    const scenes = (s: Shot) => Math.max(1, (notes[s.pageId]?.panels ?? []).filter((q) => q.impact >= 4).length);
+    const expect = (s: Shot) => (draft ? scenes(s) * targetWords : weightPart(s) * Math.max(120, avg)); // palavras esperadas: lote com muito texto leva menos partes
+    let asked = 0;
+    while (i < shots.length && batch.length < size && chOf(shots[i]) === ch && !done.has(shots[i].id) && (!batch.length || !voiced || asked + expect(shots[i]) <= 1100)) {
+      asked += expect(shots[i]);
+      batch.push(shots[i++]);
+    }
     // descrição: cada página uma vez (acontecimentos e falas), depois o que cada parte mostra
     const seen = new Set<string>();
     const desc = batch
@@ -406,7 +435,7 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
         const note = notes[s.pageId] && firstPersonNote(notes[s.pageId], castNow, numOf(s));
         const head = !seen.has(s.pageId) && note ? `Página ${numOf(s)}: ${pageText(note)}\n` : '';
         seen.add(s.pageId);
-        return `${head}Parte ${k + 1} (${s.duration}s, página ${numOf(s)}): mostra ${shotDesc(s, note)}${s.text ? ` · rascunho "${s.text.slice(0, 120)}"` : ''}`;
+        return `${head}Parte ${k + 1} (página ${numOf(s)}, ${draft && voiced ? `${scenes(s)} cena(s) na página: escreva ~${scenes(s) * targetWords} palavras, uma ou duas frases por cena; menos só se as cenas forem de ligação` : `${weightPart(s).toFixed(1)} imagem(ns) original(is)`}): mostra ${shotDesc(s, note)}${s.text ? ` · rascunho "${s.text.slice(0, 120)}"` : ''}`;
       })
       .join('\n');
     // prévia do que vem depois: rascunho/descrição do próximo trecho ou, se mudar de capítulo, o resumo do próximo capítulo
@@ -420,9 +449,13 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
       : nextCh !== ch
         ? `próximo capítulo (${nextCh})${contexts[nextCh!] ? `: ${contexts[nextCh!].slice(0, 200)}` : ''}`
         : nextDraft || '';
+    // primeiro lote do vídeo (não é continuação): regras de abertura
+    const opening = !recent.length && !prevVideo && part <= 1 ? `${part ? '' : `${OPENING_FIRST}\n`}${OPENING_PACE}\n` : '';
     // limite folgado: modelos que "pensam" gastam parte dele; JSON cortado = lote perdido.
     // Se vier cortado, tenta de novo com o dobro e, em último caso, aproveita as frases que vieram completas.
     let got: string[] | null = null;
+    // roteiro por página: resposta muito abaixo do pedido = o modelo leu o teto de uma cena como teto da página. Pede de novo uma vez.
+    let short: string[] | null = null;
     for (let attempt = 1; attempt <= 2 && !got; attempt++) {
       try {
         calls++;
@@ -430,10 +463,12 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
           system,
           // parte fixa do job primeiro (memória da série, obra, duração), o que muda por lote depois: ajuda o cache de prompt
           prompt:
-            `${memory}${coach.prompt()}${p.context ? `Obra: ${obraTexto(p)}\n` : ''}${castFor(projectId, batch.flatMap((s) => notes[s.pageId]?.characters ?? []))}${ownBible()}${focusNote(ch)}${contexts[ch] ? `Resumo de ${ch}: ${contexts[ch]}\n` : ''}` +
+            `${memory}${coach.prompt()}${obraBloco(p)}${castFor(projectId, batch.flatMap((s) => notes[s.pageId]?.characters ?? []))}${ownBible()}${focusNote(ch, avg)}${contexts[ch] ? `Resumo de ${ch}: ${contexts[ch]}\n` : ''}` +
             `${recent.length ? `Narração até aqui: "${recent.join(' ')}"\n` : part ? `Início da PARTE ${part}: a abertura (quem sou eu, o que houve antes e o aviso da parte) já é dita por um gancho à parte; comece direto no primeiro acontecimento destes capítulos, sem apresentação nem recapitular.\n` : prevVideo ? `Início do vídeo, CONTINUAÇÃO do anterior, que terminou assim: "${prevVideo.slice(-300)}". Abra retomando em uma ou duas frases onde a história parou (para quem não viu o anterior entender) e siga.\n` : 'Início do vídeo: abra a história me apresentando e situando quem assiste.\n'}` +
-            `${ahead ? `Vem depois: ${ahead}\n` : ''}\n${desc}`,
-          maxTokens: (600 + batch.length * 200) * attempt,
+            opening +
+            `${ahead ? `Vem depois: ${ahead}\n` : ''}\n${desc}` +
+            (short ? `\n\nATENÇÃO: a resposta anterior ficou CURTA (${wordsIn(short.join(' '))} palavras de ~${asked} pedidas). Os segundos valem para cada CENA, não para a página: reescreva contando todas as cenas de cada página, com o total pedido em cada parte.` : ''),
+          maxTokens: (600 + batch.length * 200 + Math.round(voiced ? asked * 4 : 0)) * attempt,
           temperature: 0.6,
           // Escritor do roteiro usa Sonnet no Claude do usuário (sem tier: 'small', que forçaria Haiku)
           signal: ctx.signal,
@@ -448,14 +483,24 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
           } else if (attempt === 1) ctx.log(`Partes ${first}–${i}: resposta cortada, tentando de novo com mais espaço`);
           else throw e;
         }
+        if (draft && voiced && attempt === 1 && got && wordsIn(got.join(' ')) < asked * 0.6) {
+          ctx.log(`Partes ${first}–${i}: texto curto para as cenas (${wordsIn(got.join(' '))} de ~${asked} palavras), pedindo de novo`);
+          short = got;
+          got = null;
+        }
       } catch (e) {
         if (ctx.signal?.aborted) throw e;
         if (attempt === 2) ctx.log(`Partes ${first}–${i} falharam: ${(e as Error).message}`);
       }
     }
+    // a segunda tentativa falhou ou veio ainda menor: fica a primeira
+    if (short && (!got || wordsIn(got.join(' ')) < wordsIn(short.join(' ')))) got = short;
     if (got) {
       batch.forEach((s, k) => {
-        if (got![k]) texts.set(s.id, cleanSpeechText(got![k]));
+        if (got![k]) {
+          texts.set(s.id, cleanSpeechText(got![k]));
+          s.duration = spoken(texts.get(s.id)!);
+        }
         if (k < got!.length) saveCheckpoint(projectId, 'script', CK_VERSION, s.id, got![k] ?? '');
       });
       remember(got);
@@ -478,24 +523,30 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
     if (twice.removed.length) ctx.log(`${twice.removed.length} fala(s) repetida(s) tiradas do roteiro: ${twice.removed.slice(0, 3).map((r) => `"${r.text}"`).join(', ')}`);
   }
   updateProject(projectId, (cur) => {
-    cur.shots.forEach((s) => texts.has(s.id) && (s.text = texts.get(s.id)!));
+    cur.shots.forEach((s) => {
+      if (!texts.has(s.id)) return;
+      s.text = texts.get(s.id)!;
+      if (s.text) s.duration = spoken(s.text);
+    });
+    // roteiro por página: as partes vazias da importação saem; a edição cria as partes a partir do roteiro
+    if (draft) cur.shots = cur.shots.filter((s) => !untouched(s));
+    const recaps = removeBoundaryRecaps(cur, locked);
+    if (recaps.length) ctx.log(`Blindagem de continuidade: ${recaps.length} frase(s) de recap na virada de capítulo removidas`);
+    const retold = removeRetold(cur, locked);
+    if (retold.length) ctx.log(`Blindagem de recontagem: ${retold.length} fala(s) que recontavam cenas anteriores removidas`);
     // roteiro por página: a edição com IA usa para saber o que mostrar
     const byPage: Record<string, string> = Object.fromEntries(Object.entries(cur.pageScript ?? {}).filter(([id]) => locked.has(id)));
+    const clean = new Map(cur.shots.map((s) => [s.id, s.text])); // já sem os recaps e recontagens tirados acima
     for (const s of shots) {
-      const t = texts.get(s.id) ?? s.text;
+      const t = clean.get(s.id) ?? texts.get(s.id) ?? s.text;
       if (t) byPage[s.pageId] = byPage[s.pageId] ? `${byPage[s.pageId]} ${t}` : t;
     }
     cur.pageScript = byPage;
   });
   clearCheckpoint(projectId, 'script'); // textos aplicados ao projeto: o progresso salvo não é mais necessário
-  // duração: no máximo 20% acima da pedida. Passou disso, encurta o texto já escrito (só texto, barato)
   {
-    const cur = readProject(projectId) as StudioProject;
-    const words = scriptWords(cur.shots);
-    if (capped && words > videoBudget(cur) * SCRIPT_WPS * MAX_OVER) {
-      ctx.log(`Narração com ~${Math.round(words / SCRIPT_WPS / 60)} min passa do teto de ${Math.round((videoBudget(cur) * MAX_OVER) / 60)} min: encurtando`);
-      ctx.log(await condenseScript(projectId, ctx));
-    }
+    const sec = lockedSec + [...texts.values()].reduce((n, t) => n + wordsIn(t), 0) / SPEECH_WPS;
+    ctx.log(`Narração escrita: ~${Math.round(sec / 60)} min de vídeo${minSec && sec < minSec * 0.95 ? ` (abaixo do mínimo de ${Math.round(minSec / 60)} min)` : ''}`);
   }
   if (!draft) {
     const dropped = dropSilentShots(projectId);

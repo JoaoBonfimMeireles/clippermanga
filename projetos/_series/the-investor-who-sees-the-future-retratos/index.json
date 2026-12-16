@@ -1,0 +1,76 @@
+{
+ "jinhoo": {
+  "name": "Jin-hoo",
+  "file": "jinhoo.jpg",
+  "score": 8,
+  "from": "ab03726c-1c5f-4bcc-adcf-956c5aba0b72",
+  "v": 2
+ },
+ "taekgyu": {
+  "name": "Taek-gyu",
+  "file": "taekgyu.jpg",
+  "score": 8,
+  "from": "ab03726c-1c5f-4bcc-adcf-956c5aba0b72",
+  "v": 2
+ },
+ "hyunsoo": {
+  "name": "Hyun-soo",
+  "file": "hyunsoo.jpg",
+  "score": 8,
+  "from": "ab03726c-1c5f-4bcc-adcf-956c5aba0b72",
+  "v": 2
+ },
+ "funcionario": {
+  "name": "Funcionário",
+  "file": "funcionario.jpg",
+  "score": 6,
+  "from": "ab03726c-1c5f-4bcc-adcf-956c5aba0b72"
+ },
+ "sangyeop": {
+  "name": "Sang-yeop",
+  "file": "sangyeop.jpg",
+  "score": 6,
+  "from": "ab03726c-1c5f-4bcc-adcf-956c5aba0b72"
+ },
+ "hyunjoo": {
+  "name": "Hyun-joo",
+  "file": "hyunjoo.jpg",
+  "score": 8,
+  "from": "ab03726c-1c5f-4bcc-adcf-956c5aba0b72",
+  "v": 2
+ },
+ "junhyung": {
+  "name": "Jun-hyung",
+  "file": "junhyung.jpg",
+  "score": 8,
+  "from": "ab03726c-1c5f-4bcc-adcf-956c5aba0b72",
+  "v": 2
+ },
+ "exnamorada": {
+  "name": "Ex-namorada",
+  "file": "exnamorada.jpg",
+  "score": 8,
+  "from": "ab03726c-1c5f-4bcc-adcf-956c5aba0b72"
+ },
+ "sunah": {
+  "name": "Sunah",
+  "file": "sunah.jpg",
+  "score": 8,
+  "from": "ab03726c-1c5f-4bcc-adcf-956c5aba0b72",
+  "v": 2
+ },
+ "jessica": {
+  "name": "Jessica",
+  "file": "jessica.jpg",
+  "score": 7,
+  "from": "ab03726c-1c5f-4bcc-adcf-956c5aba0b72",
+  "v": 2
+ },
+ "ellie": {
+  "name": "Ellie",
+  "file": "ellie.jpg",
+  "score": 8,
+  "from": "ab03726c-1c5f-4bcc-adcf-956c5aba0b72",
+  "v": 2
+ }
+}

@@ -10,7 +10,7 @@ import { cropSheet } from './visual-review';
 import { FULL, type Shot, type StudioPage } from './types';
 
 const SYSTEM = `Você é o GESTOR (Opus) de uma empresa de edição de vídeos de resumo de mangá/manhwa. Recebe UMA imagem com os recortes reais de várias partes (numerados na ordem da lista, esquerda→direita e cima→baixo) e a narração de cada uma. Julgue só o que vê:
-- cortado_cima / cortado_baixo / cortado_lados: cabeça, cabelo, corpo, arma ou balão partido ao meio na borda do recorte;
+- cortado_cima / cortado_baixo / cortado_lados: cabeça, cabelo, corpo ou arma partido ao meio na borda do recorte (balão ou caixa de texto cortado NÃO é defeito);
 - vazio: só branco, preto, sarjeta ou fundo sem desenho com informação;
 - ok: recorte bom.
 Reprove SÓ com problema visível e claro. Para cada recorte ruim escolha UMA ação: "expand_top" (abre em cima), "expand_bottom" (abre embaixo), "expand_both", "whole" (mostra a página inteira, só quando a página é curta) ou "drop" (tira o recorte; só para vazio).

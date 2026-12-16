@@ -16,3 +16,13 @@ export function obraTexto(p: { context?: string }, max = OBRA_MAX): string {
 export function temSinopse(p: { context?: string }): boolean {
   return (p.context ?? '').trim().length >= OBRA_MIN;
 }
+
+/** Vai junto do resumo nas etapas que escrevem: a sinopse cobre capítulos à frente e não pode virar narração. */
+export const OBRA_REGRA =
+  'referência só para acertar nomes, relações e tom; ela conta também o que vem DEPOIS deste trecho: não narre, não antecipe nem insinue acontecimento, revelação ou segredo que as páginas, descrições ou resumos dos capítulos daqui ainda não mostraram; texto já escrito que faça isso deve ser corrigido';
+
+/** Bloco "Obra" dos prompts de escrita, já com a regra; vazio quando o projeto não tem resumo. */
+export function obraBloco(p: { context?: string }, max = OBRA_MAX): string {
+  const texto = obraTexto(p, max);
+  return texto ? `Obra (${OBRA_REGRA}):\n${texto}\nFim do texto sobre a obra.\n` : '';
+}

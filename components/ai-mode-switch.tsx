@@ -11,7 +11,7 @@ interface Status {
 
 const OPTIONS: { mode: Mode; label: string; hint: string }[] = [
   { mode: 'default', label: 'Padrão: Google + Claude', hint: 'Google lê as imagens; Claude faz roteiro, validação e o resto' },
-  { mode: 'claude-only', label: 'Só Claude', hint: 'Use quando o Google acabar: tudo no Claude (imagens com Haiku)' },
+  { mode: 'claude-only', label: 'Só Claude', hint: 'Use quando o Google acabar: tudo no Claude (leitura e roteiro com Sonnet)' },
   { mode: 'google-only', label: 'Só Google', hint: 'Use quando o Claude acabar: tudo no Gemini (texto equiparado ao Sonnet)' },
 ];
 

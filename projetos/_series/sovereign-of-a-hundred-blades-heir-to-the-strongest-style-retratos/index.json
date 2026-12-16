@@ -1,0 +1,50 @@
+{
+ "david": {
+  "name": "David",
+  "file": "david.jpg",
+  "score": 8,
+  "from": "dbee699f-2b41-463a-8810-ee380ac86a46"
+ },
+ "keel": {
+  "name": "Keel",
+  "file": "keel.jpg",
+  "score": 7,
+  "from": "dbee699f-2b41-463a-8810-ee380ac86a46"
+ },
+ "melisande": {
+  "name": "Melisande",
+  "file": "melisande.jpg",
+  "score": 8,
+  "from": "dbee699f-2b41-463a-8810-ee380ac86a46"
+ },
+ "nahtar": {
+  "name": "Nahtar",
+  "file": "nahtar.jpg",
+  "score": 8,
+  "from": "dbee699f-2b41-463a-8810-ee380ac86a46"
+ },
+ "randolph": {
+  "name": "Randolph",
+  "file": "randolph.jpg",
+  "score": 8,
+  "from": "dbee699f-2b41-463a-8810-ee380ac86a46"
+ },
+ "rita": {
+  "name": "Rita",
+  "file": "rita.jpg",
+  "score": 7,
+  "from": "dbee699f-2b41-463a-8810-ee380ac86a46"
+ },
+ "helge": {
+  "name": "Helge",
+  "file": "helge.jpg",
+  "score": 8,
+  "from": "dbee699f-2b41-463a-8810-ee380ac86a46"
+ },
+ "glen": {
+  "name": "Glen",
+  "file": "glen.jpg",
+  "score": 8,
+  "from": "dbee699f-2b41-463a-8810-ee380ac86a46"
+ }
+}

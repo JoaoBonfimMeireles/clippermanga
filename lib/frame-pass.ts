@@ -17,6 +17,7 @@ import { lockedSet } from './lock';
 import { autoFrame, panelBands } from './panel-detect';
 import { concurrency, pool } from './pool';
 import { avoidAds, findPromo } from './promo';
+import { trimBorders } from './autoedit';
 import { cropImage } from './shot-check';
 import { widenFocus } from './snap-panels';
 import { projectDir, readProject, updateProject } from './store';
@@ -27,7 +28,7 @@ const BATCH = 6;
 const SYSTEM = `Você confere o enquadramento dos recortes de um vídeo de resumo de manhwa/webtoon, seguindo as regras do dono do canal.
 Recebe imagens numeradas (cada uma é o recorte mostrado na tela) com a frase narrada enquanto ela aparece. Para cada uma:
 - "ok": cabeça, corpo, arma/espada e poder/efeito de quem está em cena aparecem inteiros, a aparência do personagem se entende e a imagem faz sentido sozinha;
-- "cut": algo disso está cortado na borda. Diga em "grow" onde falta imagem: "top", "bottom", "sides" ou "both" (em cima e embaixo);
+- "cut": algo disso está cortado na borda (balão ou caixa de texto cortado NÃO conta). Diga em "grow" onde falta imagem: "top", "bottom", "sides" ou "both" (em cima e embaixo);
 - "weird": o enquadramento não faz sentido (pedaço solto, quase só balão ou fundo, personagem irreconhecível, cenas diferentes espremidas).
 Responda SOMENTE JSON compacto: {"r":[{"i":1,"v":"ok"},{"i":2,"v":"cut","grow":"top"},{"i":3,"v":"weird"}]}`;
 
@@ -142,7 +143,7 @@ export async function framePass(projectId: string, ctx: JobCtx): Promise<string>
       if (r.v !== 'cut') continue;
       const img = path.join(projectDir(projectId), g.page.file);
       let w: Rect | null = r.grow === 'sides' ? { ...g.snapped, x0: 0, x1: 1 } : await widenFocus(img, g.page, g.snapped, r.grow === 'top' || r.grow === 'bottom' ? r.grow : 'both');
-      if (w) w = avoidAds(w, await findPromo(img, g.page));
+      if (w) w = avoidAds(await trimBorders(img, g.page, w), await findPromo(img, g.page)); // sem sobra de calha nas bordas
       if (w && JSON.stringify(w) !== JSON.stringify(g.snapped)) g.wider = w;
     }
     // 3) segunda olhada nos que deu para abrir

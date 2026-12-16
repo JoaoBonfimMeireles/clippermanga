@@ -2,7 +2,7 @@
 // Publicação (fim da etapa 3): título, descrição (com a minutagem dos capítulos) e tags com copiar/baixar, e legendas.
 import { useEffect, useRef, useState } from 'react';
 import type { JobInfo, StudioProject } from '@/lib/types';
-import { fullDescription } from '@/lib/youtube';
+import { cleanTitle, fullDescription } from '@/lib/youtube';
 
 const fileUrl = (projectId: string, f: string, download = false) => `/api/file?project=${projectId}&f=${encodeURIComponent(f)}${download ? '&download=1' : ''}`;
 
@@ -39,30 +39,9 @@ export function PublishPanel({ project: p, running, beforeStart, onJob }: { proj
   const pub = p.publish;
   const [prompt, setPrompt] = useState(pub?.prompt ?? '');
   const [err, setErr] = useState('');
-  // capítulos que o vídeo cobre, para o [ ] do título: começa pelo que está na linha do tempo e fica salvo por projeto
-  const defaultCh = (() => {
-    const label = new Map(p.pages.map((x) => [x.id, x.chapter]));
-    const ns = [...new Set(p.shots.map((s) => label.get(s.pageId)))].map((c) => Number(/(\d+)\s*$/.exec(c ?? '')?.[1])).filter((n) => Number.isFinite(n));
-    return ns.length ? (Math.min(...ns) === Math.max(...ns) ? `${ns[0]}` : `${Math.min(...ns)}-${Math.max(...ns)}`) : '';
-  })();
-  const chKey = `manga-chapters-${p.id}`;
-  const [chapters, setChapters] = useState(() => {
-    try {
-      return localStorage.getItem(chKey) ?? pub?.chapters ?? defaultCh;
-    } catch {
-      return pub?.chapters ?? defaultCh;
-    }
-  });
-  const saveChapters = (v: string) => {
-    setChapters(v);
-    try {
-      localStorage.setItem(chKey, v);
-    } catch {
-      /* só conveniência */
-    }
-  };
   // feedback imediato: salvar as edições antes de começar pode demorar, e sem isso parece que o clique não pegou
   const [step, setStep] = useState<'' | 'saving' | 'writing'>('');
+  const [which, setWhich] = useState<number | null>(null); // título A/B/C sendo trocado (null = publicação inteira)
   const seen = useRef(false);
   useEffect(() => {
     if (step !== 'writing') return;
@@ -75,15 +54,16 @@ export function PublishPanel({ project: p, running, beforeStart, onJob }: { proj
     return () => clearTimeout(t);
   }, [step]);
 
-  const generate = async () => {
+  const generate = async (title: number | null = null) => {
     if (step) return; // um clique só
     setErr('');
+    setWhich(title);
     setStep('saving');
     try {
       await beforeStart?.();
       const fd = new FormData();
       fd.append('prompt', prompt);
-      fd.append('chapters', chapters);
+      if (title !== null) fd.append('title', String(title));
       const r = await fetch(`/api/projects/${p.id}/publish`, { method: 'POST', body: fd });
       if (!r.ok) {
         setStep('');
@@ -99,8 +79,10 @@ export function PublishPanel({ project: p, running, beforeStart, onJob }: { proj
   };
 
   const tagsText = pub?.tags.join(', ') ?? '';
+  const titles = pub ? (pub.titles?.length ? pub.titles : [pub.title]).map(cleanTitle) : [];
+  const whole = !!step && which === null; // a publicação inteira está sendo gerada
   const description = fullDescription(p); // descrição da IA + minutagem dos capítulos do último render
-  const all = pub ? `${pub.title}\n\n${description}\n\nTags: ${tagsText}\n` : '';
+  const all = pub ? `${titles[0]}\n\n${description}\n\nTags: ${tagsText}\n` : '';
 
   return (
     <div className="space-y-3 border-t pt-3" data-testid="publish-panel">
@@ -111,12 +93,8 @@ export function PublishPanel({ project: p, running, beforeStart, onJob }: { proj
             <span className="text-muted-foreground">Pedido para a IA (tom, o que destacar) — opcional</span>
             <textarea className="field h-24" value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Ex.: tom empolgado, destacar a mansão e a galinha monstro" />
           </label>
-          <label className="flex items-center gap-2" title="Vai entre colchetes no fim de cada título. 1 capítulo: 1. Vários: 1-2, 1-3…">
-            <span className="text-muted-foreground">Capítulos no vídeo [ ]</span>
-            <input className="field w-24 py-1" value={chapters} onChange={(e) => saveChapters(e.target.value)} placeholder="ex.: 1-2" />
-          </label>
-          <button className="btn-primary w-full" disabled={running || !!step} onClick={generate}>
-            {step ? (
+          <button className="btn-primary w-full" disabled={running || !!step} onClick={() => void generate()}>
+            {whole ? (
               <>
                 <Spinner /> {step === 'saving' ? 'Salvando suas edições…' : 'Escrevendo título, descrição e tags…'}
               </>
@@ -126,7 +104,7 @@ export function PublishPanel({ project: p, running, beforeStart, onJob }: { proj
               p.joinOf ? 'Gerar título, descrição, tags e minutagem com IA' : 'Gerar título, descrição e tags com IA'
             )}
           </button>
-          {step && <p className="text-xs text-muted-foreground">{step === 'saving' ? 'Primeiro o app salva suas edições do vídeo (em projeto grande leva um pouco).' : 'A IA está escrevendo; costuma levar de 10 a 40 segundos. Não precisa clicar de novo.'}</p>}
+          {whole && <p className="text-xs text-muted-foreground">{step === 'saving' ? 'Primeiro o app salva suas edições do vídeo (em projeto grande leva um pouco).' : 'A IA está escrevendo; costuma levar de 10 a 40 segundos. Não precisa clicar de novo.'}</p>}
           {err && <p className="text-destructive">{err}</p>}
         </div>
 
@@ -134,12 +112,21 @@ export function PublishPanel({ project: p, running, beforeStart, onJob }: { proj
           {pub && (
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="flex-1 text-muted-foreground">{pub.titles && pub.titles.length > 1 ? 'Títulos para teste A/B' : 'Título'}</span>
+                <span className="flex-1 text-muted-foreground">{titles.length > 1 ? 'Títulos para teste A/B' : 'Título'}</span>
               </div>
-              {(pub.titles?.length ? pub.titles : [pub.title]).map((t, i, arr) => (
+              {titles.map((t, i, arr) => (
                 <div key={i} className="flex items-center gap-2">
                   {arr.length > 1 && <span className="w-5 shrink-0 font-semibold text-amber-300">{'ABC'[i]}</span>}
                   <p className="flex-1 rounded border p-2 font-medium">{t}</p>
+                  <button
+                    className="btn"
+                    disabled={running || !!step}
+                    title={`Gerar outra sugestão só ${arr.length > 1 ? `do título ${'ABC'[i]}` : 'do título'} (usa o pedido para a IA)`}
+                    aria-label={`Gerar outro título ${'ABC'[i]}`}
+                    onClick={() => void generate(i)}
+                  >
+                    {step && which === i ? <Spinner /> : '↻'}
+                  </button>
                   <CopyBtn text={t} />
                 </div>
               ))}

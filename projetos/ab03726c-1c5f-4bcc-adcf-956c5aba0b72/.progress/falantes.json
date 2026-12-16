@@ -1,0 +1,1565 @@
+{
+ "sig": "eb6ec535449cf7ee",
+ "at": "2026-12-14T00:37:14.279Z",
+ "vagas": 246,
+ "changed": [
+  {
+   "page": 611,
+   "from": "Ele",
+   "to": "Jin-hoo",
+   "conf": 4
+  },
+  {
+   "page": 611,
+   "from": "Ele",
+   "to": "Jin-hoo",
+   "conf": 4
+  },
+  {
+   "page": 611,
+   "from": "Ele",
+   "to": "Jin-hoo",
+   "conf": 4
+  },
+  {
+   "page": 938,
+   "from": "Mulher de cabelo castanho claro",
+   "to": "Ellie",
+   "conf": 4
+  },
+  {
+   "page": 939,
+   "from": "Mulher de cabelo castanho claro",
+   "to": "Ellie",
+   "conf": 4
+  },
+  {
+   "page": 940,
+   "from": "Mulher de cabelo castanho claro",
+   "to": "Ellie",
+   "conf": 4
+  },
+  {
+   "page": 946,
+   "from": "mulher de cabelo castanho claro",
+   "to": "Ellie",
+   "conf": 4
+  },
+  {
+   "page": 946,
+   "from": "mulher de cabelo castanho claro",
+   "to": "Ellie",
+   "conf": 4
+  },
+  {
+   "page": 957,
+   "from": "mulher de terno bege",
+   "to": "Ellie",
+   "conf": 4
+  },
+  {
+   "page": 957,
+   "from": "mulher de terno bege",
+   "to": "Ellie",
+   "conf": 4
+  },
+  {
+   "page": 996,
+   "from": "Homem de moletom cinza",
+   "to": "Taek-gyu",
+   "conf": 4
+  }
+ ],
+ "unsure": [
+  {
+   "page": 6,
+   "label": "mulher loira",
+   "text": "Eu gostaria de saber como você conseguiria ficar tão rico primeiro!",
+   "candidates": []
+  },
+  {
+   "page": 7,
+   "label": "apresentadora",
+   "text": "Essas foram algumas das respostas.",
+   "candidates": []
+  },
+  {
+   "page": 7,
+   "label": "apresentadora",
+   "text": "Você é o primeiro e mais jovem coreano a se tornar a pessoa mais rica do mundo. Qual é o seu segredo?",
+   "candidates": []
+  },
+  {
+   "page": 8,
+   "label": "apresentadora",
+   "text": "Há até rumores de que você é um clarividente que consegue ver o futuro.",
+   "candidates": []
+  },
+  {
+   "page": 76,
+   "label": "oficial",
+   "text": "Jin-hoo! Preste atenção!",
+   "candidates": []
+  },
+  {
+   "page": 87,
+   "label": "Ele",
+   "text": "Aaaahh...!!",
+   "candidates": []
+  },
+  {
+   "page": 95,
+   "label": "Voz de homem",
+   "text": "Eles nem sequer são seres humanos!",
+   "candidates": []
+  },
+  {
+   "page": 95,
+   "label": "Voz de homem",
+   "text": "Se não me ouvirem, vou queimar todos eles.",
+   "candidates": []
+  },
+  {
+   "page": 95,
+   "label": "Voz de homem",
+   "text": "Não quer fazer um acordo? Então está me ameaçando antes mesmo das negociações começarem?!",
+   "candidates": []
+  },
+  {
+   "page": 108,
+   "label": "Voz de mulher",
+   "text": "Que droga é essa? Por que está esfregando essa bolsa imunda em mim?!",
+   "candidates": []
+  },
+  {
+   "page": 109,
+   "label": "mulher loira",
+   "text": "Antes que eu poste uma reclamação no site da loja.",
+   "candidates": []
+  },
+  {
+   "page": 109,
+   "label": "mulher loira",
+   "text": "Ajoelhe-se e peça desculpas agora mesmo!",
+   "candidates": []
+  },
+  {
+   "page": 109,
+   "label": "mulher loira",
+   "text": "Sabe quanto custam esses sapatos, tia?!",
+   "candidates": []
+  },
+  {
+   "page": 109,
+   "label": "mulher loira",
+   "text": "Não conseguiria comprá-los nem trabalhando mil vezes!",
+   "candidates": []
+  },
+  {
+   "page": 110,
+   "label": "homem de terno",
+   "text": "Sinto muito.",
+   "candidates": []
+  },
+  {
+   "page": 110,
+   "label": "mulher loira",
+   "text": "O que está esperando? Ajoelhe-se e peça desculpas!",
+   "candidates": []
+  },
+  {
+   "page": 115,
+   "label": "Voz de mulher",
+   "text": "Quem vai se ajoelhar e implorar é você!",
+   "candidates": []
+  },
+  {
+   "page": 116,
+   "label": "homem de terno",
+   "text": "Você quer mesmo ser demitida, tia?!",
+   "candidates": []
+  },
+  {
+   "page": 116,
+   "label": "homem de terno",
+   "text": "Peça desculpas a este cliente agora mesmo!",
+   "candidates": []
+  },
+  {
+   "page": 124,
+   "label": "mulher de cabelo castanho",
+   "text": "Bem, o esfregão dessa senhora encostou no meu sapato.",
+   "candidates": []
+  },
+  {
+   "page": 125,
+   "label": "mulher de cabelo castanho",
+   "text": "Por esse motivo mesmo.",
+   "candidates": []
+  },
+  {
+   "page": 126,
+   "label": "mulher de cabelo castanho",
+   "text": "Você sabe quanto custam esses sapatos?!",
+   "candidates": []
+  },
+  {
+   "page": 126,
+   "label": "mulher de cabelo castanho",
+   "text": "Custam um milhão de wons!",
+   "candidates": []
+  },
+  {
+   "page": 129,
+   "label": "homem de terno",
+   "text": "Ajoelhe-se.",
+   "candidates": []
+  },
+  {
+   "page": 129,
+   "label": "mulher de cabelo castanho",
+   "text": "Você...!",
+   "candidates": []
+  },
+  {
+   "page": 130,
+   "label": "mulher de cabelo castanho",
+   "text": "E-eu sinto muito.",
+   "candidates": []
+  },
+  {
+   "page": 131,
+   "label": "homem de terno",
+   "text": "Ah, e gerente.",
+   "candidates": []
+  },
+  {
+   "page": 132,
+   "label": "Mulher de cabelo castanho",
+   "text": "Por favor, certifique-se de comparecer à reunião de amanhã.",
+   "candidates": []
+  },
+  {
+   "page": 133,
+   "label": "Mulher de cabelo castanho",
+   "text": "Se eles estão planejando...",
+   "candidates": []
+  },
+  {
+   "page": 133,
+   "label": "Mulher de cabelo castanho",
+   "text": "Eu também estarei lá amanhã.",
+   "candidates": []
+  },
+  {
+   "page": 136,
+   "label": "mulher de casaco marrom",
+   "text": "Não sou nenhuma velha!",
+   "candidates": []
+  },
+  {
+   "page": 136,
+   "label": "mulher de casaco marrom",
+   "text": "Você!! Venha aqui!!",
+   "candidates": []
+  },
+  {
+   "page": 143,
+   "label": "homem de casaco escuro",
+   "text": "Como o Jin-hoo cresceu tanto?",
+   "candidates": []
+  },
+  {
+   "page": 144,
+   "label": "pessoa de blusa azul",
+   "text": "O que é isso? Por que é tão caro?",
+   "candidates": []
+  },
+  {
+   "page": 162,
+   "label": "mulher de óculos",
+   "text": "Você vendeu tudo?",
+   "candidates": []
+  },
+  {
+   "page": 163,
+   "label": "mulher de óculos",
+   "text": "Aqui está uma bebida.",
+   "candidates": []
+  },
+  {
+   "page": 186,
+   "label": "Homem de perfil",
+   "text": "E se a gente comprar petróleo bruto antecipadamente?",
+   "candidates": []
+  },
+  {
+   "page": 186,
+   "label": "Homem de perfil",
+   "text": "Se isso realmente acontecer no futuro, comprar petróleo antes pode dar lucro significativo, certo?",
+   "candidates": []
+  },
+  {
+   "page": 206,
+   "label": "mulher de camisa vermelha",
+   "text": "É muito boa.",
+   "candidates": []
+  },
+  {
+   "page": 213,
+   "label": "Mulher de vermelho",
+   "text": "Eu devia desempacotar...",
+   "candidates": []
+  },
+  {
+   "page": 218,
+   "label": "mulher de blusa vermelha",
+   "text": "Tudo bem, tudo bem.",
+   "candidates": []
+  },
+  {
+   "page": 218,
+   "label": "mulher de blusa vermelha",
+   "text": "Você é tão teimoso quanto seu pai.",
+   "candidates": []
+  },
+  {
+   "page": 280,
+   "label": "Mulher loira",
+   "text": "Vale a pena ir para o exército?",
+   "candidates": []
+  },
+  {
+   "page": 281,
+   "label": "mulher loira",
+   "text": "Olá, veterana.",
+   "candidates": []
+  },
+  {
+   "page": 284,
+   "label": "mulher loira",
+   "text": "Isso é bom.",
+   "candidates": []
+  },
+  {
+   "page": 289,
+   "label": "homem de terno",
+   "text": "Quero abrir uma empresa. Pedir demissão de um lugar bom assim deve significar algo.",
+   "candidates": []
+  },
+  {
+   "page": 289,
+   "label": "homem de terno",
+   "text": "Bem, onde você vai trabalhar?",
+   "candidates": []
+  },
+  {
+   "page": 289,
+   "label": "Ele",
+   "text": "Estou pensando em private equity.",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 289,
+   "label": "homem de terno",
+   "text": "Ah, tipo fusões e aquisições?",
+   "candidates": []
+  },
+  {
+   "page": 289,
+   "label": "Ele",
+   "text": "É, algo assim.",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 289,
+   "label": "homem de terno",
+   "text": "E você? Vai arrumar um emprego depois de se formar?",
+   "candidates": []
+  },
+  {
+   "page": 289,
+   "label": "Ele",
+   "text": "Não sei. Nada definido ainda.",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 289,
+   "label": "homem de terno",
+   "text": "Mas parece que você ainda está na faculdade?",
+   "candidates": []
+  },
+  {
+   "page": 290,
+   "label": "Ele",
+   "text": "O que quero dizer é...",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 290,
+   "label": "Ele",
+   "text": "Todo mundo está virando empreendedor.",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 290,
+   "label": "Ele",
+   "text": "Está difícil conseguir emprego hoje em dia.",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 290,
+   "label": "Ele",
+   "text": "Essa é a realidade deste país.",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 292,
+   "label": "mulher loira",
+   "text": "Quem mais haveria?",
+   "candidates": []
+  },
+  {
+   "page": 293,
+   "label": "mulher loira",
+   "text": "É uma pena, na verdade.",
+   "candidates": []
+  },
+  {
+   "page": 293,
+   "label": "mulher loira",
+   "text": "Desculpe, mas...",
+   "candidates": []
+  },
+  {
+   "page": 293,
+   "label": "mulher loira",
+   "text": "Não tenho certeza se consigo...",
+   "candidates": []
+  },
+  {
+   "page": 344,
+   "label": "mulher loira",
+   "text": "Se você estiver livre...",
+   "candidates": []
+  },
+  {
+   "page": 345,
+   "label": "mulher loira",
+   "text": "Gostaria de tomar um café?",
+   "candidates": []
+  },
+  {
+   "page": 349,
+   "label": "mulher loira",
+   "text": "Venha aqui.",
+   "candidates": []
+  },
+  {
+   "page": 350,
+   "label": "mulher loira",
+   "text": "Obrigada por vir mesmo eu tendo chamado de repente.",
+   "candidates": []
+  },
+  {
+   "page": 350,
+   "label": "mulher loira",
+   "text": "É um lugar bem tranquilo, não é?",
+   "candidates": []
+  },
+  {
+   "page": 351,
+   "label": "mulher loira",
+   "text": "Você acha que eu sou bonita?",
+   "candidates": []
+  },
+  {
+   "page": 351,
+   "label": "mulher loira",
+   "text": "Eu sou bonita?",
+   "candidates": []
+  },
+  {
+   "page": 352,
+   "label": "mulher loira",
+   "text": "Mas e você?",
+   "candidates": []
+  },
+  {
+   "page": 352,
+   "label": "mulher loira",
+   "text": "Eu moro em Cheongdam.",
+   "candidates": []
+  },
+  {
+   "page": 352,
+   "label": "mulher loira",
+   "text": "Certo.",
+   "candidates": []
+  },
+  {
+   "page": 352,
+   "label": "mulher loira",
+   "text": "Quer outro café?",
+   "candidates": []
+  },
+  {
+   "page": 353,
+   "label": "mulher loira",
+   "text": "Desculpa, eu estou...",
+   "candidates": []
+  },
+  {
+   "page": 353,
+   "label": "mulher loira",
+   "text": "Se você não está...",
+   "candidates": []
+  },
+  {
+   "page": 354,
+   "label": "mulher loira",
+   "text": "Desculpe chamar de repente. Também ouvi sobre os encontros da turma.",
+   "candidates": []
+  },
+  {
+   "page": 354,
+   "label": "mulher loira",
+   "text": "Fico feliz em ouvir isso. Fiquei preocupada porque você não respondeu às minhas mensagens.",
+   "candidates": []
+  },
+  {
+   "page": 354,
+   "label": "mulher loira",
+   "text": "Ainda está ocupado com o seu curso?",
+   "candidates": []
+  },
+  {
+   "page": 354,
+   "label": "mulher loira",
+   "text": "Então vamos ficar em turmas diferentes do primeiro ano.",
+   "candidates": []
+  },
+  {
+   "page": 355,
+   "label": "mulher loira",
+   "text": "Você também não vai participar...?",
+   "candidates": []
+  },
+  {
+   "page": 355,
+   "label": "mulher loira",
+   "text": "É mesmo...?",
+   "candidates": []
+  },
+  {
+   "page": 356,
+   "label": "mulher loira",
+   "text": "Espera. Isso é...?!",
+   "candidates": []
+  },
+  {
+   "page": 356,
+   "label": "mulher loira",
+   "text": "A mensagem de desculpas não foi suficiente?",
+   "candidates": []
+  },
+  {
+   "page": 357,
+   "label": "mulher loira",
+   "text": "Ele nem está olhando para mim...",
+   "candidates": []
+  },
+  {
+   "page": 359,
+   "label": "Mulher de cabelo laranja",
+   "text": "Pode vir comigo trocar meu celular?",
+   "candidates": []
+  },
+  {
+   "page": 359,
+   "label": "Mulher de cabelo laranja",
+   "text": "Acho que fui enganada pelo vendedor!",
+   "candidates": []
+  },
+  {
+   "page": 360,
+   "label": "Mulher de cabelo laranja",
+   "text": "Você realmente não sabe de nada. Só de você vir junto já ajuda.",
+   "candidates": []
+  },
+  {
+   "page": 360,
+   "label": "Mulher de cabelo laranja",
+   "text": "Aqui é um lugar especializado em...",
+   "candidates": []
+  },
+  {
+   "page": 361,
+   "label": "Mulher de cabelo laranja",
+   "text": "Provavelmente é porque ele acabou de sair do exército.",
+   "candidates": []
+  },
+  {
+   "page": 362,
+   "label": "Mulher de cabelo laranja",
+   "text": "Só viemos comprar smartphones.",
+   "candidates": []
+  },
+  {
+   "page": 363,
+   "label": "Mulher de cabelo laranja",
+   "text": "E ainda estão oferecendo uma capinha grátis!",
+   "candidates": []
+  },
+  {
+   "page": 369,
+   "label": "Mulher de cabelo laranja",
+   "text": "Veterano?",
+   "candidates": []
+  },
+  {
+   "page": 369,
+   "label": "Mulher de cabelo laranja",
+   "text": "Tem alguma coisa ali?",
+   "candidates": []
+  },
+  {
+   "page": 369,
+   "label": "Mulher de cabelo laranja",
+   "text": "Nesse clima?",
+   "candidates": []
+  },
+  {
+   "page": 372,
+   "label": "mulher de cabelo laranja",
+   "text": "O ouro rosa que comprei saiu de linha.",
+   "candidates": []
+  },
+  {
+   "page": 372,
+   "label": "mulher de cabelo laranja",
+   "text": "Eu assinei um contrato de 24 meses, né?",
+   "candidates": []
+  },
+  {
+   "page": 372,
+   "label": "mulher de cabelo laranja",
+   "text": "O preço do celular é...",
+   "candidates": []
+  },
+  {
+   "page": 373,
+   "label": "mulher de cabelo laranja",
+   "text": "Me disseram que era de 24 meses!",
+   "candidates": []
+  },
+  {
+   "page": 374,
+   "label": "mulher de cabelo laranja",
+   "text": "Até a próxima~",
+   "candidates": []
+  },
+  {
+   "page": 375,
+   "label": "mulher de cabelo laranja",
+   "text": "Eu só queria te pagar uma refeição para agradecer...",
+   "candidates": []
+  },
+  {
+   "page": 376,
+   "label": "Ele",
+   "text": "O que houve?",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 376,
+   "label": "Ele",
+   "text": "Ah, certo! Hum...",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 391,
+   "label": "Voz de homem",
+   "text": "O que foi? Por que está gritando?!",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 404,
+   "label": "Voz de homem",
+   "text": "Informaremos sobre a causa após uma investigação.",
+   "candidates": []
+  },
+  {
+   "page": 437,
+   "label": "Voz de homem",
+   "text": "Uau, faz muito tempo, Jin-hoo.",
+   "candidates": [
+    "Sang-yeop"
+   ]
+  },
+  {
+   "page": 437,
+   "label": "Voz de homem",
+   "text": "Foi difícil conseguir esse número.",
+   "candidates": [
+    "Sang-yeop"
+   ]
+  },
+  {
+   "page": 500,
+   "label": "Homem de terno",
+   "text": "Fiquem para trás!",
+   "candidates": []
+  },
+  {
+   "page": 576,
+   "label": "Ele",
+   "text": "Faz tempo.",
+   "candidates": []
+  },
+  {
+   "page": 579,
+   "label": "Ele",
+   "text": "O plano da empresa está errado?",
+   "candidates": [
+    "Hyun-soo"
+   ]
+  },
+  {
+   "page": 588,
+   "label": "Ele",
+   "text": "Eu me mudei ontem.",
+   "candidates": []
+  },
+  {
+   "page": 590,
+   "label": "Ele",
+   "text": "Mais do que alguns minutos.",
+   "candidates": [
+    "Taek-gyu"
+   ]
+  },
+  {
+   "page": 613,
+   "label": "Ele",
+   "text": "Então vamos mesmo agir nisso?",
+   "candidates": [
+    "Taek-gyu"
+   ]
+  },
+  {
+   "page": 613,
+   "label": "Ele",
+   "text": "Eles precisariam provar uso de informação privilegiada, então devemos ficar bem.",
+   "candidates": [
+    "Taek-gyu"
+   ]
+  },
+  {
+   "page": 614,
+   "label": "Voz de homem",
+   "text": "Agora explique. Quem mandou você fazer uma loucura dessas?",
+   "candidates": []
+  },
+  {
+   "page": 614,
+   "label": "Voz de homem",
+   "text": "Onde você conseguiu essa informação?",
+   "candidates": []
+  },
+  {
+   "page": 615,
+   "label": "Voz de homem",
+   "text": "Onde você conseguiu a informação?",
+   "candidates": []
+  },
+  {
+   "page": 616,
+   "label": "Voz de homem",
+   "text": "Como você soube disso?",
+   "candidates": []
+  },
+  {
+   "page": 617,
+   "label": "Voz de homem",
+   "text": "Eu entendo que você quer a liberdade do seu irmão mais do que tudo, mas...",
+   "candidates": []
+  },
+  {
+   "page": 624,
+   "label": "Ele",
+   "text": "Eles usaram a mídia para manipular o preço das ações.",
+   "candidates": []
+  },
+  {
+   "page": 624,
+   "label": "Ele",
+   "text": "Você sabe quanto esses especialistas ganham?",
+   "candidates": []
+  },
+  {
+   "page": 625,
+   "label": "Ele",
+   "text": "Mesmo se nós...",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 626,
+   "label": "Homem de terno",
+   "text": "Graças a dois investidores que compraram produtos financeiros de forma ainda mais perversa.",
+   "candidates": []
+  },
+  {
+   "page": 626,
+   "label": "Homem de terno",
+   "text": "Nesse caso, ainda bem que montamos uma corporação num paraíso fiscal.",
+   "candidates": []
+  },
+  {
+   "page": 629,
+   "label": "Voz de homem",
+   "text": "Não tem como saber algo assim sem ser alguém de dentro.",
+   "candidates": []
+  },
+  {
+   "page": 629,
+   "label": "Voz de homem",
+   "text": "Tem certeza disso?",
+   "candidates": []
+  },
+  {
+   "page": 629,
+   "label": "Voz de homem",
+   "text": "Se não for verdade...",
+   "candidates": []
+  },
+  {
+   "page": 631,
+   "label": "Ele",
+   "text": "Não tenho certeza. Ele só me disse para investir nela.",
+   "candidates": [
+    "Hyun-soo"
+   ]
+  },
+  {
+   "page": 640,
+   "label": "Ele",
+   "text": "Mesmo assim.",
+   "candidates": []
+  },
+  {
+   "page": 644,
+   "label": "Ele",
+   "text": "Ela se sentiria melhor se recebesse uma oferta de emprego de um irmão assim...?",
+   "candidates": [
+    "Hyun-soo"
+   ]
+  },
+  {
+   "page": 644,
+   "label": "Ele",
+   "text": "Devo fazer isso agora...?",
+   "candidates": [
+    "Hyun-soo"
+   ]
+  },
+  {
+   "page": 665,
+   "label": "Voz de homem",
+   "text": "Pelo que me importa, a única coisa que importa é conseguir bons retornos.",
+   "candidates": []
+  },
+  {
+   "page": 677,
+   "label": "Ele",
+   "text": "Faz um tempo.",
+   "candidates": []
+  },
+  {
+   "page": 683,
+   "label": "homem de terno",
+   "text": "Tenho 300 mil wons no bolso. Vou enviar o dinheiro para pagar este mês.",
+   "candidates": []
+  },
+  {
+   "page": 684,
+   "label": "Ele",
+   "text": "150 milhões.",
+   "candidates": []
+  },
+  {
+   "page": 689,
+   "label": "Homem de preto",
+   "text": "Cerca de 3 bilhões, não é?",
+   "candidates": []
+  },
+  {
+   "page": 689,
+   "label": "Homem de preto",
+   "text": "O valor total é...",
+   "candidates": []
+  },
+  {
+   "page": 689,
+   "label": "Homem de preto",
+   "text": "Bem, é cerca de 500 milhões.",
+   "candidates": []
+  },
+  {
+   "page": 691,
+   "label": "Homem de preto",
+   "text": "Vai ser o suficiente por enquanto.",
+   "candidates": []
+  },
+  {
+   "page": 696,
+   "label": "Ele",
+   "text": "Você vai...",
+   "candidates": []
+  },
+  {
+   "page": 697,
+   "label": "Ele",
+   "text": "Não podemos confiar nele.",
+   "candidates": []
+  },
+  {
+   "page": 697,
+   "label": "Ele",
+   "text": "Então para onde vamos?",
+   "candidates": []
+  },
+  {
+   "page": 697,
+   "label": "Ele",
+   "text": "Como você sabe?",
+   "candidates": []
+  },
+  {
+   "page": 705,
+   "label": "Ele",
+   "text": "Jin-hoo, você tem essa intuição.",
+   "candidates": []
+  },
+  {
+   "page": 705,
+   "label": "Ele",
+   "text": "É por isso que escolhi você como o próximo presidente.",
+   "candidates": []
+  },
+  {
+   "page": 705,
+   "label": "Ele",
+   "text": "Ele tem jeito para ganhar dinheiro. Fala sobre isso sempre que bebemos juntos.",
+   "candidates": []
+  },
+  {
+   "page": 706,
+   "label": "Ele",
+   "text": "Ah, sobre o novo projeto?",
+   "candidates": []
+  },
+  {
+   "page": 707,
+   "label": "Ele",
+   "text": "Obrigado por virem.",
+   "candidates": []
+  },
+  {
+   "page": 707,
+   "label": "Ele",
+   "text": "Desculpe pelo repentino...",
+   "candidates": []
+  },
+  {
+   "page": 721,
+   "label": "Ele",
+   "text": "E quanto aos outros passageiros?",
+   "candidates": [
+    "Taek-gyu"
+   ]
+  },
+  {
+   "page": 724,
+   "label": "Ele",
+   "text": "Mas tentaram me segurar oferecendo um aumento quando eu disse que ia sair.",
+   "candidates": []
+  },
+  {
+   "page": 724,
+   "label": "Ele",
+   "text": "Deviam ter feito isso antes!",
+   "candidates": []
+  },
+  {
+   "page": 724,
+   "label": "Ele",
+   "text": "Se vão agir assim agora, já é tarde demais.",
+   "candidates": []
+  },
+  {
+   "page": 724,
+   "label": "Ele",
+   "text": "Meu corpo simplesmente não conseguia mais ficar parado.",
+   "candidates": []
+  },
+  {
+   "page": 725,
+   "label": "Ele",
+   "text": "Reorganizadas?",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 730,
+   "label": "Ele",
+   "text": "Você tem estado ocupado ensinando, mas também tem trabalhado duro.",
+   "candidates": [
+    "Taek-gyu"
+   ]
+  },
+  {
+   "page": 730,
+   "label": "Ele",
+   "text": "Na verdade, acho que foi uma boa ideia...",
+   "candidates": [
+    "Taek-gyu"
+   ]
+  },
+  {
+   "page": 732,
+   "label": "Ele",
+   "text": "Saúde...",
+   "candidates": [
+    "Jun-hyung"
+   ]
+  },
+  {
+   "page": 733,
+   "label": "Ele",
+   "text": "O que eles estão fazendo deitados no chão desse jeito?",
+   "candidates": [
+    "Jun-hyung"
+   ]
+  },
+  {
+   "page": 740,
+   "label": "mulher loira",
+   "text": "Quem pode ser a essa hora?",
+   "candidates": []
+  },
+  {
+   "page": 740,
+   "label": "mulher loira",
+   "text": "Eu liguei algumas vezes também.",
+   "candidates": []
+  },
+  {
+   "page": 740,
+   "label": "mulher loira",
+   "text": "Tudo bem, o Pip vai atender.",
+   "candidates": []
+  },
+  {
+   "page": 740,
+   "label": "mulher loira",
+   "text": "Eu já ia dormir mesmo...",
+   "candidates": []
+  },
+  {
+   "page": 742,
+   "label": "mulher loira",
+   "text": "O que há com ele?",
+   "candidates": []
+  },
+  {
+   "page": 742,
+   "label": "mulher loira",
+   "text": "Tudo bem.",
+   "candidates": []
+  },
+  {
+   "page": 742,
+   "label": "mulher loira",
+   "text": "E quanto à cobertura?",
+   "candidates": []
+  },
+  {
+   "page": 742,
+   "label": "mulher loira",
+   "text": "Certo, até mais tarde.",
+   "candidates": []
+  },
+  {
+   "page": 749,
+   "label": "mulher loira",
+   "text": "Você chegou cedo.",
+   "candidates": []
+  },
+  {
+   "page": 749,
+   "label": "mulher loira",
+   "text": "Esperou muito tempo?",
+   "candidates": []
+  },
+  {
+   "page": 750,
+   "label": "mulher loira",
+   "text": "Para onde estamos indo?",
+   "candidates": []
+  },
+  {
+   "page": 750,
+   "label": "mulher loira",
+   "text": "É um lugar que frequento, quieto e bom.",
+   "candidates": []
+  },
+  {
+   "page": 750,
+   "label": "mulher loira",
+   "text": "O café lá também é ótimo.",
+   "candidates": []
+  },
+  {
+   "page": 751,
+   "label": "mulher loira",
+   "text": "É sobre...",
+   "candidates": []
+  },
+  {
+   "page": 751,
+   "label": "mulher loira",
+   "text": "Ouvi dizer que você procura investidores.",
+   "candidates": []
+  },
+  {
+   "page": 777,
+   "label": "Ele",
+   "text": "E, bem...",
+   "candidates": []
+  },
+  {
+   "page": 805,
+   "label": "Ele",
+   "text": "Quer dizer quando a bolha estourar?",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 816,
+   "label": "Ele",
+   "text": "Meu pai está fazendo tteokguk para o ano novo?",
+   "candidates": [
+    "Jin-hoo"
+   ]
+  },
+  {
+   "page": 816,
+   "label": "Ela",
+   "text": "Sim, não se preocupe.",
+   "candidates": []
+  },
+  {
+   "page": 846,
+   "label": "Ele",
+   "text": "Tudo nisso é um mistério.",
+   "candidates": [
+    "Taek-gyu"
+   ]
+  },
+  {
+   "page": 846,
+   "label": "Ele",
+   "text": "Que tipo de trabalho isso faz?",
+   "candidates": [
+    "Taek-gyu"
+   ]
+  },
+  {
+   "page": 865,
+   "label": "Ele",
+   "text": "Ainda bem que você disse isso.",
+   "candidates": []
+  },
+  {
+   "page": 876,
+   "label": "Homem de terno",
+   "text": "Estratégia de duas frentes?",
+   "candidates": []
+  },
+  {
+   "page": 876,
+   "label": "Homem de terno",
+   "text": "E daí?",
+   "candidates": []
+  },
+  {
+   "page": 877,
+   "label": "Homem de terno",
+   "text": "Estou ouvindo.",
+   "candidates": []
+  },
+  {
+   "page": 894,
+   "label": "Ele",
+   "text": "Estou surpreso que tenha me chamado aqui.",
+   "candidates": []
+  },
+  {
+   "page": 894,
+   "label": "Ele",
+   "text": "O que está acontecendo?",
+   "candidates": []
+  },
+  {
+   "page": 894,
+   "label": "Ele",
+   "text": "Tem algo que eu preciso te contar.",
+   "candidates": []
+  },
+  {
+   "page": 901,
+   "label": "Homem de terno",
+   "text": "Agora a equipe da filial da Golden Gate na Coreia está trabalhando nisso.",
+   "candidates": []
+  },
+  {
+   "page": 901,
+   "label": "Homem de terno",
+   "text": "Os advogados também estão trabalhando nisso.",
+   "candidates": []
+  },
+  {
+   "page": 901,
+   "label": "Mulher de terno",
+   "text": "Advogados?",
+   "candidates": []
+  },
+  {
+   "page": 901,
+   "label": "Homem de terno",
+   "text": "Aqui, Ellie.",
+   "candidates": []
+  },
+  {
+   "page": 902,
+   "label": "Ele",
+   "text": "Sim, está quase na hora.",
+   "candidates": []
+  },
+  {
+   "page": 903,
+   "label": "Ele",
+   "text": "Quanto tempo, Jessica.",
+   "candidates": []
+  },
+  {
+   "page": 906,
+   "label": "Ela",
+   "text": "Vou desfazer as malas e já volto, Jessica.",
+   "candidates": [
+    "Ellie"
+   ]
+  },
+  {
+   "page": 918,
+   "label": "Ele",
+   "text": "Sr. Jin-hoo, há algo errado?",
+   "candidates": []
+  },
+  {
+   "page": 918,
+   "label": "Homem de jaqueta vermelha",
+   "text": "Estou aqui, Sr. Gerald.",
+   "candidates": []
+  },
+  {
+   "page": 920,
+   "label": "apresentador",
+   "text": "O objetivo da Faceit é!",
+   "candidates": []
+  },
+  {
+   "page": 920,
+   "label": "apresentador",
+   "text": "Fazer com que nos tornemos o padrão da indústria!",
+   "candidates": []
+  },
+  {
+   "page": 921,
+   "label": "mulher de cabelo castanho",
+   "text": "Estamos mirando em um bilhão de usuários no mundo todo.",
+   "candidates": []
+  },
+  {
+   "page": 921,
+   "label": "mulher de cabelo castanho",
+   "text": "Nós vamos...",
+   "candidates": []
+  },
+  {
+   "page": 923,
+   "label": "apresentador",
+   "text": "Eles vão...",
+   "candidates": []
+  },
+  {
+   "page": 923,
+   "label": "apresentador",
+   "text": "E então...",
+   "candidates": []
+  },
+  {
+   "page": 923,
+   "label": "apresentador",
+   "text": "Se fizerem isso, poderão...",
+   "candidates": []
+  },
+  {
+   "page": 932,
+   "label": "mulher de jaqueta rosa",
+   "text": "Meu corpo está rígido depois do longo voo.",
+   "candidates": [
+    "Hye-mi"
+   ]
+  },
+  {
+   "page": 932,
+   "label": "mulher de jaqueta rosa",
+   "text": "Eu só estava fazendo uma corrida leve antes de dormir.",
+   "candidates": [
+    "Hye-mi"
+   ]
+  },
+  {
+   "page": 933,
+   "label": "mulher de jaqueta rosa",
+   "text": "Acabei de terminar meu treino.",
+   "candidates": [
+    "Hye-mi"
+   ]
+  },
+  {
+   "page": 933,
+   "label": "mulher de jaqueta rosa",
+   "text": "Quer tomar uma cerveja?",
+   "candidates": [
+    "Hye-mi"
+   ]
+  },
+  {
+   "page": 941,
+   "label": "mulher de jaqueta rosa",
+   "text": "Ouvir isso diretamente de você torna tudo ainda mais incrível.",
+   "candidates": [
+    "Hye-mi"
+   ]
+  },
+  {
+   "page": 942,
+   "label": "mulher de jaqueta rosa",
+   "text": "Prever a descontinuação da LG Mobile e apostar em investimentos não é algo que só a sorte consegue!",
+   "candidates": [
+    "Hye-mi"
+   ]
+  },
+  {
+   "page": 944,
+   "label": "mulher de jaqueta rosa",
+   "text": "Você sabia que isso ia acontecer, oppa?",
+   "candidates": [
+    "Hye-mi"
+   ]
+  },
+  {
+   "page": 944,
+   "label": "mulher de jaqueta rosa",
+   "text": "Achei que fosse a área de smartphones de uma empresa japonesa, mas ouvindo isso, é um pouco amargo.",
+   "candidates": [
+    "Hye-mi"
+   ]
+  },
+  {
+   "page": 953,
+   "label": "Homem de suéter vermelho",
+   "text": "Por exemplo, quando um caminhão...",
+   "candidates": []
+  },
+  {
+   "page": 955,
+   "label": "homem de suéter vermelho",
+   "text": "A empresa que opera o Golden Brick não é americana?",
+   "candidates": []
+  },
+  {
+   "page": 955,
+   "label": "homem de suéter cinza",
+   "text": "Não. Eles receberam investimento do governo chinês e são de Hong Kong.",
+   "candidates": []
+  },
+  {
+   "page": 955,
+   "label": "homem de suéter cinza",
+   "text": "Entendi.",
+   "candidates": []
+  },
+  {
+   "page": 958,
+   "label": "homem de suéter vermelho",
+   "text": "Hyun-joo, você fala chinês?",
+   "candidates": []
+  },
+  {
+   "page": 958,
+   "label": "homem de suéter cinza",
+   "text": "De onde você é?",
+   "candidates": []
+  },
+  {
+   "page": 958,
+   "label": "homem de suéter vermelho",
+   "text": "Sou de Hong Kong.",
+   "candidates": []
+  },
+  {
+   "page": 970,
+   "label": "Ele",
+   "text": "Toma, pega isto.",
+   "candidates": []
+  },
+  {
+   "page": 983,
+   "label": "Voz de homem",
+   "text": "Uau!! O que há com este carro?",
+   "candidates": []
+  },
+  {
+   "page": 983,
+   "label": "Voz de homem",
+   "text": "Não me diga... este carro é seu? É seu hobby?!",
+   "candidates": []
+  },
+  {
+   "page": 983,
+   "label": "Voz de homem",
+   "text": "Se isto for um sonho, por favor acorde, Jin-hoo...!",
+   "candidates": []
+  },
+  {
+   "page": 985,
+   "label": "amigo de jaqueta clara",
+   "text": "Verdade, mas revê-la depois de tanto tempo exige se acostumar.",
+   "candidates": []
+  },
+  {
+   "page": 992,
+   "label": "Homem de jaqueta preta",
+   "text": "Quem é essa mulher?",
+   "candidates": []
+  },
+  {
+   "page": 993,
+   "label": "Homem de jaqueta preta",
+   "text": "E essa bela dama é...?",
+   "candidates": []
+  },
+  {
+   "page": 995,
+   "label": "Mulher de cabelo acinzentado",
+   "text": "O que traz uma pessoa como você à escola com Jin-hoo?",
+   "candidates": []
+  },
+  {
+   "page": 995,
+   "label": "Mulher de cabelo acinzentado",
+   "text": "Você se meteu em alguma encrenca?",
+   "candidates": []
+  },
+  {
+   "page": 999,
+   "label": "Homem de jaqueta cinza",
+   "text": "Ei, Jin-hoo! Sério?!",
+   "candidates": []
+  },
+  {
+   "page": 999,
+   "label": "Homem de jaqueta preta",
+   "text": "Por quê? O que ela disse?",
+   "candidates": []
+  },
+  {
+   "page": 999,
+   "label": "Mulher de jaqueta rosa",
+   "text": "Ficar juntos num hotel por dias?!",
+   "candidates": [
+    "Hye-mi"
+   ]
+  },
+  {
+   "page": 999,
+   "label": "Homem de jaqueta cinza",
+   "text": "Tempo suficiente pra ficar entediado?!",
+   "candidates": []
+  },
+  {
+   "page": 1000,
+   "label": "Mulher de casaco bege",
+   "text": "Aqui está meu cartão de visita.",
+   "candidates": []
+  },
+  {
+   "page": 1000,
+   "label": "Homem de sobretudo cinza",
+   "text": "Uau! Você trabalha na GH Construction?",
+   "candidates": []
+  },
+  {
+   "page": 1000,
+   "label": "Mulher de cabelo prateado",
+   "text": "Meu pai é o presidente.",
+   "candidates": []
+  },
+  {
+   "page": 1000,
+   "label": "Mulher de cabelo prateado",
+   "text": "Também temos laços com a Golden Gate, sabe disso?",
+   "candidates": []
+  },
+  {
+   "page": 1001,
+   "label": "Mulher de casaco bege",
+   "text": "Sim. A Golden Gate participa do PF dos projetos SOC da GH Construction na Indonésia.",
+   "candidates": []
+  },
+  {
+   "page": 1004,
+   "label": "Mulher de cabelo prateado",
+   "text": "Vamos embora já!",
+   "candidates": []
+  }
+ ]
+}

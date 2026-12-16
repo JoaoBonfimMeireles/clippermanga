@@ -1,0 +1,1606 @@
+{
+ "sig": "b74a42ffaeee43a7",
+ "at": "2026-12-14T11:35:25.515Z",
+ "vagas": 263,
+ "changed": [],
+ "unsure": [
+  {
+   "page": 8,
+   "label": "vendedor",
+   "text": "Aqui, boa sorte na incursão de hoje.",
+   "candidates": []
+  },
+  {
+   "page": 18,
+   "label": "Figuração",
+   "text": "Eu também concordo.",
+   "candidates": []
+  },
+  {
+   "page": 18,
+   "label": "Mulher de capuz",
+   "text": "Eu também~~",
+   "candidates": []
+  },
+  {
+   "page": 18,
+   "label": "Figuração",
+   "text": "Pode contar comigo.",
+   "candidates": []
+  },
+  {
+   "page": 19,
+   "label": "Voz de homem",
+   "text": "Vamos, Jin-woo.",
+   "candidates": []
+  },
+  {
+   "page": 21,
+   "label": "Caçador de uniforme azul",
+   "text": "Tudo limpo! Vamos!",
+   "candidates": []
+  },
+  {
+   "page": 21,
+   "label": "Caçador de boné",
+   "text": "Ah, ok.",
+   "candidates": []
+  },
+  {
+   "page": 21,
+   "label": "Caçador de uniforme azul",
+   "text": "No que você está pensando?",
+   "candidates": []
+  },
+  {
+   "page": 21,
+   "label": "Caçador de boné",
+   "text": "É que... o caçador Jin-woo... me incomoda não termos dado nem um café pra ele.",
+   "candidates": []
+  },
+  {
+   "page": 21,
+   "label": "Caçador de uniforme azul",
+   "text": "Ah... o mais fraco da categoria E? Que rank é essa masmorra?",
+   "candidates": []
+  },
+  {
+   "page": 21,
+   "label": "Caçador de boné",
+   "text": "Dizem que é rank D.",
+   "candidates": []
+  },
+  {
+   "page": 21,
+   "label": "Caçador de boné",
+   "text": "Nunca vi o caçador Jin-woo sair ileso de uma masmorra na guilda.",
+   "candidates": []
+  },
+  {
+   "page": 26,
+   "label": "Homem de cabelo laranja",
+   "text": "Parece que acabou!",
+   "candidates": []
+  },
+  {
+   "page": 28,
+   "label": "Homem de cabelo laranja",
+   "text": "Isto é o que você ganha depois de matar um monstro: o núcleo mágico.",
+   "candidates": []
+  },
+  {
+   "page": 30,
+   "label": "Homem de cabelo laranja",
+   "text": "A masmorra dupla... parece que é real de verdade.",
+   "candidates": []
+  },
+  {
+   "page": 34,
+   "label": "Mulher de cabelo preto longo",
+   "text": "Como pode ser perigoso, por que não votamos, 17 de nós?",
+   "candidates": []
+  },
+  {
+   "page": 34,
+   "label": "Homem de cabelo azul",
+   "text": "Eu voto para ir.",
+   "candidates": []
+  },
+  {
+   "page": 45,
+   "label": "Homem de cabelo laranja",
+   "text": "Podemos ser os primeiros a entrar nesta masmorra... quem quiser ir embora, pode. Se precisar, eu entro sozinho.",
+   "candidates": []
+  },
+  {
+   "page": 51,
+   "label": "Ele",
+   "text": "O que é isso... um selo mágico?",
+   "candidates": []
+  },
+  {
+   "page": 54,
+   "label": "Ele",
+   "text": "O que... é essa sensação...",
+   "candidates": []
+  },
+  {
+   "page": 55,
+   "label": "Mulher de cabelo azul",
+   "text": "E agora, o que fazemos?",
+   "candidates": []
+  },
+  {
+   "page": 55,
+   "label": "Homem de agasalho branco",
+   "text": "Vocês só falam besteira! Foi um erro vir aqui!",
+   "candidates": []
+  },
+  {
+   "page": 55,
+   "label": "Homem de agasalho branco",
+   "text": "Droga, não aguento mais isso.",
+   "candidates": []
+  },
+  {
+   "page": 64,
+   "label": "homem de jaqueta preta",
+   "text": "Rank D?",
+   "candidates": []
+  },
+  {
+   "page": 66,
+   "label": "Homem de cabelo alaranjado",
+   "text": "Não me diga...",
+   "candidates": []
+  },
+  {
+   "page": 66,
+   "label": "Ele",
+   "text": "Até esse...?",
+   "candidates": []
+  },
+  {
+   "page": 70,
+   "label": "Homem de jaqueta escura",
+   "text": "Esse moleque se machucou de novo.",
+   "candidates": []
+  },
+  {
+   "page": 70,
+   "label": "Homem de camisa azul",
+   "text": "Numa masmorra de Rank E?",
+   "candidates": []
+  },
+  {
+   "page": 70,
+   "label": "Homem de jaqueta escura",
+   "text": "Sinto pena dos curandeiros que sobem com ele.",
+   "candidates": []
+  },
+  {
+   "page": 70,
+   "label": "Homem de camisa azul",
+   "text": "Eles têm que trabalhar o dobro.",
+   "candidates": []
+  },
+  {
+   "page": 71,
+   "label": "Homem de jaqueta escura",
+   "text": "Você sabia?",
+   "candidates": []
+  },
+  {
+   "page": 71,
+   "label": "Homem de jaqueta escura",
+   "text": "Hoje em dia ele é chamado de caçador mais fraco do mundo.",
+   "candidates": []
+  },
+  {
+   "page": 71,
+   "label": "Homem de camisa azul",
+   "text": "Ou seja, mesmo sendo caçador, ele é inútil.",
+   "candidates": []
+  },
+  {
+   "page": 79,
+   "label": "Voz de homem",
+   "text": "Ju-hee!",
+   "candidates": []
+  },
+  {
+   "page": 79,
+   "label": "Voz de homem",
+   "text": "Ju-hee!!!",
+   "candidates": []
+  },
+  {
+   "page": 83,
+   "label": "homem de elmo espinhado",
+   "text": "Talvez seja Rank S...",
+   "candidates": []
+  },
+  {
+   "page": 83,
+   "label": "homem de elmo espinhado",
+   "text": "Agora há pouco eram os mandamentos do templo Carthenon.",
+   "candidates": []
+  },
+  {
+   "page": 93,
+   "label": "ferido de casaco azul",
+   "text": "Não tem nada que a gente possa fazer agora, tem?",
+   "candidates": []
+  },
+  {
+   "page": 93,
+   "label": "vilão sorridente",
+   "text": "Trouxe só três curandeiros porque achei que isso acabaria rápido...",
+   "candidates": []
+  },
+  {
+   "page": 95,
+   "label": "Figura de jaqueta preta",
+   "text": "Hu-hu-huuuuuk...",
+   "candidates": []
+  },
+  {
+   "page": 95,
+   "label": "mulher de cabelo verde",
+   "text": "Por que a gente tem que...",
+   "candidates": []
+  },
+  {
+   "page": 97,
+   "label": "figura de jaqueta preta",
+   "text": "Eu finalmente entrei numa grande guilda, então não posso morrer aqui.",
+   "candidates": []
+  },
+  {
+   "page": 98,
+   "label": "figura de capuz laranja",
+   "text": "Sim! Eu consigo!",
+   "candidates": []
+  },
+  {
+   "page": 98,
+   "label": "figura de capuz laranja",
+   "text": "Se for o caso, estou confiante na minha própria velocidade.",
+   "candidates": []
+  },
+  {
+   "page": 98,
+   "label": "figura de capuz laranja",
+   "text": "Vou passar pela porta num instante!!",
+   "candidates": []
+  },
+  {
+   "page": 102,
+   "label": "Mulher de cabelo roxo",
+   "text": "grito longo.",
+   "candidates": []
+  },
+  {
+   "page": 102,
+   "label": "Homem de cabelo claro",
+   "text": "Merda!",
+   "candidates": []
+  },
+  {
+   "page": 103,
+   "label": "Homem de cabelo laranja",
+   "text": "Seria mais fácil que esmagar um inseto.",
+   "candidates": []
+  },
+  {
+   "page": 103,
+   "label": "Homem de cabelo laranja",
+   "text": "Podiam acabar com todos nós agora...",
+   "candidates": []
+  },
+  {
+   "page": 103,
+   "label": "Homem de cabelo laranja",
+   "text": "Não sei...",
+   "candidates": []
+  },
+  {
+   "page": 109,
+   "label": "homem de cabelo castanho",
+   "text": "Esses olhos não são de quem busca a morte.",
+   "candidates": []
+  },
+  {
+   "page": 110,
+   "label": "homem de cabelo castanho",
+   "text": "Ela não ataca quem se move.",
+   "candidates": []
+  },
+  {
+   "page": 111,
+   "label": "homem de cabelo castanho",
+   "text": "Esses olhos não são de quem deseja morrer.",
+   "candidates": []
+  },
+  {
+   "page": 118,
+   "label": "Ele",
+   "text": "Só curvando?",
+   "candidates": []
+  },
+  {
+   "page": 125,
+   "label": "sobreviventes",
+   "text": "É verdade!",
+   "candidates": []
+  },
+  {
+   "page": 125,
+   "label": "sobreviventes",
+   "text": "Ele não está fazendo nada!!",
+   "candidates": []
+  },
+  {
+   "page": 125,
+   "label": "sobreviventes",
+   "text": "Não acredito, acabou mesmo??",
+   "candidates": []
+  },
+  {
+   "page": 125,
+   "label": "sobreviventes",
+   "text": "Sobrevivemos!",
+   "candidates": []
+  },
+  {
+   "page": 125,
+   "label": "sobreviventes",
+   "text": "Vamos viver!!!",
+   "candidates": []
+  },
+  {
+   "page": 129,
+   "label": "mulher de cabelo preto longo",
+   "text": "Não me diga que temos que enfrentá-lo?",
+   "candidates": []
+  },
+  {
+   "page": 132,
+   "label": "Ele",
+   "text": "Você realmente não tem nenhuma ideia?!?",
+   "candidates": []
+  },
+  {
+   "page": 132,
+   "label": "Ela",
+   "text": "Eu também não sei o que fazer.",
+   "candidates": []
+  },
+  {
+   "page": 134,
+   "label": "homem de cabelo comprido",
+   "text": "Eu vou tentar!",
+   "candidates": []
+  },
+  {
+   "page": 134,
+   "label": "homem de cabelo comprido",
+   "text": "Eu fazia parte do coral da igreja.",
+   "candidates": []
+  },
+  {
+   "page": 134,
+   "label": "homem de cabelo comprido",
+   "text": "Se é cantar e louvar, eu dou conta!",
+   "candidates": []
+  },
+  {
+   "page": 135,
+   "label": "homem de cabelo comprido",
+   "text": "Eu me aproximo do Senhor.",
+   "candidates": []
+  },
+  {
+   "page": 135,
+   "label": "homem de cabelo comprido",
+   "text": "Me refaça.",
+   "candidates": []
+  },
+  {
+   "page": 135,
+   "label": "homem de cabelo comprido",
+   "text": "E derrame suas graças.",
+   "candidates": []
+  },
+  {
+   "page": 135,
+   "label": "homem de cabelo comprido",
+   "text": "A fraqueza encontrada em mim...",
+   "candidates": []
+  },
+  {
+   "page": 135,
+   "label": "homem de cabelo comprido",
+   "text": "...tudo será lavado.",
+   "candidates": []
+  },
+  {
+   "page": 136,
+   "label": "homem de cabelo comprido",
+   "text": "Pelo amor do Senhor,",
+   "candidates": []
+  },
+  {
+   "page": 136,
+   "label": "homem de cabelo comprido",
+   "text": "Seu amor me sustenta.",
+   "candidates": []
+  },
+  {
+   "page": 137,
+   "label": "homem de cabelo comprido",
+   "text": "Como uma águia batendo as asas acima,",
+   "candidates": []
+  },
+  {
+   "page": 137,
+   "label": "homem de cabelo comprido",
+   "text": "Eu também andarei com meu Senhor lá em cima.",
+   "candidates": []
+  },
+  {
+   "page": 138,
+   "label": "Figura de capuz",
+   "text": "Do íntimo do amor do Senhor,",
+   "candidates": []
+  },
+  {
+   "page": 138,
+   "label": "Figura de olho suado",
+   "text": "Isso é louvar o deus errado...!",
+   "candidates": []
+  },
+  {
+   "page": 140,
+   "label": "Figura de capuz",
+   "text": "Eu também andarei com meu Senhor lá em cima.",
+   "candidates": []
+  },
+  {
+   "page": 141,
+   "label": "Figura de capuz",
+   "text": "Do íntimo do amor do Senhor,",
+   "candidates": []
+  },
+  {
+   "page": 141,
+   "label": "Figura de olho suado",
+   "text": "Isso é louvar o deus errado...!",
+   "candidates": []
+  },
+  {
+   "page": 142,
+   "label": "Mulher de casaco bordô",
+   "text": "(grito de pânico)",
+   "candidates": []
+  },
+  {
+   "page": 145,
+   "label": "mulher de cabelo laranja",
+   "text": "Não posso deixar a Ju-hee para trás...",
+   "candidates": []
+  },
+  {
+   "page": 145,
+   "label": "mulher de cardigã verde",
+   "text": "Que tal largar a caçada e arrumar um emprego mais seguro?",
+   "candidates": []
+  },
+  {
+   "page": 154,
+   "label": "Homem de cabelo castanho",
+   "text": "Ela... começou a tocar?",
+   "candidates": []
+  },
+  {
+   "page": 163,
+   "label": "Homem de óculos",
+   "text": "Não é assim!!",
+   "candidates": []
+  },
+  {
+   "page": 185,
+   "label": "homem de cabelo castanho comprido",
+   "text": "Prove sua fé.",
+   "candidates": []
+  },
+  {
+   "page": 186,
+   "label": "Voz de homem",
+   "text": "Chi-Yul, isso quer dizer que temos que sacrificar alguém, estou certo?",
+   "candidates": [
+    "Sang-Shik"
+   ]
+  },
+  {
+   "page": 187,
+   "label": "Voz de homem",
+   "text": "Chi-Yul, foi você.",
+   "candidates": [
+    "Sang-Shik"
+   ]
+  },
+  {
+   "page": 188,
+   "label": "Homem de jaqueta verde",
+   "text": "alguém que se gabava da esposa e dos dois filhos foi partido ao meio...",
+   "candidates": []
+  },
+  {
+   "page": 188,
+   "label": "Homem de jaqueta verde",
+   "text": "e outras 10 pessoas também foram mortas...",
+   "candidates": []
+  },
+  {
+   "page": 194,
+   "label": "figura de capacete",
+   "text": "Vamos subir ao topo do altar.",
+   "candidates": []
+  },
+  {
+   "page": 194,
+   "label": "figura de capacete",
+   "text": "Deve ficar tudo bem.",
+   "candidates": []
+  },
+  {
+   "page": 197,
+   "label": "Voz de homem",
+   "text": "Essas coisas vão se mover antes que os reforços cheguem.",
+   "candidates": []
+  },
+  {
+   "page": 200,
+   "label": "Voz de homem",
+   "text": "Vocês dois deveriam subir aqui também.",
+   "candidates": []
+  },
+  {
+   "page": 200,
+   "label": "Voz de homem",
+   "text": "Para cada pessoa no altar, surge uma chama. Parece que o julgamento só começa quando todos estiverem aqui.",
+   "candidates": []
+  },
+  {
+   "page": 205,
+   "label": "Voz de homem",
+   "text": "Não, algo mais pode acontecer...",
+   "candidates": []
+  },
+  {
+   "page": 206,
+   "label": "homem de cabelo longo",
+   "text": "Estão se aproximando!!",
+   "candidates": []
+  },
+  {
+   "page": 207,
+   "label": "Voz de homem",
+   "text": "Todas começaram a se mover!!",
+   "candidates": []
+  },
+  {
+   "page": 208,
+   "label": "Voz de homem",
+   "text": "Todas começaram a se mover!!",
+   "candidates": []
+  },
+  {
+   "page": 210,
+   "label": "Voz de homem",
+   "text": "O que a gente deve fazer agora??",
+   "candidates": []
+  },
+  {
+   "page": 210,
+   "label": "Voz de homem",
+   "text": "A deixa é...!! (trecho ilegível)",
+   "candidates": []
+  },
+  {
+   "page": 216,
+   "label": "figura de olho aberto",
+   "text": "O que é isso?",
+   "candidates": []
+  },
+  {
+   "page": 221,
+   "label": "Homem de barba",
+   "text": "Ah... o quê?!",
+   "candidates": [
+    "Dong-suk"
+   ]
+  },
+  {
+   "page": 230,
+   "label": "Voz de homem",
+   "text": "Você... fugindo daqui...",
+   "candidates": []
+  },
+  {
+   "page": 233,
+   "label": "Voz de homem",
+   "text": "Você... fugindo daqui...",
+   "candidates": []
+  },
+  {
+   "page": 234,
+   "label": "Homem de cabelo avermelhado",
+   "text": "A porta está quase fechando...",
+   "candidates": [
+    "Gong"
+   ]
+  },
+  {
+   "page": 234,
+   "label": "Homem de cabelo avermelhado",
+   "text": "Agora é tarde demais, mas finalmente entendo o que está acontecendo.",
+   "candidates": [
+    "Gong"
+   ]
+  },
+  {
+   "page": 252,
+   "label": "Homem de casaco",
+   "text": "O que quer dizer com 'agradecido'?!",
+   "candidates": []
+  },
+  {
+   "page": 253,
+   "label": "Homem chorando",
+   "text": "Eu também tenho família...!",
+   "candidates": []
+  },
+  {
+   "page": 254,
+   "label": "Figura de braços erguidos",
+   "text": "Eu... não quero morrer...",
+   "candidates": []
+  },
+  {
+   "page": 268,
+   "label": "Homem de cabelo castanho",
+   "text": "Finalmente acordou?",
+   "candidates": []
+  },
+  {
+   "page": 268,
+   "label": "Homem de cabelo castanho",
+   "text": "Desculpe se assustamos você.",
+   "candidates": []
+  },
+  {
+   "page": 274,
+   "label": "Homem de cabelo penteado",
+   "text": "Acreditamos que você recebeu o 'despertar duplo'.",
+   "candidates": []
+  },
+  {
+   "page": 276,
+   "label": "Homem do detector",
+   "text": "Este é o detector de poder mágico.",
+   "candidates": []
+  },
+  {
+   "page": 276,
+   "label": "Homem do detector",
+   "text": "Basta colocar a mão sobre o cristal de mana.",
+   "candidates": []
+  },
+  {
+   "page": 276,
+   "label": "Homem de perfil",
+   "text": "Se esses fossem realmente monstros de nível morte, caçadores comuns não os teriam cortado.",
+   "candidates": []
+  },
+  {
+   "page": 276,
+   "label": "Homem de perfil",
+   "text": "Só reunindo caçadores de Rank A e S o problema seria resolvido.",
+   "candidates": []
+  },
+  {
+   "page": 276,
+   "label": "Homem de perfil",
+   "text": "Mas todos esses monstros simplesmente desapareceram...",
+   "candidates": []
+  },
+  {
+   "page": 277,
+   "label": "Homem do detector",
+   "text": "É impossível não suspeitar que o caçador Jin-woo recebeu um despertar duplo, já que ele foi o único sobrevivente lá dentro.",
+   "candidates": []
+  },
+  {
+   "page": 278,
+   "label": "Homem de terno",
+   "text": "Acho que lixo é lixo até o fim.",
+   "candidates": []
+  },
+  {
+   "page": 278,
+   "label": "Homem de terno",
+   "text": "Mesmo o Rank E mais baixo tem pelo menos 70...",
+   "candidates": []
+  },
+  {
+   "page": 278,
+   "label": "Mulher de cabelo curto escuro",
+   "text": "Qual foi o resultado?",
+   "candidates": []
+  },
+  {
+   "page": 278,
+   "label": "Homem de terno",
+   "text": "Parece que desconfiamos de você sem motivo.",
+   "candidates": []
+  },
+  {
+   "page": 314,
+   "label": "Colega de verde",
+   "text": "tudo bem, mas aonde você vai?",
+   "candidates": []
+  },
+  {
+   "page": 434,
+   "label": "Homem de camisa branca",
+   "text": "Isso mesmo. Andam falando de você ultimamente.",
+   "candidates": []
+  },
+  {
+   "page": 434,
+   "label": "Homem de camisa branca",
+   "text": "Você não sabia?",
+   "candidates": []
+  },
+  {
+   "page": 436,
+   "label": "Criatura azul",
+   "text": "KURK!",
+   "candidates": [
+    "Kasaka"
+   ]
+  },
+  {
+   "page": 437,
+   "label": "Voz de homem",
+   "text": "Fraqueza não é motivo de orgulho!",
+   "candidates": [
+    "Chi-Yul"
+   ]
+  },
+  {
+   "page": 456,
+   "label": "Voz de mulher",
+   "text": "Jin-woo ainda não voltou?",
+   "candidates": [
+    "Ju-hee"
+   ]
+  },
+  {
+   "page": 470,
+   "label": "Soldado",
+   "text": "Como você saiu daí?",
+   "candidates": []
+  },
+  {
+   "page": 470,
+   "label": "Soldado",
+   "text": "Você não ouviu a transmissão?",
+   "candidates": []
+  },
+  {
+   "page": 471,
+   "label": "Soldado",
+   "text": "O que aconteceu?",
+   "candidates": []
+  },
+  {
+   "page": 471,
+   "label": "Caçador-guia",
+   "text": "Você poderia ser um caçador?",
+   "candidates": []
+  },
+  {
+   "page": 472,
+   "label": "Caçador-guia",
+   "text": "Ah, com licença.",
+   "candidates": []
+  },
+  {
+   "page": 472,
+   "label": "Caçador-guia",
+   "text": "Vou te guiar, senhor caçador.",
+   "candidates": []
+  },
+  {
+   "page": 472,
+   "label": "Caçador-guia",
+   "text": "Por aqui.",
+   "candidates": []
+  },
+  {
+   "page": 478,
+   "label": "Voz de homem",
+   "text": "Estamos tentando o nosso melhor!",
+   "candidates": []
+  },
+  {
+   "page": 480,
+   "label": "Voz de homem",
+   "text": "Como ele é tanque, não causa dano e vai para uma batalha de desgaste...",
+   "candidates": []
+  },
+  {
+   "page": 481,
+   "label": "Capuz-verde",
+   "text": "Ei, Migg, o que você está fazendo?!",
+   "candidates": []
+  },
+  {
+   "page": 481,
+   "label": "Capuz-verde",
+   "text": "Preciso de cura!!",
+   "candidates": []
+  },
+  {
+   "page": 481,
+   "label": "Capuz-verde",
+   "text": "Por que você está viajando?!",
+   "candidates": []
+  },
+  {
+   "page": 482,
+   "label": "Voz de homem",
+   "text": "O que há com ela?",
+   "candidates": []
+  },
+  {
+   "page": 484,
+   "label": "Figura de casaco vermelho",
+   "text": "Se eu recuar, não consigo me levantar de novo...",
+   "candidates": []
+  },
+  {
+   "page": 490,
+   "label": "Tanque de armadura",
+   "text": "Não, não!",
+   "candidates": []
+  },
+  {
+   "page": 496,
+   "label": "Cavaleiro",
+   "text": "Você viu quem jogou isso?",
+   "candidates": []
+  },
+  {
+   "page": 496,
+   "label": "Cavaleiro",
+   "text": "Hã? Tinha um caçador bem ali há um momento?",
+   "candidates": []
+  },
+  {
+   "page": 497,
+   "label": "Ele",
+   "text": "Era um caçador de alto ranque?!",
+   "candidates": []
+  },
+  {
+   "page": 497,
+   "label": "Ele",
+   "text": "Não acho que cairia com um golpe só.",
+   "candidates": []
+  },
+  {
+   "page": 497,
+   "label": "Ele",
+   "text": "A vida dele era menor do que eu esperava?",
+   "candidates": []
+  },
+  {
+   "page": 512,
+   "label": "Voz da Associação",
+   "text": "Finalmente atendeu!",
+   "candidates": []
+  },
+  {
+   "page": 521,
+   "label": "Líder de espada",
+   "text": "Por aqui!",
+   "candidates": []
+  },
+  {
+   "page": 523,
+   "label": "Mulher verde",
+   "text": "Pfft! Que nada.",
+   "candidates": []
+  },
+  {
+   "page": 529,
+   "label": "Homem de capa verde",
+   "text": "Senhor, vamos entrar.",
+   "candidates": []
+  },
+  {
+   "page": 529,
+   "label": "Homem de cabelo laranja",
+   "text": "Vamos vencer todos de qualquer jeito, então não precisa explicar tanto!",
+   "candidates": []
+  },
+  {
+   "page": 538,
+   "label": "homem de terno branco",
+   "text": "Ser caçador é meu hobby.",
+   "candidates": []
+  },
+  {
+   "page": 539,
+   "label": "homem de manto verde",
+   "text": "Tem certeza que é portal Rank C? Está meio grande.",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "Voz de homem",
+   "text": "Em cima de nós!!",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "Voz de homem",
+   "text": "Que números são esses?!",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "Voz de homem",
+   "text": "Usem magia!",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "Voz de homem",
+   "text": "Derrubem eles!",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "Voz de homem",
+   "text": "Tirem eles do teto!",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "Voz de homem",
+   "text": "São demais!!",
+   "candidates": []
+  },
+  {
+   "page": 554,
+   "label": "Voz de homem",
+   "text": "Danificadores! Façam alguma coisa!!",
+   "candidates": [
+    "Dong-suk"
+   ]
+  },
+  {
+   "page": 559,
+   "label": "Figura de capa escura",
+   "text": "Esta é minha parte favorita.",
+   "candidates": []
+  },
+  {
+   "page": 576,
+   "label": "Mulher de verde",
+   "text": "Vale menos que cristais de monstro comuns, por causa da energia baixa, mas...",
+   "candidates": []
+  },
+  {
+   "page": 576,
+   "label": "Mulher de verde",
+   "text": "Se são tantos, devem valer mais que os cristais mágicos.",
+   "candidates": []
+  },
+  {
+   "page": 576,
+   "label": "Mulher de verde",
+   "text": "Só de olhar, passam de 10.000.000 won.",
+   "candidates": []
+  },
+  {
+   "page": 595,
+   "label": "Figura de capuz",
+   "text": "Lagartos?",
+   "candidates": []
+  },
+  {
+   "page": 595,
+   "label": "Homem de cara fechada",
+   "text": "Às vezes aparecem uns desgraçados parecidos com lagartos.",
+   "candidates": []
+  },
+  {
+   "page": 596,
+   "label": "homem de cabelo cacheado",
+   "text": "é um trabalho bem perigoso, acidentes dentro da masmorra são comuns.",
+   "candidates": []
+  },
+  {
+   "page": 596,
+   "label": "homem de cabelo cacheado",
+   "text": "e mesmo com crime, é difícil provar, então também são comuns.",
+   "candidates": []
+  },
+  {
+   "page": 596,
+   "label": "homem de cabelo cacheado",
+   "text": "não existe câmera de CCTV que possa ser vista de fora. Quem vai parar os caçadores?",
+   "candidates": []
+  },
+  {
+   "page": 596,
+   "label": "homem de cabelo cacheado",
+   "text": "ninguém consegue pará-los.",
+   "candidates": []
+  },
+  {
+   "page": 597,
+   "label": "homem de cabelo cacheado",
+   "text": "quanto mais fraco você é, mais rápido é descartado. Mas, se for forte, as pessoas vão buscar essa força.",
+   "candidates": []
+  },
+  {
+   "page": 597,
+   "label": "homem de cabelo cacheado",
+   "text": "se dizem que você é inútil ou atrapalha...",
+   "candidates": []
+  },
+  {
+   "page": 597,
+   "label": "homem de cabelo cacheado",
+   "text": "como um lagarto que abandona o rabo, você é cortado.",
+   "candidates": []
+  },
+  {
+   "page": 597,
+   "label": "homem de cabelo cacheado",
+   "text": "por isso estou te avisando, tome cuidado.",
+   "candidates": []
+  },
+  {
+   "page": 613,
+   "label": "Voz de homem",
+   "text": "Se pretende derrotar um chefe de Rank C sozinho, é impossível, a menos que esteja na elite de Rank B ou C!",
+   "candidates": []
+  },
+  {
+   "page": 613,
+   "label": "Voz de homem",
+   "text": "Pense num jeito de fugir!",
+   "candidates": []
+  },
+  {
+   "page": 613,
+   "label": "Voz de homem",
+   "text": "Ele tem razão.",
+   "candidates": []
+  },
+  {
+   "page": 635,
+   "label": "Figura de armadura dourada",
+   "text": "Por que eu disse que viria a este lugar...",
+   "candidates": []
+  },
+  {
+   "page": 666,
+   "label": "Homem-cicatriz",
+   "text": "(sem fala)",
+   "candidates": []
+  },
+  {
+   "page": 666,
+   "label": "Figuração",
+   "text": "Eles ainda estão vivos?!",
+   "candidates": []
+  },
+  {
+   "page": 666,
+   "label": "Figuração",
+   "text": "O chefe morreu?!",
+   "candidates": []
+  },
+  {
+   "page": 674,
+   "label": "Cheul-bin",
+   "text": "Dongsuk, o que a gente faz?",
+   "candidates": []
+  },
+  {
+   "page": 684,
+   "label": "Figura de armadura",
+   "text": "Mate se não quiser ser morto?",
+   "candidates": []
+  },
+  {
+   "page": 685,
+   "label": "Caçador de lenço vermelho",
+   "text": "Isso não vai me deixar forte.",
+   "candidates": []
+  },
+  {
+   "page": 685,
+   "label": "Caçador de lenço vermelho",
+   "text": "Ei, esse cara está vivo?",
+   "candidates": []
+  },
+  {
+   "page": 685,
+   "label": "Caçador de lenço vermelho",
+   "text": "Eu vi que ele queria que eu ficasse forte.",
+   "candidates": []
+  },
+  {
+   "page": 686,
+   "label": "Figura sombria de sorriso",
+   "text": "É ótimo que isso esteja claro.",
+   "candidates": []
+  },
+  {
+   "page": 696,
+   "label": "Homem de cabelo escuro",
+   "text": "Por mais despreparado que Jun-tae fosse, ainda era rank D.",
+   "candidates": []
+  },
+  {
+   "page": 696,
+   "label": "Homem de cabelo escuro",
+   "text": "Como um rank E...?!",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de agasalho branco",
+   "text": "Ei, Sung! Você já comeu?",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de agasalho branco",
+   "text": "Fica atrás de nós, tá?",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Mulher de jaqueta roxa",
+   "text": "Acorda!",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de headset",
+   "text": "Mal consegui...",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "Homem de casaco escuro",
+   "text": "Quem nos trouxe aqui?",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "Homem de jaqueta marrom",
+   "text": "Seu desgraçado... foi você!",
+   "candidates": []
+  },
+  {
+   "page": 711,
+   "label": "homem afro",
+   "text": "Aquele desgraçado!",
+   "candidates": []
+  },
+  {
+   "page": 717,
+   "label": "Caçador de óculos",
+   "text": "Quem é esse cara, afinal?!",
+   "candidates": []
+  },
+  {
+   "page": 730,
+   "label": "Cavaleiro de armadura clara",
+   "text": "Vamos sair rápido.",
+   "candidates": []
+  },
+  {
+   "page": 740,
+   "label": "Homem de terno",
+   "text": "Despertar nem é tão comum assim, não precisa desconfiar dele de novo.",
+   "candidates": []
+  },
+  {
+   "page": 741,
+   "label": "Homem de terno",
+   "text": "Também quero achar que é coincidência, mas não posso deixar passar; um dos guerreiros acabou sendo o caçador Dong-suk.",
+   "candidates": []
+  },
+  {
+   "page": 741,
+   "label": "Homem de cabelo castanho",
+   "text": "Dong-suk?",
+   "candidates": []
+  },
+  {
+   "page": 741,
+   "label": "Homem de cabelo castanho",
+   "text": "Talvez... está falando do irmão mais velho do caçador Dong-suk?",
+   "candidates": []
+  },
+  {
+   "page": 741,
+   "label": "Homem de mãos entrelaçadas",
+   "text": "Nesse caso... não posso simplesmente ignorar isso.",
+   "candidates": []
+  },
+  {
+   "page": 750,
+   "label": "assistente",
+   "text": "Dá um total de cerca de 1 milhão e 2 mil wons.",
+   "candidates": []
+  },
+  {
+   "page": 760,
+   "label": "homem de jaqueta escura",
+   "text": "Mesmo que seu irmão vire vice-mestre, a diferença de autoridade é grande; o atrito entre os dois provavelmente não será evitado.",
+   "candidates": []
+  },
+  {
+   "page": 761,
+   "label": "homem de terno",
+   "text": "Com rank baixo e idade como a sua, sem experiência, você não poderia se envolver.",
+   "candidates": []
+  },
+  {
+   "page": 761,
+   "label": "homem de terno",
+   "text": "Você planeja ganhar experiência e depois consultar seu pai?",
+   "candidates": []
+  },
+  {
+   "page": 762,
+   "label": "Voz de homem",
+   "text": "ela é no mínimo Rank B, talvez até mais alto.",
+   "candidates": []
+  },
+  {
+   "page": 762,
+   "label": "Voz de homem",
+   "text": "ele pode ser um caçador Rank S escondendo o poder.",
+   "candidates": []
+  },
+  {
+   "page": 762,
+   "label": "Voz de homem",
+   "text": "se eu for com caçadores incompetentes, posso perder a vida.",
+   "candidates": []
+  },
+  {
+   "page": 762,
+   "label": "Voz de homem",
+   "text": "ele pode ser cruel, mas era do grupo de Dongsuk.",
+   "candidates": []
+  },
+  {
+   "page": 818,
+   "label": "Figura de capa vermelha",
+   "text": "Vou morrer se abrir o portão do castelo agora.",
+   "candidates": []
+  },
+  {
+   "page": 821,
+   "label": "Homem cansado",
+   "text": "Que CEO de empresa ele disse ser?",
+   "candidates": []
+  },
+  {
+   "page": 821,
+   "label": "Homem de terno",
+   "text": "Qual trabalho exige que você fale comigo?",
+   "candidates": []
+  },
+  {
+   "page": 822,
+   "label": "Homem de terno",
+   "text": "O que você está insinuando?",
+   "candidates": []
+  },
+  {
+   "page": 823,
+   "label": "Homem de terno",
+   "text": "Aqui estão vinte bilhões.",
+   "candidates": []
+  },
+  {
+   "page": 823,
+   "label": "Homem cansado",
+   "text": "Acho que você entende o que estou tentando dizer...",
+   "candidates": []
+  },
+  {
+   "page": 824,
+   "label": "homem de cigarro",
+   "text": "Por favor... mate aqueles malditos!",
+   "candidates": []
+  },
+  {
+   "page": 825,
+   "label": "homem de terno",
+   "text": "Além desse dinheiro, mais 10 bilhões para cuidar dos outros caçadores. É possível?",
+   "candidates": []
+  },
+  {
+   "page": 825,
+   "label": "homem de terno",
+   "text": "Mas tem outros caçadores na masmorra junto com os insetos.",
+   "candidates": []
+  },
+  {
+   "page": 826,
+   "label": "homem de terno",
+   "text": "Se você virar caçador Rank B, vai ser separado como caçador de alto nível e receber convites de grandes guildas.",
+   "candidates": []
+  },
+  {
+   "page": 826,
+   "label": "homem de terno",
+   "text": "Mas você sabe por que aguentei a fome e entrei no departamento de monitoramento da Guilda de Caçadores?",
+   "candidates": []
+  },
+  {
+   "page": 827,
+   "label": "homem de terno",
+   "text": "Para mim é muito mais divertido matar pessoas do que monstros.",
+   "candidates": []
+  },
+  {
+   "page": 835,
+   "label": "Homem de jaqueta escura",
+   "text": "Um dungeon de Rank D desta vez?",
+   "candidates": []
+  },
+  {
+   "page": 841,
+   "label": "homem de casaco escuro",
+   "text": "Você também vai por causa das ordens da guilda?",
+   "candidates": []
+  },
+  {
+   "page": 841,
+   "label": "homem de casaco escuro",
+   "text": "Você também?!",
+   "candidates": []
+  },
+  {
+   "page": 844,
+   "label": "Voz fora do quadro",
+   "text": "Senhor Sang-Shik.",
+   "candidates": []
+  },
+  {
+   "page": 845,
+   "label": "Voz fora do quadro",
+   "text": "Voltaram vivos.",
+   "candidates": [
+    "Chi-Yul"
+   ]
+  },
+  {
+   "page": 849,
+   "label": "Inspetor de cabelo roxo",
+   "text": "Calem a boca, seus idiotas.",
+   "candidates": []
+  },
+  {
+   "page": 850,
+   "label": "Homem de terno prateado",
+   "text": "Isto não é um piquenique.",
+   "candidates": []
+  },
+  {
+   "page": 851,
+   "label": "Homem ruivo",
+   "text": "O que é isso...",
+   "candidates": []
+  },
+  {
+   "page": 851,
+   "label": "Funcionária de óculos",
+   "text": "Desculpem o atraso. Vocês dois são os caçadores convocados Jin-woo e Chi-Yul?",
+   "candidates": []
+  },
+  {
+   "page": 851,
+   "label": "Mulher loira de casaco",
+   "text": "Vamos seguir o procedimento primeiro.",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Funcionária de óculos",
+   "text": "Esses aí?",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Funcionária de óculos",
+   "text": "Eles são reabilitadores que vão participar da incursão com vocês, caçadores.",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Homem ruivo",
+   "text": "Reabilitadores?! Estão dizendo que vamos entrar na masmorra com criminosos?!",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Homem ruivo",
+   "text": "Mesmo que sejam criminosos, eles foram caçadores no passado...",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Funcionária de óculos",
+   "text": "E não é corrida para caçadores que cometeram crimes 'cumprir pena' em masmorras para reduzir a sentença.",
+   "candidates": []
+  },
+  {
+   "page": 863,
+   "label": "guarda de boné",
+   "text": "Senhor, levante a cabeça.",
+   "candidates": []
+  },
+  {
+   "page": 870,
+   "label": "Homem de jaqueta marrom",
+   "text": "Chi-Yul, aquele cara não parece um C-rank comum...",
+   "candidates": []
+  },
+  {
+   "page": 872,
+   "label": "Mulher de cabelo cinza",
+   "text": "Tem certeza de que não treinou artes marciais enquanto esteve fora?",
+   "candidates": []
+  },
+  {
+   "page": 872,
+   "label": "Homem de jaqueta marrom",
+   "text": "Você é diferente do Jin-woo que eu conhecia.",
+   "candidates": []
+  },
+  {
+   "page": 874,
+   "label": "Mulher de capuz marrom",
+   "text": "Embora o perigo aumente, o tempo de limpeza vai cair bastante.",
+   "candidates": []
+  },
+  {
+   "page": 874,
+   "label": "Homem barbudo de casaco marrom",
+   "text": "Vamos nos dividir.",
+   "candidates": []
+  },
+  {
+   "page": 874,
+   "label": "Homem barbudo de casaco marrom",
+   "text": "Vou levar os criminosos pelo caminho mais à direita; se você achar a sala do chefe, avise a gente rápido.",
+   "candidates": []
+  },
+  {
+   "page": 875,
+   "label": "Homem de jaqueta marrom",
+   "text": "Senhor Chi-Yul, vamos pelo caminho da esquerda.",
+   "candidates": []
+  },
+  {
+   "page": 879,
+   "label": "Prisioneiro de cabelo escuro",
+   "text": "Goblins fracos nem têm chance contra mim.",
+   "candidates": []
+  },
+  {
+   "page": 882,
+   "label": "Caçador de cabelo comprido",
+   "text": "Mate elas.",
+   "candidates": []
+  },
+  {
+   "page": 882,
+   "label": "Caçador de cabelo comprido",
+   "text": "Podemos matar elas.",
+   "candidates": []
+  },
+  {
+   "page": 885,
+   "label": "Caçador de armadura escura",
+   "text": "Seria bom se a incursão acabasse sem nada grave.",
+   "candidates": []
+  },
+  {
+   "page": 888,
+   "label": "figura de costas",
+   "text": "Não podemos agir normalmente depois de deixar um companheiro para trás.",
+   "candidates": []
+  },
+  {
+   "page": 888,
+   "label": "figura de costas",
+   "text": "Não sei se ele vai nos perdoar...",
+   "candidates": []
+  },
+  {
+   "page": 888,
+   "label": "figura de costas",
+   "text": "Vou pedir desculpas.",
+   "candidates": []
+  },
+  {
+   "page": 889,
+   "label": "figura da caverna",
+   "text": "Talvez os outros já tenham terminado e ido embora?",
+   "candidates": []
+  },
+  {
+   "page": 891,
+   "label": "Ele",
+   "text": "Hmm... Nossos fofinhos viraram um incômodo, hã?",
+   "candidates": []
+  },
+  {
+   "page": 891,
+   "label": "Ele",
+   "text": "O trabalho era matar com o máximo de dor possível.",
+   "candidates": []
+  },
+  {
+   "page": 891,
+   "label": "Ele",
+   "text": "Será que os destruí rápido demais...?",
+   "candidates": []
+  },
+  {
+   "page": 891,
+   "label": "Ele",
+   "text": "Foi divertido ver vocês todos chorando por socorro com as tripas para fora.",
+   "candidates": []
+  },
+  {
+   "page": 892,
+   "label": "prisioneiro de cabeça raspada",
+   "text": "Mas o que posso fazer?",
+   "candidates": []
+  },
+  {
+   "page": 892,
+   "label": "prisioneiro de cabeça raspada",
+   "text": "Por favor... não me mate...",
+   "candidates": []
+  },
+  {
+   "page": 893,
+   "label": "figura da caverna",
+   "text": "Os que foram na outra direção ainda não terminaram, né?",
+   "candidates": []
+  }
+ ]
+}

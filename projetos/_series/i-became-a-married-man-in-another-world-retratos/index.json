@@ -1,0 +1,38 @@
+{
+ "papai": {
+  "name": "Papai",
+  "file": "papai.jpg",
+  "score": 6,
+  "from": "0093d2fd-520a-4936-9945-5eeac20f9e01"
+ },
+ "juhwan": {
+  "name": "Juhwan",
+  "file": "juhwan.jpg",
+  "score": 8,
+  "from": "0093d2fd-520a-4936-9945-5eeac20f9e01"
+ },
+ "lizzie": {
+  "name": "Lizzie",
+  "file": "lizzie.jpg",
+  "score": 8,
+  "from": "0093d2fd-520a-4936-9945-5eeac20f9e01"
+ },
+ "dorothy": {
+  "name": "Dorothy",
+  "file": "dorothy.jpg",
+  "score": 7,
+  "from": "0093d2fd-520a-4936-9945-5eeac20f9e01"
+ },
+ "gus": {
+  "name": "Gus",
+  "file": "gus.jpg",
+  "score": 7,
+  "from": "0093d2fd-520a-4936-9945-5eeac20f9e01"
+ },
+ "coelho": {
+  "name": "Coelho",
+  "file": "coelho.jpg",
+  "score": 7,
+  "from": "0093d2fd-520a-4936-9945-5eeac20f9e01"
+ }
+}

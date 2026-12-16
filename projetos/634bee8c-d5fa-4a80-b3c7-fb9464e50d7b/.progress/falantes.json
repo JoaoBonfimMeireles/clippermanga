@@ -1,0 +1,1687 @@
+{
+ "sig": "0a72e281d863d880",
+ "at": "2026-12-15T07:41:47.483Z",
+ "vagas": 267,
+ "changed": [
+  {
+   "page": 861,
+   "from": "Voz de homem",
+   "to": "Wolbaek",
+   "conf": 4
+  }
+ ],
+ "unsure": [
+  {
+   "page": 34,
+   "label": "mulher loira",
+   "text": "Você era o mais fraco.",
+   "candidates": []
+  },
+  {
+   "page": 39,
+   "label": "Voz de homem",
+   "text": "Parece que tudo aqui também chegou ao fim...",
+   "candidates": []
+  },
+  {
+   "page": 64,
+   "label": "Mulher de cabelo curto",
+   "text": "...Nos vemos na próxima aula.",
+   "candidates": []
+  },
+  {
+   "page": 81,
+   "label": "Voz de homem",
+   "text": "Mas é por isso que estou aqui, não é?!",
+   "candidates": [
+    "Theo"
+   ]
+  },
+  {
+   "page": 85,
+   "label": "homem de camisa clara",
+   "text": "Você deveria estar preocupado.",
+   "candidates": []
+  },
+  {
+   "page": 85,
+   "label": "homem de camisa clara",
+   "text": "É verdade que não estou ensinando direito, mas também é fato que ele tem um nível de falta de talento sem precedentes.",
+   "candidates": []
+  },
+  {
+   "page": 87,
+   "label": "Voz de homem",
+   "text": "Uma boa recompensa e o título de mestre da linhagem direta de Theo.",
+   "candidates": []
+  },
+  {
+   "page": 88,
+   "label": "homem de boina",
+   "text": "Em troca de passar as informações de Theo e atrapalhar seu crescimento, 'aquela pessoa' garantiu meu futuro...",
+   "candidates": []
+  },
+  {
+   "page": 88,
+   "label": "homem de boina",
+   "text": "Então, o nobre Theo é meu benfeitor.",
+   "candidates": []
+  },
+  {
+   "page": 99,
+   "label": "Mulher loira de vestido vermelho",
+   "text": "...Eu tenho que mudar o futuro.",
+   "candidates": []
+  },
+  {
+   "page": 103,
+   "label": "homem de cabelo claro",
+   "text": "...ao ponto de me vingar de Rendon!",
+   "candidates": []
+  },
+  {
+   "page": 111,
+   "label": "Figura de roupa preta",
+   "text": "a janela de mensagem não mente!",
+   "candidates": [
+    "Civile"
+   ]
+  },
+  {
+   "page": 121,
+   "label": "Voz fora do quadro",
+   "text": "é verdade que você não tem talento?",
+   "candidates": []
+  },
+  {
+   "page": 162,
+   "label": "Homem loiro de casaco escuro",
+   "text": "Você aguenta isso?",
+   "candidates": []
+  },
+  {
+   "page": 165,
+   "label": "Mulher de cabelo escuro",
+   "text": "Se suas suspeitas infundadas forem falsas, seria um insulto ao nome Theo, não seria?",
+   "candidates": []
+  },
+  {
+   "page": 167,
+   "label": "Figura sombria",
+   "text": "Você também sabe a punição por insultar um herdeiro, certo?",
+   "candidates": []
+  },
+  {
+   "page": 167,
+   "label": "Figura de olhar frio",
+   "text": "Execução imediata.",
+   "candidates": []
+  },
+  {
+   "page": 168,
+   "label": "Mulher de roupa preta",
+   "text": "Bom, você sabe bem.",
+   "candidates": []
+  },
+  {
+   "page": 168,
+   "label": "Mulher de roupa preta",
+   "text": "Então vamos conferir.",
+   "candidates": []
+  },
+  {
+   "page": 174,
+   "label": "Figura de cabelo castanho",
+   "text": "Por favor, me mate!",
+   "candidates": []
+  },
+  {
+   "page": 174,
+   "label": "Figura de cabelo castanho",
+   "text": "Vou pagar pelos meus pecados, mesmo com esta vida humilde.",
+   "candidates": []
+  },
+  {
+   "page": 177,
+   "label": "Figura de cabelo claro",
+   "text": "Você não pode achar que eu tenho coração de dragão!",
+   "candidates": []
+  },
+  {
+   "page": 179,
+   "label": "figura de armadura escura",
+   "text": "Quantas pessoas teriam coragem de exigir a verdade do herdeiro arriscando a própria vida?",
+   "candidates": []
+  },
+  {
+   "page": 180,
+   "label": "figura de cabelo preto comprido",
+   "text": "Evelyn é bem forte. Tenho certeza de que vai ajudá-la se eu limpar a dívida da mente dela.",
+   "candidates": []
+  },
+  {
+   "page": 180,
+   "label": "figura de cabelo preto comprido",
+   "text": "O motivo de proibir abrir os buracos de mana antes da Cerimônia de Despertar é que temem que saiam do controle.",
+   "candidates": []
+  },
+  {
+   "page": 193,
+   "label": "figura de olho rosa",
+   "text": "Como você se tornou espadachim intermediário com habilidades assim?",
+   "candidates": []
+  },
+  {
+   "page": 199,
+   "label": "Homem de casaco azul",
+   "text": "Vocês ouviram? Em uma semana, o deus de Theo deve duelar com nosso mestre!",
+   "candidates": []
+  },
+  {
+   "page": 205,
+   "label": "Homem de capa branca",
+   "text": "Interrupções acontecem por um momento de descuido.",
+   "candidates": []
+  },
+  {
+   "page": 206,
+   "label": "Homem de jaqueta branca",
+   "text": "Tsk, isso só vale para quem tem talento.",
+   "candidates": []
+  },
+  {
+   "page": 206,
+   "label": "Figura de cabelo claro",
+   "text": "Tio se preocupa demais.",
+   "candidates": []
+  },
+  {
+   "page": 206,
+   "label": "Voz de homem",
+   "text": "Por que você continua se preocupando com aquele bastardo doente?",
+   "candidates": []
+  },
+  {
+   "page": 209,
+   "label": "Voz de homem",
+   "text": "Vai resolver isso sozinho.",
+   "candidates": []
+  },
+  {
+   "page": 221,
+   "label": "Homem grisalho de barba",
+   "text": "Se eu for demitido assim, a missão vai fracassar! Preciso convencê-lo de algum jeito!",
+   "candidates": []
+  },
+  {
+   "page": 222,
+   "label": "Voz de homem",
+   "text": "Se eu relatar isso ao escritório de leis...",
+   "candidates": []
+  },
+  {
+   "page": 224,
+   "label": "Homem de cabelo prateado",
+   "text": "Se-senhorita Evelyn?",
+   "candidates": []
+  },
+  {
+   "page": 225,
+   "label": "Homem grisalho de barba",
+   "text": "Excelente ideia! Os céus estão do meu lado!",
+   "candidates": []
+  },
+  {
+   "page": 226,
+   "label": "Voz de homem",
+   "text": "A data é daqui a uma semana.",
+   "candidates": []
+  },
+  {
+   "page": 227,
+   "label": "Homem grisalho",
+   "text": "Não tem como eu vencer o Rendon!!",
+   "candidates": []
+  },
+  {
+   "page": 229,
+   "label": "Homem de cabelo cinza",
+   "text": "Ouvi dizer que ele nem sabe segurar uma espada direito.",
+   "candidates": []
+  },
+  {
+   "page": 229,
+   "label": "Homem de cabelo cinza",
+   "text": "Qual é, não tem como. Ele é um Theo, né?",
+   "candidates": []
+  },
+  {
+   "page": 230,
+   "label": "Homem de cabelo laranja",
+   "text": "Se ele não fosse um Theo, eu nem teria mencionado!",
+   "candidates": []
+  },
+  {
+   "page": 230,
+   "label": "Homem de cabelo laranja",
+   "text": "Ele é o idiota da família Theo!",
+   "candidates": []
+  },
+  {
+   "page": 230,
+   "label": "Voz de homem",
+   "text": "Não tem como ele vencer um espadachim intermediário.",
+   "candidates": []
+  },
+  {
+   "page": 232,
+   "label": "figura de cabelo roxo",
+   "text": "Até o fim...!!",
+   "candidates": []
+  },
+  {
+   "page": 239,
+   "label": "Homem sorridente",
+   "text": "É um resultado óbvio! Theo nem é espadachim de baixo escalão, é só um aprendiz.",
+   "candidates": []
+  },
+  {
+   "page": 240,
+   "label": "Homem sorridente",
+   "text": "As habilidades dele melhoraram estranhamente há pouco, mas não bastam. Talvez se fosse um dos Quatro Guardiões do Norte.",
+   "candidates": []
+  },
+  {
+   "page": 249,
+   "label": "figura de perfil",
+   "text": "Estou impressionado que você tenha descoberto isso, mas",
+   "candidates": []
+  },
+  {
+   "page": 251,
+   "label": "figura de cabelo branco",
+   "text": "HAHAHA!!",
+   "candidates": []
+  },
+  {
+   "page": 251,
+   "label": "figura de cabelo branco",
+   "text": "Mesmo agora, se você se ajoelhar e implorar, eu te deixo ir!",
+   "candidates": []
+  },
+  {
+   "page": 257,
+   "label": "Figura de costas",
+   "text": "Se eu treinar você pessoalmente por uma semana, você vai conseguir superar alguém como o Rendon com facilidade.",
+   "candidates": []
+  },
+  {
+   "page": 294,
+   "label": "Homem de capuz",
+   "text": "Theo!!!",
+   "candidates": []
+  },
+  {
+   "page": 297,
+   "label": "Guarda",
+   "text": "Capitão... você destruiu completamente o chão.",
+   "candidates": []
+  },
+  {
+   "page": 300,
+   "label": "homem de tapa-olho",
+   "text": "Hahaha! Foi empolgante, de verdade!!",
+   "candidates": []
+  },
+  {
+   "page": 300,
+   "label": "homem de tapa-olho",
+   "text": "Gostei. Gostei muito!",
+   "candidates": []
+  },
+  {
+   "page": 300,
+   "label": "homem de armadura dourada",
+   "text": "Você me surpreendeu. Então é isso que chamam de astro em ascensão?!",
+   "candidates": []
+  },
+  {
+   "page": 301,
+   "label": "mulher de máscara",
+   "text": "Espera, isso não está certo. Você o matou, talvez tenha exagerado?",
+   "candidates": []
+  },
+  {
+   "page": 301,
+   "label": "homem de lança",
+   "text": "Não, pelo que ouvi, ele merecia morrer.",
+   "candidates": []
+  },
+  {
+   "page": 301,
+   "label": "mulher de máscara",
+   "text": "Julius...?",
+   "candidates": []
+  },
+  {
+   "page": 302,
+   "label": "homem de tapa-olho",
+   "text": "Ah, quem se importa com isso! Theo!!!",
+   "candidates": []
+  },
+  {
+   "page": 303,
+   "label": "Homem de armadura",
+   "text": "Juntem-se à Esquadra do Dragão Branco!",
+   "candidates": []
+  },
+  {
+   "page": 305,
+   "label": "Homem de cabelo escuro",
+   "text": "Isso é impossível!",
+   "candidates": []
+  },
+  {
+   "page": 305,
+   "label": "Homem de cabelo escuro",
+   "text": "A Esquadra do Dragão Branco recrutou aquele idiota do Theo?",
+   "candidates": []
+  },
+  {
+   "page": 305,
+   "label": "Homem de cabelo escuro",
+   "text": "Ele lutou melhor que o esperado, mas ainda...",
+   "candidates": []
+  },
+  {
+   "page": 307,
+   "label": "Ele",
+   "text": "Acho que não...?",
+   "candidates": [
+    "Wellington"
+   ]
+  },
+  {
+   "page": 307,
+   "label": "Figura de capuz",
+   "text": "Isso é óbvio.",
+   "candidates": []
+  },
+  {
+   "page": 308,
+   "label": "Figura de capuz",
+   "text": "Sem abrir o canal de mana, é difícil saber o verdadeiro potencial de alguém.",
+   "candidates": []
+  },
+  {
+   "page": 308,
+   "label": "Figura de capuz",
+   "text": "Mesmo quem é excelente na espada pode ter mana medíocre.",
+   "candidates": []
+  },
+  {
+   "page": 309,
+   "label": "Voz de homem",
+   "text": "Você está dizendo que o dragão mágico acredita que ele vale esse risco?",
+   "candidates": []
+  },
+  {
+   "page": 310,
+   "label": "Voz de homem",
+   "text": "Theo...!!",
+   "candidates": []
+  },
+  {
+   "page": 310,
+   "label": "Mulher de roupa preta",
+   "text": "Vou ter que recusar.",
+   "candidates": [
+    "Evelyn"
+   ]
+  },
+  {
+   "page": 313,
+   "label": "Voz de homem",
+   "text": "Você ouviu isso?",
+   "candidates": []
+  },
+  {
+   "page": 314,
+   "label": "Ele",
+   "text": "O idiota do Theo...",
+   "candidates": []
+  },
+  {
+   "page": 314,
+   "label": "Ela",
+   "text": "Não, mestre Theo...",
+   "candidates": []
+  },
+  {
+   "page": 314,
+   "label": "Ela",
+   "text": "Destruiu o próprio mestre?",
+   "candidates": []
+  },
+  {
+   "page": 314,
+   "label": "Ele",
+   "text": "Isso é permitido?",
+   "candidates": []
+  },
+  {
+   "page": 315,
+   "label": "Ela",
+   "text": "E o capitão do Esquadrão Dragão Branco o observou pessoalmente depois de presenciar aquilo, mas ele supostamente recusou porque ainda se sentia inadequado!",
+   "candidates": []
+  },
+  {
+   "page": 316,
+   "label": "Ele",
+   "text": "Um Theo humilde é bem raro!",
+   "candidates": [
+    "Holcus"
+   ]
+  },
+  {
+   "page": 317,
+   "label": "Mulher de cabelo castanho longo",
+   "text": "As coisas ficaram complicadas.",
+   "candidates": []
+  },
+  {
+   "page": 319,
+   "label": "Ele",
+   "text": "Não precisa se preocupar tanto, Vossa Alteza.",
+   "candidates": []
+  },
+  {
+   "page": 319,
+   "label": "Ele",
+   "text": "Você sabia que as habilidades do Rendon eram péssimas, mas ainda assim escolheu se associar a ele.",
+   "candidates": []
+  },
+  {
+   "page": 321,
+   "label": "Figura de capa escura",
+   "text": "Aquele 'dragão mágico' teve contato direto com ele.",
+   "candidates": []
+  },
+  {
+   "page": 321,
+   "label": "Figura de capa escura",
+   "text": "Além disso, ouvi que a Evelyn o treinou pessoalmente.",
+   "candidates": []
+  },
+  {
+   "page": 321,
+   "label": "Figura de capa escura",
+   "text": "Assim ele não poderá ser barrado por um novo mestre.",
+   "candidates": []
+  },
+  {
+   "page": 321,
+   "label": "Mulher de vestido escuro",
+   "text": "Se ele se destacar, será difícil tomar o Palácio das Rosas...",
+   "candidates": []
+  },
+  {
+   "page": 322,
+   "label": "Mulher de vestido escuro",
+   "text": "Está dizendo que ele vai se destacar?",
+   "candidates": []
+  },
+  {
+   "page": 323,
+   "label": "Homem de costas",
+   "text": "Exatamente isso.",
+   "candidates": []
+  },
+  {
+   "page": 325,
+   "label": "Voz de homem",
+   "text": "Eu te disse para cuidar das suas palavras e ações imprudentes.",
+   "candidates": []
+  },
+  {
+   "page": 331,
+   "label": "Ele",
+   "text": "Considerando os benefícios dados ao vencedor da Cerimônia de Iniciação, entrar no Esquadrão do Dragão Branco tão cedo nem contaria como vantagem!",
+   "candidates": []
+  },
+  {
+   "page": 346,
+   "label": "figura central",
+   "text": "Próximo.",
+   "candidates": []
+  },
+  {
+   "page": 346,
+   "label": "figura agachada",
+   "text": "Quem é o próximo?",
+   "candidates": []
+  },
+  {
+   "page": 346,
+   "label": "figura de cabelo escuro",
+   "text": "Já lutei com tantas pessoas...",
+   "candidates": []
+  },
+  {
+   "page": 351,
+   "label": "Ele",
+   "text": "Que... diabos...",
+   "candidates": []
+  },
+  {
+   "page": 352,
+   "label": "Voz de homem",
+   "text": "O jovem lorde Theo acabou de perder?!",
+   "candidates": []
+  },
+  {
+   "page": 353,
+   "label": "mulher de cabelo escuro",
+   "text": "Bem, isso era esperado. Por mais que o Theo tenha melhorado,",
+   "candidates": []
+  },
+  {
+   "page": 354,
+   "label": "mulher de cabelo escuro",
+   "text": "Parece que você perdeu.",
+   "candidates": []
+  },
+  {
+   "page": 358,
+   "label": "homem de cabelo escuro",
+   "text": "Ele foi reconhecido por um dos Quatro do Norte!!",
+   "candidates": []
+  },
+  {
+   "page": 358,
+   "label": "homem de cabelo escuro",
+   "text": "Viu? Eu disse que ele está em outro nível!!",
+   "candidates": []
+  },
+  {
+   "page": 359,
+   "label": "homem de cabelo escuro",
+   "text": "Caramba, ele é forte.",
+   "candidates": []
+  },
+  {
+   "page": 367,
+   "label": "Homem de óculos",
+   "text": "A Sociedade Gyoryong?!",
+   "candidates": []
+  },
+  {
+   "page": 367,
+   "label": "Homem de óculos",
+   "text": "Vocês querem dizer o grupo exclusivo só para escolhidos?!",
+   "candidates": []
+  },
+  {
+   "page": 368,
+   "label": "Homem de óculos",
+   "text": "E o próprio Wellington o convidou?!?",
+   "candidates": []
+  },
+  {
+   "page": 370,
+   "label": "Homem de cabelo escuro",
+   "text": "não faço ideia por que Wellington me convida de repente.",
+   "candidates": []
+  },
+  {
+   "page": 370,
+   "label": "Homem de cabelo escuro",
+   "text": "mas a sociedade Gyeoryong gira em torno de Theo.",
+   "candidates": []
+  },
+  {
+   "page": 370,
+   "label": "Homem de cabelo escuro",
+   "text": "o lugar vai estar cheio de gente que me olha de cima!",
+   "candidates": []
+  },
+  {
+   "page": 370,
+   "label": "Homem de cabelo escuro",
+   "text": "mas é o lugar perfeito para meu objetivo avançar,",
+   "candidates": []
+  },
+  {
+   "page": 370,
+   "label": "Homem de cabelo escuro",
+   "text": "e vou poder observar o Palácio Camellia e Theo.",
+   "candidates": []
+  },
+  {
+   "page": 372,
+   "label": "Homem de cabelo escuro",
+   "text": "vou comparecer.",
+   "candidates": []
+  },
+  {
+   "page": 393,
+   "label": "Homem de cabelo laranja",
+   "text": "Eu só ia cuidar dele um pouco... Como eu acabei assim??",
+   "candidates": []
+  },
+  {
+   "page": 407,
+   "label": "homem de cabelo longo",
+   "text": "Mas não vim despreparado.",
+   "candidates": []
+  },
+  {
+   "page": 407,
+   "label": "homem de cabelo longo",
+   "text": "Vou fazer você perceber o que tentou esmagar, Theo!",
+   "candidates": []
+  },
+  {
+   "page": 409,
+   "label": "homem de cabelo longo",
+   "text": "Jovem lorde Theo!",
+   "candidates": []
+  },
+  {
+   "page": 410,
+   "label": "homem de cabelo longo",
+   "text": "Jovem lorde!!",
+   "candidates": []
+  },
+  {
+   "page": 411,
+   "label": "homem de cabelo longo",
+   "text": "...Farinha, hein.",
+   "candidates": []
+  },
+  {
+   "page": 411,
+   "label": "homem de cabelo longo",
+   "text": "Na minha vida passada, eu não teria conseguido desviar disso.",
+   "candidates": []
+  },
+  {
+   "page": 412,
+   "label": "Figura de costas",
+   "text": "Me recebendo com um 'Frank' de farinha, hein...",
+   "candidates": []
+  },
+  {
+   "page": 417,
+   "label": "mulher de cabelo roxo",
+   "text": "Claro, sou grata por uma recepção tão calorosa.",
+   "candidates": []
+  },
+  {
+   "page": 417,
+   "label": "mulher de cabelo roxo",
+   "text": "Estou ansiosa pelo banquete desta noite.",
+   "candidates": []
+  },
+  {
+   "page": 420,
+   "label": "homem de uniforme azul",
+   "text": "O que Theo está pensando?",
+   "candidates": []
+  },
+  {
+   "page": 421,
+   "label": "figura de calça escura",
+   "text": "Mesmo sendo ambos descendentes diretos,",
+   "candidates": []
+  },
+  {
+   "page": 421,
+   "label": "homem de cabelo escuro comprido",
+   "text": "Por que ele convidaria um perdedor desses para a Sociedade Gyeongseong?",
+   "candidates": []
+  },
+  {
+   "page": 421,
+   "label": "homem de cabelo escuro comprido",
+   "text": "Você não vê? Deve tê-lo trazido só para usar como brinquedo.",
+   "candidates": []
+  },
+  {
+   "page": 422,
+   "label": "figura de casaco vermelho",
+   "text": "Jovem senhor Theo, peço desculpas de novo.",
+   "candidates": []
+  },
+  {
+   "page": 422,
+   "label": "figura de casaco vermelho",
+   "text": "Esses caras não costumam agir assim...",
+   "candidates": []
+  },
+  {
+   "page": 429,
+   "label": "homem de cabelo escuro",
+   "text": "Puhaha! Uau, Theo!",
+   "candidates": []
+  },
+  {
+   "page": 429,
+   "label": "homem de cabelo castanho espetado",
+   "text": "Você é hilário! Não sabia que era desse tipo!",
+   "candidates": []
+  },
+  {
+   "page": 429,
+   "label": "homem de cabelo castanho espetado",
+   "text": "Você mudou mesmo!",
+   "candidates": []
+  },
+  {
+   "page": 429,
+   "label": "homem de cabelo escuro",
+   "text": "Você está ficando mais interessante a cada minuto.",
+   "candidates": []
+  },
+  {
+   "page": 430,
+   "label": "nobre de uniforme escuro",
+   "text": "Olha só ele, sorrindo assim depois de ser humilhado pelo Theo.",
+   "candidates": []
+  },
+  {
+   "page": 430,
+   "label": "nobre de uniforme escuro",
+   "text": "Um bastardo nascido de alguma concubina qualquer.",
+   "candidates": []
+  },
+  {
+   "page": 430,
+   "label": "nobre de uniforme escuro",
+   "text": "Não dá para comparar com sangue nobre como o nosso, da linhagem Troivan. Não é?",
+   "candidates": []
+  },
+  {
+   "page": 430,
+   "label": "homem de cabelo castanho espetado",
+   "text": "É, sem dúvida. Mesmo sendo ambos Theo, estamos em outro nível.",
+   "candidates": []
+  },
+  {
+   "page": 431,
+   "label": "Voz de homem",
+   "text": "Claro, não dá para comparar a nobreza esgrimista do Leste, a família Troivan, com alguma atriz qualquer de Deus sabe onde.",
+   "candidates": []
+  },
+  {
+   "page": 459,
+   "label": "homem de dentes cerrados",
+   "text": "Bem, pensando bem, ele é um descendente direto de Theo, com direito ao trono.",
+   "candidates": []
+  },
+  {
+   "page": 469,
+   "label": "Homem de gola de pele",
+   "text": "Foi conhecimento básico.",
+   "candidates": []
+  },
+  {
+   "page": 469,
+   "label": "Homem de gola de pele",
+   "text": "Não sei por quê, mas já que você me seguiu, agora posso causar algum caos sem preocupações.",
+   "candidates": []
+  },
+  {
+   "page": 483,
+   "label": "Ele",
+   "text": "Deve ser, é caro...",
+   "candidates": [
+    "Theo"
+   ]
+  },
+  {
+   "page": 486,
+   "label": "Mulher de gola de pele",
+   "text": "Eu senti você me seguindo desde que chegamos à carruagem.",
+   "candidates": []
+  },
+  {
+   "page": 486,
+   "label": "Mulher de gola de pele",
+   "text": "Os que possuem o coração de dragão...",
+   "candidates": []
+  },
+  {
+   "page": 487,
+   "label": "Figura de costas",
+   "text": "Evelyn.",
+   "candidates": []
+  },
+  {
+   "page": 487,
+   "label": "Figura de costas",
+   "text": "A maioria aqui insultou uma herdeira direta.",
+   "candidates": []
+  },
+  {
+   "page": 488,
+   "label": "Homem de casaco de pele",
+   "text": "Qual a punição para isso?",
+   "candidates": []
+  },
+  {
+   "page": 488,
+   "label": "Mulher de cabelo claro",
+   "text": "Hã... o quê?",
+   "candidates": []
+  },
+  {
+   "page": 490,
+   "label": "Figura de costas",
+   "text": "Entendido.",
+   "candidates": []
+  },
+  {
+   "page": 506,
+   "label": "Mulher de cabelo preto",
+   "text": "Eu me diverti muito, Theo.",
+   "candidates": []
+  },
+  {
+   "page": 507,
+   "label": "Falante fora do quadro",
+   "text": "Até mais.",
+   "candidates": []
+  },
+  {
+   "page": 508,
+   "label": "Falante fora do quadro",
+   "text": "Theo!!",
+   "candidates": [
+    "Evelyn"
+   ]
+  },
+  {
+   "page": 512,
+   "label": "Mulher de coque",
+   "text": "O quê...?",
+   "candidates": []
+  },
+  {
+   "page": 513,
+   "label": "Mulher de coque",
+   "text": "...Repita isso.",
+   "candidates": []
+  },
+  {
+   "page": 516,
+   "label": "Voz de homem",
+   "text": "Você foi derrotado por aquele idiota do Theo?!",
+   "candidates": [
+    "Ian"
+   ]
+  },
+  {
+   "page": 527,
+   "label": "Ele",
+   "text": "Mas se o derrotarmos agora, ele fica mais forte e mais visível.",
+   "candidates": [
+    "Wellington"
+   ]
+  },
+  {
+   "page": 527,
+   "label": "Ele",
+   "text": "E fazê-lo legalmente, a partir do Palácio Camélia...",
+   "candidates": [
+    "Wellington"
+   ]
+  },
+  {
+   "page": 537,
+   "label": "Mulher de cabelo preto",
+   "text": "Parece que você entendeu mal...",
+   "candidates": []
+  },
+  {
+   "page": 542,
+   "label": "figura fora do quadro",
+   "text": "Todo mundo só quer ficar perto de você, jovem lorde.",
+   "candidates": []
+  },
+  {
+   "page": 550,
+   "label": "Voz de homem",
+   "text": "Toma isto, Wellington!",
+   "candidates": [
+    "Theo"
+   ]
+  },
+  {
+   "page": 552,
+   "label": "Voz de homem",
+   "text": "Theo!!",
+   "candidates": []
+  },
+  {
+   "page": 553,
+   "label": "Homem de cabelo branco",
+   "text": "Espadachim da Lei...?!",
+   "candidates": []
+  },
+  {
+   "page": 553,
+   "label": "Espadachim da Lei",
+   "text": "Theo.",
+   "candidates": []
+  },
+  {
+   "page": 554,
+   "label": "Espadachim da Lei",
+   "text": "Você está preso por extorsão, intimidação, violência e incitação à rebelião.",
+   "candidates": []
+  },
+  {
+   "page": 555,
+   "label": "Espadachim da Lei",
+   "text": "Vamos ver...",
+   "candidates": []
+  },
+  {
+   "page": 555,
+   "label": "Espadachim da Lei",
+   "text": "É um mandado real.",
+   "candidates": []
+  },
+  {
+   "page": 555,
+   "label": "Espadachim da Lei",
+   "text": "A tinta nem secou.",
+   "candidates": []
+  },
+  {
+   "page": 555,
+   "label": "Figura pequena",
+   "text": "Parece que tinham pressa.",
+   "candidates": []
+  },
+  {
+   "page": 556,
+   "label": "Espadachim da Lei",
+   "text": "Vamos.",
+   "candidates": []
+  },
+  {
+   "page": 556,
+   "label": "Voz de homem",
+   "text": "Jovem lorde Theo...!",
+   "candidates": [
+    "Civile"
+   ]
+  },
+  {
+   "page": 574,
+   "label": "Voz de homem",
+   "text": "Abaixem-se!",
+   "candidates": []
+  },
+  {
+   "page": 576,
+   "label": "Guarda",
+   "text": "Trouxemos o prisioneiro, Theo.",
+   "candidates": []
+  },
+  {
+   "page": 577,
+   "label": "Voz de homem",
+   "text": "Tragam-no.",
+   "candidates": []
+  },
+  {
+   "page": 577,
+   "label": "Voz de homem",
+   "text": "Ao menos um estágio desse nível é necessário!",
+   "candidates": []
+  },
+  {
+   "page": 587,
+   "label": "Homem grisalho de bigode",
+   "text": "...O quê?!",
+   "candidates": []
+  },
+  {
+   "page": 588,
+   "label": "Homem de costas",
+   "text": "Eles são vassalos. Um senhor concede terras e honra, e vassalos devem lealdade e a própria vida.",
+   "candidates": []
+  },
+  {
+   "page": 588,
+   "label": "Figura de cabelo longo",
+   "text": "É a conduta cavalheiresca. Mas ousam ameaçar o senhor.",
+   "candidates": []
+  },
+  {
+   "page": 591,
+   "label": "Homem de tapa-olho",
+   "text": "Ele é afiado como sempre.",
+   "candidates": []
+  },
+  {
+   "page": 591,
+   "label": "Homem de tapa-olho",
+   "text": "Parece que podemos encerrar isso com uma punição moderada.",
+   "candidates": []
+  },
+  {
+   "page": 591,
+   "label": "Homem de gola de pele",
+   "text": "Você está zombando de mim com essa sofística...!",
+   "candidates": []
+  },
+  {
+   "page": 591,
+   "label": "Figura de cabelo castanho",
+   "text": "Ouvi sua opinião. No fundo, você não está errado.",
+   "candidates": []
+  },
+  {
+   "page": 592,
+   "label": "Homem grisalho de bigode",
+   "text": "Dragão-espada?",
+   "candidates": []
+  },
+  {
+   "page": 593,
+   "label": "Homem de cabelo preto longo",
+   "text": "A força bruta sozinha não governa este mundo.",
+   "candidates": []
+  },
+  {
+   "page": 596,
+   "label": "Mulher de casaco de pele",
+   "text": "Como você ousa responder...!",
+   "candidates": []
+  },
+  {
+   "page": 596,
+   "label": "Mulher de casaco de pele",
+   "text": "Levei isso em consideração e vou permitir que você participe da Cerimônia de Despertar do ano que vem.",
+   "candidates": []
+  },
+  {
+   "page": 597,
+   "label": "Mulher de casaco de pele",
+   "text": "Os quinze filhos que você feriu também vão participar no ano que vem.",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Homem de cabelo grisalho",
+   "text": "Um representante do Palácio da Rosa carregando tanta desonra? É o pretexto perfeito para nosso Palácio da Camélia engolir o Palácio da Rosa.",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Homem de cabelo grisalho",
+   "text": "Assim que o plano começar, ele não poderá fazer nada. Só lhe resta aceitar.",
+   "candidates": []
+  },
+  {
+   "page": 599,
+   "label": "Homem de cabelo grisalho",
+   "text": "Se ele recorrer por tolice, podemos simplesmente matá-lo. Mas ele não é burro a ponto de fazer isso, é?",
+   "candidates": []
+  },
+  {
+   "page": 600,
+   "label": "Homem de cabelo grisalho",
+   "text": "Que tolo! Sua arrogância não tem limites!",
+   "candidates": []
+  },
+  {
+   "page": 600,
+   "label": "Homem de cabelo grisalho",
+   "text": "Isso nos facilita as coisas!",
+   "candidates": []
+  },
+  {
+   "page": 603,
+   "label": "Homem de costas",
+   "text": "Guerra.",
+   "candidates": []
+  },
+  {
+   "page": 617,
+   "label": "Homem de trança preta",
+   "text": "Isso não é problema meu, é?",
+   "candidates": []
+  },
+  {
+   "page": 617,
+   "label": "Homem de trança preta",
+   "text": "Além disso, com uma diferença de poder tão grande, o tribunal de apelações não decide por batalhas por procuração?",
+   "candidates": []
+  },
+  {
+   "page": 618,
+   "label": "homem de tapa-olho",
+   "text": "em tal caso, a derrota de Theo é quase certa.",
+   "candidates": []
+  },
+  {
+   "page": 618,
+   "label": "homem de tapa-olho",
+   "text": "mas por que fazer tal escolha? Ele tem alguma carta escondida?",
+   "candidates": []
+  },
+  {
+   "page": 618,
+   "label": "homem de gola alta escura",
+   "text": "se ele espera por Evelyn ou por mim, para ser seu representante...",
+   "candidates": []
+  },
+  {
+   "page": 618,
+   "label": "homem de cabelo preso",
+   "text": "vamos seguir as regras e nomear nossos representantes. A batalha por procuração será em uma semana.",
+   "candidates": []
+  },
+  {
+   "page": 618,
+   "label": "Ele",
+   "text": "e então?",
+   "candidates": [
+    "Theo"
+   ]
+  },
+  {
+   "page": 618,
+   "label": "Ele",
+   "text": "é um truque óbvio.",
+   "candidates": [
+    "Theo"
+   ]
+  },
+  {
+   "page": 618,
+   "label": "Ele",
+   "text": "provavelmente quer mandar o Dragão da Armadura Negra ou Evelyn como procurador.",
+   "candidates": [
+    "Theo"
+   ]
+  },
+  {
+   "page": 618,
+   "label": "Voz de homem",
+   "text": "você vai ter que lutar contra si mesmo, Theo.",
+   "candidates": []
+  },
+  {
+   "page": 618,
+   "label": "homem de cabelo grisalho",
+   "text": "vou mandar Theo. Através da morte, você entenderá seu lugar.",
+   "candidates": []
+  },
+  {
+   "page": 619,
+   "label": "Voz de homem",
+   "text": "Então, primeiro...",
+   "candidates": [
+    "Wolfgang"
+   ]
+  },
+  {
+   "page": 619,
+   "label": "Voz de homem",
+   "text": "Vamos escolher nossos representantes.",
+   "candidates": [
+    "Wolfgang"
+   ]
+  },
+  {
+   "page": 621,
+   "label": "homem de cabelo castanho claro",
+   "text": "...! Espera, será que é...?",
+   "candidates": []
+  },
+  {
+   "page": 623,
+   "label": "Voz de homem",
+   "text": "Mas se, por algum milagre, ele conseguir...",
+   "candidates": [
+    "Wolfgang"
+   ]
+  },
+  {
+   "page": 635,
+   "label": "Homem de casaco escuro",
+   "text": "Muito bem!",
+   "candidates": []
+  },
+  {
+   "page": 636,
+   "label": "Voz de homem",
+   "text": "Alguma objeção, Hangryong?",
+   "candidates": []
+  },
+  {
+   "page": 637,
+   "label": "Voz de homem",
+   "text": "Bom! Então preparem o palco imediatamente.",
+   "candidates": []
+  },
+  {
+   "page": 641,
+   "label": "Homem de cabelo castanho claro",
+   "text": "Droga.",
+   "candidates": []
+  },
+  {
+   "page": 641,
+   "label": "Homem de cabelo castanho claro",
+   "text": "A armadilha preparada para Theo acabou elevando o status dele.",
+   "candidates": []
+  },
+  {
+   "page": 647,
+   "label": "Voz de homem",
+   "text": "Sem objeções, presumo?",
+   "candidates": []
+  },
+  {
+   "page": 647,
+   "label": "Voz de homem",
+   "text": "Claro que não, chefe da família.",
+   "candidates": []
+  },
+  {
+   "page": 659,
+   "label": "Homem de casaco com gola de pele",
+   "text": "Faz tempo...",
+   "candidates": []
+  },
+  {
+   "page": 660,
+   "label": "Voz de homem",
+   "text": "Já que achei um filho decente.",
+   "candidates": [
+    "Trovian"
+   ]
+  },
+  {
+   "page": 671,
+   "label": "Voz de homem",
+   "text": "Sim, tio.",
+   "candidates": []
+  },
+  {
+   "page": 672,
+   "label": "Voz sombria",
+   "text": "Você deve matar Theo.",
+   "candidates": []
+  },
+  {
+   "page": 672,
+   "label": "Voz de homem",
+   "text": "Na Cerimônia de Florescimento, se não for o braço—",
+   "candidates": []
+  },
+  {
+   "page": 672,
+   "label": "Voz sombria",
+   "text": "Não, o pescoço.",
+   "candidates": []
+  },
+  {
+   "page": 673,
+   "label": "Voz sombria",
+   "text": "Você deve decapitá-lo.",
+   "candidates": []
+  },
+  {
+   "page": 730,
+   "label": "Homem grisalho de roupa escura",
+   "text": "O que está acontecendo...?",
+   "candidates": []
+  },
+  {
+   "page": 730,
+   "label": "Homem loiro de casaco branco",
+   "text": "Não sei... é assustador...",
+   "candidates": []
+  },
+  {
+   "page": 732,
+   "label": "Guarda",
+   "text": "Isto é o território de Theo.",
+   "candidates": []
+  },
+  {
+   "page": 732,
+   "label": "Guarda",
+   "text": "Não tolero barulho na ausência do lorde.",
+   "candidates": []
+  },
+  {
+   "page": 734,
+   "label": "Homem de cabelo escuro",
+   "text": "Que intenção assassina é essa?",
+   "candidates": []
+  },
+  {
+   "page": 736,
+   "label": "Homem loiro",
+   "text": "Que pressão é essa?!",
+   "candidates": []
+  },
+  {
+   "page": 736,
+   "label": "Homem loiro",
+   "text": "O que você fez durante o treino a portas fechadas...?",
+   "candidates": []
+  },
+  {
+   "page": 758,
+   "label": "Homem de cabelo escuro",
+   "text": "Some daqui de uma vez...!!",
+   "candidates": []
+  },
+  {
+   "page": 763,
+   "label": "Voz de homem",
+   "text": "Ele desviou.",
+   "candidates": [
+    "Wellington"
+   ]
+  },
+  {
+   "page": 772,
+   "label": "habilidade",
+   "text": "Medo de Dragão Menor.",
+   "candidates": [
+    "Theo"
+   ]
+  },
+  {
+   "page": 787,
+   "label": "Mulher de vestido rosa",
+   "text": "Obrigada.",
+   "candidates": []
+  },
+  {
+   "page": 787,
+   "label": "Voz de homem",
+   "text": "Meu filho!",
+   "candidates": []
+  },
+  {
+   "page": 789,
+   "label": "Figura de cabelo escuro",
+   "text": "Por favor, chega!!",
+   "candidates": []
+  },
+  {
+   "page": 793,
+   "label": "Voz de homem",
+   "text": "Oh, meu filho...",
+   "candidates": []
+  },
+  {
+   "page": 818,
+   "label": "Voz de homem",
+   "text": "Ela saiu sozinha.",
+   "candidates": []
+  },
+  {
+   "page": 818,
+   "label": "Voz de homem",
+   "text": "Dizia que ia casar com o Lorde de Theo.",
+   "candidates": []
+  },
+  {
+   "page": 823,
+   "label": "Dono das botas",
+   "text": "Chegamos.",
+   "candidates": []
+  },
+  {
+   "page": 826,
+   "label": "Voz de homem",
+   "text": "Mãe! Meu filho!",
+   "candidates": []
+  },
+  {
+   "page": 839,
+   "label": "Voz de homem",
+   "text": "Se você quebrar o selo da caixa e reivindicar a espada, este Wolbaek será seu.",
+   "candidates": [
+    "Espada"
+   ]
+  },
+  {
+   "page": 840,
+   "label": "Voz de homem",
+   "text": "Mas você pode morrer se falhar.",
+   "candidates": [
+    "Espada"
+   ]
+  },
+  {
+   "page": 860,
+   "label": "Voz de homem",
+   "text": "derrotar Rendon e destruir o Palácio Camélia...!",
+   "candidates": [
+    "Wolbaek"
+   ]
+  },
+  {
+   "page": 860,
+   "label": "Voz de homem",
+   "text": "manipular a mente deles, hein?",
+   "candidates": [
+    "Wolbaek"
+   ]
+  },
+  {
+   "page": 883,
+   "label": "Ele",
+   "text": "Tudo bem.",
+   "candidates": []
+  },
+  {
+   "page": 883,
+   "label": "Ele",
+   "text": "Não importa quão poderosa seja a espada Wolbaek,",
+   "candidates": []
+  },
+  {
+   "page": 883,
+   "label": "Ele",
+   "text": "um novato que não passou pela Cerimônia de Florescimento não arranha a Forja da Máscara com um golpe simples.",
+   "candidates": []
+  },
+  {
+   "page": 883,
+   "label": "Ele",
+   "text": "Isso é irritante...",
+   "candidates": []
+  },
+  {
+   "page": 893,
+   "label": "Ele",
+   "text": "Minha forja, minha forja...!!",
+   "candidates": []
+  },
+  {
+   "page": 894,
+   "label": "Ele",
+   "text": "Meu dinheiro!!",
+   "candidates": []
+  },
+  {
+   "page": 896,
+   "label": "Elfo de brinco",
+   "text": "Impossível... Você nem aprendeu magia nenhuma.",
+   "candidates": []
+  },
+  {
+   "page": 896,
+   "label": "Elfo de brinco",
+   "text": "Você fez isso só com a energia da espada...?",
+   "candidates": []
+  },
+  {
+   "page": 897,
+   "label": "Elfo de brinco",
+   "text": "Esse cara...",
+   "candidates": []
+  },
+  {
+   "page": 901,
+   "label": "Figura de brincos dourados",
+   "text": "Consigo ver dinheiro nos seus olhos.",
+   "candidates": []
+  },
+  {
+   "page": 906,
+   "label": "Figura de chapéu branco",
+   "text": "Hmph, como esperado da minha filha; ela tem um filho e tanto.",
+   "candidates": []
+  },
+  {
+   "page": 912,
+   "label": "Ele",
+   "text": "Já faz meio ano desde que o jovem mestre Theo começou a mudar.",
+   "candidates": []
+  },
+  {
+   "page": 912,
+   "label": "Ele",
+   "text": "Ele já está forte o bastante para me empurrar de volta.",
+   "candidates": []
+  },
+  {
+   "page": 918,
+   "label": "Voz de homem",
+   "text": "Tudo bem, tudo bem! Eu volto!",
+   "candidates": []
+  },
+  {
+   "page": 929,
+   "label": "Homem de bigode",
+   "text": "Ou seja, com uma espada de aço comum, você não arranha nem um pouco.",
+   "candidates": [
+    "Vana"
+   ]
+  },
+  {
+   "page": 930,
+   "label": "Voz de homem",
+   "text": "Vamos distribuir 'Soma'.",
+   "candidates": [
+    "Vana"
+   ]
+  },
+  {
+   "page": 931,
+   "label": "Voz de homem",
+   "text": "Só uma pílula dá mais de 10 anos de poder mágico e ajuda a desbloquear seu buraco de mana.",
+   "candidates": [
+    "Vana"
+   ]
+  },
+  {
+   "page": 931,
+   "label": "Voz de homem",
+   "text": "O ponto principal deste teste é ver quão fundo de um corte você consegue fazer na parede,",
+   "candidates": [
+    "Vana"
+   ]
+  },
+  {
+   "page": 931,
+   "label": "Voz de homem",
+   "text": "depois de engolir o Soma e desbloquear seu buraco de mana!",
+   "candidates": [
+    "Vana"
+   ]
+  },
+  {
+   "page": 932,
+   "label": "Homem de bigode",
+   "text": "Agora, os candidatos cujos nomes forem chamados vão receber",
+   "candidates": [
+    "Vana"
+   ]
+  },
+  {
+   "page": 932,
+   "label": "Homem de bigode",
+   "text": "Soma e subir na plataforma!",
+   "candidates": [
+    "Vana"
+   ]
+  },
+  {
+   "page": 933,
+   "label": "Voz de homem",
+   "text": "O primeiro candidato, Theo!",
+   "candidates": [
+    "Vana"
+   ]
+  },
+  {
+   "page": 933,
+   "label": "Voz de homem",
+   "text": "Dê um passo à frente!",
+   "candidates": [
+    "Vana"
+   ]
+  },
+  {
+   "page": 946,
+   "label": "Homem de bigode",
+   "text": "este cara também está condenado...?!",
+   "candidates": [
+    "Vana"
+   ]
+  },
+  {
+   "page": 947,
+   "label": "Homem de bigode",
+   "text": "ele conseguiu estabilizar...?!",
+   "candidates": [
+    "Vana"
+   ]
+  },
+  {
+   "page": 952,
+   "label": "Ele",
+   "text": "Aproveite!",
+   "candidates": []
+  },
+  {
+   "page": 958,
+   "label": "Homem de bigode",
+   "text": "Theo, você passou!",
+   "candidates": [
+    "Vana"
+   ]
+  },
+  {
+   "page": 965,
+   "label": "homem de cabelo escuro de perfil",
+   "text": "Se eu conseguir obter isso...",
+   "candidates": []
+  },
+  {
+   "page": 972,
+   "label": "Voz de homem",
+   "text": "Theo Theo, dê um passo à frente!",
+   "candidates": [
+    "Vana"
+   ]
+  }
+ ]
+}

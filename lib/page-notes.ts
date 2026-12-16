@@ -12,12 +12,16 @@ import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { claudeLimits, imageFromFile, type LLMImage, type LLMProvider } from '@clipper/ai-providers';
+import { CLAUDE_STOP_5H, claudeAccountFree } from './claude-accounts';
 import { extractJson } from '@clipper/editing-planner';
 import { runFfmpeg } from '@clipper/video-processing';
 import { isClaude } from './ai-meter';
+import { getAiMode } from './ai-mode';
 import { isAntigravityVisionPrimary, isModelUnavailableError } from './llm';
 import { cleanRect } from './camera';
-import { listProjects, projectDir } from './store';
+import { lockedSet } from './lock';
+import { findDuplicatePages, stripDuplicatePages } from './page-dedupe';
+import { listProjects, projectDir, updateProject } from './store';
 import { readSeries, seriesKey } from './series';
 import { skillsPrompt } from './skills';
 import { resolveSpeakers } from './speaker-pass';
@@ -71,7 +75,7 @@ Para cada PÁGINA (pode vir em várias imagens, fatias de cima para baixo da mes
 - "characters": nomes (ou descrição curta, se não tiver nome) de quem aparece.
 - "panels": os quadros com conteúdo, na ordem de leitura. Cada um:
   "img": número da imagem em que ele está;
-  "box": [x0,y0,x1,y1] em frações 0..1 DESSA imagem (x da esquerda, y do topo). A caixa é O QUADRO INTEIRO, de borda a borda: toda a largura e toda a altura do quadro desenhado, com personagem INTEIRO (da cabeça aos pés quando aparece assim), arma e criatura inteiras. Essa caixa vira o recorte do vídeo: caixa pequena = imagem ampliada e sem a cena. NUNCA devolva um pedaço (rosto, mão, faixa) de dentro de um quadro maior e NUNCA corte cabeça, corpo ou arma ao meio. Tire só sarjetas, margens, marca d'água e créditos. WEBTOON SEM MOLDURAS (desenho contínuo, sem bordas de quadro): NÃO invente quadros nem corte a página em pedaços; as bordas da caixa só podem ficar em faixa lisa (fundo uniforme/sarjeta), nunca no meio de personagem, cabelo, balão ou cenário. Na dúvida, devolva UM quadro com a página inteira (ou o trecho entre duas faixas lisas) em vez de cortar o desenho. Balão que faz parte da cena fica dentro; nunca devolva um quadro que seja só balão/caixa de texto (o texto dele vai em "dialogue"). Só divida um quadro quando a altura passa de 1,9 vezes a largura: em trechos que cobrem toda a largura, cada um com uma sub-cena completa;
+  "box": [x0,y0,x1,y1] em frações 0..1 DESSA imagem (x da esquerda, y do topo). A caixa é O QUADRO INTEIRO, de borda a borda: toda a largura e toda a altura do quadro desenhado, com personagem INTEIRO (da cabeça aos pés quando aparece assim), arma e criatura inteiras. Essa caixa vira o recorte do vídeo: caixa pequena = imagem ampliada e sem a cena. NUNCA devolva um pedaço (rosto, mão, faixa) de dentro de um quadro maior e NUNCA corte cabeça, corpo ou arma ao meio. Tire só sarjetas, margens, marca d'água e créditos. WEBTOON SEM MOLDURAS (desenho contínuo, sem bordas de quadro): NÃO invente quadros nem corte a página em pedaços; as bordas da caixa só podem ficar em faixa lisa (fundo uniforme/sarjeta), nunca no meio de personagem, cabelo ou cenário (um balão atravessando a faixa não conta: pode passar a borda por cima dele). Na dúvida, devolva UM quadro com a página inteira (ou o trecho entre duas faixas lisas) em vez de cortar o desenho. A caixa é a da CENA desenhada: balão ou caixa de texto que passa da borda do desenho é CORTADO, nunca aumente a caixa por causa dele; nunca devolva um quadro que seja só balão/caixa de texto (o texto dele vai em "dialogue"). Só divida um quadro quando a altura passa de 1,9 vezes a largura: em trechos que cobrem toda a largura, cada um com uma sub-cena completa;
   "focus": opcional e RARO, só em quadros de impacto 8+ [x0,y0,x1,y1] só do essencial (rosto, reação) quando ele ocupa bem menos da metade do quadro; o focus mostra o rosto/personagem INTEIRO e nunca corta cabeça, corpo ou arma;
   "what": o que o quadro mostra em até 10 palavras (quem, ação/expressão);
   "kind": "action" (luta, golpe, corrida, explosão, poder), "reaction" (rosto, surpresa, emoção), "dialogue" (conversa) ou "scene" (lugar ou personagem novo);
@@ -287,7 +291,23 @@ function shortenNote(n: PageNote, cast: CharacterEntry[]): boolean {
   n.characters = [...new Set(n.characters.map((c) => shortenNames(c, cast)))];
   for (const q of n.panels) q.what = shortenNames(q.what, cast);
   if (!process.env.MANGA_NOTES_V1) nameHints(n, cast);
+  protagonistLabel(n, cast);
   return JSON.stringify(n) !== before;
+}
+/**
+ * "Protagonista" como dono da fala ou na lista de personagens vira o nome curto dele (o Sonnet listava o nome e escrevia
+ * "Protagonista:" nas falas). Só com um protagonista na ficha e sem troca de identidade; no texto corrido "o protagonista" fica.
+ */
+function protagonistLabel(n: PageNote, cast: CharacterEntry[]): void {
+  const mains = cast.filter((c) => c.protagonist);
+  if (mains.length !== 1 || mains[0].identities?.length) return;
+  const name = shortIn(cast, mains[0].name);
+  if (!isProperName(name)) return;
+  n.dialogue = n.dialogue
+    .split('\n')
+    .map((l) => l.replace(/^(\s*)(?:o\s+)?protagonista\s*:/i, (_m, sp: string) => `${sp}${name}:`))
+    .join('\n');
+  n.characters = [...new Set(n.characters.map((c) => (/^(?:o\s+)?protagonista$/i.test(c.trim()) ? name : c)))];
 }
 /** Pedaço do nome que a ficha descarta ("Zu" e "Zuan" de "Zu An") só vale como apelido se pertence a UM personagem da ficha. */
 function aliasMap(cast: CharacterEntry[]): Map<string, string> {
@@ -359,7 +379,6 @@ function shortenNames(s: string, cast: CharacterEntry[]): string {
 }
 
 /** Uso do plano do Claude (janela de 5 h), para mostrar no progresso e travar antes de esgotar. */
-const STOP_5H = () => Number(process.env.MANGA_CLAUDE_STOP_5H) || 0.95;
 function claudeUsageTag(): string {
   const l = claudeLimits();
   if (!l || l.fiveHour == null || Date.now() - l.at > 15 * 60_000) return '';
@@ -374,10 +393,12 @@ const SLICE_H = 512; // altura máxima de fatias
 const TALL = 2.6; // fatiamento só em tiras bem altas (>2.6x largura), preservando páginas intactas sem cortes no meio
 
 /** Propaganda/créditos da scan: nunca vira recorte (rodapé e início de capítulo). */
-export const PROMO_RE = /patreon|ko-?fi|discord|support us|apoie|\bscans?\b|scanlat|divulga[cç]|an[uú]ncio|publicidade|recrut|cr[eé]ditos|marca d.[aá]gua|watermark|bilibili|tela de suporte|logo d|banner|capa de (divulga|t[ií]tulo)|outras obras|outros t[ií]tulos/i;
+export const PROMO_RE = /patreon|ko-?fi|discord|support us|apoie|\bscans?\b|scanlat|divulga[cç]|an[uú]ncio|publicidade|recrut(ando|amento) (d[ea] )?(scan|equipe|tradutores|editores|staff)|cr[eé]ditos|marca d.[aá]gua|watermark|bilibili|tela de suporte|logo d|banner|capa de (divulga|t[ií]tulo)|outras obras|outros t[ií]tulos/i;
+/** A página É divulgação quando o resumo já começa por ela; citada no fim ("a última fatia é divulgação da scan") é só rodapé. */
+export const isPromoPage = (events: string) => PROMO_RE.test(events.split(/(?<=[.!?])\s+/)[0]);
 /** Descarta quadros de propaganda; se a página inteira foi lida como divulgação, nenhum quadro fica. */
 export function stripPromo<T extends { events: string; panels: PanelNote[] }>(n: T): T {
-  const page = PROMO_RE.test(n.events);
+  const page = isPromoPage(n.events);
   const panels = page ? [] : n.panels.filter((q) => !PROMO_RE.test(q.what));
   return panels.length === n.panels.length ? n : { ...n, panels };
 }
@@ -517,7 +538,7 @@ interface Part {
 }
 
 /** Imagens reduzidas de uma página: uma só, ou fatias de cima para baixo se for uma tira alta. */
-async function pageParts(p: StudioProject, pg: StudioPage, n: number, tmp: string): Promise<Part[]> {
+async function pageParts(p: StudioProject, pg: StudioPage, n: number, tmp: string, stamp = false): Promise<Part[]> {
   const file = path.join(projectDir(p.id), pg.file);
   const rows: [number, number][] = pg.height / pg.width > TALL ? await sliceRows(file, pg) : [[0, pg.height]];
   const out: Part[] = [];
@@ -527,7 +548,10 @@ async function pageParts(p: StudioProject, pg: StudioPage, n: number, tmp: strin
     const s = Math.min(1, tall ? Math.min(SLICE_W / pg.width, SLICE_H / h) : MAX_SIDE / Math.max(pg.width, h));
     const w2 = Math.max(16, Math.round((pg.width * s) / 2) * 2), h2 = Math.max(16, Math.round((h * s) / 2) * 2);
     const f = path.join(tmp, `${pg.id}_${k}.jpg`);
-    await runFfmpeg(['-y', '-i', file, '-vf', `crop=${pg.width}:${h}:0:${y0},scale=${w2}:${h2}`, '-q:v', '5', '-frames:v', '1', f]);
+    // selo "PAG n" no canto (não desloca as coordenadas): cada imagem diz de que página é, contra fala puxada da vizinha
+    const font = process.platform === 'win32' && fs.existsSync('C:/Windows/Fonts/arialbd.ttf') ? "fontfile='C\\:/Windows/Fonts/arialbd.ttf':" : '';
+    const seal = stamp ? `,drawbox=x=0:y=0:w=84:h=22:color=black@0.85:t=fill,drawtext=${font}text='PAG ${n}':fontcolor=white:fontsize=16:x=6:y=3` : '';
+    await runFfmpeg(['-y', '-i', file, '-vf', `crop=${pg.width}:${h}:0:${y0},scale=${w2}:${h2}${seal}`, '-q:v', '5', '-frames:v', '1', f]);
     out.push({ page: n, y0, y1, w: w2, h: h2, image: imageFromFile(f) });
   }
   return out;
@@ -744,6 +768,21 @@ REGRAS RÍGIDAS DESTE MOSAICO (cada página é conferida):
 7. Página com desenho de história nunca é "divulgação", mesmo que tenha título, créditos ou marca da scan junto.
 Formato de cada item de "pages": {"page":1,"textos":["..."],"events":"...","falantes":["1. Nome — ponta aponta para ..."],"dialogue":"...","characters":["..."],"panels":[...]}`;
 
+/**
+ * Travas da leitura SEM mosaico (Claude: Haiku/Sonnet), as mesmas do mosaico: transcrever o texto original antes de resumir,
+ * cada imagem só com o que está nela, conferência automática e releitura só do que falhou. MANGA_READ_GUARD=0 desliga.
+ */
+const PLAIN_RULES = `
+REGRAS RÍGIDAS DESTA LEITURA (cada página é conferida por um programa):
+1. TRANSCREVA PRIMEIRO: em cada página, "textos" é a lista, na ordem de leitura, do texto ORIGINAL (sem traduzir) de TODOS os balões e caixas de texto desenhados nas imagens DESSA página. Só depois escreva "events" e "dialogue", usando APENAS o que está em "textos" e no desenho dessa página. Sem texto na página: "textos": [].
+2. Toda fala de "textos" que não seja onomatopeia, saudação ou propaganda aparece traduzida em "dialogue". Não resuma várias falas numa só e NÃO escreva fala nenhuma que não esteja em "textos".
+3. Cada imagem pertence a UMA página: nunca ponha numa página fala, quadro ou evento de outra imagem, nem a continuação lógica da anterior ou da seguinte. Texto cortado no fim da imagem fica como está; não complete.
+4. Nome da ficha só quando a aparência (cabelo, sexo, roupa) ou o texto confirmam. Aparência não bate: descreva ("homem de robe amarelo"). Nome errado é pior que descrição.
+5. O dono da fala é quem o rabicho do balão aponta. Na dúvida, "Ele: texto" ou "Ela: texto" (nunca "Alguém").
+6. "box" segue as bordas dos desenhos. NUNCA divida a página em fatias iguais; sem divisão clara, devolva um quadro só.
+7. Página com desenho de história nunca é "divulgação", mesmo com título, créditos ou marca da scan junto.
+Formato de cada item de "pages": {"page":1,"textos":["..."],"events":"...","falantes":["1. Nome — ponta aponta para ..."],"dialogue":"...","characters":["..."],"panels":[...]}`;
+
 const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 /** Recortes de largura total e alturas iguais cobrindo a página: grade automática, não quadros desenhados. */
 function isEvenGrid(panels: PanelNote[], y0: number, y1: number): boolean {
@@ -766,7 +805,7 @@ export function checkMosaic(units: MosaicUnit[], raws: any[], notes: (PageNote |
     const n = notes[k];
     if (!n) return void doubts[k].push('sem resposta');
     const texts: string[] = (Array.isArray(raws[k]?.textos) ? raws[k].textos : []).map((t: unknown) => plain(String(t))).filter(Boolean);
-    const promo = PROMO_RE.test(n.events);
+    const promo = isPromoPage(n.events);
     if (!Array.isArray(raws[k]?.textos)) doubts[k].push('sem transcrição');
     // resumo que terminou no meio da frase (resposta cortada pelo limite de saída)
     const rawEvents = String(raws[k]?.events ?? '').trim();
@@ -847,7 +886,7 @@ export function guardNames(n: PageNote, textos: unknown, cast: CharacterEntry[],
 /** Junta as notas dos trechos de uma página alta. */
 function mergeNotes(list: PageNote[]): PageNote {
   if (list.length === 1) return list[0];
-  const story = list.filter((n) => !PROMO_RE.test(n.events));
+  const story = list.filter((n) => !isPromoPage(n.events));
   const use = story.length ? story : list.slice(0, 1);
   let panels = use.flatMap((n) => n.panels);
   if (panels.length > 8) panels = [...panels].sort((a, b) => b.impact - a.impact).slice(0, 8);
@@ -868,6 +907,25 @@ function mergeNotes(list: PageNote[]): PageNote {
  * Claude, para diluir o prompt fixo). Devolve as notas de todas as páginas pedidas que ficaram prontas.
  */
 export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm: LLMProvider, ctx: JobCtx): Promise<Record<string, PageNote>> {
+  // Blindagem contra capítulos/páginas duplicadas (mesmo se fatiadas em alturas diferentes ou já lidas antes)
+  const dups = await findDuplicatePages(projectDir(p.id), p.pages);
+  if (dups.length) {
+    let removedCount = 0;
+    let relabeled = 0;
+    const dupIds = new Set<string>();
+    updateProject(p.id, (cur) => {
+      const res = stripDuplicatePages(cur, dups, lockedSet(cur));
+      removedCount = res.removedPages.length;
+      relabeled = res.relabeledPages;
+      res.removedPages.forEach((pg) => dupIds.add(pg.id));
+    });
+    if (removedCount) {
+      p.pages = p.pages.filter((pg) => !dupIds.has(pg.id));
+      p.shots = p.shots.filter((s) => !dupIds.has(s.pageId));
+      pages = pages.filter((pg) => !dupIds.has(pg.id));
+      ctx.log(`Blindagem visual: ${removedCount} página(s) duplicada(s) removidas${relabeled ? ` (${relabeled} reatribuídas ao capítulo correto)` : ''}`);
+    }
+  }
   const inherited = inheritCast(p);
   if (inherited) ctx.log(`Ficha de personagens: +${inherited} herdado(s) das outras partes da série e da memória dela`);
   const cleaned = cleanProjectCast(p);
@@ -973,7 +1031,7 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
   let fatalError: Error | null = null;
   // No Antigravity CLI (Hydrogen), usamos 1 único mosaico por lote de até 14 trechos: 1 chamada de view_file em vez de 12+,
   // derrubando o consumo de ~193k tokens/8 págs para ~19k tokens/28 págs (~96% de economia de cota!).
-  const useMosaic = isAntigravityVisionPrimary() || /antigravity/i.test(llm.name);
+  const useMosaic = getAiMode() !== 'claude-only' && (isAntigravityVisionPrimary() || /antigravity/i.test(llm.name));
   const mosaicMaxPages = Math.max(4, Math.min(36, Number(process.env.MANGA_MOSAIC_PAGES) || 14));
   const [maxPages, maxImgs] = useMosaic ? [mosaicMaxPages, mosaicMaxPages] : [8, 12];
   const cast = readCast(p.id);
@@ -997,15 +1055,17 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
     for (const pg of todo) unitsOf.set(pg, await mosaicUnits(p, pg));
     batches = packUnits(todo.map((pg) => unitsOf.get(pg)!), mosaicMaxPages).map((b) => [...new Set(b.map((u) => u.pg))]);
   }
-  const CONCURRENCY = useMosaic ? Math.max(1, Math.min(4, Number(process.env.AGY_CONCURRENCY) || 1)) : Math.max(1, Number(process.env.NOTES_CONCURRENCY) || 8);
+  const CONCURRENCY = useMosaic ? Math.max(1, Math.min(4, Number(process.env.AGY_CONCURRENCY) || 1)) : Math.max(1, Number(process.env.NOTES_CONCURRENCY) || 4); // 4 e não 8: com 8 claude.exe juntos faltava memória e eles caíam
   ctx.log(`Leitura em paralelo: ${batches.length} lote(s)${useMosaic ? ` em mosaico único de até ${maxPages} trechos` : ''}, ${CONCURRENCY} ao mesmo tempo`);
   let next = 0;
   let done = 0;
-  // trava do plano: com o Claude perto do limite de 5 h, espera a janela renovar em vez de esgotar o plano
+  // trava do plano: só pausa pelo limite de 5 h do Claude quando a leitura realmente está indo para o Claude (nunca quando está lendo no Google/Antigravity)
   const waitClaudeWindow = async () => {
     for (;;) {
+      const usingClaudeForVision = getAiMode() === 'claude-only' || (!isAntigravityVisionPrimary() && /claude|anthropic/i.test(llm.name));
       const l = claudeLimits();
-      if (!isClaude(llm) || !l || l.fiveHour == null || l.fiveHour < STOP_5H()) return;
+      if (!usingClaudeForVision || !l || l.fiveHour == null || l.fiveHour < CLAUDE_STOP_5H()) return;
+      if (claudeAccountFree()) return; // a outra conta ainda tem limite: segue nela em vez de pausar
       const until = Math.max(Date.now() + 60_000, l.fiveHourResetsAt ?? Date.now() + 10 * 60_000);
       ctx.progress(done / todo.length, `Pausado: Claude em ${Math.round(l.fiveHour * 100)}% do limite de 5 h; volta às ${new Date(until).toLocaleTimeString('pt-BR')}`);
       await new Promise<void>((ok, fail) => {
@@ -1074,12 +1134,35 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
   const readMosaic = async (batch: StudioPage[]) => {
     const units = batch.flatMap((pg) => unitsOf.get(pg)!);
     let first: Awaited<ReturnType<typeof askMosaic>> | null = null;
-    for (let attempt = 1; attempt <= 2 && !first; attempt++) {
-      if (fatalError) return;
-      try {
-        first = await askMosaic(units);
-      } catch (e) {
-        if (attempt === 2 || isModelUnavailableError(e)) return fail(e, batch);
+    try {
+      first = await askMosaic(units);
+    } catch (e) {
+      if (ctx.signal?.aborted || isModelUnavailableError(e)) return fail(e, batch);
+      // Lote grande (ex.: 14 páginas densas) às vezes estoura ou vem sem JSON: divide em sub-mosaicos menores de até 4 trechos
+      if (units.length > 4) {
+        ctx.log(`Mosaico de ${units.length} trechos falhou (${(e as Error).message.slice(0, 80)}); redividindo em blocos de 4…`);
+        try {
+          const raws: any[] = [];
+          const read: (PageNote | null)[] = [];
+          const doubts: string[][] = [];
+          const newChars: any[] = [];
+          for (let s = 0; s < units.length; s += 4) {
+            const part = await askMosaic(units.slice(s, s + 4));
+            raws.push(...part.raws);
+            read.push(...part.read);
+            doubts.push(...part.doubts);
+            if (Array.isArray(part.newCharacters)) newChars.push(...part.newCharacters);
+          }
+          first = { raws, read, doubts, newCharacters: newChars };
+        } catch (e2) {
+          return fail(e2, batch);
+        }
+      } else {
+        try {
+          first = await askMosaic(units);
+        } catch (e2) {
+          return fail(e2, batch);
+        }
       }
     }
     if (!first || fatalError) return;
@@ -1144,66 +1227,128 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
         await readMosaic(batch);
         return progressed(batch.length);
       }
-      const parts: Part[] = [];
-      for (const [k, pg] of batch.entries()) parts.push(...(await pageParts(p, pg, k + 1, tmp)));
-      const refs = await portraitSheet(p, notes, cast, tmp);
-      const batchImages = refs ? [...parts.map((x) => x.image), refs.image] : parts.map((x) => x.image);
-      const legend = `${batch.length} página(s), ${parts.length} imagem(ns):\n` + parts
-        .map((x, k) => {
-          const total = parts.filter((y) => y.page === x.page);
-          return `Imagem ${k + 1} = página ${x.page}${total.length > 1 ? ` (fatia ${total.indexOf(x) + 1} de ${total.length}, de cima para baixo)` : ''}`;
-        })
-        .join('\n');
-      let got: any[] | null = null;
-      for (let attempt = 1; attempt <= 2 && !got; attempt++) {
-        if (fatalError) return;
-        try {
-          const raw = await llm.complete({
-            system: NOTES_SYSTEM + notesV2() + skillsPrompt('leitor') + framingPrompt(),
-            prompt: `${p.context ? `Obra: ${obraTexto(p, 8000)}\n` : ''}${castText(cast, chapterNames(batch[0]))}${prevContext(batch[0])}${legend}${refs ? portraitLegend(parts.length + 1, refs.names) : ''}`,
-            images: batchImages,
-            tier: 'small', // no Claude: Haiku (escolha do usuário: Haiku em tudo)
-            maxTokens: (700 + batch.length * (process.env.MANGA_NOTES_V1 ? 700 : 950)) * attempt,
-            temperature: 0.2,
-            signal: ctx.signal,
-          });
-          const out = extractJson(raw) as { pages?: any[]; newCharacters?: unknown };
-          got = Array.isArray(out.pages) ? out.pages : null;
-          if (!got) throw new Error('resposta sem "pages"');
-          consecutiveErrors = 0;
-          const added = mergeCast(cast, out.newCharacters);
-          if (added) {
-            writeCast(p.id, cast);
-            ctx.log(`Ficha de personagens: +${added} (${cast.slice(-added).map((c) => c.name).join(', ')}); ${cast.length} no total`);
-          }
-        } catch (e) {
-          if (ctx.signal?.aborted) throw e;
-          const msg = (e as Error).message;
-          if (isModelUnavailableError(e) || /não está logado|not logged in|auth/i.test(msg)) {
-            fatalError = new Error(`Leitura interrompida (API do Google indisponível / modelo ou login): ${msg.slice(0, 180)}`);
-            ctx.log(fatalError.message);
-            return;
-          }
-          if (attempt === 2) {
-            failed += batch.length;
-            consecutiveErrors++;
-            ctx.log(`Leitura das páginas ${batch.map((x) => p.pages.indexOf(x) + 1).join(', ')} falhou: ${msg.slice(0, 200)}`);
-            if (consecutiveErrors >= 3) {
-              fatalError = new Error(`Leitura interrompida após ${consecutiveErrors} lotes falhando seguidos (não vou pular páginas): ${msg.slice(0, 160)}`);
+      // Claude (Haiku/Sonnet), sem mosaico: as mesmas travas do mosaico — transcrever antes, conferir, reler só o que falhou.
+      // MANGA_READ_GUARD=0 volta ao jeito antigo. MANGA_READ_FIRST / MANGA_READ_REDO = haiku|sonnet: modelo da 1ª leitura e da releitura
+      // (padrão: Sonnet nas duas, medido 15/12: nota 8,8 contra 7,5 sem as travas; MANGA_READ_FIRST=haiku + MANGA_READ_REDO=sonnet = "escalada", mais barato e pior).
+      const guard = process.env.MANGA_READ_GUARD !== '0';
+      const stampOn = guard && process.env.MANGA_READ_STAMP !== '0';
+      const tierOf = (v?: string): 'small' | undefined => (v === 'haiku' ? 'small' : undefined);
+      const firstTier = tierOf(process.env.MANGA_READ_FIRST ?? 'sonnet');
+      const redoTier = process.env.MANGA_READ_REDO ? tierOf(process.env.MANGA_READ_REDO) : firstTier;
+      type Plain = { got: any[]; parts: Part[] };
+      const askPlain = async (list: StudioPage[], tier: 'small' | undefined, attempts: number, final: boolean): Promise<Plain | null> => {
+        const parts: Part[] = [];
+        for (const [k, pg] of list.entries()) parts.push(...(await pageParts(p, pg, k + 1, tmp, stampOn)));
+        const refs = await portraitSheet(p, notes, cast, tmp);
+        const batchImages = refs ? [...parts.map((x) => x.image), refs.image] : parts.map((x) => x.image);
+        const legend = (stampOn ? 'Cada imagem traz um selo preto "PAG n" no canto superior esquerdo: só pertence à página n o que está DENTRO da imagem com esse selo; não ponha nela nada das outras.\n' : '') + `${list.length} página(s), ${parts.length} imagem(ns):\n` + parts
+          .map((x, k) => {
+            const total = parts.filter((y) => y.page === x.page);
+            return `Imagem ${k + 1} = página ${x.page}${total.length > 1 ? ` (fatia ${total.indexOf(x) + 1} de ${total.length}, de cima para baixo)` : ''}`;
+          })
+          .join('\n');
+        for (let attempt = 1; attempt <= attempts; attempt++) {
+          if (fatalError) return null;
+          try {
+            const raw = await llm.complete({
+              system: NOTES_SYSTEM + notesV2() + skillsPrompt('leitor') + framingPrompt() + (guard ? PLAIN_RULES : ''),
+              prompt: `${p.context ? `Obra: ${obraTexto(p, 8000)}\n` : ''}${castText(cast, chapterNames(list[0]))}${prevContext(list[0])}${legend}${refs ? portraitLegend(parts.length + 1, refs.names) : ''}`,
+              images: batchImages,
+              tier,
+              ...(tier ? {} : { readModel: 'sonnet' }),
+              maxTokens: (700 + list.length * (guard ? 1250 : process.env.MANGA_NOTES_V1 ? 700 : 950)) * attempt,
+              temperature: guard ? 0.1 : 0.2,
+              signal: ctx.signal,
+            });
+            const out = extractJson(raw) as { pages?: any[]; newCharacters?: unknown };
+            if (!Array.isArray(out.pages)) throw new Error('resposta sem "pages"');
+            if (final) consecutiveErrors = 0;
+            const added = mergeCast(cast, out.newCharacters);
+            if (added) {
+              writeCast(p.id, cast);
+              ctx.log(`Ficha de personagens: +${added} (${cast.slice(-added).map((c) => c.name).join(', ')}); ${cast.length} no total`);
+            }
+            return { got: out.pages, parts };
+          } catch (e) {
+            if (ctx.signal?.aborted) throw e;
+            const msg = (e as Error).message;
+            if (isModelUnavailableError(e) || /não está logado|not logged in|auth/i.test(msg)) {
+              fatalError = new Error(`Leitura interrompida (API do Google indisponível / modelo ou login): ${msg.slice(0, 180)}`);
               ctx.log(fatalError.message);
+              return null;
+            }
+            if (attempt === attempts) {
+              if (!final) {
+                ctx.log(`Releitura falhou (${msg.slice(0, 120)}); mantida a primeira leitura`);
+                return null;
+              }
+              failed += list.length;
+              consecutiveErrors++;
+              ctx.log(`Leitura das páginas ${list.map((x) => p.pages.indexOf(x) + 1).join(', ')} falhou: ${msg.slice(0, 200)}`);
+              if (consecutiveErrors >= 3) {
+                fatalError = new Error(`Leitura interrompida após ${consecutiveErrors} lotes falhando seguidos (não vou pular páginas): ${msg.slice(0, 160)}`);
+                ctx.log(fatalError.message);
+              }
             }
           }
         }
-      }
-      if (got)
-        batch.forEach((pg, k) => {
-          const raw = got!.find((x) => Number(x?.page) === k + 1) ?? (got!.length === batch.length ? got![k] : null);
-          if (!raw) return void failed++;
-          notes[pg.id] = parsePage(raw, parts, k + 1, pg);
-          shortenNote(notes[pg.id], cast);
+        return null;
+      };
+      type Got = { raw: any; note: PageNote | null };
+      const toNotes = (list: StudioPage[], r: Plain): Got[] =>
+        list.map((pg, k) => {
+          const raw = r.got.find((x) => Number(x?.page) === k + 1) ?? (r.got.length === list.length ? r.got[k] : null);
+          if (!raw) return { raw: null, note: null };
+          const n = parsePage(raw, r.parts, k + 1, pg);
+          shortenNote(n, cast);
+          return { raw, note: n };
         });
-      // escrita síncrona: os lotes paralelos não se atropelam no arquivo, e o progresso fica salvo a cada lote
-      if (got) writeNotes(p.id, notes);
+      // conferência: travas do mosaico + fala igual à de página vizinha + nome sem base (devolve os motivos de dúvida por página)
+      const dlines = (n?: PageNote | null) => (n?.dialogue ?? '').split('\n').map((l) => plain(l.replace(/^[^:]*:/, ''))).filter((t) => t.length >= 14);
+      const judge = (list: StudioPage[], res: Got[]): string[][] => {
+        const doubts = checkMosaic(list.map((pg) => ({ pg, y0: 0, y1: pg.height })), res.map((r) => r.raw), res.map((r) => r.note));
+        res.forEach((r, k) => {
+          if (!r.note) return;
+          const mine = dlines(r.note);
+          if (mine.length) {
+            const nb = new Set<string>();
+            for (let j = k - 2; j <= k + 2; j++) if (j !== k && res[j]?.note) for (const t of dlines(res[j].note)) nb.add(t);
+            if (k < 2) for (const x of earlier(list[0]).slice(-2)) for (const t of dlines(notes[x.id])) nb.add(t);
+            if (mine.some((t) => nb.has(t))) doubts[k].push('fala igual à da página vizinha');
+          }
+          const swapped = guardNames(r.note, r.raw?.textos, cast, chapterNames(list[k]), (label) => Object.values(notes).filter((o) => o.dialogue.includes(`${label}:`) || o.characters.includes(label)).length);
+          if (swapped.length) ctx.log(`Página ${p.pages.indexOf(list[k]) + 1}: nome sem base trocado por "figurante" (${swapped.join(', ')})`);
+        });
+        return doubts;
+      };
+      const first = await askPlain(batch, firstTier, 2, true);
+      if (first) {
+        const res = toNotes(batch, first);
+        const doubts = guard ? judge(batch, res) : batch.map(() => [] as string[]);
+        const bad = guard ? res.map((_, k) => k).filter((k) => res[k].note && doubts[k].length && !doubts[k].every((d) => d === 'lote quase sem falas')) : [];
+        if (bad.length) ctx.log(`Travas: relendo ${bad.length} de ${batch.length} página(s) (${[...new Set(bad.flatMap((k) => doubts[k]))].join('; ')})`);
+        for (let i = 0; i < bad.length; i += 4) {
+          const idx = bad.slice(i, i + 4);
+          const grp = idx.map((k) => batch[k]);
+          const again = await askPlain(grp, redoTier, 1, false);
+          if (!again) continue;
+          const res2 = toNotes(grp, again);
+          const d2 = judge(grp, res2);
+          idx.forEach((k, j) => {
+            // fica a releitura, a não ser que tenha saído mais suspeita que a primeira
+            if (!res2[j].note || d2[j].length > doubts[k].length) return;
+            res[k] = res2[j];
+            doubts[k] = d2[j];
+          });
+        }
+        batch.forEach((pg, k) => {
+          const n = res[k].note;
+          if (!n) return void failed++;
+          notes[pg.id] = doubts[k].length ? { ...n, doubts: doubts[k] } : n;
+          if (doubts[k].length) ctx.log(`Conferir página ${p.pages.indexOf(pg) + 1}: ${doubts[k].join('; ')}`);
+        });
+        writeNotes(p.id, notes);
+      }
       progressed(batch.length);
   };
   try {
@@ -1217,7 +1362,8 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
         await readBatch(batches[next++]);
       }
     }
-    await Promise.all(
+    // espera TODOS os lotes antes de limpar a pasta: um erro cedo apagava a pasta em uso (ENOTEMPTY) e escondia a causa
+    const ends = await Promise.allSettled(
       Array.from({ length: Math.min(CONCURRENCY, batches.length) }, async () => {
         while (next < batches.length) {
           if (ctx.signal?.aborted) throw new Error('Cancelado');
@@ -1226,8 +1372,10 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
         }
       }),
     );
+    const bad = ends.find((e) => e.status === 'rejected');
+    if (bad) throw (bad as PromiseRejectedResult).reason;
   } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
+    fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
   }
   if (fatalError) throw fatalError;
   if (failed > 0) {

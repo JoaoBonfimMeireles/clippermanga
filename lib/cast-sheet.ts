@@ -25,7 +25,7 @@ import type { StudioProject } from './types';
 const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 export const keyOf = (s: string) => plain(s).replace(/[^a-z0-9]/g, '');
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const wordRe = (w: string, flags = 'gu') => new RegExp(`(?<![\\p{L}\\p{N}'’-])${esc(w)}(?![\\p{L}\\p{N}'’-])`, flags);
+export const wordRe = (w: string, flags = 'gu') => new RegExp(`(?<![\\p{L}\\p{N}'’-])${esc(w)}(?![\\p{L}\\p{N}'’-])`, flags);
 
 /** Nomes que já vazaram de exemplos de prompt para obras erradas (obra onde o nome é real → não conta). */
 const LEAKED: { names: string[]; realIn: RegExp }[] = [{ names: ['Seo Joo-heon', 'Joo-heon', 'Jooheon'], realIn: /tomb\s*raider/i }];
@@ -37,7 +37,7 @@ export function leakedNames(p: Pick<StudioProject, 'title' | 'series' | 'context
 /** Rótulo de descrição com hífen ("Figura-do-cabelo-claro", "Voz-oculta"), não nome ("Joo-heon", "Chan-seok"). */
 const HYPHEN_DESC = /^\p{Lu}\p{Ll}+(?:-\p{Ll}+){2,}$|^\p{Lu}\p{Ll}+-(?:d[oae]s?|com|da|de)-|^(?:Voz|Figura|Falante|Cabe[cç]a|Corpo|Criatura|Silhueta|Sombra|Moça|Rosto|Olhar|Homem|Mulher)-/u;
 /** Palavra comum que, sozinha, é descrição ou papel ("Encapuzado", "Cão", "Prisioneiras"), não nome. */
-const COMMON_WORD = /^(encapuzad|sorridente|c[aã]es?$|orcs?$|plateia|multid|idos[oa]|loir[oa]|barbud|moletom|prisioneir|careca|moren[oa]|ruiv[oa]|gord[oa]|magr[oa]|velh[oa]|jovem|guerreir|mag[oa]s?$|bruxa|anci[aã]|sacerdot|soldad|cavaleir|espectador|morador|alun[oa]|colega|professor[a]?$|chefe|l[ií]der$|guarda|serv[oa]|criad[oa]|monstr|dem[oô]ni|elf[oa]|an[aã]o|goblin|lob[oa]|tigre|drag[aã]o|fera|besta|rat[oa]$|gat[oa]$|p[aá]ssaro|esqueleto|zumbi|fantasma$|esp[ií]rito|sistema|voz|m[aã]e$|pai$|irm[aã]|ti[oa]$|av[oó]$|filh[oa]|beb[eê]|crian|menin|garot|mo[cç][oa]|senhor|dama$|rei$|rainha$|pr[ií]ncipe$|princesa$|duque|condes?a?$|bar[aã]o|lorde?$|mestre$|capit[aã]o$|general$|comandante$|oficial$|m[eé]dic[oa]$|don[oa]$|bra[cç]o|m[aã]os?$|rosto|olhos?$|vil[aã]o|her[oó]i|inimig|assassin|bandid|ladr[aã]o|mercador|vendedor|cliente|atendente|recepcionista|caçador|ca[cç]adora|policial|detetive|enfermeir|cientista|diretor|secret[aá]ri|empregad|motorista|segurança|lutador|espadachim|arqueir|lanceir|escudeir|ferreir|cozinheir|estudante|veterano|novato|rival|aliad|desconhecid|misterios|mascarad|ferid|caíd|morto|morta|sombr|silhueta|figura|vulto|corpo|cabe[cç]a|nobre|assistente|interlocutor|herdeir|gatinh|filhot|valent|examinador|cobrador|s[eê]nior|grupo|alunos|colegas|guardas|homens|mulheres|pessoas|capa$|manto|casaco|jaqueta|terno|armadura|m[aá]scara|chap[eé]u|capuz|cachecol|uniforme)/i;
+const COMMON_WORD = /^(encapuzad|sorridente|c[aã]es?$|orcs?$|plateia|multid|idos[oa]|loir[oa]|barbud|moletom|prisioneir|careca|moren[oa]|ruiv[oa]|gord[oa]|magr[oa]|velh[oa]|jovem|guerreir|mag[oa]s?$|bruxa|anci[aã]|sacerdot|soldad|cavaleir|espectador|morador|alun[oa]|colega|professor[a]?$|chefe|l[ií]der$|guarda|serv[oa]|criad[oa]|monstr|dem[oô]ni|elf[oa]|an[aã]o|goblin|lob[oa]|tigre|drag[aã]o|fera|besta|rat[oa]$|gat[oa]$|p[aá]ssaro|esqueleto|zumbi|fantasma$|esp[ií]rito|sistema|voz|m[aã]e$|pai$|irm[aã]|ti[oa]$|av[oó]$|filh[oa]|beb[eê]|crian|menin|garot|mo[cç][oa]|senhor|dama$|rei$|rainha$|pr[ií]ncipe$|princesa$|duque|condes?a?$|bar[aã]o|lorde?$|mestre$|capit[aã]o$|general$|comandante$|oficial$|m[eé]dic[oa]$|don[oa]$|bra[cç]o|m[aã]os?$|rosto|olhos?$|vil[aã]o|her[oó]i|inimig|assassin|bandid|ladr[aã]o|mercador|vendedor|cliente|atendente|recepcionista|caçador|ca[cç]adora|policial|detetive|enfermeir|cientista|diretor|secret[aá]ri|empregad|motorista|segurança|lutador|espadachim|arqueir|lanceir|escudeir|ferreir|cozinheir|estudante|veterano|novato|rival|aliad|desconhecid|misterios|mascarad|ferid|caíd|morto|morta|sombr|silhueta|figura|vulto|corpo|cabe[cç]a|nobre|assistente|interlocutor|herdeir|gatinh|filhot|valent|examinador|cobrador|s[eê]nior|grupo|alunos|colegas|guardas|homens|mulheres|pessoas|capa$|manto|casaco|jaqueta|terno|armadura|m[aá]scara|chap[eé]u|capuz|cachecol|uniforme|gorro|tanque$|kendo)/i;
 /** Título antes do nome ("Professor Martin", "CEO Kwon", "Coronel Yanggi"): o nome é o que vem depois. */
 export const TITLE_WORD = /^(professor[a]?|ceo|mestre|rei|rainha|capit[aã]o|sr\.?|sra\.?|srta\.?|senhor[a]?|dona?|dame|sir|lady|lorde?|pr[ií]ncipe|princesa|coronel|general|comandante|l[ií]der|irm[aã]o?|baronesa|bar[aã]o|duque(?:sa)?|conde(?:ssa)?|oficial|doutor[a]?|dr\.?|dra\.?|tio|tia|av[oó]|chefe|diretor[a]?|presidente|imperador|imperatriz|santa?|s[aã]o|anci[aã]o?|elder|tenente|sargento|cabo|agente|detetive|padre|madre)$/i;
 export const isRealName = (n: string) => {
@@ -62,7 +62,9 @@ export function sameName(a: string, b: string): boolean {
   // erro de leitura numa letra do mesmo nome ("Berge Deias"/"Berge Deyas", "Kaede Jespine"/"Kaede Zespine")
   if (wa.length === wb.length && wa.length >= 2) {
     const diff = wa.map((w, i) => [w, wb[i]] as const).filter(([x, y]) => keyOf(x) !== keyOf(y));
-    if (diff.length === 1 && Math.min(diff[0][0].length, diff[0][1].length) >= 4 && lev(keyOf(diff[0][0]), keyOf(diff[0][1])) <= (diff[0][0].length >= 7 ? 2 : 1)) return true;
+    // letra a mais ou a menos no FIM não é erro de leitura: é outro nome (os irmãos "Dong-suk" e "Dong-su")
+    const [x, y] = diff.length === 1 ? [keyOf(diff[0][0]), keyOf(diff[0][1])] : ['', ''];
+    if (diff.length === 1 && x.startsWith(y) === false && y.startsWith(x) === false && Math.min(diff[0][0].length, diff[0][1].length) >= 4 && lev(keyOf(diff[0][0]), keyOf(diff[0][1])) <= (diff[0][0].length >= 7 ? 2 : 1)) return true;
   }
   const [s, l] = wa.length < wb.length ? [wa, wb] : [wb, wa];
   // "Chu Xin" = "Li Chuxin" (sobrenome a mais na frente, nome com ou sem espaço)
@@ -180,7 +182,7 @@ const ELENCO_SYSTEM = `Você organiza o ELENCO de uma obra de mangá/manhwa/webt
 
 Devolva:
 - "protagonist": o protagonista (quem a história acompanha; na narração ele é "eu"). Só UM. "name" = nome completo, "short" = como chamar (nome próprio sem sobrenome), "aliases" = outras grafias, apelidos e rótulos usados para ele. Se ele muda de corpo/identidade (regressão, reencarnação, possessão), liste em "identities" cada nome com a página em que passa a valer.
-- "characters": o elenco com nome próprio (sem o protagonista), dos mais importantes para os menos: "name" (completo), "short" (o nome próprio pelo qual a obra o chama, nunca o sobrenome sozinho: "Sobrenome Fulano" → "Fulano"; nome próprio de 1-2 letras fica com o nome inteiro), "aliases", "look" (aparência para reconhecer, até 15 palavras). Junte grafias diferentes da mesma pessoa (Chan-seok = Chanseok). Descrição não é nome: "Figura Chifre", "Garoto de agasalho" nunca entram aqui.
+- "characters": o elenco com nome próprio (sem o protagonista), dos mais importantes para os menos: "name" (completo), "short" (o nome próprio pelo qual a obra o chama, nunca o sobrenome sozinho: "Sobrenome Fulano" → "Fulano"; nome próprio de 1-2 letras fica com o nome inteiro), "aliases", "look" (aparência para reconhecer, até 15 palavras). Junte grafias diferentes da mesma pessoa (Chan-seok = Chanseok). Parentes com nomes parecidos ("Dong-suk" e o irmão "Dong-su") são pessoas DIFERENTES: cada um é um personagem, nunca apelido do outro. Descrição não é nome: "Figura Chifre", "Garoto de agasalho" nunca entram aqui.
 - "map": rótulos das anotações que são, com certeza razoável, um personagem com nome: {"label":"rótulo exato","name":"short do personagem","de":página,"ate":página}. "de"/"ate" limitam as páginas (omita se vale para a obra toda). Só com evidência: o rótulo aparece nas mesmas páginas/conversas que o nome, a aparência bate com a ficha, alguém chama a pessoa pelo nome, ela se apresenta, ou é o protagonista falando de si. Rótulos genéricos usados para pessoas diferentes ("Ele", "Ela", "figurante", "Voz de homem", "Guarda") só com "de"/"ate" curtos, numa conversa em que claramente é a mesma pessoa. Na dúvida, não mapeie.
 - "wrong": nomes usados nas anotações que não pertencem a esta obra (vieram de outra) ou foram inventados: {"name":"nome errado","to":"short certo ou \\"\\" se não der para saber","de":página,"ate":página}.
 Responda SOMENTE JSON:
@@ -555,6 +557,17 @@ function portraitPicks(p: StudioProject, notes: Record<string, PageNote>, cast: 
         const area = (box.x1 - box.x0) * (box.y1 - box.y0);
         if (w < 160 || h < 160 || h / w > 1.8 || w / h > 1.8 || area > 0.45) continue;
         // ele falando nessa página (quadro de conversa = rosto visível); golpe/impacto 9+ costuma ser efeito, não rosto
+        const objectLike = /espada|arma\b|objeto|livro|anel|cajado|lan[cç]a|caixa|criatura|monstro|esp[ií]rito|bicho/i.test(c.look ?? '');
+        if (objectLike) {
+          // objeto/criatura: o balão em que ele "fala" não mostra ele; vale o quadro de ação/cena que o cita pelo nome
+          const direct = wordRe(castShort(c), 'iu').test(q.what);
+          const sc = (direct ? 3 : 0) + (q.kind === 'action' || q.kind === 'scene' ? 2 : 0) + (q.kind === 'dialogue' ? -2 : 0) + q.impact * 0.1;
+          if (direct && sc > bestScore) {
+            bestScore = sc;
+            best = { name: castShort(c), file: path.join(projectDir(p.id), pg.file), w: pg.width, h: pg.height, box, score: sc };
+          }
+          continue;
+        }
         const speaks = mine.some((m) => n.dialogue.split('\n').some((l) => l.startsWith(`${m}:`)));
         const score = (q.kind === 'dialogue' ? 3 : q.kind === 'reaction' ? 2 : 0) + (speaks ? 2 : 0) + (n.characters.length <= 2 ? 1 : 0) + (q.impact >= 9 ? -2 : 0) + (/\b(rosto|close|sorri|fala|olha|express)/i.test(q.what) ? 2 : 0) - (/\b(brilho|luz|clar[aã]o|explos|sombra|silhueta|de costas|olho)\b/i.test(q.what) ? 3 : 0);
         if (score > bestScore) {
@@ -572,8 +585,13 @@ function portraitPicks(p: StudioProject, notes: Record<string, PageNote>, cast: 
  * Banco de retratos da série (projetos/_series/<chave>-retratos/): o melhor retrato de cada personagem fica guardado e serve às
  * outras partes. A parte 2 em diante já manda retratos desde o primeiro lote, antes de ter páginas lidas.
  */
-type Bank = Record<string, { name: string; file: string; score: number; from: string }>;
+type Bank = Record<string, { name: string; file: string; score: number; from: string; v?: number }>;
 const bankDir = (p: StudioProject) => path.join(studioDir(), '_series', `${seriesKey(p)}-retratos`);
+/** Retratos guardados da série, para a tela (arquivo absoluto de cada um). */
+export function portraitBank(p: StudioProject): { key: string; name: string; file: string }[] {
+  const dir = bankDir(p);
+  return Object.entries(readBank(p)).map(([key, v]) => ({ key, name: v.name, file: path.join(dir, path.basename(v.file)) })).filter((x) => fs.existsSync(x.file));
+}
 function readBank(p: StudioProject): Bank {
   try {
     return JSON.parse(fs.readFileSync(path.join(bankDir(p), 'index.json'), 'utf8')) as Bank;
@@ -581,19 +599,50 @@ function readBank(p: StudioProject): Bank {
     return {};
   }
 }
-function saveToBank(p: StudioProject, name: string, cell: string, score: number) {
+function saveToBank(p: StudioProject, name: string, cell: string, score: number, force = false) {
   try {
     const bank = readBank(p);
     const k = keyOf(name);
-    if (bank[k] && bank[k].score > score) return;
+    if (!force && bank[k] && bank[k].score > score) return;
     fs.mkdirSync(bankDir(p), { recursive: true });
     const file = `${k}.jpg`;
     fs.copyFileSync(cell, path.join(bankDir(p), file));
-    bank[k] = { name, file, score, from: p.id };
+    bank[k] = { name, file, score, from: p.id, ...(force ? { v: 2 } : {}) };
     fs.writeFileSync(path.join(bankDir(p), 'index.json'), JSON.stringify(bank, null, 1));
   } catch {
     /* banco é só ajuda */
   }
+}
+
+
+const portraitTried = new Set<string>();
+/** Retratos que faltam no banco da série, recortados das páginas já lidas (sem IA, sem rótulo). Uma tentativa por projeto por sessão. */
+export async function ensurePortraits(p: StudioProject): Promise<number> {
+  if (portraitTried.has(p.id) || process.env.MANGA_RETRATOS === '0') return 0;
+  portraitTried.add(p.id);
+  const notes = readNotes(p.id);
+  const cast = readCast(p.id);
+  const bank = readBank(p);
+  const stale = (k: string) => bank[k]?.from === p.id && bank[k].v !== 2; // feitos pela primeira versão (podiam ser balão de fala)
+  const picks = portraitPicks(p, notes, cast).filter((x) => !bank[keyOf(x.name)] || bank[keyOf(x.name)].score < x.score || stale(keyOf(x.name)));
+  let made = 0;
+  const tmp = path.join(projectDir(p.id), '.progress');
+  fs.mkdirSync(tmp, { recursive: true });
+  for (const [i, x] of picks.entries()) {
+    const cx = Math.round(x.box.x0 * x.w), cy = Math.round(x.box.y0 * x.h);
+    const cw = Math.max(16, Math.round((x.box.x1 - x.box.x0) * x.w)), ch = Math.max(16, Math.round((x.box.y1 - x.box.y0) * x.h));
+    const f = path.join(tmp, `retrato_tela_${i}.jpg`);
+    try {
+      await runFfmpeg(['-y', '-i', x.file, '-vf', `crop=${cw}:${ch}:${cx}:${cy},scale=240:240:force_original_aspect_ratio=increase,crop=240:240`, '-q:v', '4', '-frames:v', '1', f]);
+      saveToBank(p, x.name, f, x.score, true);
+      made++;
+    } catch {
+      /* retrato é só ajuda */
+    } finally {
+      fs.rmSync(f, { force: true });
+    }
+  }
+  return made;
 }
 
 const sheetCache = new Map<string, LLMImage | null>();
@@ -622,12 +671,14 @@ export async function portraitSheet(p: StudioProject, notes: Record<string, Page
   const fontArg = process.platform === 'win32' && fs.existsSync('C:/Windows/Fonts/arialbd.ttf') ? "fontfile='C\\:/Windows/Fonts/arialbd.ttf':" : '';
   const cells: string[] = [];
   let own = 0;
+  // nome único por chamada: os lotes leem em paralelo na mesma pasta temporária e um apagava o retrato do outro (EBUSY)
+  const call = crypto.randomUUID().slice(0, 8);
   try {
     for (const [i, x] of picks.entries()) {
       const cx = Math.round(x.box.x0 * x.w), cy = Math.round(x.box.y0 * x.h);
       const cw = Math.max(16, Math.round((x.box.x1 - x.box.x0) * x.w)), ch = Math.max(16, Math.round((x.box.y1 - x.box.y0) * x.h));
       const label = x.name.replace(/[':\\]/g, ' ');
-      const f = path.join(tmp, `retrato_${i}.jpg`);
+      const f = path.join(tmp, `retrato_${call}_${i}.jpg`);
       const vf = [
         `crop=${cw}:${ch}:${cx}:${cy}`,
         `scale=${PORTRAIT}:${PORTRAIT}:force_original_aspect_ratio=decrease`,
@@ -644,7 +695,7 @@ export async function portraitSheet(p: StudioProject, notes: Record<string, Page
     const cols = Math.min(4, cells.length);
     const rows = Math.ceil(cells.length / cols);
     const layout = cells.map((_, i) => `${(i % cols) * PORTRAIT}_${Math.floor(i / cols) * (PORTRAIT + LABEL_H)}`).join('|');
-    const out = path.join(tmp, `retratos_${crypto.randomUUID().slice(0, 8)}.jpg`);
+    const out = path.join(tmp, `retratos_${call}.jpg`);
     const filter =
       cells.length === 1
         ? 'null'

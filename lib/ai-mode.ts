@@ -1,6 +1,6 @@
 // Modo de IA escolhido no header: quem faz o quê quando uma das duas assinaturas (Claude / Google Antigravity) acaba.
 //   default     — padrão: Google (Gemini) lê as imagens; Claude faz roteiro, validação e o resto.
-//   claude-only — Google sem limite: tudo vai para o Claude (leitura de imagens com Haiku).
+//   claude-only — Google sem limite: tudo vai para o Claude (leitura das páginas e roteiro com Sonnet).
 //   google-only — Claude sem limite: tudo vai para o Google (texto/roteiro com o Gemini equiparado ao Sonnet).
 // O modo fica em disco (projetos/.ai-mode.json) para valer em qualquer job e sobreviver a reinícios.
 // Nunca troca sozinho: o header só avisa em vermelho que acabou o limite e quem decide é o usuário.

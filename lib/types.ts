@@ -167,6 +167,8 @@ export interface StudioProject {
   scrollEdit?: boolean;
   /** Modo automático (roteiro → edição → validação → render): fica salvo no projeto e é o SERVIDOR que emenda os passos (lib/jobs.ts), então vale mesmo com a tela fechada ou recarregada. */
   auto?: boolean;
+  /** Check da tela: quando o próximo render terminar bem, gera título/descrição/tags e os shorts. Vale uma vez (o servidor desmarca). */
+  publishAfterRender?: boolean;
   /** Quantos capítulos baixados entram nos processos (roteiro, edição, validação, render), em ordem de capítulo. Vazio = todos. Os demais ficam estacionados (`parked`) e voltam ao aumentar o número ou na próxima parte (lib/chapter-limit.ts). */
   chapterLimit?: number;
   /** Último link usado para baixar capítulos (um por linha, pode ter {n}). */
@@ -241,6 +243,8 @@ export interface ShortInfo {
   file: string;
   duration: number;
   at: string;
+  /** Legenda pt-BR (.srt) com os tempos deste short: baixa junto e vai como faixa de legenda no YouTube. */
+  srt?: string;
   /** Gancho falado e manchete do plano (ver PlanItem). */
   hookText?: string;
   bannerText?: string;
@@ -250,10 +254,8 @@ export interface ShortInfo {
 
 export interface PublishInfo {
   title: string;
-  /** Três títulos diferentes para teste A/B (cada um já com [capítulos] no fim). */
+  /** Três títulos diferentes para teste A/B (cada um já com " - Parte N", se for série). */
   titles?: string[];
-  /** Capítulos que o vídeo cobre, usados no [ ] do título (ex.: "1-2"). */
-  chapters?: string;
   description: string;
   tags: string[];
   /** Thumbs geradas (relativas à pasta do projeto). ai = gerada por modelo de imagem; montagem = página do mangá + texto. */

@@ -16,6 +16,9 @@ import { studioDir } from './store';
 import { supervise } from './review';
 import { createOmniRouteLLM, fmtWait, omniConfigured, OmniRouteError } from './omniroute';
 import { getAiMode, markExhausted, markWorking, type AiProviderKey } from './ai-mode';
+import { applyClaudeAccount, withClaudeAccounts } from './claude-accounts';
+
+applyClaudeAccount(); // com 2+ pastas ~/.claude-*: já começa na conta livre (vale também para quem chama o CLI direto)
 
 export interface MangaLLMOptions {
   /** false = nunca usa reserva paga (Claude): sem modelo grátis, lança erro de limite (o job espera). Padrão: true. */
@@ -64,7 +67,7 @@ function managerClaudeProvider(): LLMProvider | null {
   try {
     const s = getAppSettings();
     const cc = createLLM({ ...s, aiProvider: 'claude-code', claudeCodeModel: 'opus' }, 'select');
-    if (cc) return cc;
+    if (cc) return withClaudeAccounts(cc);
   } catch {
     /* tenta fallback */
   }
@@ -222,8 +225,11 @@ function createAgyInstance(): AntigravityProvider | null {
   return new AntigravityProvider(getAntigravityModel(), getAntigravityEffort());
 }
 
+/** O filtro de segurança do modelo recusou o pedido (acontece em falso positivo com história de mangá): esperar não resolve. */
+export const isRefusalError = (e: unknown) => /can.t help with this|legal\/aup|usage policy/i.test((e as Error)?.message ?? '');
+
 /** Erro de limite/cota do plano (Claude, OmniRoute, etc.): esperar resolve, trocar de página não. */
-export const isQuotaError = (e: unknown) => /limite|limit|quota|cota|429|rate|esgot|exhaust|usage/i.test((e as Error)?.message ?? '');
+export const isQuotaError = (e: unknown) => !isRefusalError(e) && /limite|limit|quota|cota|429|rate|esgot|exhaust|usage/i.test((e as Error)?.message ?? '');
 
 const QUICK_RETRIES = 3;
 const QUICK_WAIT_MS = 10_000;
@@ -340,7 +346,8 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
   };
 
   const useBackup = async (req: LLMRequest, reason: string, retryIn?: number): Promise<string> => {
-    if (opts.noClaude) {
+    // Se o usuário escolheu explicitamente "Só Claude" no header, permite usar o Claude em qualquer etapa
+    if (opts.noClaude && getAiMode() !== 'claude-only') {
       throw new Error(`Cota do Antigravity esgotada; esta etapa não usa o seu Claude (${reason.slice(0, 160)})`);
     }
     if (backup === undefined) {
@@ -372,7 +379,19 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
     current = b;
     if (paid) paidCalls++;
     const before = { ...b.usage };
-    const out = await b.complete(req);
+    // duas contas do Claude (pastas ~/.claude-*): troca quando uma enche e repete quando o claude.exe cai
+    withClaudeAccounts(b);
+    const run = (r: LLMRequest) => b.complete(r);
+    let out: string;
+    try {
+      out = await run(req);
+    } catch (e) {
+      // o modelo pequeno recusou: repete UMA vez no modelo principal (Sonnet), que avalia o pedido de novo
+      if (req.signal?.aborted || req.tier !== 'small' || !isRefusalError(e)) throw e;
+      notice?.(`${modelLabel} recusou este pedido (filtro de segurança); repetindo com ${b.model}`);
+      if (paid) paidCalls++;
+      out = await run({ ...req, tier: undefined });
+    }
     usage.calls++;
     addUsage(usage, b.usage, before);
     return out;
@@ -461,6 +480,8 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
       // - Roteiro / Narração (texto sem tier): Claude pessoal do usuário -> Sonnet
       // - Edição / Estilo / Contexto (texto com tier 'small'): Claude pessoal do usuário -> Haiku
       const claudeCall = async (r: LLMRequest, roleModel: string) => {
+        // teste Haiku x Sonnet (MANGA_SMALL_MODEL=sonnet): o que iria no Haiku (leitura de imagens, edição) vai no Sonnet
+        if (process.env.MANGA_SMALL_MODEL === 'sonnet' && r.tier === 'small') { r = { ...r, tier: undefined }; roleModel = 'sonnet'; }
         if (backup === undefined) {
           backup = createLLM({ ...getAppSettings(), aiProvider: 'claude-code', claudeCodeModel: 'sonnet' }, 'edit') ?? makeBackup();
           if (backup) backup.onNotice = notice;
@@ -480,7 +501,9 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
       }
       if (mode === 'claude-only') {
         // Google sem limite → Claude faz tudo; a leitura de imagens vai no Haiku
-        const out = await claudeCall(isVision ? { ...req, tier: 'small' } : req, isVision || req.tier === 'small' ? 'haiku' : isManager ? 'opus' : 'sonnet');
+        // a leitura de páginas pede Sonnet (readModel) quando quer; o resto da visão segue no Haiku
+        const readSonnet = isVision && (req as { readModel?: string }).readModel === 'sonnet';
+        const out = await claudeCall(isVision && !readSonnet ? { ...req, tier: 'small' } : req, readSonnet ? 'sonnet' : isVision || req.tier === 'small' ? 'haiku' : isManager ? 'opus' : 'sonnet');
         if (out != null) return out;
       }
 

@@ -173,8 +173,16 @@ export async function resolveSpeakers(p: StudioProject, llm: LLMProvider, ctx: J
     for (const l of ls) if (!n.characters.some((x) => keyOf(x) === keyOf(l.label))) n.characters.push(l.label);
   }
   if (changed.length) writeNotes(p.id, notes);
+  // falas em que o modelo ficou em dúvida (confiança < 4 ou "z"): nunca viram nome por palpite; vão para o painel de nomes do editor
+  const unsure: { page: number; label: string; text: string; candidates: string[] }[] = [];
+  for (const l of work) {
+    const r = pick.get(l.id);
+    if (r && r.conf >= 4 && r.letter !== 'z') continue;
+    const c = r && r.letter !== 'z' ? cast[letters.indexOf(r.letter)] : undefined;
+    unsure.push({ page: l.page, label: l.label, text: l.text.slice(0, 160), candidates: c ? [shortOf.get(c)!] : [] });
+  }
   fs.mkdirSync(path.dirname(fileOf(p.id)), { recursive: true });
-  fs.writeFileSync(fileOf(p.id), JSON.stringify({ sig: failed ? '' : sigOf(notes), at: new Date().toISOString(), vagas: lines.length, changed }, null, 1));
+  fs.writeFileSync(fileOf(p.id), JSON.stringify({ sig: failed ? '' : sigOf(notes), at: new Date().toISOString(), vagas: lines.length, changed, unsure }, null, 1));
   ctx.log(`Falantes sem nome: ${changed.length} de ${work.length} fala(s) ganharam nome (confiança 4-5); o resto ficou como estava`);
   return changed.length;
 }

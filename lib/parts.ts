@@ -1,4 +1,4 @@
-import { obraTexto } from './obra';
+import { obraBloco } from './obra';
 // PARTES de uma série: cada projeto pode ser "a parte N" de uma obra (ex.: parte 3 = capítulos 16-22).
 //  - Gancho de ABERTURA: "esta é a parte N", um resumo curto do que houve nas partes anteriores (para quem não viu) e o aviso de que o link está na descrição.
 //  - Gancho de FECHAMENTO: deixa no ar o que vem na parte N+1.
@@ -22,7 +22,7 @@ import { listProjects, projectDir, readProject, updateProject } from './store';
 import { cleanSpeechText } from './speech-text';
 import { replaceTexts, withoutTold } from './repeats';
 import { chaptersInOrder } from './timeline';
-import { forgetRemovedHooks, HOOK_INTRO_ID, HOOK_OUTRO_ID, isHook, partNumber, syncHookShots } from './part-hooks';
+import { dropPartOneNotice, forgetRemovedHooks, HOOK_INTRO_ID, HOOK_OUTRO_ID, isHook, partNumber, syncHookShots } from './part-hooks';
 import type { StudioProject } from './types';
 
 export { forgetRemovedHooks, HOOK_INTRO_ID, HOOK_OUTRO_ID, isHook, partNumber, syncHookShots };
@@ -45,7 +45,7 @@ export function seriesParts(p: StudioProject): StudioProject[] {
 const SYSTEM_HOOKS = `Você escreve os dois GANCHOS de uma PARTE de um vídeo narrado de mangá, narrados em primeira pessoa pelo protagonista, em português do Brasil. A série é publicada em partes (parte 1, parte 2, parte 3...), cada uma com vários capítulos.
 Recebe: o número da parte, a memória do que as partes anteriores contaram, o resumo dos capítulos DESTA parte e as últimas frases narradas.
 Escreva:
-- "intro": a ABERTURA. Se N = 1: curta e direta, entre 12 e 17 palavras (de 5 a 7 segundos de fala), uma ou duas frases; apresente a história e o protagonista de forma simples e empolgante, sem falar de partes anteriores nem de link. Se N > 1: é um RESUMO DA PARTE ANTERIOR, entre 25 e 35 palavras (cerca de 12 a 16 segundos de fala): diga que esta é a parte N, conte em poucas frases o que aconteceu na parte anterior (a situação de partida, o acontecimento principal, como o protagonista chegou ao ponto em que está) e termine com o gancho da parte anterior, para o espectador querer rever a parte anterior. Use os resumos das partes anteriores que você recebe; não invente fatos. Nunca passe de 35 palavras. A abertura é falada logo ANTES do começo da narração e precisa COMPLEMENTAR esse começo: nunca repita nem reescreva com outras palavras o que ele já diz; traga outro ângulo (a situação, o que está em jogo) e emende nele.
+- "intro": a ABERTURA. Se N = 1: curta e direta, entre 12 e 17 palavras (de 5 a 7 segundos de fala), uma ou duas frases; apresente o protagonista pelo acontecimento concreto que vira a vida dele, de forma simples e empolgante. NUNCA diga "esta é a parte 1" e não fale de partes anteriores nem de link. Se N > 1: é um RESUMO DA PARTE ANTERIOR, entre 25 e 35 palavras (cerca de 12 a 16 segundos de fala): diga que esta é a parte N, conte em poucas frases o que aconteceu na parte anterior (a situação de partida, o acontecimento principal, como o protagonista chegou ao ponto em que está) e termine com o gancho da parte anterior, para o espectador querer rever a parte anterior. Use os resumos das partes anteriores que você recebe; não invente fatos. Nunca passe de 35 palavras. A abertura é falada logo ANTES do começo da narração e precisa COMPLEMENTAR esse começo: nunca repita nem reescreva com outras palavras o que ele já diz; traga outro ângulo (a situação, o que está em jogo) e emende nele.
 - "outro": o FECHAMENTO, curto (30 a 50 palavras). Deixe um gancho forte: a tensão no ar no final desta parte, uma pergunta, o que está em jogo, e anuncie que a história continua na parte N+1, convidando a não perder. Use SÓ o que está nos resumos e nas últimas frases (nada inventado nem adiantado além do gancho que as páginas já deixam). Sem soar robótico nem clichê.
 Ambos são falas contínuas (sem listas, sem emojis, sem marcações) e seguem o jeito de narrar abaixo.
 ${NARRATOR_STYLE}
@@ -101,18 +101,19 @@ export async function generateHooks(projectId: string, ctx: JobCtx, opts: { llm?
   const memory = seriesPrompt(p, 6000) || (readSeries(p)?.bible ?? '').slice(0, 4000);
   const raw = await llm.complete({
     system: SYSTEM_HOOKS,
-    prompt: `Parte: ${n}\n${p.context ? `Obra: ${obraTexto(p)}\n` : ''}${memory ? `${memory}\n` : ''}${prevChapters ? `Resumo dos capítulos das partes anteriores:\n${prevChapters}\n` : ''}Capítulos DESTA parte:\n${mine}\nComeço da narração desta parte: "${first}"\nÚltimas frases narradas desta parte: "${last}"`,
+    prompt: `Parte: ${n}\n${obraBloco(p)}${memory ? `${memory}\n` : ''}${prevChapters ? `Resumo dos capítulos das partes anteriores:\n${prevChapters}\n` : ''}Capítulos DESTA parte:\n${mine}\nComeço da narração desta parte: "${first}"\nÚltimas frases narradas desta parte: "${last}"`,
     maxTokens: 1200,
     temperature: 0.7,
     signal: ctx.signal,
   });
   const out = extractJson(raw) as { intro?: string; outro?: string };
   let draft = cleanSpeechText(String(out.intro ?? '')).trim();
+  if (n === 1) draft = dropPartOneNotice(draft);
   let cut: string[] = [];
   if (draft && opts.only !== 'outro') ({ intro: draft, cut } = await reviewIntro(llm, draft, body.slice(0, 4), opts.cuttable ?? new Set(), ctx));
   const dropped = body.filter((s) => cut.includes(s.id));
   const told = body.filter((s) => !cut.includes(s.id)).map((s) => s.text);
-  const intro = withoutTold(draft, told).trim();
+  const intro = withoutTold(n === 1 ? dropPartOneNotice(draft) : draft, told).trim();
   const outro = withoutTold(cleanSpeechText(String(out.outro ?? '')).trim(), [...told, intro]).trim();
   if (!intro && !outro) throw new Error('A IA não devolveu os ganchos; rode de novo');
   updateProject(projectId, (cur) => {
@@ -205,7 +206,7 @@ async function joinTexts(last: StudioProject, parts: StudioProject[], ctx: JobCt
   const llm = jobLLM(ctx);
   const raw = await llm.complete({
     system: SYSTEM_JOIN,
-    prompt: `Obra: ${(last.series?.trim() || last.title)}\n${last.context ? `Sobre a obra: ${obraTexto(last)}\n` : ''}Partes juntadas: ${parts.map(partName).join(' + ')}\nResumo dos capítulos:\n${chapters}\nComeço da narração: "${start}"\nÚltimas frases narradas: "${end}"`,
+    prompt: `Obra: ${(last.series?.trim() || last.title)}\n${obraBloco(last)}Partes juntadas: ${parts.map(partName).join(' + ')}\nResumo dos capítulos:\n${chapters}\nComeço da narração: "${start}"\nÚltimas frases narradas: "${end}"`,
     maxTokens: 900,
     temperature: 0.7,
     signal: ctx.signal,

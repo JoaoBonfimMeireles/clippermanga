@@ -18,6 +18,8 @@ import { lockedSet } from './lock';
 import { avoidAds, findPromo, findRepeatedEnds } from './promo';
 import { enforceProject } from './crop-enforce';
 import { readNotes } from './page-notes';
+import { dedupeScenes } from './scene-dedupe';
+import { cleanSpeechText } from './speech-text';
 import { projectDir, readProject, updateProject } from './store';
 import type { JobCtx } from './jobs';
 import type { Rect, Shot, StudioPage } from './types';
@@ -28,7 +30,7 @@ falas narradas enquanto a página aparece. Para cada fala escolha o que mostrar:
 - "q": [n] um quadro, ou [n, m] do quadro n até o m juntos numa imagem só (cena geral);
 - "same": true = repete exatamente a imagem da fala anterior.
 COMO DECIDIR, nesta ordem:
-1. A fala continua o MESMO momento da anterior (reação, comentário, pensamento, explicação, resposta da mesma conversa, algo citado que não tem quadro próprio)? "same": true. O normal é de 2 a 4 falas por imagem: não faça um recorte novo a cada fala.
+1. Prefira um quadro distinto ([n]) sempre que houver um que combine com a fala. Só use "same": true se a fala continuar exatamente o mesmo momento da anterior E não houver outro quadro da página que mostre esse instante; nunca repita a mesma imagem em 3 ou mais falas seguidas.
 2. A fala traz momento, personagem ou ação NOVA? O quadro que mostra isso: [n]. A imagem tem que mostrar o que a fala diz, nunca outro momento nem um quadro adiante na história.
 3. Dois quadros vizinhos mostram o MESMO instante e se completam (encarar + reação, golpe + queda, grupo + provocação), ou a fala é uma explicação geral da cena? Junte: [n, m]. Quadro marcado "baixo" fica muito ampliado sozinho: se o vizinho é do mesmo momento, junte os dois. Nunca junte momentos diferentes, janela de sistema com cena, nem mais de 3 quadros.
 4. Nunca um quadro que é só balão, caixa de texto, logo ou título: se há imagem da cena por perto (o quadro vizinho, ou a imagem anterior/seguinte), use ela no lugar do balão. Só destaque o balão quando ele é a própria cena (carta, tela de sistema, anúncio) e nada o substitui. "(sem descrição)" costuma ser isso: evite se houver quadro descrito ou der para repetir. Janela de sistema só quando a fala é sobre o sistema.
@@ -194,5 +196,19 @@ export async function restyleProject(projectId: string, ctx: JobCtx, opts: { tid
   ctx.log(llm.report());
   // piso de tamanho (40% da tela): vale para o que o estilo acabou de montar
   await enforceProject(projectId, ctx).catch((e) => ctx.log(`Piso de tamanho falhou: ${(e as Error).message.slice(0, 160)}`));
-  return `Estilo aplicado nas partes ${from}–${to}: ${changed} recortes mudados, ${same} falas repetindo a imagem anterior`;
+  // remove cenas consecutivas duplicadas (a fala é mantida inteira)
+  const pAfter = readProject(projectId);
+  let dedupeNote = '';
+  if (pAfter) {
+    const res = await dedupeScenes(pAfter.shots, {
+      locked,
+      notes,
+    });
+    if (res.removedShots > 0) {
+      updateProject(projectId, (d) => { d.shots = res.shots; });
+      dedupeNote = ` · ${res.removedShots} cena(s) duplicada(s) fundidas`;
+      ctx.log(`Deduplicação de cenas:${dedupeNote}`);
+    }
+  }
+  return `Estilo aplicado nas partes ${from}–${to}: ${changed} recortes mudados, ${same} falas repetindo a imagem anterior${dedupeNote}`;
 }

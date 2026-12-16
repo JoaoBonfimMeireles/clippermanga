@@ -1,0 +1,44 @@
+{
+ "theo": {
+  "name": "Theo",
+  "file": "theo.jpg",
+  "score": 8,
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b"
+ },
+ "cecilia": {
+  "name": "Cecília",
+  "file": "cecilia.jpg",
+  "score": 8,
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b"
+ },
+ "evelyn": {
+  "name": "Evelyn",
+  "file": "evelyn.jpg",
+  "score": 8,
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b"
+ },
+ "axion": {
+  "name": "Axion",
+  "file": "axion.jpg",
+  "score": 8,
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b"
+ },
+ "wellington": {
+  "name": "Wellington",
+  "file": "wellington.jpg",
+  "score": 8,
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b"
+ },
+ "emil": {
+  "name": "Emil",
+  "file": "emil.jpg",
+  "score": 7,
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b"
+ },
+ "julius": {
+  "name": "Julius",
+  "file": "julius.jpg",
+  "score": 8,
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b"
+ }
+}

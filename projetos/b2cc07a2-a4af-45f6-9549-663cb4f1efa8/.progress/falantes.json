@@ -1,0 +1,1905 @@
+{
+ "sig": "9d759e5a5faab0e0",
+ "at": "2026-12-15T22:06:42.065Z",
+ "vagas": 313,
+ "changed": [
+  {
+   "page": 91,
+   "from": "Voz de homem",
+   "to": "Alto-falante",
+   "conf": 4
+  },
+  {
+   "page": 242,
+   "from": "Ela",
+   "to": "Impostora",
+   "conf": 4
+  },
+  {
+   "page": 243,
+   "from": "Ela",
+   "to": "Impostora",
+   "conf": 4
+  },
+  {
+   "page": 306,
+   "from": "Ele",
+   "to": "Kang-min",
+   "conf": 4
+  },
+  {
+   "page": 413,
+   "from": "Ele",
+   "to": "Kang-min",
+   "conf": 4
+  },
+  {
+   "page": 414,
+   "from": "Ele",
+   "to": "Kang-min",
+   "conf": 4
+  },
+  {
+   "page": 415,
+   "from": "Ele",
+   "to": "Kang-min",
+   "conf": 4
+  },
+  {
+   "page": 416,
+   "from": "Ele",
+   "to": "Kang-min",
+   "conf": 4
+  },
+  {
+   "page": 417,
+   "from": "Ele",
+   "to": "Kang-min",
+   "conf": 4
+  }
+ ],
+ "unsure": [
+  {
+   "page": 6,
+   "label": "criança",
+   "text": "E-estou com medo, mamãe...!",
+   "candidates": []
+  },
+  {
+   "page": 6,
+   "label": "mãe",
+   "text": "Está tudo bem... tudo bem, meu amor...",
+   "candidates": []
+  },
+  {
+   "page": 21,
+   "label": "crupiê loira",
+   "text": "Uma destas.",
+   "candidates": []
+  },
+  {
+   "page": 22,
+   "label": "crupiê loira",
+   "text": "Dependendo da carta, o nível do contratado...",
+   "candidates": []
+  },
+  {
+   "page": 24,
+   "label": "crupiê loira",
+   "text": "Ás de espadas...",
+   "candidates": []
+  },
+  {
+   "page": 24,
+   "label": "crupiê loira",
+   "text": "Uma excelente escolha.",
+   "candidates": []
+  },
+  {
+   "page": 24,
+   "label": "crupiê loira",
+   "text": "Porém,",
+   "candidates": []
+  },
+  {
+   "page": 24,
+   "label": "crupiê loira",
+   "text": "a taxa de comissão é altíssima...",
+   "candidates": []
+  },
+  {
+   "page": 34,
+   "label": "professor",
+   "text": "Quem é você? Parece que vai passar por cima da minha autoridade.",
+   "candidates": []
+  },
+  {
+   "page": 34,
+   "label": "professor",
+   "text": "Ai, ai... Só se apresente e vá para o seu lugar.",
+   "candidates": []
+  },
+  {
+   "page": 39,
+   "label": "estudante morena",
+   "text": "Mas isso é só o que meus pais pensam.",
+   "candidates": []
+  },
+  {
+   "page": 40,
+   "label": "Ele",
+   "text": "Eu só quero me divertir na escola.",
+   "candidates": []
+  },
+  {
+   "page": 42,
+   "label": "crupiê loira",
+   "text": "A nacionalidade do alvo é sul-coreana.",
+   "candidates": []
+  },
+  {
+   "page": 42,
+   "label": "crupiê loira",
+   "text": "Atualmente, o alvo mora em Seul.",
+   "candidates": []
+  },
+  {
+   "page": 42,
+   "label": "crupiê loira",
+   "text": "No entanto...",
+   "candidates": []
+  },
+  {
+   "page": 43,
+   "label": "crupiê loira",
+   "text": "um problema nesta missão.",
+   "candidates": []
+  },
+  {
+   "page": 44,
+   "label": "Mulher loira",
+   "text": "Nós não sabemos...",
+   "candidates": []
+  },
+  {
+   "page": 44,
+   "label": "Mulher loira",
+   "text": "...quem é o seu alvo.",
+   "candidates": []
+  },
+  {
+   "page": 45,
+   "label": "Mulher loira",
+   "text": "Exatamente o que você ouviu.",
+   "candidates": []
+  },
+  {
+   "page": 45,
+   "label": "Mulher loira",
+   "text": "A única informação que o cliente deu...",
+   "candidates": []
+  },
+  {
+   "page": 45,
+   "label": "Mulher loira",
+   "text": "...é o nome do alvo.",
+   "candidates": []
+  },
+  {
+   "page": 45,
+   "label": "Mulher loira",
+   "text": "Quaisquer outros dados pessoais...",
+   "candidates": []
+  },
+  {
+   "page": 46,
+   "label": "Mulher loira",
+   "text": "...não existem.",
+   "candidates": []
+  },
+  {
+   "page": 52,
+   "label": "Voz de homem",
+   "text": "Por que você está bloqueando o caminho, parceiro?",
+   "candidates": []
+  },
+  {
+   "page": 52,
+   "label": "aluno tatuado",
+   "text": "Será que eu tenho mesmo que...",
+   "candidates": []
+  },
+  {
+   "page": 53,
+   "label": "aluno tatuado",
+   "text": "...ter que passar espremido por você desse jeito?!",
+   "candidates": []
+  },
+  {
+   "page": 54,
+   "label": "aluno raspado",
+   "text": "O sensor da porta automática quebrou? A porta não abre.",
+   "candidates": []
+  },
+  {
+   "page": 55,
+   "label": "Ele",
+   "text": "É o aluno transferido.",
+   "candidates": []
+  },
+  {
+   "page": 56,
+   "label": "Ela",
+   "text": "Por que você está sozinho?",
+   "candidates": []
+  },
+  {
+   "page": 59,
+   "label": "Ele",
+   "text": "Caramba, você faz isso parecer muito bom.",
+   "candidates": []
+  },
+  {
+   "page": 59,
+   "label": "Ela",
+   "text": "Você é bem engraçado, haha.",
+   "candidates": []
+  },
+  {
+   "page": 60,
+   "label": "Ele",
+   "text": "Você disse que se mudou de Daejeon, né?",
+   "candidates": []
+  },
+  {
+   "page": 61,
+   "label": "Rapaz tatuado",
+   "text": "Por acaso você conhece o Seung-won?",
+   "candidates": []
+  },
+  {
+   "page": 61,
+   "label": "Rapaz tatuado",
+   "text": "O maioral de Daejeon.",
+   "candidates": []
+  },
+  {
+   "page": 63,
+   "label": "Garota de cabelo preto",
+   "text": "Não acredito! Sabia que você não era um cara qualquer.",
+   "candidates": []
+  },
+  {
+   "page": 63,
+   "label": "Garota de cabelo preto",
+   "text": "Então você era figurão por lá?",
+   "candidates": []
+  },
+  {
+   "page": 64,
+   "label": "Ele",
+   "text": "Que nada, somos só amigos. Não é nada.",
+   "candidates": []
+  },
+  {
+   "page": 64,
+   "label": "Ele",
+   "text": "Esse cara é bem durão.",
+   "candidates": []
+  },
+  {
+   "page": 64,
+   "label": "homem tatuado",
+   "text": "Vamos ser amigos.",
+   "candidates": []
+  },
+  {
+   "page": 67,
+   "label": "aluno",
+   "text": "Vai direto pro cursinho?",
+   "candidates": []
+  },
+  {
+   "page": 67,
+   "label": "aluno da van",
+   "text": "É, a van já tá esperando.",
+   "candidates": []
+  },
+  {
+   "page": 68,
+   "label": "aluno da van",
+   "text": "Não quero ir.",
+   "candidates": []
+  },
+  {
+   "page": 68,
+   "label": "aluno da van",
+   "text": "Parece que tô sendo arrastado...",
+   "candidates": []
+  },
+  {
+   "page": 68,
+   "label": "aluno",
+   "text": "Volta vivo.",
+   "candidates": []
+  },
+  {
+   "page": 71,
+   "label": "Voz de homem",
+   "text": "Coloquem ele no barco, depressa!",
+   "candidates": []
+  },
+  {
+   "page": 73,
+   "label": "Voz de homem",
+   "text": "Vamos levar esse garoto para Angelos.",
+   "candidates": []
+  },
+  {
+   "page": 79,
+   "label": "homem de cabelo bagunçado",
+   "text": "A iluminação é tão aconchegante.",
+   "candidates": []
+  },
+  {
+   "page": 84,
+   "label": "mulher de franja",
+   "text": "O que você quer fazer primeiro?",
+   "candidates": []
+  },
+  {
+   "page": 96,
+   "label": "Voz de homem",
+   "text": "Tempo limite.",
+   "candidates": [
+    "Alto-falante"
+   ]
+  },
+  {
+   "page": 97,
+   "label": "Homem de óculos escuros",
+   "text": "Passou 1 minuto do tempo.",
+   "candidates": []
+  },
+  {
+   "page": 100,
+   "label": "Homem de óculos escuros",
+   "text": "Seu comedor de vó.",
+   "candidates": []
+  },
+  {
+   "page": 101,
+   "label": "Homem de óculos escuros",
+   "text": "Usar o ambiente ao redor",
+   "candidates": []
+  },
+  {
+   "page": 101,
+   "label": "Homem de óculos escuros",
+   "text": "para escapar de uma crise.",
+   "candidates": []
+  },
+  {
+   "page": 101,
+   "label": "Homem de óculos escuros",
+   "text": "Um jeito muito profissional de pensar.",
+   "candidates": []
+  },
+  {
+   "page": 101,
+   "label": "Homem de óculos escuros",
+   "text": "Você nem piscou com uma arma na cara.",
+   "candidates": []
+  },
+  {
+   "page": 101,
+   "label": "Homem de óculos escuros",
+   "text": "Foi sua última resistência antes de morrer?",
+   "candidates": []
+  },
+  {
+   "page": 110,
+   "label": "rapaz de franja com extintor",
+   "text": "Por que diabos você tá preocupado com o uniforme?!",
+   "candidates": []
+  },
+  {
+   "page": 111,
+   "label": "rapaz de franja com extintor",
+   "text": "Quando você tá prestes a acabar de camisola de hospital?!",
+   "candidates": []
+  },
+  {
+   "page": 113,
+   "label": "Ele",
+   "text": "Eu não tenho seguro.",
+   "candidates": []
+  },
+  {
+   "page": 113,
+   "label": "Ele",
+   "text": "Com... com as próprias mãos...?",
+   "candidates": []
+  },
+  {
+   "page": 115,
+   "label": "rapaz de olho roxo",
+   "text": "Cigarro!",
+   "candidates": []
+  },
+  {
+   "page": 116,
+   "label": "rapaz tatuado",
+   "text": "Fogo!",
+   "candidates": []
+  },
+  {
+   "page": 116,
+   "label": "Ele",
+   "text": "Minha inocência de infância perdida.",
+   "candidates": []
+  },
+  {
+   "page": 117,
+   "label": "mulher de franja preta",
+   "text": "...Mas por que você pediu pra gente se encontrar?",
+   "candidates": []
+  },
+  {
+   "page": 126,
+   "label": "Ele",
+   "text": "Você quer aquilo?",
+   "candidates": []
+  },
+  {
+   "page": 133,
+   "label": "Ele",
+   "text": "Cuidado, a tromba pode cair.",
+   "candidates": []
+  },
+  {
+   "page": 133,
+   "label": "Ele",
+   "text": "A tromba é muito preciosa para um elefante.",
+   "candidates": []
+  },
+  {
+   "page": 143,
+   "label": "homem de óculos",
+   "text": "Pelo visto você não sabia.",
+   "candidates": []
+  },
+  {
+   "page": 144,
+   "label": "homem de óculos",
+   "text": "Seu vídeo...",
+   "candidates": []
+  },
+  {
+   "page": 144,
+   "label": "homem de óculos",
+   "text": "Já é famoso.",
+   "candidates": []
+  },
+  {
+   "page": 145,
+   "label": "homem de óculos",
+   "text": "Isso também está bombando na internet.",
+   "candidates": []
+  },
+  {
+   "page": 146,
+   "label": "homem de óculos",
+   "text": "Para seduzir garotas,",
+   "candidates": []
+  },
+  {
+   "page": 146,
+   "label": "homem de óculos",
+   "text": "praticar e corrigir seus movimentos sozinho,",
+   "candidates": []
+  },
+  {
+   "page": 146,
+   "label": "homem de óculos",
+   "text": "e ainda gravar tudo.",
+   "candidates": []
+  },
+  {
+   "page": 149,
+   "label": "homem de óculos",
+   "text": "Você é",
+   "candidates": []
+  },
+  {
+   "page": 149,
+   "label": "homem de óculos",
+   "text": "o talento perfeito para criar polêmica.",
+   "candidates": []
+  },
+  {
+   "page": 151,
+   "label": "Ele",
+   "text": "A 'Network'.",
+   "candidates": []
+  },
+  {
+   "page": 155,
+   "label": "Ele",
+   "text": "Você quer tanto assim a Choi Ha-yeon?",
+   "candidates": []
+  },
+  {
+   "page": 155,
+   "label": "Ele",
+   "text": "Que tal uma aposta de tiro?",
+   "candidates": []
+  },
+  {
+   "page": 155,
+   "label": "Ele",
+   "text": "O vencedor",
+   "candidates": []
+  },
+  {
+   "page": 155,
+   "label": "Ele",
+   "text": "fica com ela como prêmio.",
+   "candidates": []
+  },
+  {
+   "page": 158,
+   "label": "Ele",
+   "text": "Então atire.",
+   "candidates": []
+  },
+  {
+   "page": 159,
+   "label": "homem de cabelo branco",
+   "text": "O que foi?",
+   "candidates": []
+  },
+  {
+   "page": 159,
+   "label": "homem de cabelo branco",
+   "text": "Medo de puxar o gatilho?",
+   "candidates": []
+  },
+  {
+   "page": 161,
+   "label": "Ele",
+   "text": "Ué, que estranho...",
+   "candidates": []
+  },
+  {
+   "page": 173,
+   "label": "Ele",
+   "text": "O significado dela é...",
+   "candidates": []
+  },
+  {
+   "page": 175,
+   "label": "Mulher loira",
+   "text": "...Não existe esse significado.",
+   "candidates": []
+  },
+  {
+   "page": 175,
+   "label": "Mulher loira",
+   "text": "Mais importante...",
+   "candidates": []
+  },
+  {
+   "page": 176,
+   "label": "Mulher loira",
+   "text": "Quebrar...",
+   "candidates": []
+  },
+  {
+   "page": 177,
+   "label": "Mulher loira",
+   "text": "...na casa de uma mulher...",
+   "candidates": []
+  },
+  {
+   "page": 178,
+   "label": "Mulher loira",
+   "text": "Você tem um hobby distorcido,",
+   "candidates": []
+  },
+  {
+   "page": 178,
+   "label": "Mulher loira",
+   "text": "Kang-min.",
+   "candidates": []
+  },
+  {
+   "page": 179,
+   "label": "Mulher loira",
+   "text": "Não está na hora de você partir para a Coreia?",
+   "candidates": []
+  },
+  {
+   "page": 180,
+   "label": "Mulher loira",
+   "text": "Que azar o seu.",
+   "candidates": []
+  },
+  {
+   "page": 181,
+   "label": "Mulher loira",
+   "text": "Brincadeiras à parte,",
+   "candidates": []
+  },
+  {
+   "page": 181,
+   "label": "Mulher loira",
+   "text": "qual é o verdadeiro motivo de você estar aqui?",
+   "candidates": []
+  },
+  {
+   "page": 184,
+   "label": "Mulher loira",
+   "text": "É consideração, não uma armação.",
+   "candidates": []
+  },
+  {
+   "page": 185,
+   "label": "Mulher loira",
+   "text": "Quando você concluir esta missão,",
+   "candidates": []
+  },
+  {
+   "page": 185,
+   "label": "Mulher loira",
+   "text": "Não será mais o 'Spade A'...",
+   "candidates": []
+  },
+  {
+   "page": 185,
+   "label": "Mulher loira",
+   "text": "E sim 'Kang-min'...",
+   "candidates": []
+  },
+  {
+   "page": 186,
+   "label": "Mulher loira",
+   "text": "Você viverá uma vida livre.",
+   "candidates": []
+  },
+  {
+   "page": 188,
+   "label": "Mulher loira",
+   "text": "Essa foi a decisão do alto comando.",
+   "candidates": []
+  },
+  {
+   "page": 188,
+   "label": "Mulher loira",
+   "text": "Não adianta a gente discutir.",
+   "candidates": []
+  },
+  {
+   "page": 188,
+   "label": "Mulher loira",
+   "text": "Ué, achei que você soubesse.",
+   "candidates": []
+  },
+  {
+   "page": 189,
+   "label": "Mulher loira",
+   "text": "Só posso compartilhar",
+   "candidates": []
+  },
+  {
+   "page": 189,
+   "label": "Mulher loira",
+   "text": "informações totalmente verificadas.",
+   "candidates": []
+  },
+  {
+   "page": 189,
+   "label": "Mulher loira",
+   "text": "Isto acabou de chegar",
+   "candidates": []
+  },
+  {
+   "page": 189,
+   "label": "Mulher loira",
+   "text": "por fax,",
+   "candidates": []
+  },
+  {
+   "page": 189,
+   "label": "Mulher loira",
+   "text": "então eu ia te entregar quando você chegasse à Coreia.",
+   "candidates": []
+  },
+  {
+   "page": 190,
+   "label": "Mulher loira",
+   "text": "O alvo principal criou uma organização.",
+   "candidates": []
+  },
+  {
+   "page": 191,
+   "label": "Mulher loira",
+   "text": "Ela funciona em células, de forma extremamente meticulosa,",
+   "candidates": []
+  },
+  {
+   "page": 191,
+   "label": "Mulher loira",
+   "text": "por isso só conseguimos os nomes",
+   "candidates": []
+  },
+  {
+   "page": 191,
+   "label": "Mulher loira",
+   "text": "de pouquíssimos membros.",
+   "candidates": []
+  },
+  {
+   "page": 192,
+   "label": "Mulher loira",
+   "text": "Seu primeiro objetivo",
+   "candidates": []
+  },
+  {
+   "page": 192,
+   "label": "Mulher loira",
+   "text": "é fazer contato com um deles.",
+   "candidates": []
+  },
+  {
+   "page": 193,
+   "label": "Ela",
+   "text": "Não tire conclusões precipitadas.",
+   "candidates": []
+  },
+  {
+   "page": 194,
+   "label": "Mulher loira",
+   "text": "Assim como uma bela flor que desabrocha sobre o solo",
+   "candidates": []
+  },
+  {
+   "page": 194,
+   "label": "Mulher loira",
+   "text": "tem raízes que descem fundo",
+   "candidates": []
+  },
+  {
+   "page": 194,
+   "label": "Mulher loira",
+   "text": "na terra escura,",
+   "candidates": []
+  },
+  {
+   "page": 195,
+   "label": "Mulher loira",
+   "text": "A organização dele",
+   "candidates": []
+  },
+  {
+   "page": 195,
+   "label": "Mulher loira",
+   "text": "também pode estar enraizada nas sombras.",
+   "candidates": []
+  },
+  {
+   "page": 198,
+   "label": "homem de cabelo desgrenhado",
+   "text": "Não adianta me ameaçar.",
+   "candidates": []
+  },
+  {
+   "page": 202,
+   "label": "homem grisalho",
+   "text": "Num local com balas voando...",
+   "candidates": []
+  },
+  {
+   "page": 202,
+   "label": "homem grisalho",
+   "text": "ela não teve nenhum ferimento?",
+   "candidates": []
+  },
+  {
+   "page": 203,
+   "label": "homem grisalho de jaleco",
+   "text": "Só porque não há \"laceração\" visível,",
+   "candidates": []
+  },
+  {
+   "page": 203,
+   "label": "homem grisalho de jaleco",
+   "text": "não dá para descartar um sangramento intra-abdominal tardio.",
+   "candidates": []
+  },
+  {
+   "page": 203,
+   "label": "homem grisalho de jaleco",
+   "text": "Faremos uma tomografia e depois o acompanhamento.",
+   "candidates": []
+  },
+  {
+   "page": 203,
+   "label": "homem de óculos",
+   "text": "...Como é?",
+   "candidates": []
+  },
+  {
+   "page": 223,
+   "label": "rapaz de moletom cinza",
+   "text": "É-é grande demais.",
+   "candidates": []
+  },
+  {
+   "page": 223,
+   "label": "rapaz loiro",
+   "text": "Era pra isso tudo caber no meu estômago?",
+   "candidates": []
+  },
+  {
+   "page": 223,
+   "label": "rapaz de moletom cinza",
+   "text": "Meu cérebro vai nadar em açúcar...",
+   "candidates": []
+  },
+  {
+   "page": 224,
+   "label": "Ele",
+   "text": "O que ela está fazendo, afinal?",
+   "candidates": [
+    "Hyeon-su"
+   ]
+  },
+  {
+   "page": 224,
+   "label": "Ele",
+   "text": "Foi ela que fez o maior alvoroço pra comer isso.",
+   "candidates": [
+    "Hyeon-su"
+   ]
+  },
+  {
+   "page": 225,
+   "label": "rapaz de laterais raspadas",
+   "text": "Será que ela foi sequestrada ou algo assim?",
+   "candidates": []
+  },
+  {
+   "page": 226,
+   "label": "rapaz de cabelo prateado",
+   "text": "Pegue aquele pudim...",
+   "candidates": []
+  },
+  {
+   "page": 226,
+   "label": "rapaz de cabelo prateado",
+   "text": "E tire uma colherada bem grande.",
+   "candidates": []
+  },
+  {
+   "page": 227,
+   "label": "rapaz de cabelo prateado",
+   "text": "Aí eu deixo você entrar para o nosso lado.",
+   "candidates": []
+  },
+  {
+   "page": 228,
+   "label": "rapaz de cabelo prateado",
+   "text": "Com certeza um dos melhores assassinos de aluguel como você...",
+   "candidates": []
+  },
+  {
+   "page": 228,
+   "label": "rapaz de cabelo prateado",
+   "text": "Não vai se abalar por algo tão banal quanto sentimentos pessoais, vai?",
+   "candidates": []
+  },
+  {
+   "page": 237,
+   "label": "rapaz grisalho",
+   "text": "Você estava tão cheio de energia antes...",
+   "candidates": []
+  },
+  {
+   "page": 238,
+   "label": "rapaz grisalho",
+   "text": "Mas agora que chegou a hora, não consegue fazer-",
+   "candidates": []
+  },
+  {
+   "page": 239,
+   "label": "rapaz grisalho",
+   "text": "Você realmente...",
+   "candidates": []
+  },
+  {
+   "page": 239,
+   "label": "rapaz grisalho",
+   "text": "fez isso, não foi?",
+   "candidates": []
+  },
+  {
+   "page": 240,
+   "label": "Ele",
+   "text": "Talvez seja porque é um falso.",
+   "candidates": [
+    "Kang-min"
+   ]
+  },
+  {
+   "page": 261,
+   "label": "Ele",
+   "text": "Mágico~",
+   "candidates": []
+  },
+  {
+   "page": 262,
+   "label": "Ele",
+   "text": "Bolha Prisma do Coração!",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "Mulher loira",
+   "text": "Evidência circunstancial não basta.",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "Mulher loira",
+   "text": "Precisamos de prova física",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "Mulher loira",
+   "text": "de que ele é o verdadeiro San.",
+   "candidates": []
+  },
+  {
+   "page": 286,
+   "label": "Mulher loira",
+   "text": "O quê?",
+   "candidates": []
+  },
+  {
+   "page": 288,
+   "label": "Mulher loira",
+   "text": "Ele é descuidado demais, chega a ser suspeito.",
+   "candidates": []
+  },
+  {
+   "page": 288,
+   "label": "Mulher loira",
+   "text": "Verdade... Como não temos uma amostra real do DNA de San para comparar,",
+   "candidates": []
+  },
+  {
+   "page": 288,
+   "label": "Mulher loira",
+   "text": "testar isso agora",
+   "candidates": []
+  },
+  {
+   "page": 288,
+   "label": "Mulher loira",
+   "text": "não adiantaria nada.",
+   "candidates": []
+  },
+  {
+   "page": 289,
+   "label": "mulher loira de coque",
+   "text": "A maior parte dos procedimentos necessários está concluída.",
+   "candidates": []
+  },
+  {
+   "page": 313,
+   "label": "Ele",
+   "text": "Hijani.",
+   "candidates": [
+    "Kang-min"
+   ]
+  },
+  {
+   "page": 316,
+   "label": "Ele",
+   "text": "Este lugar está exatamente como era.",
+   "candidates": [
+    "Franklin"
+   ]
+  },
+  {
+   "page": 316,
+   "label": "Ele",
+   "text": "Nada mudou.",
+   "candidates": [
+    "Franklin"
+   ]
+  },
+  {
+   "page": 322,
+   "label": "mulher de cabelo prateado",
+   "text": "Você me mandou me lavar rápido,",
+   "candidates": []
+  },
+  {
+   "page": 322,
+   "label": "mulher de cabelo prateado",
+   "text": "foi por isso que me apressou?",
+   "candidates": []
+  },
+  {
+   "page": 323,
+   "label": "Mulher platinada",
+   "text": "Tira isso da minha cara antes que eu te bata com ele.",
+   "candidates": []
+  },
+  {
+   "page": 324,
+   "label": "Mulher platinada",
+   "text": "Você ainda tem esse gosto esquisito pra comida,",
+   "candidates": []
+  },
+  {
+   "page": 324,
+   "label": "Mulher platinada",
+   "text": "fazendo macarrão com pasta de soja bem forte depois do treino.",
+   "candidates": []
+  },
+  {
+   "page": 325,
+   "label": "Mulher platinada",
+   "text": "Porque é um transtorno se você sai, mesmo que só por um segundo.",
+   "candidates": []
+  },
+  {
+   "page": 327,
+   "label": "Mulher platinada",
+   "text": "Uns caras ficam pedindo o seu número.",
+   "candidates": []
+  },
+  {
+   "page": 329,
+   "label": "mulher de cabelo curto prateado",
+   "text": "Enfim,",
+   "candidates": []
+  },
+  {
+   "page": 329,
+   "label": "mulher de cabelo curto prateado",
+   "text": "soube que você conseguiu algo bem importante.",
+   "candidates": []
+  },
+  {
+   "page": 329,
+   "label": "mulher de cabelo curto prateado",
+   "text": "Ouvi da mana.",
+   "candidates": []
+  },
+  {
+   "page": 329,
+   "label": "mulher de cabelo curto prateado",
+   "text": "Que você garantiu o DNA do alvo.",
+   "candidates": []
+  },
+  {
+   "page": 331,
+   "label": "mulher de cabelo curto prateado",
+   "text": "Você já sabe disso, mas...",
+   "candidates": []
+  },
+  {
+   "page": 331,
+   "label": "mulher de cabelo curto prateado",
+   "text": "Só o DNA...",
+   "candidates": []
+  },
+  {
+   "page": 331,
+   "label": "mulher de cabelo curto prateado",
+   "text": "não basta para identificar alguém.",
+   "candidates": []
+  },
+  {
+   "page": 331,
+   "label": "mulher de cabelo curto prateado",
+   "text": "É preciso comparar o DNA desconhecido...",
+   "candidates": []
+  },
+  {
+   "page": 331,
+   "label": "mulher de cabelo curto prateado",
+   "text": "com uma amostra de origem conhecida.",
+   "candidates": []
+  },
+  {
+   "page": 331,
+   "label": "mulher de cabelo curto prateado",
+   "text": "É assim que funciona a análise de DNA.",
+   "candidates": []
+  },
+  {
+   "page": 332,
+   "label": "mulher de cabelo curto prateado",
+   "text": "Ou seja, até você me trazer uma amostra de referência...",
+   "candidates": []
+  },
+  {
+   "page": 332,
+   "label": "mulher de cabelo curto prateado",
+   "text": "não há nada que eu possa fazer.",
+   "candidates": []
+  },
+  {
+   "page": 333,
+   "label": "mulher de cabelo prateado",
+   "text": "Ah~ acho que vou tratar isso como férias...",
+   "candidates": []
+  },
+  {
+   "page": 333,
+   "label": "mulher de cabelo prateado",
+   "text": "E fazer compras por um tempo.",
+   "candidates": []
+  },
+  {
+   "page": 342,
+   "label": "figura encapuzada",
+   "text": "Já que é um leilão beneficente...",
+   "candidates": []
+  },
+  {
+   "page": 342,
+   "label": "figura encapuzada",
+   "text": "...vim buscar um pouco de caridade...",
+   "candidates": []
+  },
+  {
+   "page": 343,
+   "label": "Ele",
+   "text": "...para os menos afortunados.",
+   "candidates": []
+  },
+  {
+   "page": 352,
+   "label": "homem grisalho de jaqueta",
+   "text": "Se está tentando me ameaçar,",
+   "candidates": []
+  },
+  {
+   "page": 352,
+   "label": "homem grisalho de jaqueta",
+   "text": "devia usar as palavras.",
+   "candidates": []
+  },
+  {
+   "page": 359,
+   "label": "Ele",
+   "text": "Feche a tampa quando terminar.",
+   "candidates": []
+  },
+  {
+   "page": 360,
+   "label": "Ele",
+   "text": "Por incrível que pareça, não tenho nenhum interesse na morte de Yong-su.",
+   "candidates": []
+  },
+  {
+   "page": 361,
+   "label": "Ele",
+   "text": "O que eu quero saber é...",
+   "candidates": []
+  },
+  {
+   "page": 361,
+   "label": "Ele",
+   "text": "por que você o matou.",
+   "candidates": []
+  },
+  {
+   "page": 362,
+   "label": "Ele",
+   "text": "Segundo o noticiário,",
+   "candidates": []
+  },
+  {
+   "page": 362,
+   "label": "Ele",
+   "text": "parece que há bastante gente...",
+   "candidates": []
+  },
+  {
+   "page": 363,
+   "label": "Ele",
+   "text": "...atrás da coleção de Yong-su.",
+   "candidates": []
+  },
+  {
+   "page": 364,
+   "label": "homem grisalho de jaqueta",
+   "text": "Você é um deles...?",
+   "candidates": []
+  },
+  {
+   "page": 364,
+   "label": "homem grisalho de jaqueta",
+   "text": "Pra onde ele foi?",
+   "candidates": []
+  },
+  {
+   "page": 366,
+   "label": "mulher loira de cabelo curto",
+   "text": "Por que ele está procurando um bico?",
+   "candidates": []
+  },
+  {
+   "page": 366,
+   "label": "mulher loira de cabelo curto",
+   "text": "Será que estourou o cartão na loja de departamentos?",
+   "candidates": []
+  },
+  {
+   "page": 366,
+   "label": "homem de óculos",
+   "text": "Isso é só trocado. Sem problema.",
+   "candidates": []
+  },
+  {
+   "page": 367,
+   "label": "mulher loira de cabelo curto",
+   "text": "Um bico de figurante?",
+   "candidates": []
+  },
+  {
+   "page": 368,
+   "label": "homem de óculos",
+   "text": "Por que ele está fazendo isso?",
+   "candidates": []
+  },
+  {
+   "page": 370,
+   "label": "Ele",
+   "text": "...no chão.",
+   "candidates": [
+    "Kang-min"
+   ]
+  },
+  {
+   "page": 372,
+   "label": "assistente",
+   "text": "D-desculpa!",
+   "candidates": []
+  },
+  {
+   "page": 374,
+   "label": "homem de boné",
+   "text": "Mil desculpas, senhor.",
+   "candidates": []
+  },
+  {
+   "page": 374,
+   "label": "homem de boné",
+   "text": "Vamos gravar outra tomada.",
+   "candidates": []
+  },
+  {
+   "page": 377,
+   "label": "Ele",
+   "text": "Junte suas coisas e suma daqui.",
+   "candidates": []
+  },
+  {
+   "page": 378,
+   "label": "homem de gorro",
+   "text": "Rescisão depois de três minutos de trabalho?!",
+   "candidates": []
+  },
+  {
+   "page": 379,
+   "label": "homem de gorro verde",
+   "text": "Você claramente não sabe nada sobre esse ramo!",
+   "candidates": []
+  },
+  {
+   "page": 379,
+   "label": "homem de gorro verde",
+   "text": "Tem um monte de gente",
+   "candidates": []
+  },
+  {
+   "page": 379,
+   "label": "homem de gorro verde",
+   "text": "aqui que pode te substituir!",
+   "candidates": []
+  },
+  {
+   "page": 379,
+   "label": "Voz de homem",
+   "text": "Falta um figurante para a próxima cena!!",
+   "candidates": []
+  },
+  {
+   "page": 380,
+   "label": "Voz de homem",
+   "text": "O diretor disse que, se faltar uma pessoa,",
+   "candidates": []
+  },
+  {
+   "page": 380,
+   "label": "Voz de homem",
+   "text": "ele vai cortar a sua vaga também, chefe!",
+   "candidates": []
+  },
+  {
+   "page": 381,
+   "label": "Voz de homem",
+   "text": "Cena da batalha: príncipe herdeiro contra os assassinos",
+   "candidates": []
+  },
+  {
+   "page": 381,
+   "label": "Voz de homem",
+   "text": "Tomada 1",
+   "candidates": []
+  },
+  {
+   "page": 381,
+   "label": "Voz de homem",
+   "text": "Ação!",
+   "candidates": []
+  },
+  {
+   "page": 392,
+   "label": "homem de óculos",
+   "text": "Aquele maldito guarda-costas real de novo?!",
+   "candidates": []
+  },
+  {
+   "page": 394,
+   "label": "homem grisalho",
+   "text": "Heh, é bom ter um companheiro de pesca.",
+   "candidates": []
+  },
+  {
+   "page": 402,
+   "label": "homem grisalho",
+   "text": "Não, idiota!",
+   "candidates": []
+  },
+  {
+   "page": 402,
+   "label": "homem grisalho",
+   "text": "Enrole para o outro lado!",
+   "candidates": []
+  },
+  {
+   "page": 403,
+   "label": "jovem de cabelo longo",
+   "text": "Eles são sempre nojentos assim?",
+   "candidates": []
+  },
+  {
+   "page": 403,
+   "label": "homem grisalho",
+   "text": "E então?",
+   "candidates": []
+  },
+  {
+   "page": 406,
+   "label": "Ele",
+   "text": "No momento em que você morrer,",
+   "candidates": []
+  },
+  {
+   "page": 406,
+   "label": "Ele",
+   "text": "que emoção vai mostrar?",
+   "candidates": []
+  },
+  {
+   "page": 418,
+   "label": "Homem de jaqueta marrom",
+   "text": "Vou arrancar os braços e as pernas daquele figurante maluco!",
+   "candidates": []
+  },
+  {
+   "page": 419,
+   "label": "Homem de gorro",
+   "text": "Só me dê cinco minutos!",
+   "candidates": []
+  },
+  {
+   "page": 419,
+   "label": "Homem de gorro",
+   "text": "Vou transformar essa pedra de posto da corte na lápide dele!",
+   "candidates": []
+  },
+  {
+   "page": 420,
+   "label": "Homem de gorro",
+   "text": "Seu maluco desgraçado!",
+   "candidates": []
+  },
+  {
+   "page": 420,
+   "label": "Homem de gorro",
+   "text": "Onde diabos você está e o que está fazendo?!",
+   "candidates": []
+  },
+  {
+   "page": 420,
+   "label": "Homem de gorro",
+   "text": "O som de um figurante explodindo nosso cenário ultraluxuoso?",
+   "candidates": []
+  },
+  {
+   "page": 422,
+   "label": "Homem de gorro",
+   "text": "Mas... a gente nem está filmando.",
+   "candidates": []
+  },
+  {
+   "page": 424,
+   "label": "homem de gorro",
+   "text": "Uau! Como esperado do mestre diretor!",
+   "candidates": []
+  },
+  {
+   "page": 424,
+   "label": "diretor",
+   "text": "Pode me chamar de 'Christopher N-lan' da Coreia.",
+   "candidates": []
+  },
+  {
+   "page": 424,
+   "label": "mulher de coque preto",
+   "text": "Mas o nosso drone está bem aqui...",
+   "candidates": []
+  },
+  {
+   "page": 424,
+   "label": "diretor",
+   "text": "O quê?",
+   "candidates": []
+  },
+  {
+   "page": 429,
+   "label": "espadachim de cabelo preto",
+   "text": "Isso é ruim...",
+   "candidates": []
+  },
+  {
+   "page": 429,
+   "label": "espadachim de cabelo preto",
+   "text": "É minha primeira tarefa no novo emprego...",
+   "candidates": []
+  },
+  {
+   "page": 429,
+   "label": "espadachim de cabelo preto",
+   "text": "...então não posso me dar ao luxo de falhar.",
+   "candidates": []
+  },
+  {
+   "page": 437,
+   "label": "Voz de mulher",
+   "text": "Está tudo bem, meu filho...",
+   "candidates": []
+  },
+  {
+   "page": 457,
+   "label": "Ele",
+   "text": "Agora mesmo...",
+   "candidates": []
+  },
+  {
+   "page": 457,
+   "label": "Ele",
+   "text": "...você vai abrir uma vaga?",
+   "candidates": []
+  },
+  {
+   "page": 458,
+   "label": "Ele",
+   "text": "Logo de cara...",
+   "candidates": []
+  },
+  {
+   "page": 458,
+   "label": "Ele",
+   "text": "...falando em motim?",
+   "candidates": []
+  },
+  {
+   "page": 459,
+   "label": "homem do machado",
+   "text": "Que espírito de novato, hein.",
+   "candidates": []
+  },
+  {
+   "page": 460,
+   "label": "homem de terno",
+   "text": "Dizem que os jovens de hoje não respeitam hierarquia...",
+   "candidates": []
+  },
+  {
+   "page": 461,
+   "label": "homem de terno",
+   "text": "...e você nem sabe baixar a cabeça.",
+   "candidates": []
+  },
+  {
+   "page": 462,
+   "label": "homem de terno",
+   "text": "Disseram que você é da Batala?",
+   "candidates": []
+  },
+  {
+   "page": 462,
+   "label": "homem de terno",
+   "text": "Quanto mais impressionante o garoto...",
+   "candidates": []
+  },
+  {
+   "page": 462,
+   "label": "homem de terno",
+   "text": "...mais difícil é controlá-lo.",
+   "candidates": []
+  },
+  {
+   "page": 463,
+   "label": "homem de terno",
+   "text": "Odeio lidar com aborrecimentos.",
+   "candidates": []
+  },
+  {
+   "page": 464,
+   "label": "homem de terno",
+   "text": "Todo confortável, como se estivesse no próprio quarto.",
+   "candidates": []
+  },
+  {
+   "page": 467,
+   "label": "Homem do machado",
+   "text": "Olha só isso.",
+   "candidates": []
+  },
+  {
+   "page": 467,
+   "label": "Homem do machado",
+   "text": "Já está ficando metido.",
+   "candidates": []
+  },
+  {
+   "page": 469,
+   "label": "Ele",
+   "text": "Força...",
+   "candidates": []
+  },
+  {
+   "page": 472,
+   "label": "Ele",
+   "text": "Não se preocupe com suas roupas.",
+   "candidates": []
+  },
+  {
+   "page": 473,
+   "label": "Homem do machado",
+   "text": "Logo essas roupas serão tudo o que vai sobrar de você.",
+   "candidates": []
+  },
+  {
+   "page": 490,
+   "label": "turista de camisa verde",
+   "text": "Um ladrão de hotteok de sementes!!",
+   "candidates": []
+  },
+  {
+   "page": 491,
+   "label": "turista de camisa verde",
+   "text": "Se eu te pegar, vou te fritar!",
+   "candidates": []
+  },
+  {
+   "page": 491,
+   "label": "turista de biquíni",
+   "text": "Faz o meu com molho!",
+   "candidates": []
+  },
+  {
+   "page": 499,
+   "label": "Mulher de terno",
+   "text": "Uma \"frota\"?",
+   "candidates": []
+  },
+  {
+   "page": 512,
+   "label": "guarda",
+   "text": "Como você entrou junto com a mercadoria...?",
+   "candidates": []
+  },
+  {
+   "page": 512,
+   "label": "guarda",
+   "text": "Mmph...!",
+   "candidates": []
+  },
+  {
+   "page": 517,
+   "label": "guarda mascarado",
+   "text": "Setor G-2! Invasor detectado!",
+   "candidates": []
+  },
+  {
+   "page": 518,
+   "label": "homem de luvas pretas",
+   "text": "Todas as unidades, imediatamente...",
+   "candidates": []
+  },
+  {
+   "page": 518,
+   "label": "homem de luvas pretas",
+   "text": "Que diabos é isso?!",
+   "candidates": []
+  },
+  {
+   "page": 520,
+   "label": "Ele",
+   "text": "Eu falei para não fazer nenhuma besteira.",
+   "candidates": []
+  },
+  {
+   "page": 523,
+   "label": "Voz de homem",
+   "text": "Entendido.",
+   "candidates": []
+  },
+  {
+   "page": 524,
+   "label": "mulheres de branco",
+   "text": "Ele era mesmo o enviado de Deus!",
+   "candidates": []
+  },
+  {
+   "page": 524,
+   "label": "mulheres de branco",
+   "text": "Você estava nos testando!!",
+   "candidates": []
+  },
+  {
+   "page": 524,
+   "label": "mulheres de branco",
+   "text": "Para onde devemos ir agora?",
+   "candidates": []
+  },
+  {
+   "page": 546,
+   "label": "homem de terno vinho",
+   "text": "Disseram que ela é de uma linhagem especial que vê o futuro,",
+   "candidates": []
+  },
+  {
+   "page": 546,
+   "label": "homem de terno vinho",
+   "text": "então, mesmo duvidando, paguei uma fortuna por essa mercadoria.",
+   "candidates": []
+  },
+  {
+   "page": 547,
+   "label": "homem de terno vinho",
+   "text": "testando hoje,",
+   "candidates": []
+  },
+  {
+   "page": 547,
+   "label": "homem de terno vinho",
+   "text": "parece que não tem essa habilidade, mas...",
+   "candidates": []
+  },
+  {
+   "page": 548,
+   "label": "homem de terno vinho",
+   "text": "Se inflar os boatos e botar no mercado,",
+   "candidates": []
+  },
+  {
+   "page": 548,
+   "label": "homem de terno vinho",
+   "text": "vai render uma boa grana!",
+   "candidates": []
+  },
+  {
+   "page": 549,
+   "label": "homem de terno vinho",
+   "text": "Bom... nada mau.",
+   "candidates": []
+  },
+  {
+   "page": 549,
+   "label": "homem de terno vinho",
+   "text": "Se eu inventar uma história convincente...",
+   "candidates": []
+  },
+  {
+   "page": 549,
+   "label": "homem de terno vinho",
+   "text": "talvez venda por ainda mais.",
+   "candidates": []
+  },
+  {
+   "page": 549,
+   "label": "Ele",
+   "text": "Preto 4.",
+   "candidates": []
+  },
+  {
+   "page": 550,
+   "label": "homem de terno vinho",
+   "text": "É como se tivessem joias encravadas naqueles olhos.",
+   "candidates": []
+  },
+  {
+   "page": 550,
+   "label": "homem de terno vinho",
+   "text": "Por via das dúvidas, levo para uma casa de leilões?",
+   "candidates": []
+  },
+  {
+   "page": 550,
+   "label": "Ele",
+   "text": "Vermelho 16.",
+   "candidates": []
+  },
+  {
+   "page": 550,
+   "label": "homem de terno vinho",
+   "text": "Devia contatar aquele cara que coleciona itens raros.",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "agente de boné",
+   "text": "LC-077 encontrada.",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "agente de boné",
+   "text": "Sim, imediatamente...",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "agente de boné",
+   "text": "Recolhendo a mercadoria.",
+   "candidates": []
+  },
+  {
+   "page": 552,
+   "label": "homem de jaqueta escura",
+   "text": "Com licença, pessoal.",
+   "candidates": []
+  },
+  {
+   "page": 552,
+   "label": "homem de jaqueta escura",
+   "text": "Somos da Mansang Trading.",
+   "candidates": []
+  },
+  {
+   "page": 554,
+   "label": "Voz de homem",
+   "text": "Setor A-1, tudo limpo.",
+   "candidates": []
+  },
+  {
+   "page": 554,
+   "label": "Voz de homem",
+   "text": "A-3 em serviço, tudo limpo.",
+   "candidates": []
+  },
+  {
+   "page": 554,
+   "label": "Voz de homem",
+   "text": "Q-5, contagem de carga normal.",
+   "candidates": []
+  },
+  {
+   "page": 554,
+   "label": "Voz de homem",
+   "text": "C-2, 12 unidades de carga movidas para o local designado.",
+   "candidates": []
+  },
+  {
+   "page": 556,
+   "label": "Voz de homem",
+   "text": "...armazém de bordo.",
+   "candidates": []
+  },
+  {
+   "page": 556,
+   "label": "Voz de homem",
+   "text": "Temos um problema.",
+   "candidates": []
+  },
+  {
+   "page": 558,
+   "label": "Homem de quepe",
+   "text": "Vasculhem o navio inteiro imediatamente...",
+   "candidates": []
+  },
+  {
+   "page": 558,
+   "label": "Homem de quepe",
+   "text": "Chamem a equipe Gamma.",
+   "candidates": []
+  },
+  {
+   "page": 558,
+   "label": "Homem de quepe",
+   "text": "A localização é...",
+   "candidates": []
+  },
+  {
+   "page": 563,
+   "label": "Voz de homem",
+   "text": "Você é uma mercadoria especial.",
+   "candidates": []
+  },
+  {
+   "page": 564,
+   "label": "Voz de homem",
+   "text": "O cliente pediu especificamente que tratássemos isto com cuidado...",
+   "candidates": []
+  },
+  {
+   "page": 565,
+   "label": "Voz de homem",
+   "text": "É o produto mais valioso desta remessa.",
+   "candidates": []
+  },
+  {
+   "page": 567,
+   "label": "Ele",
+   "text": "Levem para outro contêiner.",
+   "candidates": []
+  },
+  {
+   "page": 568,
+   "label": "Ele",
+   "text": "Antes que o produto estrague.",
+   "candidates": []
+  },
+  {
+   "page": 569,
+   "label": "Homem de quepe",
+   "text": "Fico me perguntando.",
+   "candidates": []
+  },
+  {
+   "page": 569,
+   "label": "Homem de quepe",
+   "text": "Que tipo de valor aquela coisa tem...",
+   "candidates": []
+  },
+  {
+   "page": 570,
+   "label": "Ele",
+   "text": "...para oferecerem uma fortuna dessas?",
+   "candidates": []
+  },
+  {
+   "page": 572,
+   "label": "Ele",
+   "text": "Batala?",
+   "candidates": [
+    "Kang-min"
+   ]
+  }
+ ]
+}

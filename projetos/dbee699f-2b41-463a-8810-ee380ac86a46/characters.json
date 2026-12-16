@@ -1,156 +1,151 @@
 [
-  {
-    "name": "Shu Koga",
-    "look": "",
-    "aliases": [
-      "Shu",
-      "Shuu Kouga",
-      "Shuu",
-      "Shu Kouga",
-      "Protagonista",
-      "protagonista",
-      "o protagonista",
-      "O protagonista",
-      "Assassino de Lâminas Mágicas",
-      "Mageblade Slayer",
-      "Lâmina nº 101"
-    ],
-    "protagonist": true,
-    "identities": [],
-    "short": "Shu"
-  },
-  {
-    "name": "Glen Dee",
-    "look": "cabelo castanho escuro longo, sobretudo escuro, corretor",
-    "aliases": [
-      "Glen",
-      "Homem da poltrona",
-      "Glen (possível)"
-    ]
-  },
-  {
-    "name": "Randolph Elster",
-    "look": "barbudo, cabelo grisalho, colete e sobretudo claro; mestre do estilo Elster",
-    "aliases": [
-      "Randolph",
-      "Homem barbudo",
-      "homem barbudo"
-    ]
-  },
-  {
-    "name": "Rita Elster",
-    "look": "cabelo castanho escuro preso, roupa escura de couro, espada, expressão irritada",
-    "aliases": [
-      "Rita",
-      "Mulher de cabelo chanfrado",
-      "Figura de cabelo castanho escuro"
-    ]
-  },
-  {
-    "name": "Melisande Loire",
-    "look": "cabelo loiro longo, armadura, rapieira elétrica Espada Melodia do Trovão",
-    "aliases": [
-      "Melisande",
-      "Melisande (pensamento)"
-    ]
-  },
-  {
-    "name": "Nahtar",
-    "look": "cabelo castanho, colarinho ornamentado branco, sobretudo escuro; guia do torneio",
-    "aliases": [
-      "Homem de sobretudo escuro"
-    ]
-  },
-  {
-    "name": "Alfred Spree",
-    "look": "cabelo castanho claro penteado, colete preto com cintos, escudo",
-    "aliases": [
-      "Alfred",
-      "Alfred, o Mil Mãos",
-      "Mestre Alfred"
-    ]
-  },
-  {
-    "name": "David Evro",
-    "look": "cabelo castanho espetado, sorriso largo, usuário de fogo arrogante",
-    "aliases": [
-      "David",
-      "Homem de cabelo espetado",
-      "Homem de cabelo castanho espetado",
-      "Homem de sorriso largo"
-    ]
-  },
-  {
-    "name": "Garçonete",
-    "look": "cabelo castanho preso, avental, expressão desconfiada"
-  },
-  {
-    "name": "Kiriya",
-    "look": "cabelo espetado escuro, lança do estilo Yura, expressão de deboche",
-    "aliases": [
-      "Lâmina nº 73",
-      "Homem de olhos brilhantes"
-    ]
-  },
-  {
-    "name": "Atacantes",
-    "look": "homens de roupa escura armados com espadas, em grupo"
-  },
-  {
-    "name": "Helge Regen",
-    "look": "ombros largos, espada nas costas, cabelo curto escuro, sorriso largo",
-    "aliases": [
-      "Helge",
-      "Homem de ombros largos"
-    ]
-  },
-  {
-    "name": "Keel Aldan",
-    "look": "comandante, armadura prateada, capa escura, cabelo castanho escuro",
-    "aliases": [
-      "Keel",
-      "Homem de armadura prateada"
-    ]
-  },
-  {
-    "name": "Rego",
-    "look": "homem tatuado de capa escura, antigo mestre de Shu, herói de Kadan",
-    "aliases": [
-      "Ragoh",
-      "Deus da Espada",
-      "Homem de tatuagens"
-    ]
-  },
-  {
-    "name": "Simeon Valdar",
-    "look": "homem de cabelo claro, ensanguentado, regenera-se; serial killer",
-    "aliases": [
-      "Simeon",
-      "Morte Vermelha",
-      "Homem ensanguentado de cabelo claro"
-    ]
-  },
-  {
-    "name": "Kate",
-    "look": "garoto de cabelo castanho escuro, camisa simples, sorriso animado"
-  },
-  {
-    "name": "Kamuna Zen Fudou",
-    "look": "ferreiro lendário, apenas citado",
-    "aliases": [
-      "Kamuna"
-    ]
-  },
-  {
-    "name": "Farhad Syrdarya",
-    "look": "homem barbudo de sobretudo segurando placa 18000",
-    "aliases": [
-      "Farhad",
-      "Cortador de Tempestades"
-    ]
-  },
-  {
-    "name": "Jior",
-    "look": "homem sentado de camisa clara e gravata, sorridente"
-  }
+ {
+  "name": "Shu Koga",
+  "look": "",
+  "aliases": [
+   "Shu",
+   "Shuu Kouga",
+   "Número 101",
+   "Lâmina nº 101",
+   "Assassino de Lâminas Mágicas",
+   "Mageblade Slayer",
+   "Protagonista",
+   "Rapaz de olhos azuis",
+   "Jovem espadachim"
+  ],
+  "short": "Shu",
+  "protagonist": true,
+  "identities": []
+ },
+ {
+  "name": "Alfred Spree",
+  "short": "Alfred",
+  "look": "cabelo castanho-claro longo, casaco escuro com detalhes dourados, escudo",
+  "aliases": [
+   "Alfred",
+   "Alfred, o Mil Mãos",
+   "4º Líder do Estilo Elster"
+  ]
+ },
+ {
+  "name": "Randolph Elster",
+  "short": "Randolph",
+  "look": "cabelo e barba brancos, colete escuro, rosto envelhecido, um braço só",
+  "aliases": [
+   "Randolph",
+   "Mestre de terceira geração"
+  ]
+ },
+ {
+  "name": "David Evro",
+  "short": "David",
+  "look": "cabelo escuro espetado, capa vermelha, magia de fogo",
+  "aliases": [
+   "David"
+  ]
+ },
+ {
+  "name": "Glen",
+  "short": "Glen",
+  "look": "cabelo castanho, capa vermelha, aliado que inicialmente olhava Shu com desprezo"
+ },
+ {
+  "name": "Melisande Loire",
+  "short": "Melisande",
+  "look": "mulher de cabelo loiro longo, olhos verdes, armadura azul e branca",
+  "aliases": [
+   "Melisande"
+  ]
+ },
+ {
+  "name": "Rita",
+  "short": "Rita",
+  "look": "cabelo preto, roupa azul de manga curta, às vezes trança"
+ },
+ {
+  "name": "Simeon Valdar",
+  "short": "Simeon",
+  "look": "cabelo branco, olhos vermelhos, camisa clara aberta, sorriso sinistro",
+  "aliases": [
+   "Simeon"
+  ]
+ },
+ {
+  "name": "Garçonete",
+  "short": "Garçonete",
+  "look": "cabelo escuro preso, olhos azuis, come pão"
+ },
+ {
+  "name": "Kiriya",
+  "short": "Kiriya",
+  "look": "cabelo escuro, jaqueta rasgada, lança, sorriso confiante",
+  "aliases": [
+   "Figura de lança"
+  ]
+ },
+ {
+  "name": "Helge",
+  "short": "Helge",
+  "look": "cabelo raspado nas laterais, casaco escuro com detalhe dourado, espada no ombro"
+ },
+ {
+  "name": "Keel Aldan",
+  "short": "Keel",
+  "look": "armadura branca com detalhes dourados, cabelo castanho, capa vermelha",
+  "aliases": [
+   "Keel"
+  ]
+ },
+ {
+  "name": "Nahtar",
+  "short": "Nahtar",
+  "look": "cabelo azul, casaco escuro com gola laranja, sorriso largo"
+ },
+ {
+  "name": "Farhad Syrdarya",
+  "short": "Farhad",
+  "look": "homem barbudo de cabelo escuro, casaco de pele preto, colar dourado",
+  "aliases": [
+   "Farhad"
+  ]
+ },
+ {
+  "name": "Ragoh",
+  "short": "Ragoh",
+  "look": "figura encapuzada que ri 'Kuhaha'"
+ },
+ {
+  "name": "Kate Anneal",
+  "short": "Kate",
+  "look": "cabelo vermelho, olhos amarelos, sorriso largo e ousado",
+  "aliases": [
+   "Kate"
+  ]
+ },
+ {
+  "name": "Fudou",
+  "short": "Fudou",
+  "look": "ferreiro lendário, figura sombria de preto"
+ },
+ {
+  "name": "Rego",
+  "short": "Rego",
+  "look": "antigo mestre de Shu, herói nacional",
+  "aliases": [
+   "Deus da Espada"
+  ]
+ },
+ {
+  "name": "Wheat",
+  "short": "Wheat",
+  "look": "citado na porta, aparência incerta"
+ },
+ {
+  "name": "Jior",
+  "look": "nome dito na página 10 por homem de casaco amarelo; aparência ainda incerta"
+ },
+ {
+  "name": "Líder Elster",
+  "look": "homem de cabelo escuro espetado, cicatriz no rosto, casaco vermelho e cinza, empunha espada"
+ }
 ]

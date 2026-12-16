@@ -1,5 +1,6 @@
 // Legendas da publicação. GET ?f=pt|zh|txt baixa a legenda .srt (pt-BR / chinês) ou o texto completo da IA (.txt).
 // POST {kind: 'zh'} traduz para chinês; {kind: 'burn'} gera o vídeo final com a legenda chinesa queimada.
+import path from 'node:path';
 import { startJob } from '@/lib/jobs';
 import { peekProject } from '@/lib/store';
 import { burnZh, fullTranscript, srtPt, srtZh, translateZh } from '@/lib/subs';
@@ -12,7 +13,9 @@ export async function GET(req: Request, { params }: Ctx) {
   const p = peekProject(id);
   if (!p) return new Response('Projeto não encontrado', { status: 404 });
   const f = new URL(req.url).searchParams.get('f') ?? 'pt';
-  const base = p.title.replace(/[^\w\- ]+/g, '').trim() || 'video';
+  // &video=1 (vem junto com "Baixar MP4"): mesmo nome do arquivo do vídeo, para o player achar a legenda sozinho
+  const video = new URL(req.url).searchParams.has('video') ? p.lastRender?.file : '';
+  const base = video ? path.basename(video, '.mp4') : p.title.replace(/[^\w\- ]+/g, '').trim() || 'video';
   try {
     const [body, name, type] =
       f === 'zh' ? [srtZh(id), `${base}.zh-Hans.srt`, 'application/x-subrip'] : f === 'txt' ? [fullTranscript(id), `${base} - textos da IA.txt`, 'text/plain'] : [srtPt(id), `${base}.pt-BR.srt`, 'application/x-subrip'];

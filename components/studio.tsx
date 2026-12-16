@@ -274,7 +274,7 @@ export function Studio({ id }: { id: string }) {
   const dq = useQueuedDoubts(p, running, async (_, render) => {
     await load();
     if (render) {
-      if (stepDone('check')) start({ kind: 'render', cacheOnly: true });
+      if (stepDone('check')) start({ kind: 'render' });
       else {
         forceRender.current = true; // a validação é obrigatória antes do render
         start({ kind: 'check' });
@@ -404,21 +404,7 @@ export function Studio({ id }: { id: string }) {
             )}
           </>
         )}
-        <label className="flex items-center gap-2 text-sm" title="Duração máxima do vídeo final. Vazio = automático: sem teto, a IA decide pela relevância de cada capítulo (importante é destrinchado, enchimento é resumido). Preencha só se quiser forçar um máximo.">
-          Duração
-          <input
-            type="number"
-            min={0}
-            step={5}
-            className="field w-20"
-            placeholder="auto"
-            value={p.targetMinutes || ''}
-            onChange={(e) => edit((d) => (d.targetMinutes = Math.max(0, Number(e.target.value) || 0)))}
-          />
-          min
-          {!!p.targetMinutes && p.targetMinutes >= 60 && <span className="text-muted-foreground">({Math.floor(p.targetMinutes / 60)}h{String(Math.round(p.targetMinutes % 60)).padStart(2, '0')})</span>}
-        </label>
-        <label className="flex items-center gap-2 text-sm" title="Duração mínima do vídeo final. Vazio = sem mínimo. Preencha para a IA esticar a história (mais detalhe, menos corte) e o vídeo durar pelo menos isso. Ex.: 60 = no mínimo 1 hora.">
+        <label className="flex items-center gap-2 text-sm" title="Quem decide a duração é a IA, pela importância de cada momento (sem máximo). Vazio = sem mínimo. Preencha para a IA esticar a história (mais detalhe, menos corte) e o vídeo durar pelo menos isso. Ex.: 60 = no mínimo 1 hora.">
           Duração mínima
           <input
             type="number"
@@ -433,13 +419,13 @@ export function Studio({ id }: { id: string }) {
           {!!p.minMinutes && p.minMinutes >= 60 && <span className="text-muted-foreground">({Math.floor(p.minMinutes / 60)}h{String(Math.round(p.minMinutes % 60)).padStart(2, '0')})</span>}
         </label>
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <label className="flex cursor-pointer items-center gap-1 text-sm" title="Ao terminar um passo sem erro, já começa o próximo: roteiro → editar com IA → validar → ajustar no computador → renderizar. Clique no passo de onde quer começar.">
+          <label className="flex cursor-pointer items-center gap-1 text-sm" title="Ao terminar um passo sem erro, já começa o próximo: baixar capítulos → roteiro → editar com IA → validar → ajustar no computador → renderizar. Clique no passo de onde quer começar.">
             <input type="checkbox" checked={!!p.auto} onChange={(e) => edit((d) => (d.auto = e.target.checked))} />
             Automático
           </label>
           {p.auto && !autoSaved && <span className="text-xs text-amber-500">salvando…</span>}
           {p.auto && autoSaved && (
-            <span className="rounded bg-emerald-600/25 px-1.5 py-0.5 text-xs font-medium text-emerald-300" title="Ativo e salvo no servidor: o próximo passo começa sozinho quando o anterior terminar, mesmo com esta tela fechada, recarregada ou o computador sem ninguém. Roteiro → edição → validação → ajuste no computador → render (→ inglês, se marcado).">
+            <span className="rounded bg-emerald-600/25 px-1.5 py-0.5 text-xs font-medium text-emerald-300" title="Ativo e salvo no servidor: o próximo passo começa sozinho quando o anterior terminar, mesmo com esta tela fechada, recarregada ou o computador sem ninguém. Download → roteiro → edição → validação → ajuste no computador → render (→ inglês, se marcado).">
               ✔ Automático ativo
             </span>
           )}
@@ -478,6 +464,19 @@ export function Studio({ id }: { id: string }) {
           >
             5 · Renderizar vídeo
           </button>
+          {/* salva sozinho (fora do salvamento geral), para uma tela desatualizada não remarcar o que o servidor desmarcou */}
+          <label className="flex cursor-pointer items-center gap-1 text-sm" title="Marque quando o próximo render for o definitivo: ao terminar, gera título, descrição, tags e os shorts. Vale uma vez só, depois desmarca sozinho.">
+            <input
+              type="checkbox"
+              checked={!!p.publishAfterRender}
+              onChange={(e) => {
+                const on = e.target.checked;
+                setP((cur) => cur && { ...cur, publishAfterRender: on });
+                void fetch(`/api/projects/${id}`, { method: 'PUT', body: JSON.stringify({ publishAfterRender: on }) });
+              }}
+            />
+            Gerar título, tags e shorts após este render
+          </label>
           {/* opcional: depois do vídeo em português, a IA traduz o roteiro e gera também o áudio em inglês */}
           <label className="flex cursor-pointer items-center gap-1 text-sm" title="Depois que o vídeo em português ficar pronto, traduz o roteiro para inglês e gera também a versão com narração em inglês (arquivo à parte). Opcional.">
             <input type="checkbox" checked={!!p.englishAudio} onChange={(e) => edit((d) => (d.englishAudio = e.target.checked))} />

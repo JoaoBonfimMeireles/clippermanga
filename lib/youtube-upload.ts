@@ -322,10 +322,10 @@ async function sendThumb(projectId: string, thumb: string, videoId: string, auth
   }
 }
 
-async function sendCaptions(projectId: string, videoId: string, auth: Auth): Promise<void> {
+async function sendCaptions(srt: string, videoId: string, auth: Auth): Promise<void> {
   const boundary = `legenda-${randomUUID()}`;
   const meta = JSON.stringify({ snippet: { videoId, language: 'pt-BR', name: '', isDraft: false } });
-  const body = `--${boundary}\r\ncontent-type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${boundary}\r\ncontent-type: application/octet-stream\r\n\r\n${srtPt(projectId)}\r\n--${boundary}--\r\n`;
+  const body = `--${boundary}\r\ncontent-type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${boundary}\r\ncontent-type: application/octet-stream\r\n\r\n${srt}\r\n--${boundary}--\r\n`;
   const r = await fetch(`${API()}/upload/youtube/v3/captions?uploadType=multipart&part=snippet`, { method: 'POST', headers: { authorization: await auth(), 'content-type': `multipart/related; boundary=${boundary}` }, body });
   if (!r.ok && r.status !== 409) throw await apiError(r); // 409 = essa legenda já está lá
 }
@@ -387,7 +387,7 @@ export async function uploadToYoutube(projectId: string, req: UploadRequest, ctx
   if (req.captions) {
     ctx.progress((done / total) * 0.97, 'Enviando a legenda');
     try {
-      await sendCaptions(projectId, videoId, auth);
+      await sendCaptions(srtPt(projectId), videoId, auth);
       updateProject(projectId, (cur) => { if (cur.youtube?.videoId === videoId) cur.youtube.captions = true; });
       results.push('legenda enviada');
     } catch (e) {
@@ -412,6 +412,17 @@ export async function uploadToYoutube(projectId: string, req: UploadRequest, ctx
     });
     fs.rmSync(sessionFile, { force: true });
     results.push(`short ${i + 1}: https://youtu.be/${id}`);
+    // faixa de legenda do short: vai sempre que o short tem .srt e a conexão permite; falha não para o envio
+    const srt = p.shorts!.find((s) => s.id === r.id)!.srt;
+    const why = !srt ? 'o short é de antes das legendas (renderize de novo antes de enviar)' : !youtubeStatus().captions ? 'conecte o canal de novo para liberar a legenda' : '';
+    if (why) note(`O short ${i + 1} (https://studio.youtube.com/video/${id}/edit) foi sem faixa de legenda: ${why}`);
+    else {
+      try {
+        await sendCaptions(srt!, id, auth);
+      } catch (e) {
+        note(`A legenda não foi aceita no short ${i + 1} (https://studio.youtube.com/video/${id}/edit): ${(e as Error).message.slice(0, 200)}`);
+      }
+    }
   }
   return `Enviado ao YouTube: ${results.join(' · ') || 'nada novo'}${notes.length ? ` · atenção: ${notes[0]}` : ''}`;
 }

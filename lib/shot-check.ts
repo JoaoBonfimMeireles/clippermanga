@@ -13,7 +13,9 @@ import { jobLLM } from './ai-meter';
 import { cleanRect, cropPx, rotateFilter } from './camera';
 import { readNotes } from './page-notes';
 import { lockedSet } from './lock';
+import { trimBorders } from './autoedit';
 import { enforceProject } from './crop-enforce';
+import { dedupeScenes } from './scene-dedupe';
 import { concurrency, pool } from './pool';
 import { projectDir, readProject, updateProject } from './store';
 import type { JobCtx } from './jobs';
@@ -24,7 +26,7 @@ const SYSTEM = `Você confere os recortes de um vídeo de resumo de mangá/webto
 Para cada imagem diga se ela serve:
 - "balloon": é só balão/caixa de texto/onomatopeia, sem desenho de personagem, cenário ou ação (um balão sobre o desenho de quem fala é ok);
 - "mismatch": o desenho não tem a ver com a frase (mostra outra coisa, outro momento ou outra pessoa);
-- "cut": corta ao meio a cabeça, o corpo ou a arma de QUALQUER personagem ou criatura da cena (inclusive só o rosto ou o tronco pela metade), corta um balão ao meio na borda, ou é um pedacinho de uma cena maior. Seja rigoroso com "cut": o dono não aceita corpo cortado;
+- "cut": corta ao meio a cabeça, o corpo ou a arma de QUALQUER personagem ou criatura da cena (inclusive só o rosto ou o tronco pela metade), ou é um pedacinho de uma cena maior. Seja rigoroso com "cut": o dono não aceita corpo cortado. Balão ou caixa de texto cortado na borda NÃO é defeito e nunca é "cut";
 - "small": a parte útil é minúscula ou uma faixa fina/espremida, difícil de ver;
 - "ok": serve (não seja rigoroso com mismatch: frase de transição ou imagem do mesmo momento da história é ok; mas NUNCA "ok" se a imagem estiver cortada).
 Responda SOMENTE JSON compacto: {"r":[{"i":1,"v":"ok"},{"i":2,"v":"balloon"}]}`;
@@ -168,6 +170,15 @@ export async function checkShots(projectId: string, ctx: JobCtx, range?: { from?
   });
   ctx.log(`Trocadas por outro quadro: ${swapped} · recorte ampliado para a cena inteira: ${grown}`);
 
+  // quadro trocado ou ampliado não leva sobra de calha branca/preta nas bordas
+  const trimmed = new Map<string, Rect>();
+  for (const s of readProject(projectId)!.shots) {
+    const pg = changed.has(s.id) ? pageOf.get(s.pageId) : undefined;
+    if (pg) trimmed.set(s.id, await trimBorders(path.join(projectDir(projectId), pg.file), pg, s.focus));
+  }
+  updateProject(projectId, (cur) => {
+    for (const s of cur.shots) s.focus = trimmed.get(s.id) ?? s.focus;
+  });
 
   // 2) segunda olhada só nas trocadas/ampliadas; se ainda reprovar, volta ao que era
   verdicts.clear();
@@ -196,5 +207,13 @@ export async function checkShots(projectId: string, ctx: JobCtx, range?: { from?
       if (s && d.options[0]) d.options[0] = { ...d.options[0], pageId: s.pageId, focus: s.focus };
     }
   });
+  const pAfter = readProject(projectId);
+  if (pAfter) {
+    const deduped = await dedupeScenes(pAfter.shots, { locked, notes });
+    if (deduped.removedShots > 0 || deduped.reallocatedPanels > 0) {
+      updateProject(projectId, (cur) => { cur.shots = deduped.shots; });
+      ctx.log(`Deduplicação pós-validação: ${deduped.removedShots} cena(s) duplicada(s) fundidas, ${deduped.reallocatedPanels} quadro(s) realocados`);
+    }
+  }
   return `Validação: ${ids.length} partes · ${bad.length} reprovadas · ${swapped} trocadas · ${grown} ampliadas · ${reverted} revertidas`;
 }

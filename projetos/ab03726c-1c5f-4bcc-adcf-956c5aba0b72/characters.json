@@ -1,0 +1,111 @@
+[
+ {
+  "name": "Kang Jin-hoo",
+  "look": "Jovem de cabelo preto curto, 23 anos, recém-dispensado do exército.",
+  "aliases": [
+   "Jin-hoo",
+   "Kang Jinhu",
+   "Jinhu",
+   "Jin-hu",
+   "Jinhoo",
+   "Jin-hoo (pensamento)",
+   "Protagonista"
+  ],
+  "short": "Jin-hoo",
+  "protagonist": true,
+  "identities": []
+ },
+ {
+  "name": "Taek-gyu",
+  "short": "Taek-gyu",
+  "look": "Óculos e moletom cinza, 23 anos, melhor amigo e sócio de Jin-hoo",
+  "aliases": [
+   "Taek-kyu",
+   "Taekgyu"
+  ]
+ },
+ {
+  "name": "Oh Hyun-joo",
+  "short": "Hyun-joo",
+  "look": "Cabelo preto preso, óculos, camisa branca e jaqueta preta",
+  "aliases": [
+   "Hyun-joo",
+   "Hyun-joo Oh",
+   "Hyunjoo"
+  ]
+ },
+ {
+  "name": "Sunah",
+  "short": "Sunah",
+  "look": "Ex-namorada de Jin-hoo, cabelo claro longo, casaco bege",
+  "aliases": [
+   "Sun-ah",
+   "Ex-namorada"
+  ]
+ },
+ {
+  "name": "Go Jun-hyung",
+  "short": "Jun-hyung",
+  "look": "Cabelo penteado para trás, terceiro filho da KH Construction",
+  "aliases": [
+   "Jun-hyung",
+   "Ko Jun-hyung",
+   "Junhyung"
+  ]
+ },
+ {
+  "name": "Hyun-soo",
+  "short": "Hyun-soo",
+  "look": "Homem de cabelo castanho e jaqueta marrom",
+  "aliases": [
+   "Hyunsoo"
+  ]
+ },
+ {
+  "name": "Jessica",
+  "short": "Jessica",
+  "look": "Cabelo castanho claro longo, jaqueta verde-oliva, jeans claro"
+ },
+ {
+  "name": "Ellie Kim",
+  "short": "Ellie",
+  "look": "Advogada da Golden Gate, cabelo castanho claro nos ombros, sobretudo bege",
+  "aliases": [
+   "Ellie"
+  ]
+ },
+ {
+  "name": "Sang-yeop",
+  "short": "Sang-yeop",
+  "look": "Cabelo castanho claro curto, suéter verde-oliva",
+  "aliases": [
+   "Sangyeop"
+  ]
+ },
+ {
+  "name": "Lee Hye-mi",
+  "short": "Hye-mi",
+  "look": "Colega de faculdade, cabelo castanho com faixa rosa, jaqueta rosa",
+  "aliases": [
+   "Hye-mi",
+   "Hyemi"
+  ]
+ },
+ {
+  "name": "Funcionário",
+  "look": "Homem de cabelo curto e colete azul de costas"
+ },
+ {
+  "name": "Min Kyungil",
+  "short": "Kyungil",
+  "look": "Jovem visto no corredor da faculdade",
+  "aliases": [
+   "Kyungil",
+   "Kyung-il"
+  ]
+ },
+ {
+  "name": "Passageiros",
+  "look": "Pessoas em pânico dentro da cabine do avião"
+ }
+]

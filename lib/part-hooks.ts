@@ -8,6 +8,12 @@ const WPS = 2.3; // palavras por segundo da narração (só para estimar a dura�
 export const isHook = (s: Pick<Shot, 'hook'>) => !!s.hook;
 export const partNumber = (p: Pick<StudioProject, 'part'>) => (p.part && Number.isFinite(p.part.number) && p.part.number > 0 ? Math.floor(p.part.number) : 0);
 
+/** Tira da abertura da parte 1 o aviso "esta é a parte 1 da minha história", que não prende ninguém. */
+export function dropPartOneNotice(text: string): string {
+  const out = text.replace(/^\s*es[st]a é a parte (?:1|um) d[ae] (?:minha )?(?:história|jornada)\s*[.!:,]\s*(?:e\s+)?/i, '').trim();
+  return out && out !== text.trim() ? out[0].toUpperCase() + out.slice(1) : text.trim();
+}
+
 /**
  * Gancho que o usuário apagou na tela (estava em `before`, não está mais em `p.shots`): esquece o texto guardado em `part`,
  * senão `syncHookShots` (no render) recriaria a fala apagada. "Gerar ganchos" continua escrevendo um novo. Altera `p`.

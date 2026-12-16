@@ -3,6 +3,7 @@ import { listCovers } from '@/lib/covers';
 import { projectJobs } from '@/lib/jobs';
 import { stepsDone } from '@/lib/stage';
 import { seriesKey } from '@/lib/series';
+import { cleanTitle } from '@/lib/youtube';
 import type { StudioProject } from '@/lib/types';
 import { createProject, duplicateProject, listSummaries, peekProject, studioDir, updateProject } from '@/lib/store';
 import fs from 'node:fs';
@@ -19,8 +20,8 @@ const summarize = (p: StudioProject): Omit<ProjectSummary, 'job' | 'steps' | 'is
   updatedAt: p.updatedAt,
   pages: p.pages.length,
   shots: p.shots.length,
-  ytTitle: p.ytTitle?.trim() || p.publish?.title || '',
-  ytTitles: (p.publish?.titles?.length ? p.publish.titles : p.publish?.title ? [p.publish.title] : []).slice(0, 3),
+  ytTitle: p.ytTitle?.trim() || cleanTitle(p.publish?.title ?? ''),
+  ytTitles: (p.publish?.titles?.length ? p.publish.titles : p.publish?.title ? [p.publish.title] : []).slice(0, 3).map(cleanTitle),
   ytTitleIsCustom: !!p.ytTitle?.trim(),
   seriesKey: seriesKey(p),
   seriesName: p.series?.trim() || p.title,

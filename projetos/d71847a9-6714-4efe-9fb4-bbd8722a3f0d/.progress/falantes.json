@@ -1,0 +1,642 @@
+{
+ "sig": "3704da8b92a91468",
+ "at": "2026-12-14T17:14:09.964Z",
+ "vagas": 104,
+ "changed": [],
+ "unsure": [
+  {
+   "page": 8,
+   "label": "Homem barbudo de gola de pele",
+   "text": "Durante esses 5 anos, quero ver pessoalmente como cada um governa a terra que recebeu.",
+   "candidates": []
+  },
+  {
+   "page": 9,
+   "label": "Ele",
+   "text": "A disputa pelo direito de herança do trono será uma competição justa.",
+   "candidates": [
+    "Gerald"
+   ]
+  },
+  {
+   "page": 12,
+   "label": "Velho careca",
+   "text": "Roland, chegou a hora da execução. Anuncie logo o seu veredito.",
+   "candidates": []
+  },
+  {
+   "page": 17,
+   "label": "Homem de cabelo castanho",
+   "text": "Libertem a bruxa?",
+   "candidates": []
+  },
+  {
+   "page": 28,
+   "label": "Guarda",
+   "text": "não chegue perto!",
+   "candidates": []
+  },
+  {
+   "page": 31,
+   "label": "Homem de bastão",
+   "text": "seu ladrãozinho maldito!",
+   "candidates": []
+  },
+  {
+   "page": 39,
+   "label": "Velho barbudo",
+   "text": "Roland, ela já confessou, executem-na logo!",
+   "candidates": []
+  },
+  {
+   "page": 47,
+   "label": "Homem de manto escuro",
+   "text": "Não chegue perto, maldita bruxa!",
+   "candidates": []
+  },
+  {
+   "page": 49,
+   "label": "Guarda esquerda",
+   "text": "Acabou?",
+   "candidates": []
+  },
+  {
+   "page": 49,
+   "label": "Guarda do centro",
+   "text": "O fogo foi apagado?",
+   "candidates": []
+  },
+  {
+   "page": 53,
+   "label": "Voz de mulher",
+   "text": "Não, Anna.",
+   "candidates": [
+    "Nana"
+   ]
+  },
+  {
+   "page": 62,
+   "label": "Figura na sombra",
+   "text": "Roland quer vê-la. Troque para o uniforme de trabalho.",
+   "candidates": [
+    "Tyre"
+   ]
+  },
+  {
+   "page": 63,
+   "label": "Voz de mulher",
+   "text": "Anna. O príncipe Roland aguarda. Por favor, siga por aqui.",
+   "candidates": [
+    "Tyre"
+   ]
+  },
+  {
+   "page": 71,
+   "label": "Mulher de cabelo escuro",
+   "text": "Que sorte termos roupas reserva; Tyre as preparou e finalmente servem para algo.",
+   "candidates": []
+  },
+  {
+   "page": 71,
+   "label": "Mulher de cabelo escuro",
+   "text": "Anna ter insistido em não usar o uniforme de criada durante o treino foi decisão sábia; senão, todas teriam queimado.",
+   "candidates": []
+  },
+  {
+   "page": 71,
+   "label": "Mulher de cabelo escuro",
+   "text": "Aqueles meses do Demônio nunca mais voltarão...",
+   "candidates": []
+  },
+  {
+   "page": 74,
+   "label": "garota de cabelo escuro",
+   "text": "Já que vieram juntos, deixe seu parceiro responder. Como são as feras demoníacas? Dá para matá-las?",
+   "candidates": []
+  },
+  {
+   "page": 94,
+   "label": "mulher de cabelo escuro",
+   "text": "Se você esconder moedas de ouro num armário, elas serão só pedras. Só gastando o ouro é que ele mostra seu verdadeiro valor.",
+   "candidates": []
+  },
+  {
+   "page": 94,
+   "label": "mulher de cabelo escuro",
+   "text": "Vamos voltar para dentro da sala, o vento está ficando cada vez mais forte...",
+   "candidates": []
+  },
+  {
+   "page": 101,
+   "label": "Padre de batina preta",
+   "text": "Anna, o que você está lendo de novo hoje? Poesia de nobres ou história do desenvolvimento religioso?",
+   "candidates": []
+  },
+  {
+   "page": 108,
+   "label": "Figuras em silhueta",
+   "text": "Eles é que deveriam ser enforcados!",
+   "candidates": []
+  },
+  {
+   "page": 113,
+   "label": "Homem da obra",
+   "text": "Nem pense nisso, você nem consegue fazer uma fossa de esterco. O que mais consegue construir? Ha ha ha!",
+   "candidates": []
+  },
+  {
+   "page": 117,
+   "label": "Mulher de tranças",
+   "text": "Pelo menos 15 pés chineses de altura e 6 de largura, o bastante para quatro pessoas andarem lado a lado.",
+   "candidates": []
+  },
+  {
+   "page": 119,
+   "label": "Mulher de tranças",
+   "text": "Qual é o problema principal?",
+   "candidates": []
+  },
+  {
+   "page": 139,
+   "label": "homem loiro de casaco cinza",
+   "text": "Carter! Bloqueie a porta! Não deixe ele fugir!",
+   "candidates": []
+  },
+  {
+   "page": 161,
+   "label": "mulher de trança cinza",
+   "text": "Tudo bem, vai acabar bem rápido.",
+   "candidates": []
+  },
+  {
+   "page": 181,
+   "label": "mulher de trança",
+   "text": "Hipotecar toda a colheita de minérios deste ano para Longsong Stronghold.",
+   "candidates": []
+  },
+  {
+   "page": 181,
+   "label": "mulher de trança",
+   "text": "Para trocar pela ração dos meses do Demônio; esse comércio desigual é basicamente monopólio.",
+   "candidates": []
+  },
+  {
+   "page": 181,
+   "label": "mulher de trança",
+   "text": "Os outros impostos vêm principalmente da vila.",
+   "candidates": []
+  },
+  {
+   "page": 181,
+   "label": "mulher de trança",
+   "text": "Pequenas propriedades como taverna, tecelagem e ferraria Shor.",
+   "candidates": []
+  },
+  {
+   "page": 181,
+   "label": "mulher de trança",
+   "text": "O valor para construir a muralha é só um fio de cabelo de nove bois.",
+   "candidates": []
+  },
+  {
+   "page": 183,
+   "label": "figura de botas",
+   "text": "Este lugar...",
+   "candidates": []
+  },
+  {
+   "page": 185,
+   "label": "Jovem de cabelo prateado",
+   "text": "O quê?",
+   "candidates": []
+  },
+  {
+   "page": 186,
+   "label": "Jovem de cabelo prateado",
+   "text": "Ah, por que o pátio está vazio?!",
+   "candidates": []
+  },
+  {
+   "page": 187,
+   "label": "Jovem de cabelo prateado",
+   "text": "A cidade da fronteira não deveria ter preparado todo o minério? Dissemos claramente que negociaríamos aqui hoje.",
+   "candidates": []
+  },
+  {
+   "page": 188,
+   "label": "Jovem de cabelo prateado",
+   "text": "Senhor embaixador, o que faremos? Será que a cidade da fronteira arranjou um novo parceiro comercial? Venderam o minério para Willow Town? Ou para a Crista do D",
+   "candidates": []
+  },
+  {
+   "page": 189,
+   "label": "Jovem de cabelo prateado",
+   "text": "Olha, é o barco de Willow Town!",
+   "candidates": []
+  },
+  {
+   "page": 190,
+   "label": "Jovem de cabelo prateado",
+   "text": "Senhor embaixador, chegamos.",
+   "candidates": []
+  },
+  {
+   "page": 202,
+   "label": "Homem careca",
+   "text": "Não fale mais disso. O comércio de Vila da Fronteira não vai mudar por causa da chegada daquele lixo.",
+   "candidates": []
+  },
+  {
+   "page": 209,
+   "label": "Nobre de cavanhaque",
+   "text": "Aquele quarto príncipe começar a construir logo antes dos Meses dos Demônios é pura tolice e ignorância.",
+   "candidates": []
+  },
+  {
+   "page": 209,
+   "label": "Mulher de cabelo verde",
+   "text": "Ouvi dizer que ele até cavou junto com os plebeus e falou que quer construir um muro. É só um tolo falando besteira.",
+   "candidates": []
+  },
+  {
+   "page": 209,
+   "label": "Mulher de cabelo verde",
+   "text": "Com tão pouco tempo, o que ele conseguiria construir? Melhor torcer para não ser pego pelas feras demoníacas e se mijar de medo.",
+   "candidates": []
+  },
+  {
+   "page": 209,
+   "label": "Mulher de cabelo rosa",
+   "text": "Achei que fosse piada espalhada entre os nobres. Nunca imaginei que sua alteza realmente construísse um muro.",
+   "candidates": []
+  },
+  {
+   "page": 209,
+   "label": "Mulher de cabelo rosa",
+   "text": "Como ele fez isso? Um muro dessa escala não sai sem alguns anos! De onde a Vila da Fronteira tiraria tanta mão de obra?",
+   "candidates": []
+  },
+  {
+   "page": 239,
+   "label": "Mulher de cabelo escuro",
+   "text": "Mesmo que Roland não tenha medo de bruxas, seu povo vai ter medo.",
+   "candidates": []
+  },
+  {
+   "page": 239,
+   "label": "Mulher de cabelo escuro",
+   "text": "Quando formos descobertos, os lacaios da Igreja virão atrás de nós bem rápido.",
+   "candidates": []
+  },
+  {
+   "page": 239,
+   "label": "Mulher de cabelo escuro",
+   "text": "Se atravessarmos os meses do demônio com as bruxas vivas, o povo vai perceber que não somos maus.",
+   "candidates": []
+  },
+  {
+   "page": 253,
+   "label": "Mulher de capuz branco",
+   "text": "Só quero ficar ao lado de Roland, só isso.",
+   "candidates": []
+  },
+  {
+   "page": 255,
+   "label": "Mulher de capuz branco",
+   "text": "Entendi.",
+   "candidates": []
+  },
+  {
+   "page": 255,
+   "label": "Mulher de capuz branco",
+   "text": "Então você vai sair sozinha?",
+   "candidates": []
+  },
+  {
+   "page": 255,
+   "label": "Mulher de capuz branco",
+   "text": "Acho que um iniciante que não passou pela maioridade não entende o quanto é perigoso.",
+   "candidates": []
+  },
+  {
+   "page": 259,
+   "label": "Mulher de capuz branco",
+   "text": "De qualquer forma, vou ficar de olho em todos vocês.",
+   "candidates": []
+  },
+  {
+   "page": 265,
+   "label": "Homem de cabelo azulado",
+   "text": "Mas ele recusou! Não havia espaço para negociação, igual a dois anos atrás!",
+   "candidates": []
+  },
+  {
+   "page": 267,
+   "label": "Homem barbudo",
+   "text": "Roland! Por favor, salvem-nos!",
+   "candidates": []
+  },
+  {
+   "page": 274,
+   "label": "Homem de cabelo prateado",
+   "text": "Vocês viram? O príncipe ingênuo quer nos deixar de lado e agir sozinho?",
+   "candidates": []
+  },
+  {
+   "page": 274,
+   "label": "Homem de cabelo prateado",
+   "text": "Ousar erguer uma muralha logo antes do inverno. Não sei se o elogio por coragem ou zombo por superestimar a própria capacidade.",
+   "candidates": []
+  },
+  {
+   "page": 275,
+   "label": "Homem de bigode",
+   "text": "Ele nem tem pedreiros; só empilha pedras que não foram aparadas.",
+   "candidates": []
+  },
+  {
+   "page": 275,
+   "label": "Homem de bigode",
+   "text": "E põe lama úmida no meio. Temo que a muralha desabe sozinha ao chegar a certa altura.",
+   "candidates": []
+  },
+  {
+   "page": 275,
+   "label": "Homem de cabelo prateado",
+   "text": "Aconteça o que for, isso é bom. Se ele vier sozinho à fortaleza de Longsong, ficará à mercê das nossas ordens.",
+   "candidates": []
+  },
+  {
+   "page": 276,
+   "label": "Homem de cabelo prateado",
+   "text": "Petrov, o que você acha?",
+   "candidates": []
+  },
+  {
+   "page": 278,
+   "label": "Homem de cabelo prateado",
+   "text": "Ah? Qual é o ponto principal, então?",
+   "candidates": []
+  },
+  {
+   "page": 284,
+   "label": "mulher de casaco preto",
+   "text": "Isso mesmo.",
+   "candidates": []
+  },
+  {
+   "page": 293,
+   "label": "Mulher de cabelo escuro",
+   "text": "Quem está aí?!",
+   "candidates": []
+  },
+  {
+   "page": 294,
+   "label": "Visitante de salto alto",
+   "text": "Parece que os boatos de fora não são confiáveis.",
+   "candidates": []
+  },
+  {
+   "page": 298,
+   "label": "Mulher de cabelo escuro",
+   "text": "Move minério, drena água, funde ferro e forja.",
+   "candidates": []
+  },
+  {
+   "page": 298,
+   "label": "Mulher de cabelo escuro",
+   "text": "É útil em tudo que exige força enorme.",
+   "candidates": []
+  },
+  {
+   "page": 300,
+   "label": "Mulher de cabelo escuro",
+   "text": "Ei! Eu não concordei com isso!",
+   "candidates": []
+  },
+  {
+   "page": 301,
+   "label": "Mulher de cabelo escuro",
+   "text": "O quê?!",
+   "candidates": []
+  },
+  {
+   "page": 316,
+   "label": "Mulher de cabelo escuro",
+   "text": "Será que quem está por trás é a terceira irmã, que está em Blue Water Port?",
+   "candidates": []
+  },
+  {
+   "page": 320,
+   "label": "Mulher de cabelo escuro",
+   "text": "Parece que as preocupações do Barov não são à toa.",
+   "candidates": []
+  },
+  {
+   "page": 327,
+   "label": "Voz de homem",
+   "text": "Endireitem a postura!",
+   "candidates": [
+    "Carter"
+   ]
+  },
+  {
+   "page": 339,
+   "label": "Iron Axe Axe",
+   "text": "Ele não pertence a Graycastle e, além disso, não é uma pessoa do nosso continente.",
+   "candidates": []
+  },
+  {
+   "page": 361,
+   "label": "Atacante de capacete",
+   "text": "Morra, Brian!",
+   "candidates": []
+  },
+  {
+   "page": 361,
+   "label": "Atacante de capacete",
+   "text": "Você é tolo! Recomendo que se renda, ou vai acabar como Grey!",
+   "candidates": []
+  },
+  {
+   "page": 364,
+   "label": "Soldado de armadura clara",
+   "text": "Um simples esquadrão de patrulha?",
+   "candidates": []
+  },
+  {
+   "page": 369,
+   "label": "Voz fora do quadro",
+   "text": "Peguem ele! Não deixem esse sujeito escapar!",
+   "candidates": []
+  },
+  {
+   "page": 370,
+   "label": "guarda de armadura azul",
+   "text": "Sem comida, não teremos escolha senão ir à fortaleza Longstrong para nos refugiar.",
+   "candidates": []
+  },
+  {
+   "page": 373,
+   "label": "guarda de armadura escura",
+   "text": "Roland? Ainda sonha que o príncipe vai vir salvar você?",
+   "candidates": []
+  },
+  {
+   "page": 373,
+   "label": "guarda de armadura escura",
+   "text": "Rápido, matem ele! Não esqueçam o que Ryan confiou a vocês.",
+   "candidates": []
+  },
+  {
+   "page": 373,
+   "label": "homem de capuz escuro",
+   "text": "Será que é aqui que termina...",
+   "candidates": []
+  },
+  {
+   "page": 376,
+   "label": "guarda de elmo",
+   "text": "Quem é você?!",
+   "candidates": []
+  },
+  {
+   "page": 381,
+   "label": "Figura de capa",
+   "text": "Estes barris de carne em conserva não têm nenhum corte.",
+   "candidates": []
+  },
+  {
+   "page": 396,
+   "label": "Voz de homem",
+   "text": "Fierce é parente distante da família Elk, mas não tem título nem terra.",
+   "candidates": []
+  },
+  {
+   "page": 399,
+   "label": "comandante de costas",
+   "text": "Prontos—",
+   "candidates": []
+  },
+  {
+   "page": 399,
+   "label": "Voz de homem",
+   "text": "Estocada!",
+   "candidates": []
+  },
+  {
+   "page": 401,
+   "label": "Voz de homem",
+   "text": "Inspeção de Roland!",
+   "candidates": []
+  },
+  {
+   "page": 406,
+   "label": "Soldado",
+   "text": "Roland veio ele mesmo ver o treino...",
+   "candidates": []
+  },
+  {
+   "page": 406,
+   "label": "Soldado",
+   "text": "Roland até pergunta se estamos cansados...",
+   "candidates": []
+  },
+  {
+   "page": 408,
+   "label": "Soldado careca",
+   "text": "É verdade, com certeza não vai ser suficiente...",
+   "candidates": []
+  },
+  {
+   "page": 408,
+   "label": "Soldado castanho",
+   "text": "Roland pode até precisar recrutar soldados de outras cidades para ser a força principal.",
+   "candidates": []
+  },
+  {
+   "page": 433,
+   "label": "Mulher de cabelo escuro",
+   "text": "O segredo dela foi exposto?!",
+   "candidates": []
+  },
+  {
+   "page": 446,
+   "label": "Homem de cabelo prateado",
+   "text": "Isso é verdade.",
+   "candidates": []
+  },
+  {
+   "page": 446,
+   "label": "Homem de cabelo prateado",
+   "text": "Você não é como os outros nobres, que vivem de preguiça todo dia. Mas continua treinando de noite e praticando esgrima com afinco, não é?",
+   "candidates": []
+  },
+  {
+   "page": 447,
+   "label": "Homem de cabelo prateado",
+   "text": "Roland, eu entendo. Só estou preocupado em não poder mandar a Nana de volta à fortaleza de Longkong. Ninguém nunca derrotou as feras demoníacas aqui, e não quer",
+   "candidates": []
+  },
+  {
+   "page": 449,
+   "label": "Homem de cabelo prateado",
+   "text": "Então... deposito minha confiança em você, Roland.",
+   "candidates": []
+  },
+  {
+   "page": 471,
+   "label": "Homem de lança",
+   "text": "Espera! Olhem para lá!",
+   "candidates": []
+  },
+  {
+   "page": 472,
+   "label": "Homem de lança",
+   "text": "Deus! Não é uma fera demoníaca?!",
+   "candidates": []
+  },
+  {
+   "page": 472,
+   "label": "Homem de lança",
+   "text": "Está vindo para cá! Está vindo!",
+   "candidates": []
+  },
+  {
+   "page": 485,
+   "label": "soldado loiro de armadura",
+   "text": "o que acontece se alguém for mordido por fera demoníaca? Vira algo parecido com a fera?",
+   "candidates": []
+  },
+  {
+   "page": 488,
+   "label": "Soldado de capacete",
+   "text": "Segundo o hospital de campanha, os feridos não são da tropa civil da muralha, mas trabalhadores da mina North Slope!",
+   "candidates": []
+  },
+  {
+   "page": 496,
+   "label": "Ferido na cama",
+   "text": "Dói! Meu rosto... meus olhos...",
+   "candidates": []
+  },
+  {
+   "page": 496,
+   "label": "Rapaz de roupa bege",
+   "text": "Príncipe! Salve ele, eu imploro!",
+   "candidates": []
+  },
+  {
+   "page": 501,
+   "label": "Voz de homem",
+   "text": "É um milagre! Parece que ele nunca foi ferido antes!",
+   "candidates": []
+  },
+  {
+   "page": 501,
+   "label": "Voz de mulher",
+   "text": "Com a senhorita Nana, durante os meses dos demônios, todos poderão ficar!",
+   "candidates": []
+  }
+ ]
+}

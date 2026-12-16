@@ -1,0 +1,2 @@
+# Gancho de abertura e energia
+Cada linha traz H:1-10 (energia da voz nos primeiros 2,5 s da parte). Prefira H:7 ou mais na abertura. [CONECTIVO] = a fala começa dependendo da anterior ("Só que...", "Mas..."): ou comece o short uma parte antes, ou preencha "hookText" com um gancho de 6 a 12 palavras que apresente o conflito (só em corte, com a voz do vídeo). [V+] = tira alta: dá para enquadrar o quadro na vertical com força. "bannerText" é obrigatório em todo short: a manchete da tela nos primeiros 2,8 s.

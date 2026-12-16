@@ -1,0 +1,58 @@
+{
+ "chanseok": {
+  "name": "Chan-seok",
+  "file": "chanseok.jpg",
+  "score": 8,
+  "from": "cca8d30f-0ff9-41e5-9338-aae0e40d31c9",
+  "v": 2
+ },
+ "seeun": {
+  "name": "Se-eun",
+  "file": "seeun.jpg",
+  "score": 8,
+  "from": "cca8d30f-0ff9-41e5-9338-aae0e40d31c9",
+  "v": 2
+ },
+ "sangah": {
+  "name": "Sang-ah",
+  "file": "sangah.jpg",
+  "score": 8,
+  "from": "cca8d30f-0ff9-41e5-9338-aae0e40d31c9",
+  "v": 2
+ },
+ "minje": {
+  "name": "Min-je",
+  "file": "minje.jpg",
+  "score": 8,
+  "from": "cca8d30f-0ff9-41e5-9338-aae0e40d31c9",
+  "v": 2
+ },
+ "mentor": {
+  "name": "Mentor",
+  "file": "mentor.jpg",
+  "score": 8,
+  "from": "cca8d30f-0ff9-41e5-9338-aae0e40d31c9",
+  "v": 2
+ },
+ "samurai": {
+  "name": "Samurai",
+  "file": "samurai.jpg",
+  "score": 7,
+  "from": "cca8d30f-0ff9-41e5-9338-aae0e40d31c9",
+  "v": 2
+ },
+ "punhoblindado": {
+  "name": "Punho-blindado",
+  "file": "punhoblindado.jpg",
+  "score": 8,
+  "from": "cca8d30f-0ff9-41e5-9338-aae0e40d31c9",
+  "v": 2
+ },
+ "anunciador": {
+  "name": "Anunciador",
+  "file": "anunciador.jpg",
+  "score": 6,
+  "from": "cca8d30f-0ff9-41e5-9338-aae0e40d31c9",
+  "v": 2
+ }
+}

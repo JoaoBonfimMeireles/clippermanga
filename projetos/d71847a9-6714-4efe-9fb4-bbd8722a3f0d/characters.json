@@ -1,0 +1,178 @@
+[
+ {
+  "name": "Roland Wimbledon",
+  "look": "",
+  "aliases": [
+   "Roland",
+   "Cheng Yan",
+   "Príncipe Roland",
+   "Quarto Príncipe",
+   "Quarto príncipe",
+   "Vossa Alteza",
+   "Sua Alteza",
+   "Alteza",
+   "Vossa... Roland",
+   "o protagonista",
+   "Roland (pensamento)",
+   "Roland (pensa)",
+   "Roland (narração)"
+  ],
+  "short": "Roland",
+  "protagonist": true,
+  "identities": [
+   {
+    "name": "Cheng Yan",
+    "from": 1
+   },
+   {
+    "name": "Roland Wimbledon",
+    "from": 2
+   }
+  ]
+ },
+ {
+  "name": "Nightingale",
+  "short": "Nightingale",
+  "look": "cabelo loiro longo, olhos roxos, capa clara, luvas marrons",
+  "aliases": [
+   "Veronica Gilen",
+   "Veronica"
+  ]
+ },
+ {
+  "name": "Carter Lannis",
+  "short": "Carter",
+  "look": "cavaleiro loiro de cabelo espetado, barba por fazer, armadura branca",
+  "aliases": [
+   "Carter",
+   "Carter (pensamento)",
+   "Cavaleiro-Chefe"
+  ]
+ },
+ {
+  "name": "Anna",
+  "short": "Anna",
+  "look": "cabelo longo laranja-claro, olhos azuis, vestido rasgado ou capa com capuz",
+  "aliases": [
+   "Lady Anna"
+  ]
+ },
+ {
+  "name": "Nana Pine",
+  "short": "Nana",
+  "look": "menina loira de família nobre, roupa clara, poder de cura",
+  "aliases": [
+   "Nana"
+  ]
+ },
+ {
+  "name": "Barov",
+  "short": "Barov",
+  "look": "ministro-chefe careca, barba grisalha, roupa clara simples"
+ },
+ {
+  "name": "Iron Axe",
+  "short": "Iron Axe",
+  "look": "caçador barbudo, cabelo azul espetado, cicatriz no rosto",
+  "aliases": [
+   "Iron"
+  ]
+ },
+ {
+  "name": "Petrov",
+  "short": "Petrov",
+  "look": "embaixador de cabelo ruivo curto, terno marrom com detalhe dourado"
+ },
+ {
+  "name": "Karl",
+  "look": "batina preta, cabelo escuro curto, óculos de armação fina; ex-membro da Associação dos Pedreiros, professor na Vila da Fronteira"
+ },
+ {
+  "name": "Tigui Pine",
+  "short": "Tigui",
+  "look": "gigante de cabelo e barba brancos, casaco de pele marrom; pai de Nana",
+  "aliases": [
+   "Tigui"
+  ]
+ },
+ {
+  "name": "Garcia Wimbledon",
+  "short": "Garcia",
+  "look": "cabelo longo acinzentado, tapa-olho preto com caveira, blusa branca",
+  "aliases": [
+   "Garcia",
+   "Terceira Princesa"
+  ]
+ },
+ {
+  "name": "Brian",
+  "short": "Brian",
+  "look": "guarda de armadura e capacete, depois capitão da patrulha"
+ },
+ {
+  "name": "Van'er",
+  "short": "Van'er",
+  "look": "jovem loiro de cabelo espetado, túnica marrom, cachecol cinza"
+ },
+ {
+  "name": "Tyre",
+  "short": "Tyre",
+  "look": "criada do castelo"
+ },
+ {
+  "name": "Grey Dog",
+  "short": "Grey",
+  "look": "guarda da Torre do Farol, armadura e capacete",
+  "aliases": [
+   "Grey"
+  ]
+ },
+ {
+  "name": "Ansgar",
+  "short": "Ansgar",
+  "look": "cabelo castanho-claro curto, roupa azul e preta"
+ },
+ {
+  "name": "Timothy Wimbledon",
+  "short": "Timothy",
+  "look": "segundo príncipe, rival de Roland na disputa pelo trono",
+  "aliases": [
+   "Timothy",
+   "Segundo príncipe"
+  ]
+ },
+ {
+  "name": "Gerald Wimbledon",
+  "short": "Gerald",
+  "look": "primeiro príncipe, focado no exército",
+  "aliases": [
+   "Gerald",
+   "Primeiro príncipe"
+  ]
+ },
+ {
+  "name": "Tilly Wimbledon",
+  "short": "Tilly",
+  "look": "quinta princesa, simpatizante das bruxas",
+  "aliases": [
+   "Tilly",
+   "Quinta princesa"
+  ]
+ },
+ {
+  "name": "Duque Ryan",
+  "short": "Ryan",
+  "look": "líder de uma das seis grandes famílias",
+  "aliases": [
+   "Ryan"
+  ]
+ },
+ {
+  "name": "Fierce Scar",
+  "short": "Fierce Scar",
+  "look": "mercenário condenado à forca",
+  "aliases": [
+   "Fierce"
+  ]
+ }
+]

@@ -1,0 +1,76 @@
+{
+ "roland": {
+  "name": "Roland",
+  "file": "roland.jpg",
+  "score": 8,
+  "from": "d71847a9-6714-4efe-9fb4-bbd8722a3f0d",
+  "v": 2
+ },
+ "anna": {
+  "name": "Anna",
+  "file": "anna.jpg",
+  "score": 8,
+  "from": "d71847a9-6714-4efe-9fb4-bbd8722a3f0d",
+  "v": 2
+ },
+ "garcia": {
+  "name": "Garcia",
+  "file": "garcia.jpg",
+  "score": 8,
+  "from": "d71847a9-6714-4efe-9fb4-bbd8722a3f0d"
+ },
+ "carter": {
+  "name": "Carter",
+  "file": "carter.jpg",
+  "score": 7,
+  "from": "d71847a9-6714-4efe-9fb4-bbd8722a3f0d",
+  "v": 2
+ },
+ "barov": {
+  "name": "Barov",
+  "file": "barov.jpg",
+  "score": 8,
+  "from": "d71847a9-6714-4efe-9fb4-bbd8722a3f0d",
+  "v": 2
+ },
+ "nightingale": {
+  "name": "Nightingale",
+  "file": "nightingale.jpg",
+  "score": 8,
+  "from": "d71847a9-6714-4efe-9fb4-bbd8722a3f0d",
+  "v": 2
+ },
+ "iron": {
+  "name": "Iron",
+  "file": "iron.jpg",
+  "score": 7,
+  "from": "d71847a9-6714-4efe-9fb4-bbd8722a3f0d"
+ },
+ "nana": {
+  "name": "Nana",
+  "file": "nana.jpg",
+  "score": 7,
+  "from": "d71847a9-6714-4efe-9fb4-bbd8722a3f0d",
+  "v": 2
+ },
+ "aiko": {
+  "name": "Aiko",
+  "file": "aiko.jpg",
+  "score": 7,
+  "from": "d71847a9-6714-4efe-9fb4-bbd8722a3f0d"
+ },
+ "ironaxe": {
+  "name": "Iron Axe",
+  "file": "ironaxe.jpg",
+  "score": 7,
+  "from": "d71847a9-6714-4efe-9fb4-bbd8722a3f0d",
+  "v": 2
+ },
+ "petrov": {
+  "name": "Petrov",
+  "file": "petrov.jpg",
+  "score": 8,
+  "from": "d71847a9-6714-4efe-9fb4-bbd8722a3f0d",
+  "v": 2
+ }
+}

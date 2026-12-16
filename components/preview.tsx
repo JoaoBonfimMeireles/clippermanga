@@ -7,7 +7,7 @@ import { fmtClock, fmtDuration } from '@/lib/duration';
 import type { Shot, StudioPage } from '@/lib/types';
 
 /** URL da página. `thumb` = largura em px de uma miniatura (listas e linhas do tempo), muito mais leve que a página inteira. */
-export const pageUrl = (projectId: string, pg: StudioPage, thumb?: number) => `/api/file?project=${projectId}&f=${encodeURIComponent(pg.file)}${thumb ? `&w=${thumb}` : ''}`;
+export const pageUrl = (projectId: string, pg: StudioPage, thumb?: number) => `/api/file?project=${projectId}&f=${encodeURIComponent(pg.file)}&v=b1${thumb ? `&w=${thumb}` : ''}`;
 
 function captionAt(text: string, t: number): string {
   const words = text.split(/\s+/).filter(Boolean);

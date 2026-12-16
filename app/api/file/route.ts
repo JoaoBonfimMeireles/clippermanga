@@ -8,6 +8,7 @@ import { isInside } from '@clipper/shared/server';
 import { runFfmpeg } from '@clipper/video-processing';
 import { projectDir, peekProject } from '@/lib/store';
 import { fileStream } from '@/lib/file-stream';
+import { shownPage } from '@/lib/balloons';
 
 export const dynamic = 'force-dynamic';
 
@@ -81,6 +82,8 @@ export async function GET(req: Request) {
     const dir = projectDir(id);
     full = path.resolve(dir, url.searchParams.get('f') ?? '');
     if (!isInside(dir, full)) full = '';
+    // páginas: mostra a cópia com os balões em branco, quando já existe (&original=1 mostra a página como veio)
+    else if (/^pages\//.test(url.searchParams.get('f') ?? '') && !url.searchParams.has('original')) full = shownPage(id, url.searchParams.get('f')!);
   }
   let st: fs.Stats | null = null;
   try {
@@ -119,7 +122,7 @@ export async function GET(req: Request) {
   const size = st.size;
   // páginas (pages/<pasta nova por importação>/) e miniaturas nunca mudam no mesmo caminho: cache longo.
   // O resto (ex.: publish/refs/ref_1.jpg, sobrescrito) revalida pelo ETag. O vídeo já vem com &v=<data do render>.
-  const immutable = !isVideo && /^pages\//.test(url.searchParams.get('f') ?? '');
+  const immutable = !isVideo && url.searchParams.has('original');
   const etag = `"${size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`;
   const headers: Record<string, string> = {
     'content-type': TYPES[path.extname(full).toLowerCase()] ?? 'application/octet-stream',
