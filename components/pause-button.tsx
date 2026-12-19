@@ -5,7 +5,7 @@ import type { JobInfo } from '@/lib/types';
 
 export function PauseButton({ projectId, job, className = 'btn px-2 py-0.5 text-xs' }: { projectId: string; job: Pick<JobInfo, 'id' | 'status' | 'pausedAt'>; className?: string }) {
   const [busy, setBusy] = useState(false);
-  if (job.status !== 'running') return null;
+  if (job.status !== 'running' && !(job.status === 'error' && job.pausedAt)) return null;
   const paused = !!job.pausedAt;
   return (
     <button

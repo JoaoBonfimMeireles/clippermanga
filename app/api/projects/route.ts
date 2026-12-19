@@ -1,6 +1,6 @@
 import { inheritFromPart } from '@/lib/chapter-limit';
 import { listCovers } from '@/lib/covers';
-import { projectJobs } from '@/lib/jobs';
+import { isPaused, projectJobs } from '@/lib/jobs';
 import { projectSteps } from '@/lib/stage';
 import { seriesKey } from '@/lib/series';
 import { cleanTitle } from '@/lib/youtube';
@@ -47,7 +47,7 @@ export function GET() {
     listSummaries(summarize).map((s): ProjectSummary => ({
       ...s,
       isNew: novos.has(s.id),
-      paused: projectJobs(s.id).some((x) => x.status === 'running' && !!x.pausedAt),
+      paused: isPaused(projectJobs(s.id)),
       covers: listCovers(s.id),
       doubts: peekProject(s.id)?.doubts?.length ?? 0,
       steps: projectSteps(peekProject(s.id), projectJobs(s.id)),

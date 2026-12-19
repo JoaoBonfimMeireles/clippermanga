@@ -108,6 +108,9 @@ const MAX_LOGS = 500;
 const clock = () => new Date().toLocaleTimeString('pt-BR', { hour12: false });
 const INTERRUPTED = 'Interrompido (o servidor reiniciou). Rode de novo: o que já foi feito é reaproveitado.';
 
+// pausado quando o app reiniciou: continua contando como pausado, e Retomar roda a etapa de novo
+const PAUSED_RESTART = 'Pausado (o app reiniciou). Clique em Retomar: o que já foi feito é reaproveitado.';
+
 const jobsFile = (projectId: string) => path.join(projectDir(projectId), '.progress', 'jobs.json');
 
 // a tela consulta os jobs a cada ~1 s: só relê o arquivo quando ele muda (stat é bem mais barato que ler + JSON.parse)
@@ -328,6 +331,11 @@ export function projectJobs(projectId: string): JobInfo[] {
   const ids = new Set(mem.map((j) => j.id));
   const old = readDisk(projectId)
     .filter((j) => !ids.has(j.id))
-    .map((j) => (j.status === 'running' ? { ...j, pausedAt: undefined, status: 'error' as const, message: INTERRUPTED } : j));
+    .map((j) => (j.status === 'running' ? { ...j, status: 'error' as const, message: j.pausedAt ? PAUSED_RESTART : INTERRUPTED } : j));
   return [...old, ...mem].sort((a, b) => (a.startedAt ?? 0) - (b.startedAt ?? 0));
+}
+
+/** Há processo pausado no projeto: rodando e pausado, ou pausado antes de o app reiniciar e ainda não rodado de novo. */
+export function isPaused(list: JobInfo[]): boolean {
+  return list.some((j) => !!j.pausedAt && (j.status === 'running' || (j.status === 'error' && !list.some((o) => o.kind === j.kind && (o.startedAt ?? 0) > (j.startedAt ?? 0)))));
 }

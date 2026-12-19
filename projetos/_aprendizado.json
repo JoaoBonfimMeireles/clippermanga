@@ -746,7 +746,8 @@
       "title": "My Relaxing Academy Convenience Store",
       "part": 294,
       "question": "Você fechou o recorte nessa chegada da Eve; foi para isolar só ela, ou o quadro amplo tinha coisa demais (balões, outras pessoas, porta)?",
-      "at": "2026-12-16T14:14:15.797Z"
+      "at": "2026-12-16T14:14:15.797Z",
+      "answer": "enquadrei melhor a cena e tirei o foco do balão"
     },
     {
       "id": "5b643833",
@@ -754,7 +755,8 @@
       "title": "My Relaxing Academy Convenience Store",
       "part": 509,
       "question": "Na parte 509 você reduziu o recorte ao busto da noiva; a fala é explicação de uma pessoa só ou havia um quadro de provocação ao lado que você preferiu deixar de fora?",
-      "at": "2026-12-16T14:14:15.797Z"
+      "at": "2026-12-16T14:14:15.797Z",
+      "answer": "enquadrei melhor a cena e tirei o foco do balão"
     },
     {
       "id": "3ecd900a",
@@ -762,7 +764,8 @@
       "title": "My Relaxing Academy Convenience Store",
       "part": 938,
       "question": "Na parte 938 (chorei de emoção com o sujebi) você fechou o recorte só no quadro de baixo. Foi para mostrar só o protagonista chorando, ou o recorte maior pegava outro quadro/faixa branca?",
-      "at": "2026-12-16T14:14:15.797Z"
+      "at": "2026-12-16T14:14:15.797Z",
+      "answer": "enquadrei melhor a cena"
     },
     {
       "id": "9a3270fb",
@@ -770,7 +773,8 @@
       "title": "Is It Bad That the Main Character’s a Roleplayer?",
       "part": 7,
       "question": "Na parte 7 você repetiu a imagem da parte 6 e abriu o recorte para a metade de baixo da página; foi porque a pancada é o foco da fala, ou porque o quadro próprio dela estava fraco?",
-      "at": "2026-12-17T23:28:39.381Z"
+      "at": "2026-12-17T23:28:39.381Z",
+      "answer": "a imagem anterior não tinha conteudo nenhum, não mostrava nenhuma cena"
     },
     {
       "id": "78fa6bba",
@@ -778,23 +782,8 @@
       "title": "Is It Bad That the Main Character’s a Roleplayer?",
       "part": 864,
       "question": "As partes 864 e 7 não apareceram nas folhas de comparação enviadas; pode reenviar essas duas para eu conferir o que a IA deixou de fora?",
-      "at": "2026-12-17T23:28:39.381Z"
-    },
-    {
-      "id": "ff8bf964",
-      "projectId": "94871ddc-171d-4065-a0b4-96d757427554",
-      "title": "Is It Bad That the Main Character’s a Roleplayer?",
-      "part": 548,
-      "question": "Na parte 548 você apagou a fala da mulher-coelho no sofá; foi por ser personagem sem importância para a história ou por a cena ser imprópria para o vídeo?",
-      "at": "2026-12-17T23:28:39.381Z"
-    },
-    {
-      "id": "0fbd39a5",
-      "projectId": "0093d2fd-520a-4936-9945-5eeac20f9e01",
-      "title": "I Became A Married Man in Another World",
-      "part": 1,
-      "question": "Na parte 1 você apagou a frase-resumo ('Um pedido de Natal me jogou numa jaula...'). Foi por ser um gancho extra antes da abertura, ou por não ter quadro bom para ela?",
-      "at": "2026-12-18T06:27:19.495Z"
+      "at": "2026-12-17T23:28:39.381Z",
+      "answer": "enquadrei melhor a cena"
     },
     {
       "id": "135a9840",
@@ -802,31 +791,8 @@
       "title": "I Became A Married Man in Another World",
       "part": 1424,
       "question": "Na parte 1424 (o disparo num clarão) você trocou o quadro grande por uma faixa baixa mais embaixo na página e repetiu na 1425. Essa faixa mostrava a flecha acertando o alvo, ou foi só para tirar algo do quadro de cima?",
-      "at": "2026-12-18T06:27:19.495Z"
-    },
-    {
-      "id": "253c3822",
-      "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e",
-      "title": "The Ruined World Was Mistaken for a Game",
-      "part": 21,
-      "question": "Nas partes 19 a 21 você ampliou a caixa e subiu para incluir o balão de cima inteiro. Isso vale sempre que o balão corta o topo, ou só quando o personagem está em close?",
-      "at": "2026-12-18T13:52:53.900Z"
-    },
-    {
-      "id": "71e65a12",
-      "projectId": "748234fe-fa1e-4f81-94aa-148273264b7e",
-      "title": "The Ruined World Was Mistaken for a Game",
-      "part": 95,
-      "question": "Na parte 95 você usou a imagem da fala 96, em que a Tia explica, em vez de um quadro da própria reação. Isso vale para qualquer reação que vem antes da explicação de quem fala depois?",
-      "at": "2026-12-18T13:52:53.900Z"
-    },
-    {
-      "id": "c27b9892",
-      "projectId": "dfa7ca2a-c58a-4902-96a1-e2bbf82cfca7",
-      "title": "The Regressed Son of a Duke is an Assassin",
-      "part": 1,
-      "question": "A parte 1 foi apagada por ser resumo/spoiler do passado, por repetir a abertura ou por não ter quadro bom? Isso vale para resumos de tragédia no início?",
-      "at": "2026-12-18T19:10:18.361Z"
+      "at": "2026-12-18T06:27:19.495Z",
+      "answer": "a imagem anterior não tinha conteudo nenhum, não mostrava nenhuma cena"
     },
     {
       "id": "7937387d",
@@ -834,7 +800,8 @@
       "title": "The Regressed Son of a Duke is an Assassin",
       "part": 121,
       "question": "No recorte final da parte 121 ainda aparece uma faixa do título CHILLS na base. Foi aceitável por ser só o rosto, ou o título deveria ter sido cortado ou trocado por outro quadro?",
-      "at": "2026-12-18T19:10:18.361Z"
+      "at": "2026-12-18T19:10:18.361Z",
+      "answer": "enquadrei melhor a cena e tirei o foco do balão"
     },
     {
       "id": "26adffbc",
@@ -842,15 +809,8 @@
       "title": "The Regressed Son of a Duke is an Assassin",
       "part": 1016,
       "question": "Na parte 1016 você fechou o recorte numa faixa baixa: era para ficar só com a criatura galopando e tirar o homem chorando, ou só para cortar sobra do quadro vizinho?",
-      "at": "2026-12-18T19:10:18.361Z"
-    },
-    {
-      "id": "8a9e4dae",
-      "projectId": "dfa7ca2a-c58a-4902-96a1-e2bbf82cfca7",
-      "title": "The Regressed Son of a Duke is an Assassin",
-      "part": 1,
-      "question": "Na parte 1 você apagou a fala da lembrança do pai na noite nublada. Foi por ser uma fala de clima antes da abertura 'Esta é a parte X', ou porque o quadro dela não tinha cena boa?",
-      "at": "2026-12-18T19:25:54.994Z"
+      "at": "2026-12-18T19:10:18.361Z",
+      "answer": "enquadrei melhor a cena"
     },
     {
       "id": "70295567",
@@ -858,7 +818,8 @@
       "title": "Regressing as the Reincarnated Bastard of the Sword Clan",
       "part": 683,
       "question": "Na linha do homem com leque, você trocou o rosto pela mão com o leque e o som '착'. Isso vale quando a fala descreve o próprio golpe do objeto, ou só quando não há personagem inteiro bom no quadro?",
-      "at": "2026-12-18T20:29:57.954Z"
+      "at": "2026-12-18T20:29:57.954Z",
+      "answer": "essa cena ficou melhor na descrição"
     },
     {
       "id": "bb54502a",
@@ -866,15 +827,8 @@
       "title": "Regressing as the Reincarnated Bastard of the Sword Clan",
       "part": 461,
       "question": "Na linha da mulher com o efeito '아', você escolheu o close dos olhos com linhas de velocidade. Foi porque a fala cita olhar ou tensão no rosto, ou o corpo inteiro não servia para essa fala?",
-      "at": "2026-12-18T20:29:57.954Z"
-    },
-    {
-      "id": "58bc569b",
-      "projectId": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b",
-      "title": "Regressing as the Reincarnated Bastard of the Sword Clan",
-      "part": 799,
-      "question": "Na parte 799 você apagou as duas falas da mulher de sorriso maníaco espiando pela fresta. Foi porque não havia quadro com ela, ou porque essa cena e o 'precisava lembrar' eram um salto que não cabia ali?",
-      "at": "2026-12-18T20:29:57.954Z"
+      "at": "2026-12-18T20:29:57.954Z",
+      "answer": "a imagem anterior não tinha conteudo nenhum, não mostrava nenhuma cena"
     },
     {
       "id": "dbb968e6",
@@ -882,7 +836,8 @@
       "title": "The Genius Wants to be Ordinary",
       "part": 1106,
       "question": "Na folha da parte 1106 você trocou o quadro com personagem e balão pelas arquibancadas vazias. Foi porque a fala trata do lugar (estádio, arena) ou o quadro com personagem estava fraco?",
-      "at": "2026-12-18T20:53:01.970Z"
+      "at": "2026-12-18T20:53:01.970Z",
+      "answer": "a imagem anterior não tinha conteudo nenhum, não mostrava nenhuma cena"
     },
     {
       "id": "7ea04b8b",
@@ -890,7 +845,8 @@
       "title": "The Genius Wants to be Ordinary",
       "part": 1407,
       "question": "Na parte 1407 você trocou o rosto cortado com balão por um céu com a figura pequena ao fundo. Foi para mostrar o cenário do fim do dia ou porque o personagem do quadro estava cortado?",
-      "at": "2026-12-18T20:53:01.970Z"
+      "at": "2026-12-18T20:53:01.970Z",
+      "answer": "mostrei a cena como um todo"
     },
     {
       "id": "89bd0c57",
@@ -898,7 +854,8 @@
       "title": "The Genius Wants to be Ordinary",
       "part": 859,
       "question": "Na parte 859 (Taeyang sem palavras de vergonha) você trocou o quadro dele por uma faixa bem fina no fim da página. Essa faixa mostra o rosto envergonhado dele, ou outro momento da cena?",
-      "at": "2026-12-18T20:53:01.970Z"
+      "at": "2026-12-18T20:53:01.970Z",
+      "answer": "a imagem anterior não tinha conteudo nenhum, não mostrava nenhuma cena"
     },
     {
       "id": "87db4c46",
@@ -906,23 +863,8 @@
       "title": "Mr. Kim Strikes It Rich with Auto-Hunting",
       "part": 232,
       "question": "Na parte 232 você apagou a fala em que o protagonista reflete sobre quem é ali, mantendo a reação do slime. Foi por ser pensamento sem ação nova, ou por repetir a 231?",
-      "at": "2026-12-18T22:31:02.811Z"
-    },
-    {
-      "id": "3654ea9c",
-      "projectId": "44ac87bd-ff43-49a4-bf9f-277aad2fdfa6",
-      "title": "Mr. Kim Strikes It Rich with Auto-Hunting",
-      "part": 1,
-      "question": "Você apagou a primeira fala ('Eu era só ajudante de obra...'). Foi por criar uma segunda abertura, ou por não ter quadro próprio com a pessoa?",
-      "at": "2026-12-18T22:31:02.811Z"
-    },
-    {
-      "id": "1b465583",
-      "projectId": "44ac87bd-ff43-49a4-bf9f-277aad2fdfa6",
-      "title": "Mr. Kim Strikes It Rich with Auto-Hunting",
-      "part": 299,
-      "question": "Na parte 299 você apagou a fala da luz revelando o trabalhador de topo. Foi por repetir o que a fala vizinha já mostrava ou porque não havia quadro bom dessa revelação?",
-      "at": "2026-12-18T22:31:02.811Z"
+      "at": "2026-12-18T22:31:02.811Z",
+      "answer": "enquadrei melhor a cena e tirei o foco do balão"
     },
     {
       "id": "eacecc11",
@@ -930,7 +872,8 @@
       "title": "I Became the Master of the Weakest Demon King",
       "part": 254,
       "question": "Na parte 254 você fechou o recorte numa faixa estreita no topo, focando o aperto de mão. Foi porque o aperto é o foco da fala, ou porque o rosto de quem fala estava fora do quadro?",
-      "at": "2026-12-19T05:58:39.514Z"
+      "at": "2026-12-19T05:58:39.514Z",
+      "answer": "enquadrei melhor a cena e tirei o foco do balão"
     },
     {
       "id": "09afbd90",
@@ -938,15 +881,8 @@
       "title": "I Became the Master of the Weakest Demon King",
       "part": 433,
       "question": "Na parte 433 você subiu o recorte para o topo do telhado e deixou a garra de fora. Foi para mostrar o telhado e a cena, ou a garra estava fraca demais?",
-      "at": "2026-12-19T05:58:39.514Z"
-    },
-    {
-      "id": "d4f36d1d",
-      "projectId": "a82d326d-dc31-42f0-bccd-2b81d29d822d",
-      "title": "I Became the Master of the Weakest Demon King",
-      "part": 507,
-      "question": "Na parte 507 (runas roxas descendo) você repetiu a imagem da 506 e deixou numa faixa estreita no alto da página. Era o quadro certo das runas ou só queria repetir a cena anterior?",
-      "at": "2026-12-19T05:58:39.514Z"
+      "at": "2026-12-19T05:58:39.514Z",
+      "answer": "enquadrei melhor a cena e tirei o foco do balão"
     },
     {
       "id": "065203c9",
@@ -954,7 +890,8 @@
       "title": "Barbarian’s Adventure in a Fantasy World",
       "part": 480,
       "question": "Na parte 480 a IA pegou o balão 'THANKS' com a cabeça cortada e você escolheu as botas com neve; foi pela ação dos pés ou faltava um quadro com o personagem inteiro?",
-      "at": "2026-12-19T06:26:05.371Z"
+      "at": "2026-12-19T06:26:05.371Z",
+      "answer": "dei o destaque a cena que mostra alguma coisa em detrimento dessa cena antiga sem nada a agregar"
     },
     {
       "id": "81ab1fd2",
@@ -962,7 +899,8 @@
       "title": "Barbarian’s Adventure in a Fantasy World",
       "part": 344,
       "question": "Na parte 344 a IA pegou a personagem falando com balão, e você escolheu a mão com o anel e o efeito; era o anel o foco da fala ou a personagem inteira não servia?",
-      "at": "2026-12-19T06:26:05.371Z"
+      "at": "2026-12-19T06:26:05.371Z",
+      "answer": "dei foco a cena que se enquadrava melhor ao roteiro"
     },
     {
       "id": "e2074c01",
@@ -970,8 +908,9 @@
       "title": "Barbarian’s Adventure in a Fantasy World",
       "part": 278,
       "question": "Na parte 278 você trocou o quadro amplo do clarão por um quadro pequeno mais abaixo. Foi para mostrar a Marcelia de joelhos (quem a fala descreve) ou porque o quadro do clarão tinha faixa vazia/texto?",
-      "at": "2026-12-19T06:26:05.371Z"
+      "at": "2026-12-19T06:26:05.371Z",
+      "answer": "a imagem anterior não tinha conteudo nenhum, não mostrava nenhuma cena"
     }
   ],
-  "updatedAt": "2026-12-19T06:26:05.371Z"
+  "updatedAt": "2026-12-19T19:12:40.093Z"
 }

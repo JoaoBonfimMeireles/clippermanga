@@ -442,8 +442,16 @@ export async function DELETE(req: Request) {
 }
 
 /** PATCH ?job=<id> { paused }: pausa ou retoma um job em andamento. */
-export async function PATCH(req: Request) {
+export async function PATCH(req: Request, ctx: Ctx) {
   const job = new URL(req.url).searchParams.get('job') ?? '';
   const { paused } = (await req.json()) as { paused?: boolean };
-  return holdJob(job, !!paused) ? new Response(null, { status: 204 }) : new Response('Job não está rodando', { status: 404 });
+  if (holdJob(job, !!paused)) return new Response(null, { status: 204 });
+  // pausado antes de o app reiniciar: o processo não existe mais, então roda a etapa de novo (reaproveita o que foi salvo)
+  const old = projectJobs((await ctx.params).id).find((j) => j.id === job && j.status === 'error' && j.pausedAt);
+  if (old && !paused) {
+    if (!['script', 'edit', 'check', 'model', 'render', 'seams', 'english', 'read', 'context'].includes(old.kind))
+      return new Response('Este processo não dá para retomar sozinho depois de reiniciar: inicie-o de novo pelo botão dele.', { status: 409 });
+    return POST(new Request(req.url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: old.kind }) }), ctx);
+  }
+  return new Response('Job não está rodando', { status: 404 });
 }
