@@ -1,0 +1,159 @@
+[
+ {
+  "name": "Jin-hyuk",
+  "look": "como criança: cabelo azul-escuro, olhos azuis, camiseta clara, calça escura, descalço",
+  "guide": "Cabelo azul-escuro em duas fases. Adulto: curto, penteado para trás, olhos azulados, sobrancelhas retas, alto, terno escuro, camisa branca, gravata preta. Criança: cabelo bagunçado e espetado, camiseta clara de manga curta ou blusa clara, calça escura. De costas: o azul-escuro (liso no adulto, arrepiado no menino). O pai também tem cabelo escuro, mas usa óculos e camisa xadrez na lembrança."
+ },
+ {
+  "name": "Soo-jeong",
+  "look": "diretora executiva; cabelo castanho-avermelhado na altura dos ombros, roupa preta",
+  "guide": "Mulher adulta, cabelo castanho-avermelhado, liso, até os ombros. De costas ou de lado: esse cabelo e um brinco dourado pendente em forma de franja. Roupas vistas (podem mudar): casaco mostarda; roupa preta com detalhes alaranjados. Aparece no escritório, atrás da mesa, com Jin-hyuk adulto. A mãe dele também tem cabelo castanho, mas preso, com blusa clara e saia amarelada."
+ },
+ {
+  "name": "Gerente Kim",
+  "look": "motorista do carro do Presidente Hong; não aparece desenhado"
+ },
+ {
+  "name": "Janggoon",
+  "look": "cachorro de infância de Jin-hyuk, pelo caramelo, coleira marrom",
+  "guide": "Cão pequeno, pelo caramelo-claro e fofo, peito e focinho creme, orelhas caídas, cauda peluda, focinho preto. Coleira marrom-avermelhada. Sentado, parece bem peludo; deitado de longe, é uma forma alaranjada comprida com coleira escura. Aparece junto de Jin-hyuk menino. Visualmente quase igual ao \"Cachorro\" da família: não os trate como animais distintos só pelo desenho."
+ },
+ {
+  "name": "Cachorro",
+  "look": "cão pequeno caramelo da família",
+  "guide": "Cão da família: pelo caramelo, porte pequeno, orelhas caídas, focinho preto. De perto, o focinho enorme e úmido ocupa o quadro. Na lembrança em família, aparece ao lado da mãe (cabelo castanho preso) e de Jin-hyuk menino, abraçado pelo pai de óculos. Muito parecido com Janggoon, aparentemente o mesmo tipo de cão; o desenho sozinho não separa os dois."
+ },
+ {
+  "name": "Kwang-yeon",
+  "look": "pai de Jin-hyuk; cabelo escuro, óculos redondos, camisa clara"
+ },
+ {
+  "name": "Yu-young",
+  "look": "mãe de Jin-hyuk; cabelo castanho preso, blusa clara, saia longa amarelada"
+ },
+ {
+  "name": "Hae-won",
+  "look": "menina, cabelo preto longo, laço amarelo na cabeça, uniforme marinho, gravata-laço vermelha",
+  "guide": "Menina, cabelo preto muito longo e liso, mechas soltas na testa, olhos grandes dourado-âmbar. Faixa amarela com grande laço no alto da cabeça, o sinal mais fácil. Roupa vista (pode mudar): uniforme marinho de gola tipo marinheiro com debrum branco, laço vermelho e botão dourado. Aparece em sala de aula com Jin-hyuk criança."
+ },
+ {
+  "name": "Jinsu",
+  "look": "criança de cabelo castanho curto, blusa vermelha com gola branca"
+ },
+ {
+  "name": "Seongchan",
+  "look": "menino gordinho, cabelo verde-oliva curto, camiseta amarela"
+ },
+ {
+  "name": "Jeolheon",
+  "look": "homem de boné verde, avental, cabelo castanho bagunçado, sorriso largo; chefe da vila"
+ },
+ {
+  "name": "Park Daesoon",
+  "look": "homem de boné verde, avental, manga laranja, braço erguido; presidente da associação juvenil"
+ },
+ {
+  "name": "Mikyung",
+  "look": "menina de cabelo castanho, franja, maria-chiquinha ou bob; blusa clara ou listrada"
+ },
+ {
+  "name": "Tétis",
+  "look": "mulher de vestido branco, longa trança castanha com fitas rosa"
+ },
+ {
+  "name": "Baekgu",
+  "look": "cachorro branco e felpudo, cão de Mikyung"
+ },
+ {
+  "name": "Choi Janghwan",
+  "look": "pai de Mikyung, pessoa generosa; citado no texto, não aparece desenhado nestas páginas"
+ },
+ {
+  "name": "Yu-jin",
+  "look": "menina pequena, cabelo castanho com coque e enfeite verde, roupa vermelha"
+ },
+ {
+  "name": "Yoo Sera",
+  "look": "mulher de cabelo castanho, blusa branca amarrada, saia amarela de folhas"
+ },
+ {
+  "name": "Gijun",
+  "look": "homem de cabelo castanho, camisa vermelha, óculos escuros; presidente Hong Gijun"
+ },
+ {
+  "name": "Chicken Louis",
+  "look": "galo preto de penas escuras, bico afiado, cabeça para baixo na página 1"
+ },
+ {
+  "name": "Espreitador",
+  "look": "olho castanho na fresta da porta, pessoa não identificada"
+ },
+ {
+  "name": "Taeyang",
+  "look": "Menino de cabelo escuro curto, jaqueta branca com detalhe vermelho"
+ },
+ {
+  "name": "Youngguu",
+  "look": "citado no texto, não aparece desenhado nestas páginas"
+ },
+ {
+  "name": "Eungmook",
+  "look": "professor de camisa branca, cabelo castanho curto, do 6º ano"
+ },
+ {
+  "name": "Park Jung-im",
+  "look": "Pessoa adulta que chama os moradores para buscar remédio; aparece só no balão"
+ },
+ {
+  "name": "Yuk Sung-chan",
+  "look": "Nome sob o balão 'SUCCESS.' na sala de aula; sorteado, sem aparência clara"
+ },
+ {
+  "name": "Kang Jinsoo",
+  "look": "citado no texto, não aparece desenhado"
+ },
+ {
+  "name": "Kim Youngtae",
+  "look": "homem alto de jaqueta azul-marinho com detalhe laranja e cabelo escuro; professor de educação física da escola Taeyang (aparece como 'homem "
+ },
+ {
+  "name": "Professor Lee",
+  "look": "homem de agasalho azul com listras laranja, segura cronômetro (é o homem das páginas 2 e 4)"
+ },
+ {
+  "name": "Park Jibeom",
+  "look": "citado no texto; não aparece desenhado nestas páginas"
+ },
+ {
+  "name": "Yeom Byeongtaek",
+  "look": "cabelo preto curto, jaqueta vermelha e azul-marinho"
+ },
+ {
+  "name": "Jo Seulchan",
+  "look": "cabelo preto curto, sorriso de olhos fechados, camiseta branca"
+ },
+ {
+  "name": "Locutor",
+  "look": "voz do anúncio da competição, não aparece desenhado"
+ },
+ {
+  "name": "Su-chan",
+  "look": "garoto de jaqueta vermelha e azul-marinho, rosto pálido de medo"
+ },
+ {
+  "name": "Kim Heenam",
+  "look": "menino de cabelo castanho curto, camiseta clara, shorts verdes; de rosa na corrida"
+ },
+ {
+  "name": "Corredores",
+  "look": "grupo de corredores vistos de cima na pista"
+ },
+ {
+  "name": "Repórter",
+  "look": "mulher de rabo de cavalo, blusa laranja, segura microfone"
+ },
+ {
+  "name": "Cinegrafista",
+  "look": "homem de camiseta azul com câmera no ombro"
+ }
+]

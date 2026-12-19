@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { readJsonRetry, writeJsonAtomic } from './json-file';
 import { projectDir, peekProject, studioDir, updateProject } from './store';
 import { originalOf } from './covers';
@@ -12,6 +12,7 @@ import { srtPt } from './subs';
 import { shortDescription } from './youtube';
 import type { StudioProject } from './types';
 import type { JobCtx } from './jobs';
+import { pauseGate } from './pause';
 
 // endereços trocáveis só para os testes locais
 const API = () => process.env.YOUTUBE_API_BASE || 'https://www.googleapis.com';
@@ -252,6 +253,7 @@ async function sendVideo(file: string, body: object, sessionFile: string, auth: 
   const fd = fs.openSync(file, 'r');
   try {
     while (!videoId) {
+      await pauseGate(); // entre um pedaço e outro do envio
       if (ctx.signal?.aborted) throw new Error('Cancelado');
       let r: Response;
       try {

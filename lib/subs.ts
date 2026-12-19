@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { extractJson } from '@clipper/editing-planner';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { createMangaLLM } from './llm';
 import { loadCheckpoint, saveCheckpoint } from './checkpoint';
 import { projectDir, readProject, updateProject } from './store';

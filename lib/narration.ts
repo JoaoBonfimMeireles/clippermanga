@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { audioDuration } from './media';
 import { projectDir } from './store';
 import { fxFilter, normalizeFx, type NarrationData, type Recording, type VoiceFx } from './voice-fx';

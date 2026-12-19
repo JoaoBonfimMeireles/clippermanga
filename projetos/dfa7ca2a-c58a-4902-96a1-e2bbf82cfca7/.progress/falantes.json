@@ -1,0 +1,1339 @@
+{
+ "sig": "7a09658e98099072",
+ "at": "2026-12-17T11:31:28.426Z",
+ "vagas": 211,
+ "changed": [
+  {
+   "page": 211,
+   "from": "Ela",
+   "to": "Kaeram",
+   "conf": 4
+  },
+  {
+   "page": 652,
+   "from": "Homem de terno escuro",
+   "to": "Popper",
+   "conf": 4
+  },
+  {
+   "page": 763,
+   "from": "figura escura",
+   "to": "Aschel",
+   "conf": 4
+  },
+  {
+   "page": 999,
+   "from": "Loiro de colete",
+   "to": "Kranz",
+   "conf": 4
+  }
+ ],
+ "unsure": [
+  {
+   "page": 4,
+   "label": "Ele",
+   "text": "Não se paga para ver uma cena tão extraordinária.",
+   "candidates": []
+  },
+  {
+   "page": 5,
+   "label": "Ele",
+   "text": "Um cavaleiro solitário resistindo aos guerreiros mais ferozes do continente.",
+   "candidates": []
+  },
+  {
+   "page": 5,
+   "label": "Homem de cabelo preto longo",
+   "text": "Que maravilha! Você é mesmo o irmão mais novo DELE!",
+   "candidates": []
+  },
+  {
+   "page": 14,
+   "label": "Ele",
+   "text": "Chega, Cyan.",
+   "candidates": [
+    "Aschel"
+   ]
+  },
+  {
+   "page": 33,
+   "label": "Cavaleiro",
+   "text": "Impossível! Como ele ainda tem tanta magia?!",
+   "candidates": []
+  },
+  {
+   "page": 33,
+   "label": "Cavaleiro",
+   "text": "Esses poderes estão além do humano!",
+   "candidates": []
+  },
+  {
+   "page": 47,
+   "label": "Voz de mulher",
+   "text": "Jovem Mestre...",
+   "candidates": [
+    "Kaeram"
+   ]
+  },
+  {
+   "page": 62,
+   "label": "Ele",
+   "text": "Você só fique fora do caminho.",
+   "candidates": []
+  },
+  {
+   "page": 68,
+   "label": "Homem de uniforme militar",
+   "text": "Comecem.",
+   "candidates": []
+  },
+  {
+   "page": 84,
+   "label": "Ela",
+   "text": "Por isso dizem que não se deve misturar com gente de classe inferior.",
+   "candidates": [
+    "Margaret"
+   ]
+  },
+  {
+   "page": 88,
+   "label": "Figura de rosto sombrio",
+   "text": "Conheço um jeito muito melhor de torná-la miserável.",
+   "candidates": []
+  },
+  {
+   "page": 88,
+   "label": "Figura de rosto sombrio",
+   "text": "E eu faço com calma, devagar...",
+   "candidates": []
+  },
+  {
+   "page": 91,
+   "label": "Homem de casaco escuro",
+   "text": "Mas Sua Graça está nos esperando.",
+   "candidates": [
+    "Mordomo"
+   ]
+  },
+  {
+   "page": 91,
+   "label": "Homem de casaco escuro",
+   "text": "Não podemos atrasar mais.",
+   "candidates": [
+    "Mordomo"
+   ]
+  },
+  {
+   "page": 92,
+   "label": "Homem barbudo",
+   "text": "Pedimos licença.",
+   "candidates": [
+    "Jurken"
+   ]
+  },
+  {
+   "page": 93,
+   "label": "Ele",
+   "text": "As ordens do duque são absolutas.",
+   "candidates": [
+    "Mordomo"
+   ]
+  },
+  {
+   "page": 95,
+   "label": "Ele",
+   "text": "Entre.",
+   "candidates": []
+  },
+  {
+   "page": 102,
+   "label": "Voz de homem",
+   "text": "Uau, acho que nada passa por ele.",
+   "candidates": [
+    "Popper"
+   ]
+  },
+  {
+   "page": 121,
+   "label": "Mulher de cabelo castanho",
+   "text": "Espero que esteja bem, Lady Ellis.",
+   "candidates": []
+  },
+  {
+   "page": 162,
+   "label": "Voz de mulher",
+   "text": "N-nove!",
+   "candidates": [
+    "Ellis"
+   ]
+  },
+  {
+   "page": 183,
+   "label": "Voz",
+   "text": "O mestre deste santuário.",
+   "candidates": [
+    "Kaeram"
+   ]
+  },
+  {
+   "page": 190,
+   "label": "Ele",
+   "text": "Aí está você.",
+   "candidates": []
+  },
+  {
+   "page": 195,
+   "label": "Ele",
+   "text": "Como é bom ver você de novo.",
+   "candidates": []
+  },
+  {
+   "page": 212,
+   "label": "Mulher de cabelo castanho",
+   "text": "O objetivo de uma espada mágica é tomar o corpo do portador.",
+   "candidates": []
+  },
+  {
+   "page": 212,
+   "label": "Mulher de cabelo castanho",
+   "text": "Você não me deixa escolha.",
+   "candidates": []
+  },
+  {
+   "page": 215,
+   "label": "Mulher de cabelo castanho",
+   "text": "Seu pirralho... como você sabe essa incantação?!",
+   "candidates": []
+  },
+  {
+   "page": 217,
+   "label": "Mulher de cabelo castanho",
+   "text": "Tá bom, tá bom. Eu me rendo, seu pirralho...",
+   "candidates": []
+  },
+  {
+   "page": 217,
+   "label": "Mulher de cabelo castanho",
+   "text": "Eu me rendo, mestre!",
+   "candidates": []
+  },
+  {
+   "page": 243,
+   "label": "Ele",
+   "text": "Não sei por quê...",
+   "candidates": []
+  },
+  {
+   "page": 245,
+   "label": "Homem de cabelo azul",
+   "text": "...Só vou usar a bainha.",
+   "candidates": []
+  },
+  {
+   "page": 254,
+   "label": "Figura de botas",
+   "text": "Uf... parece que ainda não vou conseguir te vencer.",
+   "candidates": [
+    "Brian"
+   ]
+  },
+  {
+   "page": 265,
+   "label": "Voz de homem",
+   "text": "Que desperdício.",
+   "candidates": [
+    "Cyan"
+   ]
+  },
+  {
+   "page": 265,
+   "label": "Voz de homem",
+   "text": "São vários frascos de sangue.",
+   "candidates": [
+    "Cyan"
+   ]
+  },
+  {
+   "page": 274,
+   "label": "Homem de cabelo castanho",
+   "text": "Liberem as correntes da salvação!",
+   "candidates": []
+  },
+  {
+   "page": 289,
+   "label": "Figura de armadura escura",
+   "text": "Você é indefeso sem mim!",
+   "candidates": [
+    "Kaeram"
+   ]
+  },
+  {
+   "page": 309,
+   "label": "Homem de elmo escuro",
+   "text": "A linha de frente é perigosa demais.",
+   "candidates": []
+  },
+  {
+   "page": 311,
+   "label": "Moça de cabelo roxo longo",
+   "text": "Ah, isso me lembrou.",
+   "candidates": []
+  },
+  {
+   "page": 311,
+   "label": "Moça de cabelo roxo longo",
+   "text": "O filho mais novo do duque Cyan está na linha de frente...",
+   "candidates": []
+  },
+  {
+   "page": 312,
+   "label": "Mulher de cabelo prateado",
+   "text": "...E dizem que ele tem a mesma idade que Vossa Alteza.",
+   "candidates": []
+  },
+  {
+   "page": 312,
+   "label": "Mulher de cabelo prateado",
+   "text": "O duque Cyan mandou o filho mais novo para a linha de frente?",
+   "candidates": []
+  },
+  {
+   "page": 312,
+   "label": "Homem de capa escura",
+   "text": "Não exatamente. Ele se voluntariou, como Vossa Alteza.",
+   "candidates": []
+  },
+  {
+   "page": 312,
+   "label": "Homem de capa escura",
+   "text": "Talvez vocês dois possam virar amigos--",
+   "candidates": []
+  },
+  {
+   "page": 314,
+   "label": "Moça de cabelo roxo longo",
+   "text": "O nome dele era Lorde Cyan!",
+   "candidates": []
+  },
+  {
+   "page": 315,
+   "label": "Mulher de cabelo prateado",
+   "text": "Cyan?",
+   "candidates": []
+  },
+  {
+   "page": 315,
+   "label": "Mulher de cabelo prateado",
+   "text": "Cyan, é você...?",
+   "candidates": []
+  },
+  {
+   "page": 319,
+   "label": "Voz de homem",
+   "text": "Você já se acostumou com a vida na linha de frente?",
+   "candidates": [
+    "Aschel"
+   ]
+  },
+  {
+   "page": 327,
+   "label": "Ela",
+   "text": "Viu? Os ferimentos leves se curam na hora.",
+   "candidates": [
+    "Kaeram"
+   ]
+  },
+  {
+   "page": 327,
+   "label": "Ela",
+   "text": "Pode golpear essa coisa à vontade, está perdendo seu tempo.",
+   "candidates": [
+    "Kaeram"
+   ]
+  },
+  {
+   "page": 327,
+   "label": "Voz de mulher",
+   "text": "Ela tem razão, essa luta não vai a lugar nenhum.",
+   "candidates": []
+  },
+  {
+   "page": 330,
+   "label": "Figura de manopla vermelha",
+   "text": "Sua pele grossa...",
+   "candidates": []
+  },
+  {
+   "page": 331,
+   "label": "Figura de manopla vermelha",
+   "text": "...não é páreo para mim!",
+   "candidates": []
+  },
+  {
+   "page": 336,
+   "label": "Ele",
+   "text": "Não está morto há muito tempo.",
+   "candidates": []
+  },
+  {
+   "page": 336,
+   "label": "Ele",
+   "text": "Foi uma magia poderosa, senhor. Pode ser obra dos demônios?",
+   "candidates": []
+  },
+  {
+   "page": 360,
+   "label": "Voz de homem",
+   "text": "Cyan, o mais novo da Casa Cyan, se apresenta à sua presença, Vossa Graça.",
+   "candidates": [
+    "Mordomo"
+   ]
+  },
+  {
+   "page": 373,
+   "label": "Voz de homem",
+   "text": "foram vistos pela última vez há 300 anos.",
+   "candidates": []
+  },
+  {
+   "page": 373,
+   "label": "Voz de homem",
+   "text": "mas o corpo do verme da morte de ontem à noite...",
+   "candidates": []
+  },
+  {
+   "page": 381,
+   "label": "Homem de coroa dourada",
+   "text": "Ah. Então este deve ser o garoto.",
+   "candidates": []
+  },
+  {
+   "page": 382,
+   "label": "Figura de capa clara",
+   "text": "Seu humilde servo saúda Vossa Majestade Imperial!",
+   "candidates": []
+  },
+  {
+   "page": 383,
+   "label": "Ele",
+   "text": "De fato, os que estão sob a sua liderança são excepcionais.",
+   "candidates": []
+  },
+  {
+   "page": 384,
+   "label": "Homem barbudo de armadura dourada",
+   "text": "Chegou um momento propício.",
+   "candidates": []
+  },
+  {
+   "page": 384,
+   "label": "Mulher de cabelo branco",
+   "text": "Também tenho alguém que quero apresentar.",
+   "candidates": [
+    "Arin"
+   ]
+  },
+  {
+   "page": 401,
+   "label": "Ele",
+   "text": "Escoltem Sua Majestade imperial de volta em segurança!",
+   "candidates": []
+  },
+  {
+   "page": 405,
+   "label": "Homem loiro de armadura",
+   "text": "Você vai se juntar a nós, Cyan!",
+   "candidates": []
+  },
+  {
+   "page": 407,
+   "label": "Cavaleiro de capa marrom",
+   "text": "Que moleque é esse, falando isso?",
+   "candidates": []
+  },
+  {
+   "page": 407,
+   "label": "Cavaleiro de capa marrom",
+   "text": "Y-Vossa Alteza!",
+   "candidates": []
+  },
+  {
+   "page": 411,
+   "label": "Figura de capa branca",
+   "text": "Vossa Majestade deve voltar se insistir em se comportar como uma criança.",
+   "candidates": []
+  },
+  {
+   "page": 413,
+   "label": "Ele",
+   "text": "Aguentem firme!",
+   "candidates": []
+  },
+  {
+   "page": 413,
+   "label": "Ele",
+   "text": "Afastem-nos!",
+   "candidates": []
+  },
+  {
+   "page": 414,
+   "label": "Ele",
+   "text": "Formações!",
+   "candidates": [
+    "Aschel"
+   ]
+  },
+  {
+   "page": 414,
+   "label": "Ele",
+   "text": "Protejam o imperador a qualquer custo e aniquilem todos eles!",
+   "candidates": [
+    "Aschel"
+   ]
+  },
+  {
+   "page": 420,
+   "label": "Cavaleiro de armadura",
+   "text": "Sim, Majestade!",
+   "candidates": []
+  },
+  {
+   "page": 426,
+   "label": "garota de capa",
+   "text": "Os cavaleiros vão ficar bem?",
+   "candidates": []
+  },
+  {
+   "page": 427,
+   "label": "cavaleiro de cabelo longo",
+   "text": "Estamos bem, Alteza.",
+   "candidates": []
+  },
+  {
+   "page": 427,
+   "label": "cavaleiro de elmo",
+   "text": "É nosso dever jurado como cavaleiros imperiais proteger você!",
+   "candidates": []
+  },
+  {
+   "page": 427,
+   "label": "cavaleiro de elmo",
+   "text": "Ele tem razão, Alteza!",
+   "candidates": []
+  },
+  {
+   "page": 427,
+   "label": "cavaleiro de elmo",
+   "text": "Vamos protegê-la com nossas vidas!",
+   "candidates": []
+  },
+  {
+   "page": 431,
+   "label": "Homem de elmo",
+   "text": "Sim, meu...",
+   "candidates": []
+  },
+  {
+   "page": 432,
+   "label": "homem de elmo",
+   "text": "...Senhor!",
+   "candidates": []
+  },
+  {
+   "page": 452,
+   "label": "homem de elmo",
+   "text": "Senhor! Encontramos a princesa!",
+   "candidates": []
+  },
+  {
+   "page": 457,
+   "label": "Cavaleiro de elmo",
+   "text": "Eu conheço o local, Sua Graça!",
+   "candidates": []
+  },
+  {
+   "page": 457,
+   "label": "Cavaleiro de elmo",
+   "text": "Se der a ordem, levo meus homens e resgato o jovem lorde!",
+   "candidates": []
+  },
+  {
+   "page": 460,
+   "label": "Ele",
+   "text": "...Os monstros podem invadir o império.",
+   "candidates": []
+  },
+  {
+   "page": 460,
+   "label": "Ele",
+   "text": "Precisamos [trecho oculto] para reconstruir este posto.",
+   "candidates": []
+  },
+  {
+   "page": 460,
+   "label": "Ele",
+   "text": "É o único jeito de evitar perdas maiores.",
+   "candidates": []
+  },
+  {
+   "page": 461,
+   "label": "Cavaleiro barbudo",
+   "text": "Ele ajudou a princesa a escapar do perigo.",
+   "candidates": []
+  },
+  {
+   "page": 461,
+   "label": "Cavaleiro barbudo",
+   "text": "Ele cumpriu seu dever até o fim.",
+   "candidates": []
+  },
+  {
+   "page": 461,
+   "label": "Cavaleiro barbudo",
+   "text": "Esse é o destino de um Cyan!",
+   "candidates": []
+  },
+  {
+   "page": 474,
+   "label": "Ele",
+   "text": "Um dragão demoníaco?!",
+   "candidates": [
+    "Cyan"
+   ]
+  },
+  {
+   "page": 503,
+   "label": "Homem de armadura dourada",
+   "text": "...sabendo que o filho dele está aqui em cima?!",
+   "candidates": []
+  },
+  {
+   "page": 509,
+   "label": "Ele",
+   "text": "Droga! Não acredito que acabei de perder uma presa dessas!",
+   "candidates": []
+  },
+  {
+   "page": 515,
+   "label": "homem de cabelo prateado",
+   "text": "Um dragão demoníaco? Aqui?",
+   "candidates": []
+  },
+  {
+   "page": 515,
+   "label": "homem de cabelo prateado",
+   "text": "Essa é uma visão rara.",
+   "candidates": []
+  },
+  {
+   "page": 515,
+   "label": "homem de cabelo vermelho",
+   "text": "Parece ser um filhote, senhor.",
+   "candidates": []
+  },
+  {
+   "page": 515,
+   "label": "homem de capa escura",
+   "text": "Deve ter se perdido e pago pelo erro.",
+   "candidates": []
+  },
+  {
+   "page": 521,
+   "label": "Figura alada",
+   "text": "Tudo bem, tudo bem!",
+   "candidates": []
+  },
+  {
+   "page": 521,
+   "label": "Figura alada",
+   "text": "Não vou causar nenhum problema.",
+   "candidates": []
+  },
+  {
+   "page": 521,
+   "label": "Figura alada",
+   "text": "Já volto!",
+   "candidates": []
+  },
+  {
+   "page": 529,
+   "label": "Figura de armadura escura",
+   "text": "Eu sabia! Sabia que algo interessante estaria aqui.",
+   "candidates": []
+  },
+  {
+   "page": 531,
+   "label": "Figura de armadura escura",
+   "text": "Você aí...",
+   "candidates": []
+  },
+  {
+   "page": 532,
+   "label": "Figura alada",
+   "text": "Você é humano?",
+   "candidates": []
+  },
+  {
+   "page": 541,
+   "label": "Voz de homem",
+   "text": "O Velkarion.",
+   "candidates": []
+  },
+  {
+   "page": 541,
+   "label": "Voz de homem",
+   "text": "Você acha que consegue vencê-lo na sua forma atual?",
+   "candidates": []
+  },
+  {
+   "page": 545,
+   "label": "Ele",
+   "text": "O quê? Por que ele está deitado?",
+   "candidates": []
+  },
+  {
+   "page": 573,
+   "label": "Cavaleiro de chifres",
+   "text": "Bons céus! Lorde Cyan!",
+   "candidates": []
+  },
+  {
+   "page": 573,
+   "label": "Cavaleiro de elmo escuro",
+   "text": "É um milagre!",
+   "candidates": []
+  },
+  {
+   "page": 583,
+   "label": "Ele",
+   "text": "Você tem razão, Vossa Alteza.",
+   "candidates": []
+  },
+  {
+   "page": 593,
+   "label": "Ele",
+   "text": "Hehehe...",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Figura encapuzada",
+   "text": "Estou de olho em você há um ano.",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Figura encapuzada",
+   "text": "Parece que alguém no Império vem contrabandeando coisas em segredo.",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Figura encapuzada",
+   "text": "Então era assim que você fazia.",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Figura encapuzada",
+   "text": "Vou levar isto.",
+   "candidates": []
+  },
+  {
+   "page": 602,
+   "label": "Homem de cabelo castanho",
+   "text": "C-como assim, meu senhor?!",
+   "candidates": []
+  },
+  {
+   "page": 602,
+   "label": "Homem de cabelo castanho",
+   "text": "Não sei de nada sobre isso!",
+   "candidates": []
+  },
+  {
+   "page": 607,
+   "label": "Ele",
+   "text": "Os boatos sobre o caçula da Casa Cyan ser uma força a ser temida eram verdadeiros.",
+   "candidates": []
+  },
+  {
+   "page": 612,
+   "label": "figura de cabelo prateado",
+   "text": "Agora escolha.",
+   "candidates": []
+  },
+  {
+   "page": 612,
+   "label": "figura de cabelo prateado",
+   "text": "Diga a rota do contrabando e quem está te ajudando lá dentro, e morra de forma fácil.",
+   "candidates": []
+  },
+  {
+   "page": 615,
+   "label": "figura de capuz branco",
+   "text": "Parece que são duas caixas desta vez.",
+   "candidates": []
+  },
+  {
+   "page": 615,
+   "label": "figura de colete marrom",
+   "text": "Então vamos conseguir guardar algumas a mais para nós!",
+   "candidates": []
+  },
+  {
+   "page": 615,
+   "label": "Ele",
+   "text": "Quantas você acha que tem nesta caixa?",
+   "candidates": []
+  },
+  {
+   "page": 616,
+   "label": "figura de luva",
+   "text": "S... Sir Reynold?!",
+   "candidates": []
+  },
+  {
+   "page": 616,
+   "label": "figura de colete marrom",
+   "text": "Quem... quem poderia ter feito algo assim?!",
+   "candidates": []
+  },
+  {
+   "page": 622,
+   "label": "Ele",
+   "text": "Cyan...",
+   "candidates": []
+  },
+  {
+   "page": 622,
+   "label": "Ele",
+   "text": "...foi com o pai para a linha de frente...?",
+   "candidates": []
+  },
+  {
+   "page": 622,
+   "label": "Ela",
+   "text": "Cyan...?",
+   "candidates": []
+  },
+  {
+   "page": 622,
+   "label": "Ele",
+   "text": "Ah, você quer dizer seu meio-irmão?",
+   "candidates": []
+  },
+  {
+   "page": 638,
+   "label": "Ele",
+   "text": "sim, logo atrás desta porta...",
+   "candidates": [
+    "Kaeram"
+   ]
+  },
+  {
+   "page": 665,
+   "label": "Subordinado de cabelo castanho",
+   "text": "Sim, meu senhor.",
+   "candidates": []
+  },
+  {
+   "page": 666,
+   "label": "Subordinado de cabelo castanho",
+   "text": "Houve algum acontecimento feliz, meu senhor?",
+   "candidates": []
+  },
+  {
+   "page": 667,
+   "label": "Subordinado de cabelo castanho",
+   "text": "Parece bem mais animado que o normal.",
+   "candidates": []
+  },
+  {
+   "page": 667,
+   "label": "Subordinado de cabelo castanho",
+   "text": "Talvez tenha achado seu encontro com Cyan envolvente?",
+   "candidates": []
+  },
+  {
+   "page": 669,
+   "label": "Subordinado de cabelo castanho",
+   "text": "Perdoe-me, meu senhor, pela minha ousadia.",
+   "candidates": []
+  },
+  {
+   "page": 690,
+   "label": "Cavaleiro de capa escura",
+   "text": "Meu senhor, parece que teremos que acampar aqui esta noite.",
+   "candidates": []
+  },
+  {
+   "page": 690,
+   "label": "Cavaleiro de capa escura",
+   "text": "Estamos perto da cidade de Sapherin, no centro-norte, meu senhor.",
+   "candidates": []
+  },
+  {
+   "page": 690,
+   "label": "Cavaleiro de capa escura",
+   "text": "Devemos chegar à cidade amanhã de manhã.",
+   "candidates": []
+  },
+  {
+   "page": 691,
+   "label": "Cavaleiro de capacete",
+   "text": "Sim, meu senhor.",
+   "candidates": []
+  },
+  {
+   "page": 692,
+   "label": "Ele",
+   "text": "Meu senhor, está tudo pronto.",
+   "candidates": []
+  },
+  {
+   "page": 696,
+   "label": "Homem de olhos roxos",
+   "text": "Não acho que quem vai morrer precisa saber disso... meu senhor.",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Mulher de casaco escuro",
+   "text": "Prometemos preservar sua honra... e tornar isso o menos doloroso possível.",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Mulher de casaco escuro",
+   "text": "Logo você vai ficar bem tranquilo, se só mantiver os olhos fechados.",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de espada erguida",
+   "text": "Agora!",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de espada erguida",
+   "text": "Adeus!",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "Homem de olhos roxos",
+   "text": "Perguntei quem mandou você fazer isso.",
+   "candidates": []
+  },
+  {
+   "page": 704,
+   "label": "Ele",
+   "text": "O que foi? Perdeu os nervos de repente?",
+   "candidates": []
+  },
+  {
+   "page": 705,
+   "label": "Ele",
+   "text": "Você quer dizer que não fazia ideia de que isso ia acontecer?",
+   "candidates": []
+  },
+  {
+   "page": 706,
+   "label": "Ele",
+   "text": "Não acredito no que estou vendo.",
+   "candidates": []
+  },
+  {
+   "page": 709,
+   "label": "Homem de cabelo castanho",
+   "text": "Isso... isso...",
+   "candidates": []
+  },
+  {
+   "page": 710,
+   "label": "Figura escura",
+   "text": "...é obra de um garoto de 11 anos?!",
+   "candidates": []
+  },
+  {
+   "page": 711,
+   "label": "Ele",
+   "text": "Não é à toa que ele sobreviveu ao dragão!",
+   "candidates": []
+  },
+  {
+   "page": 712,
+   "label": "Homem de cabelo castanho",
+   "text": "...desde o começo!",
+   "candidates": []
+  },
+  {
+   "page": 713,
+   "label": "Figura escura",
+   "text": "Você.",
+   "candidates": []
+  },
+  {
+   "page": 717,
+   "label": "Ele",
+   "text": "Hum... meu senhor?",
+   "candidates": [
+    "Brian"
+   ]
+  },
+  {
+   "page": 721,
+   "label": "Ele",
+   "text": "Como isso é possível?!",
+   "candidates": []
+  },
+  {
+   "page": 721,
+   "label": "Figura de manto verde",
+   "text": "Dos sete homens, seis foram encontrados mortos? E um está desaparecido?!",
+   "candidates": []
+  },
+  {
+   "page": 723,
+   "label": "Figura de manto verde",
+   "text": "Ele é um garoto de dez anos! Como puderam falhar?!",
+   "candidates": []
+  },
+  {
+   "page": 734,
+   "label": "Homem de cabelo castanho",
+   "text": "Hm...? Há algum tipo de problema?",
+   "candidates": [
+    "Cyan"
+   ]
+  },
+  {
+   "page": 736,
+   "label": "Homem de capuz",
+   "text": "M-meu senhor!",
+   "candidates": []
+  },
+  {
+   "page": 736,
+   "label": "Homem de capuz",
+   "text": "Que lugar é este?!",
+   "candidates": []
+  },
+  {
+   "page": 759,
+   "label": "loiro de perfil",
+   "text": "Beber sangue de monstro ajudou?",
+   "candidates": []
+  },
+  {
+   "page": 766,
+   "label": "figura de cabelo escuro sorrindo",
+   "text": "...você não vai se formar com todos os membros intactos.",
+   "candidates": []
+  },
+  {
+   "page": 820,
+   "label": "Atacante de capa",
+   "text": "Ele desviou aquelas adagas...",
+   "candidates": []
+  },
+  {
+   "page": 820,
+   "label": "Atacante de capa",
+   "text": "...nessa velocidade?!",
+   "candidates": []
+  },
+  {
+   "page": 823,
+   "label": "Assassino de máscara",
+   "text": "Um garoto como ele...?!",
+   "candidates": []
+  },
+  {
+   "page": 825,
+   "label": "Assassino de capuz preto",
+   "text": "Ack...! Não consigo...",
+   "candidates": []
+  },
+  {
+   "page": 831,
+   "label": "Voz de homem",
+   "text": "Mestra Sirica?",
+   "candidates": []
+  },
+  {
+   "page": 837,
+   "label": "figura de cabelo longo roxo",
+   "text": "Este é um espaço divino criado por Aer.",
+   "candidates": []
+  },
+  {
+   "page": 837,
+   "label": "figura de cabelo longo roxo",
+   "text": "Você não precisa se preocupar com sua energia sendo detectada lá fora.",
+   "candidates": []
+  },
+  {
+   "page": 841,
+   "label": "Figura de capa escura",
+   "text": "Sim, ó espada mágica Kaeram.",
+   "candidates": []
+  },
+  {
+   "page": 854,
+   "label": "Ele",
+   "text": "...que o deus da névoa negra é puro mal.",
+   "candidates": []
+  },
+  {
+   "page": 885,
+   "label": "Figura de máscara prateada",
+   "text": "não me importo com o que acontece por causa das minhas ações.",
+   "candidates": []
+  },
+  {
+   "page": 896,
+   "label": "Ele",
+   "text": "Hum, mestre...?",
+   "candidates": []
+  },
+  {
+   "page": 897,
+   "label": "Loiro de casaco laranja",
+   "text": "O que significa isso?",
+   "candidates": []
+  },
+  {
+   "page": 897,
+   "label": "Loiro de casaco laranja",
+   "text": "Mas, mestre...",
+   "candidates": []
+  },
+  {
+   "page": 899,
+   "label": "Mulher de cabelo preto",
+   "text": "Nossa! Que tipo de instrutora vem ao dormitório do aluno tão cedo de manhã?",
+   "candidates": []
+  },
+  {
+   "page": 899,
+   "label": "Mulher de cabelo preto",
+   "text": "Todo mundo vai falar do relacionamento especial que vocês dois devem ter.",
+   "candidates": []
+  },
+  {
+   "page": 900,
+   "label": "Figura de olhos dourados",
+   "text": "O chefe da organização não deveria agir com um pouco mais de cautela?",
+   "candidates": []
+  },
+  {
+   "page": 900,
+   "label": "Figura de olhos dourados",
+   "text": "E que negócio é esse seu? Intrometido!",
+   "candidates": []
+  },
+  {
+   "page": 901,
+   "label": "Figura de olhos escuros",
+   "text": "Você sabe que ele é meu discípulo, certo?!",
+   "candidates": []
+  },
+  {
+   "page": 901,
+   "label": "Homem de cabelo castanho",
+   "text": "Mestre! Você não pode me deixar aqui sozinho!",
+   "candidates": []
+  },
+  {
+   "page": 901,
+   "label": "Mulher de cabelo preto",
+   "text": "Argh! Já chega! Puxe sua espada! Vamos!",
+   "candidates": []
+  },
+  {
+   "page": 911,
+   "label": "Homem sorridente",
+   "text": "Ah... entendi.",
+   "candidates": []
+  },
+  {
+   "page": 913,
+   "label": "Homem alto de cabelo castanho-claro",
+   "text": "Quero saber o que está acontecendo aqui.",
+   "candidates": []
+  },
+  {
+   "page": 913,
+   "label": "Homem de uniforme escuro",
+   "text": "Acho que houve algum mal-entendido.",
+   "candidates": []
+  },
+  {
+   "page": 913,
+   "label": "Garoto de cabelo avermelhado",
+   "text": "Q-quê...?",
+   "candidates": []
+  },
+  {
+   "page": 914,
+   "label": "Menino de cabelo castanho-avermelhado",
+   "text": "Não... não foi nada disso.",
+   "candidates": []
+  },
+  {
+   "page": 915,
+   "label": "Garoto ruivo",
+   "text": "Está tudo bem. Por favor, só vá.",
+   "candidates": []
+  },
+  {
+   "page": 915,
+   "label": "Garoto ruivo",
+   "text": "A gente estava só brincando.",
+   "candidates": []
+  },
+  {
+   "page": 918,
+   "label": "Voz de homem",
+   "text": "Não ouviu? Resimus mandou você ir embora.",
+   "candidates": []
+  },
+  {
+   "page": 922,
+   "label": "Rapaz de cabelo rosado",
+   "text": "Aquele garoto é Resimus?",
+   "candidates": []
+  },
+  {
+   "page": 940,
+   "label": "Ele",
+   "text": "Seus ferimentos externos foram tratados.",
+   "candidates": []
+  },
+  {
+   "page": 940,
+   "label": "Ele",
+   "text": "Mas os internos vão levar um tempo para cicatrizar.",
+   "candidates": []
+  },
+  {
+   "page": 943,
+   "label": "garoto de cabelo avermelhado",
+   "text": "Parece que você não para de me encarar...",
+   "candidates": []
+  },
+  {
+   "page": 955,
+   "label": "homem de olhos azuis",
+   "text": "Se não fosse por Barrett Lumille, ela não teria perdido a magia.",
+   "candidates": []
+  },
+  {
+   "page": 955,
+   "label": "Ele",
+   "text": "Agora a maior esgrimista do continente recuperou a magia...",
+   "candidates": []
+  },
+  {
+   "page": 955,
+   "label": "Ele",
+   "text": "Ela será um adversário temível, até para mim.",
+   "candidates": []
+  },
+  {
+   "page": 963,
+   "label": "Criatura de chamas rosadas",
+   "text": "Não é isso que seu pai costumava dizer a você na sua vida passada?",
+   "candidates": []
+  },
+  {
+   "page": 973,
+   "label": "Homem de armadura escura",
+   "text": "Além disso, os locais dos assassinatos estavam cheios de névoa negra.",
+   "candidates": []
+  },
+  {
+   "page": 973,
+   "label": "Voz de homem",
+   "text": "Alguma ideia?",
+   "candidates": [
+    "Dione"
+   ]
+  },
+  {
+   "page": 975,
+   "label": "Voz de homem",
+   "text": "Estou grato que tenham 'tirado o lixo', por assim dizer.",
+   "candidates": [
+    "Dione"
+   ]
+  },
+  {
+   "page": 975,
+   "label": "Voz de homem",
+   "text": "Mas não podemos ficar parados enquanto a inquietação cresce no império.",
+   "candidates": [
+    "Dione"
+   ]
+  },
+  {
+   "page": 975,
+   "label": "Ele",
+   "text": "E o que seria?",
+   "candidates": [
+    "Cyan"
+   ]
+  },
+  {
+   "page": 981,
+   "label": "Loiro de capa escura",
+   "text": "Mas estamos falando da princesa imperial!",
+   "candidates": [
+    "Kranz"
+   ]
+  },
+  {
+   "page": 981,
+   "label": "Loiro de capa escura",
+   "text": "Você acabou com a escolta dela desse jeito?!",
+   "candidates": [
+    "Kranz"
+   ]
+  },
+  {
+   "page": 982,
+   "label": "Figura encapuzada",
+   "text": "Não se preocupe. Vá dormir.",
+   "candidates": []
+  },
+  {
+   "page": 991,
+   "label": "figura escura",
+   "text": "Ah, é verdade, ouvi dizer que você vai entrar na Academia.",
+   "candidates": []
+  },
+  {
+   "page": 993,
+   "label": "Figura de perfil",
+   "text": "Se veio para ser minha amiga...",
+   "candidates": []
+  },
+  {
+   "page": 993,
+   "label": "Figura de perfil",
+   "text": "...é melhor voltar agora.",
+   "candidates": []
+  },
+  {
+   "page": 1005,
+   "label": "Figura de capa escura",
+   "text": "Meu senhor!",
+   "candidates": [
+    "Brian"
+   ]
+  }
+ ]
+}

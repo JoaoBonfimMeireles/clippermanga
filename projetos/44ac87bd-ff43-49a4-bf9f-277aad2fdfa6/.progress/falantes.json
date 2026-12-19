@@ -1,0 +1,1429 @@
+{
+ "sig": "2a8b5432d37be016",
+ "at": "2026-12-17T11:30:47.068Z",
+ "vagas": 233,
+ "changed": [
+  {
+   "page": 166,
+   "from": "Ele",
+   "to": "Ha-Jun",
+   "conf": 4
+  }
+ ],
+ "unsure": [
+  {
+   "page": 21,
+   "label": "Voz de homem",
+   "text": "Aaargh!!",
+   "candidates": []
+  },
+  {
+   "page": 21,
+   "label": "Voz de homem",
+   "text": "Continua filmando! Continua filmando!!",
+   "candidates": []
+  },
+  {
+   "page": 27,
+   "label": "Voz de homem",
+   "text": "Chwek?",
+   "candidates": [
+    "Visitante"
+   ]
+  },
+  {
+   "page": 74,
+   "label": "trabalhador estrangeiro",
+   "text": "Eu... não falar... coreano.",
+   "candidates": []
+  },
+  {
+   "page": 87,
+   "label": "Loiro de laço preto",
+   "text": "Ouviram ele? Preparem-se, andem rápido!!",
+   "candidates": []
+  },
+  {
+   "page": 93,
+   "label": "Cavaleiro de armadura escura",
+   "text": "Chefe!",
+   "candidates": []
+  },
+  {
+   "page": 96,
+   "label": "Operário de capacete amarelo",
+   "text": "Chefe! O café já esfriou?",
+   "candidates": []
+  },
+  {
+   "page": 97,
+   "label": "Operário de capacete amarelo",
+   "text": "Oh! Chefe! O que é isso?",
+   "candidates": []
+  },
+  {
+   "page": 109,
+   "label": "Voz de homem",
+   "text": "Da próxima vez vou fazer vocês trabalharem o dobro, então se preparem.",
+   "candidates": []
+  },
+  {
+   "page": 125,
+   "label": "Mulher de capacete",
+   "text": "Repórteres já estão cercando o local. É um caos.",
+   "candidates": []
+  },
+  {
+   "page": 171,
+   "label": "figura de roupa escura",
+   "text": "Ele é até fofo, né?",
+   "candidates": []
+  },
+  {
+   "page": 171,
+   "label": "figura de roupa escura",
+   "text": "Será que ele luta mesmo? Não confio muito nisso...",
+   "candidates": []
+  },
+  {
+   "page": 198,
+   "label": "figura de cabelo escuro",
+   "text": "...Insano.",
+   "candidates": []
+  },
+  {
+   "page": 210,
+   "label": "Voz de homem",
+   "text": "Cara, isso está me matando.",
+   "candidates": []
+  },
+  {
+   "page": 210,
+   "label": "Voz de homem",
+   "text": "Bom trabalho hoje, Bong-Gil.",
+   "candidates": []
+  },
+  {
+   "page": 211,
+   "label": "colegas de obra",
+   "text": "Já vai? Bebe uma com a gente.",
+   "candidates": []
+  },
+  {
+   "page": 211,
+   "label": "colega barbudo",
+   "text": "Tá escondendo ouro em casa? Ultimamente você sai correndo depois do trabalho~",
+   "candidates": []
+  },
+  {
+   "page": 223,
+   "label": "chibi de capa",
+   "text": "Nada mal! Que aperto~!",
+   "candidates": []
+  },
+  {
+   "page": 235,
+   "label": "Ele",
+   "text": "...Claro. Mostra o que você tem, caramba.",
+   "candidates": [
+    "Ha-Jun"
+   ]
+  },
+  {
+   "page": 250,
+   "label": "Homem de robe preto",
+   "text": "Sim, espero que a gente ganhe algo bom desta vez.",
+   "candidates": []
+  },
+  {
+   "page": 250,
+   "label": "Mulher de chapéu vermelho",
+   "text": "Ultimamente, caçadores particulares têm reclamado de monopólios...",
+   "candidates": []
+  },
+  {
+   "page": 250,
+   "label": "Homem de cabelo vermelho",
+   "text": "Se eles têm problema, que venham matar o chefe sozinhos.",
+   "candidates": []
+  },
+  {
+   "page": 251,
+   "label": "Homem de cabelo branco",
+   "text": "Mesmo que quisessem, não deixaríamos entrar de qualquer jeito, né?",
+   "candidates": []
+  },
+  {
+   "page": 251,
+   "label": "Homem de cabelo vermelho",
+   "text": "Hm, é verdade.",
+   "candidates": []
+  },
+  {
+   "page": 251,
+   "label": "Homem de rabo de cavalo",
+   "text": "Desse jeito, essa raid vai acabar fácil e tranquila...",
+   "candidates": []
+  },
+  {
+   "page": 252,
+   "label": "Ele",
+   "text": "Portal não identificado confirmado na retaguarda!",
+   "candidates": []
+  },
+  {
+   "page": 252,
+   "label": "Figura sombria",
+   "text": "Pode ser uma habilidade de chefe! Fiquem em guarda, pessoal!",
+   "candidates": []
+  },
+  {
+   "page": 253,
+   "label": "Ele",
+   "text": "...Um mendigo?",
+   "candidates": [
+    "Ha-Jun"
+   ]
+  },
+  {
+   "page": 254,
+   "label": "Caçador de cabelo castanho",
+   "text": "Recomponha-se! Como um mendigo conseguiria entrar aqui?!",
+   "candidates": []
+  },
+  {
+   "page": 254,
+   "label": "Maga de chapéu vermelho",
+   "text": "Mas outro caçador aparecer agora também não faz sentido...!",
+   "candidates": []
+  },
+  {
+   "page": 259,
+   "label": "Ele",
+   "text": "...Doze por cento com uma única flecha?",
+   "candidates": []
+  },
+  {
+   "page": 259,
+   "label": "homem de manoplas",
+   "text": "Espera, nesse ritmo...",
+   "candidates": []
+  },
+  {
+   "page": 259,
+   "label": "homem de manoplas",
+   "text": "A gente não vai perder o primeiro lugar em dano causado?!",
+   "candidates": []
+  },
+  {
+   "page": 260,
+   "label": "Mulher de chapéu vermelho",
+   "text": "Esse cara vai ficar com o primeiro lugar nesse ritmo!",
+   "candidates": []
+  },
+  {
+   "page": 260,
+   "label": "Homem de camisa escura",
+   "text": "Mata agora!",
+   "candidates": []
+  },
+  {
+   "page": 260,
+   "label": "Ele",
+   "text": "Não deixa ele pegar.",
+   "candidates": []
+  },
+  {
+   "page": 274,
+   "label": "Ele",
+   "text": "Então, vou arrumar as coisas?",
+   "candidates": []
+  },
+  {
+   "page": 293,
+   "label": "Ele",
+   "text": "Então...",
+   "candidates": []
+  },
+  {
+   "page": 293,
+   "label": "líder da White Tiger",
+   "text": "Ainda não identificamos aquele desgraçado?",
+   "candidates": []
+  },
+  {
+   "page": 293,
+   "label": "Ele",
+   "text": "Os membros da raid insistem que era um fantasma.",
+   "candidates": []
+  },
+  {
+   "page": 294,
+   "label": "Líder do Tigre Branco",
+   "text": "Como se fosse um fantasma.",
+   "candidates": []
+  },
+  {
+   "page": 294,
+   "label": "Líder do Tigre Branco",
+   "text": "Não faz o menor sentido. Algum lunático invadiu uma zona de chefe mensal!",
+   "candidates": []
+  },
+  {
+   "page": 296,
+   "label": "Homem de olhos castanhos",
+   "text": "Não tem jeito. Vamos ter que esperar a próxima vez.",
+   "candidates": []
+  },
+  {
+   "page": 297,
+   "label": "Líder do Tigre Branco",
+   "text": "A guilda Hwarang não disse que bastava um núcleo para forjar uma arma?",
+   "candidates": []
+  },
+  {
+   "page": 298,
+   "label": "Dono da mão",
+   "text": "Tanto faz. Quem quer que tenha pegado aquela recompensa...",
+   "candidates": []
+  },
+  {
+   "page": 299,
+   "label": "Homem de cabelo longo e robe branco",
+   "text": "Eu vou encontrá-los.",
+   "candidates": []
+  },
+  {
+   "page": 299,
+   "label": "Homem de cabelo longo e robe branco",
+   "text": "E vou recrutá-los, custe o que custar!",
+   "candidates": []
+  },
+  {
+   "page": 300,
+   "label": "Voz de homem",
+   "text": "Ha-Jun, segure isto aqui um instante.",
+   "candidates": [
+    "Min-Wook"
+   ]
+  },
+  {
+   "page": 300,
+   "label": "Operária de capacete",
+   "text": "Entendido~",
+   "candidates": []
+  },
+  {
+   "page": 315,
+   "label": "gato laranja",
+   "text": "Que genial, seu maluco imprudente! Não pensou que o nosso garoto podia estar por perto?!",
+   "candidates": []
+  },
+  {
+   "page": 315,
+   "label": "Ele",
+   "text": "N-não é isso...",
+   "candidates": []
+  },
+  {
+   "page": 320,
+   "label": "Soldado",
+   "text": "Quem disse que podia folgar?!",
+   "candidates": []
+  },
+  {
+   "page": 323,
+   "label": "goblin operário",
+   "text": "KIEEEHK! Kiehk...!",
+   "candidates": []
+  },
+  {
+   "page": 361,
+   "label": "funcionária sentada",
+   "text": "Olha, nós também não sabemos!",
+   "candidates": []
+  },
+  {
+   "page": 361,
+   "label": "homem de terno preto",
+   "text": "Encontraram um portão em Gwangmyeong?",
+   "candidates": []
+  },
+  {
+   "page": 364,
+   "label": "recepcionista",
+   "text": "Você despertou recentemente?!",
+   "candidates": []
+  },
+  {
+   "page": 366,
+   "label": "Mulher de franja",
+   "text": "Duas semanas?!",
+   "candidates": []
+  },
+  {
+   "page": 366,
+   "label": "Mulher de franja",
+   "text": "Sua habilidade é...?!",
+   "candidates": []
+  },
+  {
+   "page": 367,
+   "label": "Mulher de franja",
+   "text": "Ah, entendi.",
+   "candidates": []
+  },
+  {
+   "page": 367,
+   "label": "Mulher de franja",
+   "text": "Acho que ele não é o escolhido.",
+   "candidates": []
+  },
+  {
+   "page": 367,
+   "label": "Mulher de franja",
+   "text": "Impossível que um caçador tenha essa aparência tão comum.",
+   "candidates": []
+  },
+  {
+   "page": 368,
+   "label": "Mulher de franja",
+   "text": "Primeiro, mostre sua habilidade para verificar seu despertar; depois limpe a masmorra que atribuímos para concluir o registro.",
+   "candidates": []
+  },
+  {
+   "page": 368,
+   "label": "Mulher de franja",
+   "text": "Recentemente houve relatos de corrupção durante o registro de despertar.",
+   "candidates": []
+  },
+  {
+   "page": 368,
+   "label": "Mulher de franja",
+   "text": "É um procedimento recém-adicionado.",
+   "candidates": []
+  },
+  {
+   "page": 369,
+   "label": "Mulher de franja",
+   "text": "A masmorra em que você vai entrar é de rank F.",
+   "candidates": []
+  },
+  {
+   "page": 369,
+   "label": "Mulher de franja",
+   "text": "Todo combate lá dentro é monitorado caso haja perigo.",
+   "candidates": []
+  },
+  {
+   "page": 369,
+   "label": "Mulher de franja",
+   "text": "Então não se preocupe e entre direto.",
+   "candidates": []
+  },
+  {
+   "page": 396,
+   "label": "Homem de cabelo castanho",
+   "text": "Um fracasso.",
+   "candidates": []
+  },
+  {
+   "page": 396,
+   "label": "Mulher de cabelo chanfrado",
+   "text": "Um fracasso total.",
+   "candidates": []
+  },
+  {
+   "page": 398,
+   "label": "Homem de cabelo castanho",
+   "text": "Tsc. Faz um tempo que não chega um registro de despertar; fiquei me perguntando se era ele...",
+   "candidates": []
+  },
+  {
+   "page": 398,
+   "label": "Homem de cabelo castanho",
+   "text": "Problema. Precisamos rastrear esse caçador, e rápido...",
+   "candidates": []
+  },
+  {
+   "page": 398,
+   "label": "Homem de cabelo castanho",
+   "text": "Sério, algum comunicado dos superiores?",
+   "candidates": []
+  },
+  {
+   "page": 400,
+   "label": "Homem de terno",
+   "text": "Enfim, vamos marcar uma reunião assim que esse cara terminar a masmorra.",
+   "candidates": []
+  },
+  {
+   "page": 400,
+   "label": "Homem de terno",
+   "text": "Mesmo numa masmorra de rank F, limpar com um orc vai levar um tempo...",
+   "candidates": []
+  },
+  {
+   "page": 401,
+   "label": "Homem de bigode",
+   "text": "Ei, o quê...?",
+   "candidates": []
+  },
+  {
+   "page": 401,
+   "label": "Ele",
+   "text": "A cor da tela mudou?",
+   "candidates": []
+  },
+  {
+   "page": 401,
+   "label": "Homem de terno",
+   "text": "Ele limpou o portão em menos de dez minutos?",
+   "candidates": []
+  },
+  {
+   "page": 402,
+   "label": "Ele",
+   "text": "Meus instintos como diretor do Escritório de Despertar da Coreia estão me dizendo isso.",
+   "candidates": []
+  },
+  {
+   "page": 402,
+   "label": "Ele",
+   "text": "Esse cara...",
+   "candidates": []
+  },
+  {
+   "page": 408,
+   "label": "Funcionária de cabelo bob",
+   "text": "Pedimos muita desculpa!",
+   "candidates": []
+  },
+  {
+   "page": 408,
+   "label": "Funcionária de cabelo bob",
+   "text": "Por nosso erro, houve um problema no seu registro de despertar...!",
+   "candidates": []
+  },
+  {
+   "page": 408,
+   "label": "Funcionária de cabelo bob",
+   "text": "Pedimos muita desculpa de verdade.",
+   "candidates": []
+  },
+  {
+   "page": 409,
+   "label": "Funcionária de cabelo bob",
+   "text": "Ultimamente temos recebido muitas reclamações sobre masmorras sendo limpas automaticamente.",
+   "candidates": []
+  },
+  {
+   "page": 409,
+   "label": "Funcionária de cabelo bob",
+   "text": "Parece que o mesmo erro aconteceu na sua masmorra, Ha-Jun.",
+   "candidates": []
+  },
+  {
+   "page": 410,
+   "label": "Funcionária de cabelo bob",
+   "text": "Com a habilidade de invocar orcs, não tem como esse recorde ter sido possível...",
+   "candidates": []
+  },
+  {
+   "page": 410,
+   "label": "Funcionária de cabelo bob",
+   "text": "Com certeza foi aquele caçador, mas não temos como verificar...",
+   "candidates": []
+  },
+  {
+   "page": 410,
+   "label": "Funcionária de cabelo bob",
+   "text": "De qualquer forma, pedimos desculpa mais uma vez.",
+   "candidates": []
+  },
+  {
+   "page": 411,
+   "label": "Funcionário de camisa branca",
+   "text": "Podem ir ao escritório, receber a patente e seguir seu caminho.",
+   "candidates": []
+  },
+  {
+   "page": 411,
+   "label": "Funcionário de camisa branca",
+   "text": "Por aqui, por favor.",
+   "candidates": []
+  },
+  {
+   "page": 427,
+   "label": "funcionária",
+   "text": "Ela tem todo tipo de recurso, então não deixe de conferir quando chegar em casa!",
+   "candidates": []
+  },
+  {
+   "page": 438,
+   "label": "Homem de cabelo prateado",
+   "text": "Todo mundo está enlouquecendo porque um cara vem varrendo todos os pedidos no Awakened-Net!",
+   "candidates": []
+  },
+  {
+   "page": 441,
+   "label": "Homem loiro",
+   "text": "Isso é verdade...",
+   "candidates": []
+  },
+  {
+   "page": 441,
+   "label": "Homem loiro",
+   "text": "O tempo de limpeza é absurdo, e ele limpa masmorras por toda a região ao mesmo tempo.",
+   "candidates": []
+  },
+  {
+   "page": 441,
+   "label": "Homem loiro",
+   "text": "Esse desgraçado deve ser um monstro de verdade.",
+   "candidates": []
+  },
+  {
+   "page": 444,
+   "label": "Homem de óculos",
+   "text": "Sim, senhor.",
+   "candidates": []
+  },
+  {
+   "page": 444,
+   "label": "Homem de óculos",
+   "text": "Hmm. Faz sentido.",
+   "candidates": []
+  },
+  {
+   "page": 446,
+   "label": "Homem de costas",
+   "text": "Ele vai aceitar?",
+   "candidates": []
+  },
+  {
+   "page": 446,
+   "label": "Homem de costas",
+   "text": "Se ele for mesmo o desgraçado que atrapalhou nossa raid...",
+   "candidates": []
+  },
+  {
+   "page": 447,
+   "label": "Ele",
+   "text": "Ele com certeza vai aceitar.",
+   "candidates": []
+  },
+  {
+   "page": 447,
+   "label": "Ele",
+   "text": "Não vamos perdê-lo desta vez.",
+   "candidates": []
+  },
+  {
+   "page": 452,
+   "label": "Homem de camiseta preta",
+   "text": "Ela pode ser uma criança, mas ainda é uma trabalhadora de alto nível.",
+   "candidates": []
+  },
+  {
+   "page": 482,
+   "label": "Voz fora do quadro",
+   "text": "Lani adora fazer itens com bons materiais, mais que tudo no mundo!",
+   "candidates": [
+    "Ha-Jun"
+   ]
+  },
+  {
+   "page": 512,
+   "label": "Voz de homem",
+   "text": "Ótimo trabalho hoje, pessoal!",
+   "candidates": []
+  },
+  {
+   "page": 512,
+   "label": "Voz de homem",
+   "text": "Sim! Até amanhã~",
+   "candidates": []
+  },
+  {
+   "page": 513,
+   "label": "Voz de homem",
+   "text": "Bong-Gil, hoje você está mandando bem!",
+   "candidates": []
+  },
+  {
+   "page": 575,
+   "label": "Loira de boné",
+   "text": "Escutem, fracotes! Larguem tudo e façam flexões!",
+   "candidates": []
+  },
+  {
+   "page": 589,
+   "label": "Ele",
+   "text": "Tudo bem, eu vou mostrar a eles.",
+   "candidates": []
+  },
+  {
+   "page": 589,
+   "label": "Ele",
+   "text": "Agora finalmente tenho uma arma que vale a pena usar.",
+   "candidates": []
+  },
+  {
+   "page": 590,
+   "label": "Homem de óculos",
+   "text": "Senhor? Por que os repórteres...?",
+   "candidates": []
+  },
+  {
+   "page": 594,
+   "label": "Voz de homem",
+   "text": "Nada disso. Ele vai fracassar e dizer que lutou bem apesar da derrota.",
+   "candidates": []
+  },
+  {
+   "page": 595,
+   "label": "Repórter de óculos",
+   "text": "Mesmo se ele limpar o 53º andar, ele não continua atrás de Bo-Jun?",
+   "candidates": []
+  },
+  {
+   "page": 595,
+   "label": "Homem de jaqueta azul-marinho",
+   "text": "Vamos lá, novato. Você acha que os repórteres se reuniram aqui sem saber disso?",
+   "candidates": []
+  },
+  {
+   "page": 597,
+   "label": "Ele",
+   "text": "Será que ele conseguiu uma arma nova ou algo assim?",
+   "candidates": []
+  },
+  {
+   "page": 597,
+   "label": "Ele",
+   "text": "Lembra daqueles materiais que o Hwa-rang caçava na Awakened-Net?",
+   "candidates": []
+  },
+  {
+   "page": 597,
+   "label": "homem de óculos",
+   "text": "Ele nunca conseguiu. Eu diria que as chances dele são zero por cento.",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "homem de cabelo castanho penteado",
+   "text": "Droga, quantas horas esperamos só para escrever sobre mais um fracasso?",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "homem de cabelo castanho penteado",
+   "text": "Bo-Jun limpou o 53º andar em 6 horas e 27 minutos, certo?",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Voz de homem",
+   "text": "Ele entrou há só 4 horas, então ainda faltam pelo menos 2 horas de espera.",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Voz de homem",
+   "text": "Peço desculpas. Deixei gente tão ocupada esperando demais.",
+   "candidates": []
+  },
+  {
+   "page": 599,
+   "label": "repórter de microfone vermelho",
+   "text": "Sr. Hwa-rang, como foi?!",
+   "candidates": []
+  },
+  {
+   "page": 599,
+   "label": "repórter de jaqueta marrom",
+   "text": "Foi um fracasso?!",
+   "candidates": []
+  },
+  {
+   "page": 599,
+   "label": "repórter de jaqueta marrom",
+   "text": "Você saiu bem antes do esperado. O que aconteceu?!",
+   "candidates": []
+  },
+  {
+   "page": 600,
+   "label": "Homem de óculos",
+   "text": "O quê? Vo-você realmente conseguiu?",
+   "candidates": []
+  },
+  {
+   "page": 600,
+   "label": "Mulher loira de óculos",
+   "text": "M-mas como, em só 4 horas...?!",
+   "candidates": []
+  },
+  {
+   "page": 601,
+   "label": "Ele",
+   "text": "É real, ele realmente limpou!",
+   "candidates": []
+  },
+  {
+   "page": 602,
+   "label": "Mulher loira de óculos",
+   "text": "Alerta de notícia urgente! Hwa-rang limpou o 53º andar, depressa!",
+   "candidates": []
+  },
+  {
+   "page": 602,
+   "label": "Homem de óculos",
+   "text": "Hã? Espera um pouco...",
+   "candidates": []
+  },
+  {
+   "page": 602,
+   "label": "Ela",
+   "text": "Sr. Hwa-rang, sua espada parece diferente. Pegou uma nova?",
+   "candidates": []
+  },
+  {
+   "page": 603,
+   "label": "Repórter de jaqueta marrom",
+   "text": "A troca de arma teve papel na limpeza do 53º andar?!",
+   "candidates": []
+  },
+  {
+   "page": 603,
+   "label": "Repórter de microfone vermelho",
+   "text": "Afinal, que tipo de espada é essa...?!",
+   "candidates": []
+  },
+  {
+   "page": 605,
+   "label": "Mulher de óculos",
+   "text": "Flare?",
+   "candidates": []
+  },
+  {
+   "page": 605,
+   "label": "Homem de cabelo castanho",
+   "text": "O nome da espada é incrivelmente literal.",
+   "candidates": []
+  },
+  {
+   "page": 605,
+   "label": "Homem de óculos",
+   "text": "O nome nem importa agora...!",
+   "candidates": []
+  },
+  {
+   "page": 607,
+   "label": "Homem de terno",
+   "text": "Podemos perguntar onde você a conseguiu?",
+   "candidates": []
+  },
+  {
+   "page": 607,
+   "label": "Homem de terno",
+   "text": "Fiz o pedido pela Awakened-Net.",
+   "candidates": []
+  },
+  {
+   "page": 607,
+   "label": "Homem de terno",
+   "text": "Quem a forjou?",
+   "candidates": []
+  },
+  {
+   "page": 607,
+   "label": "Homem de terno",
+   "text": "Pelo que sei, nosso país não tem nenhum artesão desse nível...",
+   "candidates": []
+  },
+  {
+   "page": 609,
+   "label": "Chefe de camisa branca",
+   "text": "Quem vazou isso?!",
+   "candidates": []
+  },
+  {
+   "page": 609,
+   "label": "Chefe de camisa branca",
+   "text": "Eu disse para impor sigilo total sobre o caso do Bo-Jun!",
+   "candidates": []
+  },
+  {
+   "page": 610,
+   "label": "Chefe de camisa branca",
+   "text": "E o Bo-Jun? O que ele disse?",
+   "candidates": []
+  },
+  {
+   "page": 610,
+   "label": "Chefe de camisa branca",
+   "text": "Vá encontrá-lo pessoalmente e resolva. Impeça que jornalistas se aproximem.",
+   "candidates": []
+  },
+  {
+   "page": 611,
+   "label": "Homem de bigode",
+   "text": "O que os americanos disseram? Você não disse que uma das principais guildas deles tem um artesão especialista em armas?",
+   "candidates": []
+  },
+  {
+   "page": 613,
+   "label": "Homem de bigode",
+   "text": "Ir até quem, pra quê? Uma masmorra estourou?",
+   "candidates": []
+  },
+  {
+   "page": 614,
+   "label": "Homem de bigode",
+   "text": "Sim, mas não é isso que importa...",
+   "candidates": []
+  },
+  {
+   "page": 617,
+   "label": "Homem de gravata",
+   "text": "...deixe o carro pronto imediatamente.",
+   "candidates": []
+  },
+  {
+   "page": 619,
+   "label": "Ele",
+   "text": "O que é essa notícia?",
+   "candidates": [
+    "Pavel"
+   ]
+  },
+  {
+   "page": 619,
+   "label": "Ele",
+   "text": "Ouvi dizer que o rank 2 da Coreia não conseguiu limpar o 53º andar.",
+   "candidates": []
+  },
+  {
+   "page": 620,
+   "label": "Figura loira",
+   "text": "Aparentemente, ele limpou o 53º andar de repente hoje, em apenas quatro horas...",
+   "candidates": []
+  },
+  {
+   "page": 620,
+   "label": "Figura loira",
+   "text": "Dizem que ele conseguiu uma arma nova, de topo de linha.",
+   "candidates": []
+  },
+  {
+   "page": 620,
+   "label": "Figura de cabelo escuro",
+   "text": "E o número 1 da Coreia?",
+   "candidates": []
+  },
+  {
+   "page": 623,
+   "label": "Homem do charuto",
+   "text": "Zhou Yu, vendo por outro ângulo, isto pode ser uma oportunidade.",
+   "candidates": []
+  },
+  {
+   "page": 624,
+   "label": "Homem de cicatriz",
+   "text": "Hmm. Mas e quem forjou a arma do número 2 da Coreia?",
+   "candidates": []
+  },
+  {
+   "page": 626,
+   "label": "Homem grisalho",
+   "text": "...Certo. Espero que o número 1 da Coreia voe logo para a Rússia.",
+   "candidates": []
+  },
+  {
+   "page": 627,
+   "label": "Homem grisalho",
+   "text": "Ah, e mais uma coisa.",
+   "candidates": []
+  },
+  {
+   "page": 627,
+   "label": "Homem de cabelo escuro",
+   "text": "Aquele cara que fez a arma do número 2 da Coreia...",
+   "candidates": []
+  },
+  {
+   "page": 628,
+   "label": "Homem de cabelo escuro e olhos azuis",
+   "text": "Por precaução, investiguem tudo sobre ele.",
+   "candidates": []
+  },
+  {
+   "page": 628,
+   "label": "Homem de cabelo escuro e olhos azuis",
+   "text": "Descubram se ele será um obstáculo para a Rússia.",
+   "candidates": []
+  },
+  {
+   "page": 635,
+   "label": "Ele",
+   "text": "Pronto!",
+   "candidates": [
+    "Ha-Jun"
+   ]
+  },
+  {
+   "page": 639,
+   "label": "Ela",
+   "text": "Chefe, o Arthur não gosta dessa—",
+   "candidates": [
+    "Lani"
+   ]
+  },
+  {
+   "page": 642,
+   "label": "Ela",
+   "text": "Quão forte o nosso Arthur ficou?!",
+   "candidates": [
+    "Lani"
+   ]
+  },
+  {
+   "page": 691,
+   "label": "Mulher de terno preto",
+   "text": "Gerente, vocês não são como irmãos? Tenho certeza de que ele vai abrir.",
+   "candidates": []
+  },
+  {
+   "page": 691,
+   "label": "Figura no portão",
+   "text": "Bo-Jun! Cheguei, então abre...!",
+   "candidates": []
+  },
+  {
+   "page": 693,
+   "label": "Mulher de terno preto",
+   "text": "Gerente, olhe a mão do Caçador Bo-Jun...!",
+   "candidates": []
+  },
+  {
+   "page": 697,
+   "label": "Rapaz de terno cinza",
+   "text": "Entra e descansa, Hyung.",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "Voz de homem",
+   "text": "Não te falei que ia limpar o 58º andar?",
+   "candidates": []
+  },
+  {
+   "page": 707,
+   "label": "Repórter da Mideum Daily",
+   "text": "Microfone, por favor!",
+   "candidates": []
+  },
+  {
+   "page": 710,
+   "label": "Repórter fora do quadro",
+   "text": "Caçador Bo-Jun!",
+   "candidates": []
+  },
+  {
+   "page": 710,
+   "label": "Repórter fora do quadro",
+   "text": "Só mais uma pergunta, por favor!",
+   "candidates": []
+  },
+  {
+   "page": 710,
+   "label": "Repórter fora do quadro",
+   "text": "Caçador Bo-Jun!",
+   "candidates": []
+  },
+  {
+   "page": 743,
+   "label": "Homem de cabelo grisalho",
+   "text": "Rastreamos o diretor do escritório de trabalho sul-coreano que vocês estavam investigando.",
+   "candidates": []
+  },
+  {
+   "page": 743,
+   "label": "Homem de cabelo grisalho",
+   "text": "Relatórios dizem que ele limpou hoje uma masmorra rank A!",
+   "candidates": []
+  },
+  {
+   "page": 744,
+   "label": "Mulher loira de terno",
+   "text": "Parece que ele também forjou uma arma para o caçador rank 2 deles, a que estávamos tentando espionar.",
+   "candidates": []
+  },
+  {
+   "page": 744,
+   "label": "Mulher loira de terno",
+   "text": "Armas desse calibre são impossíveis de fazer uma atrás da outra, mesmo para um artesão renomado...",
+   "candidates": []
+  },
+  {
+   "page": 746,
+   "label": "Mulher de cabelo castanho",
+   "text": "Qual é o recorde de masmorra dele?",
+   "candidates": []
+  },
+  {
+   "page": 748,
+   "label": "Homem de cabelo prateado",
+   "text": "Não podemos deixar a Coreia do Sul tomar nosso lugar entre as cinco grandes potências.",
+   "candidates": []
+  },
+  {
+   "page": 752,
+   "label": "Voz de homem",
+   "text": "Boa sorte no seu novo lugar, senhor!",
+   "candidates": [
+    "Funcionário"
+   ]
+  },
+  {
+   "page": 762,
+   "label": "Menina de vestido branco",
+   "text": "Pois é, brilhando!",
+   "candidates": []
+  },
+  {
+   "page": 786,
+   "label": "Ele",
+   "text": "TUDO PRONTO!",
+   "candidates": []
+  },
+  {
+   "page": 837,
+   "label": "Ele",
+   "text": "Com isto...",
+   "candidates": []
+  },
+  {
+   "page": 839,
+   "label": "Figura de cabelo castanho",
+   "text": "Na última raid, um desconhecido filho da mãe roubou nossas recompensas.",
+   "candidates": []
+  },
+  {
+   "page": 840,
+   "label": "Ele",
+   "text": "Porém, desta vez será diferente.",
+   "candidates": []
+  },
+  {
+   "page": 841,
+   "label": "Homem loiro",
+   "text": "Isso! E todos concordaram, não foi?",
+   "candidates": []
+  },
+  {
+   "page": 841,
+   "label": "Mulher de chapéu vermelho",
+   "text": "Exato! Se aquele cara aparecer de novo...!",
+   "candidates": []
+  },
+  {
+   "page": 842,
+   "label": "Figura de cabelo prateado",
+   "text": "...Estou ansioso por isso.",
+   "candidates": []
+  },
+  {
+   "page": 851,
+   "label": "Voz de homem",
+   "text": "Lá vem o rugido! Todos, recuem!",
+   "candidates": []
+  },
+  {
+   "page": 851,
+   "label": "Voz de homem",
+   "text": "Vem aí um padrão de salto, preparem-se!",
+   "candidates": []
+  },
+  {
+   "page": 856,
+   "label": "Voz de homem",
+   "text": "Mestre da guilda!!",
+   "candidates": []
+  },
+  {
+   "page": 857,
+   "label": "Voz de homem",
+   "text": "Um portal acabou de abrir atrás de nós!",
+   "candidates": []
+  },
+  {
+   "page": 857,
+   "label": "Homem de cabelo ruivo",
+   "text": "Droga, ele voltou de novo?!",
+   "candidates": []
+  },
+  {
+   "page": 857,
+   "label": "Homem loiro de casaco de pele",
+   "text": "Equipe de subjugação! Corram para a posição do portal!",
+   "candidates": []
+  },
+  {
+   "page": 858,
+   "label": "Voz de homem",
+   "text": "Não podemos deixar aquele desgraçado roubar as recompensas deste mês!",
+   "candidates": []
+  },
+  {
+   "page": 858,
+   "label": "Homem de faixa vermelha",
+   "text": "Todo mundo lembra, né?",
+   "candidates": []
+  },
+  {
+   "page": 858,
+   "label": "Homem de faixa vermelha",
+   "text": "Em hipótese alguma podem matá-lo.",
+   "candidates": []
+  },
+  {
+   "page": 859,
+   "label": "Homem de faixa vermelha",
+   "text": "Então dominem-no, como combinado.",
+   "candidates": []
+  },
+  {
+   "page": 859,
+   "label": "Voz de homem",
+   "text": "Podemos lidar com ele depois de descobrir quem é!",
+   "candidates": []
+  },
+  {
+   "page": 864,
+   "label": "Mulher de chapéu vermelho",
+   "text": "Como ele atira um arco desses correndo?!",
+   "candidates": []
+  },
+  {
+   "page": 865,
+   "label": "Loiro de casaco de pele",
+   "text": "O padrão de ataque mudou.",
+   "candidates": []
+  },
+  {
+   "page": 865,
+   "label": "Loiro de casaco de pele",
+   "text": "Da última vez explodiu de uma vez só... será que ele errou o tiro—",
+   "candidates": []
+  },
+  {
+   "page": 866,
+   "label": "Loiro de casaco de pele",
+   "text": "Qualquer um vê que isso não é um arco comum.",
+   "candidates": []
+  },
+  {
+   "page": 868,
+   "label": "Mulher de chapéu vermelho",
+   "text": "O dano está correndo sem parar!",
+   "candidates": []
+  },
+  {
+   "page": 868,
+   "label": "Mulher de chapéu vermelho",
+   "text": "As flechas devem estar envenenadas!",
+   "candidates": []
+  },
+  {
+   "page": 871,
+   "label": "Rapaz de cabelo castanho",
+   "text": "N-não...!",
+   "candidates": []
+  },
+  {
+   "page": 878,
+   "label": "Figura de manga branca",
+   "text": "Droga! Mais um fracasso!",
+   "candidates": []
+  },
+  {
+   "page": 881,
+   "label": "Homem de jaqueta escura",
+   "text": "Sua arma já é de nível topo...",
+   "candidates": []
+  },
+  {
+   "page": 881,
+   "label": "Homem de jaqueta escura",
+   "text": "Que tal melhorar o resto do seu equipamento?",
+   "candidates": []
+  },
+  {
+   "page": 886,
+   "label": "Homem de jaqueta escura",
+   "text": "Mal estamos segurando a linha, mas a subjugação é...",
+   "candidates": []
+  },
+  {
+   "page": 889,
+   "label": "Figura na tela",
+   "text": "Nenhum deles respondeu.",
+   "candidates": []
+  },
+  {
+   "page": 898,
+   "label": "hans****",
+   "text": "Se me atraíssem com coisas assim, até eu me inscrevia, kkk.",
+   "candidates": []
+  },
+  {
+   "page": 898,
+   "label": "hans****",
+   "text": "Agora, 32º andar.",
+   "candidates": []
+  },
+  {
+   "page": 898,
+   "label": "curveds****",
+   "text": "Volta a dormir.",
+   "candidates": []
+  },
+  {
+   "page": 902,
+   "label": "Ela",
+   "text": "Aww, Lani quer...",
+   "candidates": [
+    "Robin"
+   ]
+  },
+  {
+   "page": 906,
+   "label": "Voz de homem",
+   "text": "Vocês todos viram os pedidos que a China postou no Awakened-Net, né?",
+   "candidates": []
+  },
+  {
+   "page": 909,
+   "label": "Maga de chapéu vermelho",
+   "text": "Guildas de outros países, como EUA e Rússia, provavelmente também vão correr para lá...",
+   "candidates": []
+  },
+  {
+   "page": 909,
+   "label": "Maga de chapéu vermelho",
+   "text": "Com tanta gente, eles não limpariam a masmorra facilmente?",
+   "candidates": []
+  },
+  {
+   "page": 909,
+   "label": "Maga de chapéu vermelho",
+   "text": "A guilda Hwarang também vai?",
+   "candidates": []
+  },
+  {
+   "page": 911,
+   "label": "Ela",
+   "text": "Eles nunca vão limpar!",
+   "candidates": []
+  },
+  {
+   "page": 911,
+   "label": "Mulher de cabelo vermelho",
+   "text": "Arthur também pensa assim!",
+   "candidates": []
+  },
+  {
+   "page": 934,
+   "label": "Ela",
+   "text": "...Não. Considerando a sinergia dele com a Lani, ele é até melhor.",
+   "candidates": []
+  },
+  {
+   "page": 945,
+   "label": "234mdg",
+   "text": "Caçador faturando agora na China. Não é tarde, vem pra cá, lol.",
+   "candidates": []
+  },
+  {
+   "page": 945,
+   "label": "$%ASFS",
+   "text": "Como está o clima aí?",
+   "candidates": []
+  },
+  {
+   "page": 945,
+   "label": "234mdg",
+   "text": "Só bloqueando monstros já rende contribuição. Tô animado pensando na recompensa depois, lol.",
+   "candidates": []
+  },
+  {
+   "page": 945,
+   "label": "234mdg",
+   "text": "Ainda não é tarde, lol. Ouvi que o Ralph também vem. Quando os rankers chegarem, essa masmorra S-rank vai ser limpa rapidinho, né?",
+   "candidates": []
+  },
+  {
+   "page": 947,
+   "label": "*3*(**^",
+   "text": "Alguém na China agora? Algo está estranho aqui??",
+   "candidates": []
+  },
+  {
+   "page": 949,
+   "label": "*3*(**^",
+   "text": "Na verdade, parece que só estão aumentando?",
+   "candidates": []
+  },
+  {
+   "page": 954,
+   "label": "Ele",
+   "text": "Uau, isso está caindo direto no meu...",
+   "candidates": []
+  },
+  {
+   "page": 957,
+   "label": "Ele",
+   "text": "O que diabos aconteceu?!",
+   "candidates": []
+  },
+  {
+   "page": 958,
+   "label": "Homem de mão no rosto",
+   "text": "Ha, nesse ritmo cai em poucos dias...",
+   "candidates": []
+  },
+  {
+   "page": 958,
+   "label": "Homem de mão no rosto",
+   "text": "Aquele cara aceitou os pedidos que mandamos?",
+   "candidates": []
+  },
+  {
+   "page": 958,
+   "label": "Homem de mão no rosto",
+   "text": "B-bem... oferecemos também o fragmento do arco de Robin Hood, mas...",
+   "candidates": []
+  },
+  {
+   "page": 966,
+   "label": "Homem de sorriso cruel",
+   "text": "Vamos dar uma boa olhada nele.",
+   "candidates": []
+  },
+  {
+   "page": 966,
+   "label": "Homem de sorriso cruel",
+   "text": "Essa cara de pau do desgraçado que ousou negociar com a China.",
+   "candidates": []
+  },
+  {
+   "page": 984,
+   "label": "Homem de costas",
+   "text": "Tenho um bom pressentimento sobre nossa dupla de trabalhadores.",
+   "candidates": []
+  }
+ ]
+}

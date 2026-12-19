@@ -1,0 +1,75 @@
+{
+ "sig": "d9cd74ceff086fee",
+ "at": "2026-12-19T01:07:56.504Z",
+ "protagonist": {
+  "name": "Ketal",
+  "short": "Ketal",
+  "aliases": [
+   "Bárbaro Cinzento",
+   "o bárbaro",
+   "Lorde Ketal",
+   "Ketal (pensamento)"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "Seo Joo-heon",
+   "to": "Ketal"
+  },
+  {
+   "from": "Joo-heon",
+   "to": "Ketal"
+  },
+  {
+   "from": "Jooheon",
+   "to": "Ketal"
+  },
+  {
+   "from": "Bárbaro Cinzento",
+   "to": "Ketal"
+  },
+  {
+   "from": "Haze",
+   "to": "Hayes"
+  },
+  {
+   "from": "Heize",
+   "to": "Hayes"
+  },
+  {
+   "from": "Luke Barkan",
+   "to": "Luke"
+  },
+  {
+   "from": "Marcelia Karusia",
+   "to": "Marcelia"
+  },
+  {
+   "from": "Kain",
+   "to": "Kane"
+  },
+  {
+   "from": "Callosia",
+   "to": "Kalosia"
+  },
+  {
+   "from": "Lady Belliaka",
+   "to": "Belliaka"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": "Ketal"
+  },
+  {
+   "name": "Joo-heon",
+   "to": "Ketal"
+  },
+  {
+   "name": "Jooheon",
+   "to": "Ketal"
+  }
+ ]
+}

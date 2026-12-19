@@ -9,7 +9,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { imageFromFile } from '@clipper/ai-providers';
 import { extractJson } from '@clipper/editing-planner';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { jobLLM } from './ai-meter';
 import type { JobCtx } from './jobs';
 import { projectDir, readProject, updateProject } from './store';

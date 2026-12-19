@@ -7,6 +7,7 @@ import { fullDescription, shortDescription } from '@/lib/youtube';
 import { CoverBox } from './cover-box';
 import { PublishedButton } from './published-button';
 import { cleanTitle } from '@/lib/youtube';
+import { PauseButton } from './pause-button';
 
 interface Status { clientId: string; hasKeys: boolean; connected: boolean; channel: string; captions: boolean; connectedAt: string; redirectUri: string }
 const CATEGORIES = [['1', 'Filmes e desenhos'], ['24', 'Entretenimento'], ['20', 'Jogos'], ['22', 'Pessoas e blogs']] as const;
@@ -395,8 +396,9 @@ export function YoutubePanel({ id }: { id: string }) {
       </button>
       {job && (
         <div className="space-y-1 text-sm">
-          <p className={`break-words ${job.status === 'error' ? 'text-destructive' : ''}`}>{job.message} · {Math.round(job.progress * 100)}% {jobEta(job)}</p>
+          <p className={`break-words ${job.status === 'error' ? 'text-destructive' : ''}`}>{job.pausedAt ? '⏸ Pausado · ' : ''}{job.message} · {Math.round(job.progress * 100)}% {jobEta(job)}</p>
           <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary" style={{ width: `${Math.max(2, job.progress * 100)}%` }} /></div>
+          <PauseButton projectId={id} job={job} className="btn mr-2" />
           {running && <button className="btn" onClick={() => fetch(`/api/projects/${id}/jobs?job=${job.id}`, { method: 'DELETE' })}>Cancelar envio</button>}
         </div>
       )}

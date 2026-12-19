@@ -1,0 +1,2160 @@
+{
+ "sig": "6b820e65d3ff03dd",
+ "at": "2026-12-17T17:11:52.627Z",
+ "vagas": 349,
+ "changed": [],
+ "unsure": [
+  {
+   "page": 7,
+   "label": "Equipe de desenvolvimento",
+   "text": "Então por que você mesmo não tenta fazer um final melhor?",
+   "candidates": []
+  },
+  {
+   "page": 13,
+   "label": "Figura sombria",
+   "text": "(fala ininteligível, só símbolos)",
+   "candidates": []
+  },
+  {
+   "page": 73,
+   "label": "Voz de mulher",
+   "text": "Um homem chamado 'Nahen'.",
+   "candidates": []
+  },
+  {
+   "page": 77,
+   "label": "Mulher de vestido vermelho",
+   "text": "Espera, o tutor de lição de casa me salvou...!",
+   "candidates": []
+  },
+  {
+   "page": 115,
+   "label": "Voz de homem",
+   "text": "Sua Majestade, Sitri.",
+   "candidates": [
+    "Eugene"
+   ]
+  },
+  {
+   "page": 115,
+   "label": "Voz de homem",
+   "text": "Para ver através do disfarce de Baphomet...",
+   "candidates": [
+    "Eugene"
+   ]
+  },
+  {
+   "page": 143,
+   "label": "figura de manga escura",
+   "text": "Vamos fazer um contrato.",
+   "candidates": []
+  },
+  {
+   "page": 187,
+   "label": "Soldado A",
+   "text": "Não é a Lady Seere?",
+   "candidates": []
+  },
+  {
+   "page": 187,
+   "label": "Soldado B",
+   "text": "Acho que sim. A Lady Varuna está com ela também.",
+   "candidates": []
+  },
+  {
+   "page": 187,
+   "label": "Soldado C",
+   "text": "Quem é aquele ao lado delas?",
+   "candidates": []
+  },
+  {
+   "page": 200,
+   "label": "Homem de cabelo azul",
+   "text": "Isso... isso é...",
+   "candidates": []
+  },
+  {
+   "page": 200,
+   "label": "Homem de cabelo azul",
+   "text": "Mana...?",
+   "candidates": []
+  },
+  {
+   "page": 200,
+   "label": "Homem de uniforme branco",
+   "text": "Não tenho serventia para um cão desleal. Vou eliminá-lo.",
+   "candidates": []
+  },
+  {
+   "page": 213,
+   "label": "Mulher de cabelo rosado",
+   "text": "Seere, só por um instante...",
+   "candidates": []
+  },
+  {
+   "page": 217,
+   "label": "Figura de chifres",
+   "text": "Nahen!",
+   "candidates": []
+  },
+  {
+   "page": 236,
+   "label": "Figura de robe escuro",
+   "text": "Dê um tempo por um momento.",
+   "candidates": []
+  },
+  {
+   "page": 236,
+   "label": "Figura de robe escuro",
+   "text": "Puf... finalmente consigo respirar.",
+   "candidates": []
+  },
+  {
+   "page": 248,
+   "label": "Criatura de chamas",
+   "text": "Rugido!",
+   "candidates": []
+  },
+  {
+   "page": 270,
+   "label": "Homem de cabelo castanho",
+   "text": "O que você acha, comandante?",
+   "candidates": []
+  },
+  {
+   "page": 270,
+   "label": "Homem de cabelo castanho",
+   "text": "Acho que esta é uma mão bem forte para jogar...",
+   "candidates": []
+  },
+  {
+   "page": 281,
+   "label": "Mulher de cabelo castanho",
+   "text": "Perdão?",
+   "candidates": []
+  },
+  {
+   "page": 283,
+   "label": "Homem sentado de cabelo castanho",
+   "text": "A vice-comandante Varuna pode ser um pouco rebelde...",
+   "candidates": []
+  },
+  {
+   "page": 283,
+   "label": "Homem sentado de cabelo castanho",
+   "text": "...mas a habilidade e a lealdade dela estão fora de dúvida.",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "figura cortada",
+   "text": "Aliás, gosto do 72º andar e das pessoas daqui.",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "figura cortada",
+   "text": "Gosto muito de tudo isso.",
+   "candidates": []
+  },
+  {
+   "page": 288,
+   "label": "figura de costas",
+   "text": "Sua Majestade certamente tem jeito para encontrar boas pessoas.",
+   "candidates": []
+  },
+  {
+   "page": 295,
+   "label": "Voz de homem",
+   "text": "Com licença, Lorde Nahen.",
+   "candidates": []
+  },
+  {
+   "page": 305,
+   "label": "homem de punho enfaixado",
+   "text": "A Sitri declarou guerra?!",
+   "candidates": []
+  },
+  {
+   "page": 305,
+   "label": "homem de punho enfaixado",
+   "text": "Como ousa um mero fraco do 71º andar me desafiar?",
+   "candidates": []
+  },
+  {
+   "page": 311,
+   "label": "Homem de cabelo vermelho",
+   "text": "Ele conseguiu trazer a Sitri?",
+   "candidates": []
+  },
+  {
+   "page": 314,
+   "label": "Homem de cabelo vermelho",
+   "text": "Gosto do seu raciocínio.",
+   "candidates": []
+  },
+  {
+   "page": 315,
+   "label": "Homem de armadura",
+   "text": "Está correto, Majestade.",
+   "candidates": []
+  },
+  {
+   "page": 316,
+   "label": "Homem de olho azul",
+   "text": "Esses pirralhos...",
+   "candidates": []
+  },
+  {
+   "page": 316,
+   "label": "Homem de olho azul",
+   "text": "Tragam Aaron Raiders até mim, agora!",
+   "candidates": []
+  },
+  {
+   "page": 316,
+   "label": "Mensageiro de armadura",
+   "text": "Majestade! Temos um problema!",
+   "candidates": []
+  },
+  {
+   "page": 321,
+   "label": "Homem de chifres de capa de penas",
+   "text": "Tudo bem, todos, saiam!",
+   "candidates": []
+  },
+  {
+   "page": 322,
+   "label": "Homem de chifres de capa de penas",
+   "text": "Acabem com essas pragas arrogantes de uma vez!",
+   "candidates": []
+  },
+  {
+   "page": 326,
+   "label": "Homem de armadura azul",
+   "text": "Sitri forneceu um portal temporário.",
+   "candidates": []
+  },
+  {
+   "page": 326,
+   "label": "Homem de armadura azul",
+   "text": "Ele leva você direto ao 70º andar.",
+   "candidates": []
+  },
+  {
+   "page": 327,
+   "label": "Homem de armadura azul",
+   "text": "Ela nos deu uma das baratas.",
+   "candidates": []
+  },
+  {
+   "page": 327,
+   "label": "Homem de armadura azul",
+   "text": "Nada. Vamos andar.",
+   "candidates": []
+  },
+  {
+   "page": 333,
+   "label": "soldado de armadura",
+   "text": "Um... Lorde Nahen.",
+   "candidates": []
+  },
+  {
+   "page": 333,
+   "label": "soldado de armadura",
+   "text": "É realmente certo deixar o castelo do Rei Demônio vazio assim?",
+   "candidates": []
+  },
+  {
+   "page": 334,
+   "label": "Cavaleiro de cabelo azul",
+   "text": "Ouvi dizer que Andromalius tem uma unidade de assassinos sob seu comando.",
+   "candidates": []
+  },
+  {
+   "page": 334,
+   "label": "Cavaleiro de cabelo azul",
+   "text": "Se eles atacassem o castelo de surpresa...",
+   "candidates": []
+  },
+  {
+   "page": 338,
+   "label": "Homem de cabelo escuro",
+   "text": "Não me lembro de ter convidado ninguém...",
+   "candidates": []
+  },
+  {
+   "page": 340,
+   "label": "Cavaleiro de cabelo azul",
+   "text": "Há quanto tempo vocês sabiam que estávamos aqui?",
+   "candidates": []
+  },
+  {
+   "page": 341,
+   "label": "Encapuzado de capa escura",
+   "text": "grito de dor.",
+   "candidates": []
+  },
+  {
+   "page": 343,
+   "label": "Voz de homem",
+   "text": "Todos estão bem?",
+   "candidates": []
+  },
+  {
+   "page": 345,
+   "label": "Figura de capa",
+   "text": "É um dia perfeito para uma guerra.",
+   "candidates": []
+  },
+  {
+   "page": 345,
+   "label": "Figura de capa",
+   "text": "No começo eu não gostava muito dele, mas...",
+   "candidates": []
+  },
+  {
+   "page": 345,
+   "label": "Figura de capa",
+   "text": "O posicionamento das tropas e as estratégias dele são impecáveis.",
+   "candidates": []
+  },
+  {
+   "page": 345,
+   "label": "Figura de capa",
+   "text": "Não tenho escolha senão reconhecê-lo como comandante.",
+   "candidates": []
+  },
+  {
+   "page": 346,
+   "label": "Cavaleiro de cabelo azul",
+   "text": "Lorde Nahen, suas ordens...",
+   "candidates": []
+  },
+  {
+   "page": 346,
+   "label": "Cavaleiro de cabelo azul",
+   "text": "Varuna, você está enganada sobre algo.",
+   "candidates": []
+  },
+  {
+   "page": 348,
+   "label": "Cavaleiro de cabelo azul",
+   "text": "Vou ter isso em mente.",
+   "candidates": []
+  },
+  {
+   "page": 348,
+   "label": "Cavaleiro de cabelo azul",
+   "text": "Vossa Majestade, dê-me suas ordens.",
+   "candidates": []
+  },
+  {
+   "page": 348,
+   "label": "Figura desfocada",
+   "text": "Mestre, por favor, assuma como nosso comandante temporário!",
+   "candidates": []
+  },
+  {
+   "page": 349,
+   "label": "Cavaleiro de cabelo azul",
+   "text": "Obedeço às suas ordens.",
+   "candidates": []
+  },
+  {
+   "page": 356,
+   "label": "Homem de cabelo vermelho",
+   "text": "Enquanto eu tiver isto, todos vão morrer pelas minhas mãos.",
+   "candidates": []
+  },
+  {
+   "page": 358,
+   "label": "Voz fora do quadro",
+   "text": "Seu momento é impecável.",
+   "candidates": []
+  },
+  {
+   "page": 360,
+   "label": "Voz fora do quadro",
+   "text": "O que vocês estão fazendo? Recebam nosso convidado.",
+   "candidates": []
+  },
+  {
+   "page": 362,
+   "label": "homem de brinco",
+   "text": "Aron Raiders.",
+   "candidates": []
+  },
+  {
+   "page": 362,
+   "label": "homem de brinco",
+   "text": "Você achou mesmo que as quatro espadas da Seere bastariam para te salvar?",
+   "candidates": []
+  },
+  {
+   "page": 362,
+   "label": "homem de cabelo comprido",
+   "text": "Vou te despedaçar com minhas próprias mãos.",
+   "candidates": []
+  },
+  {
+   "page": 368,
+   "label": "Homem de casaco cinza",
+   "text": "Você é rápido. Vejo que não é uma das quatro espadas à toa.",
+   "candidates": []
+  },
+  {
+   "page": 368,
+   "label": "Homem de casaco cinza",
+   "text": "Então que tal isso?",
+   "candidates": []
+  },
+  {
+   "page": 373,
+   "label": "homem de cabelo escuro",
+   "text": "As coisas estão esquentando.",
+   "candidates": []
+  },
+  {
+   "page": 374,
+   "label": "Homem castanho",
+   "text": "Vão bastar, se eu der uma pequena ajuda. Então segure isto.",
+   "candidates": []
+  },
+  {
+   "page": 376,
+   "label": "Homem castanho",
+   "text": "Espera um pouco. Há distrações demais para levar Seere junto.",
+   "candidates": []
+  },
+  {
+   "page": 376,
+   "label": "Homem castanho",
+   "text": "Brinque com este pequeno. Eu volto logo.",
+   "candidates": []
+  },
+  {
+   "page": 378,
+   "label": "Homem castanho",
+   "text": "Essa energia...",
+   "candidates": []
+  },
+  {
+   "page": 378,
+   "label": "Homem castanho",
+   "text": "Não deveria estar aqui agora.",
+   "candidates": []
+  },
+  {
+   "page": 382,
+   "label": "Homem de terno",
+   "text": "Lady Sitri, esta é nossa chance—",
+   "candidates": []
+  },
+  {
+   "page": 383,
+   "label": "homem de fraque",
+   "text": "Sim, minha senhora.",
+   "candidates": []
+  },
+  {
+   "page": 392,
+   "label": "Figura caída",
+   "text": "Quem diabos é você?",
+   "candidates": []
+  },
+  {
+   "page": 397,
+   "label": "Figura sombria de olhos amarelos",
+   "text": "Esta sensação...",
+   "candidates": []
+  },
+  {
+   "page": 397,
+   "label": "Homem de cabelo castanho",
+   "text": "É igual quando vi o Rei Demônio de 1ª classe, Beelzebuth von Deus!",
+   "candidates": []
+  },
+  {
+   "page": 398,
+   "label": "Cavaleiro de armadura escura",
+   "text": "V-você... é bem bom.",
+   "candidates": []
+  },
+  {
+   "page": 399,
+   "label": "Homem de cabelo castanho",
+   "text": "Você fala demais.",
+   "candidates": []
+  },
+  {
+   "page": 400,
+   "label": "Homem de cabelo castanho",
+   "text": "Junte-se a mim e eu te darei tudo o que você deseja!",
+   "candidates": []
+  },
+  {
+   "page": 401,
+   "label": "Homem de cabelo castanho",
+   "text": "Só me diga o que você quer...",
+   "candidates": []
+  },
+  {
+   "page": 403,
+   "label": "Figura de olhos vermelhos",
+   "text": "Mas isso é impossível para alguém do seu nível, Andromalius.",
+   "candidates": []
+  },
+  {
+   "page": 404,
+   "label": "Homem de olhos dourados",
+   "text": "Não tenho intenção de perdoar você por mexer com poderes que nem consegue controlar.",
+   "candidates": []
+  },
+  {
+   "page": 405,
+   "label": "Homem de cabelo castanho",
+   "text": "Ha! Que monte de besteira.",
+   "candidates": []
+  },
+  {
+   "page": 405,
+   "label": "Homem de cabelo castanho",
+   "text": "Numa disputa de poder, vencer é tudo que importa, custe o que custar!",
+   "candidates": []
+  },
+  {
+   "page": 406,
+   "label": "Homem de cabelo castanho",
+   "text": "Não preciso do seu perdão...",
+   "candidates": []
+  },
+  {
+   "page": 409,
+   "label": "Soldado ruivo",
+   "text": "O lorde Andromalius foi...?",
+   "candidates": []
+  },
+  {
+   "page": 409,
+   "label": "Soldado ruivo",
+   "text": "N-não tem como.",
+   "candidates": []
+  },
+  {
+   "page": 415,
+   "label": "homem de cabelo azul",
+   "text": "...Sim, Lorde Nahen.",
+   "candidates": []
+  },
+  {
+   "page": 416,
+   "label": "homem de cabelo roxo",
+   "text": "Um Rei Demônio aliado, para ser exato.",
+   "candidates": []
+  },
+  {
+   "page": 416,
+   "label": "homem de cabelo roxo",
+   "text": "A Sitri é esperta o bastante para não fazer nada imprudente.",
+   "candidates": []
+  },
+  {
+   "page": 418,
+   "label": "Homem de cabelo escuro",
+   "text": "Os soldados do 70º andar já se renderam todos.",
+   "candidates": []
+  },
+  {
+   "page": 418,
+   "label": "Homem de cabelo escuro",
+   "text": "Não devia ter acabado tão fácil...",
+   "candidates": []
+  },
+  {
+   "page": 428,
+   "label": "Voz de homem",
+   "text": "Vou dar o castelo do 70º andar para Sitri.",
+   "candidates": []
+  },
+  {
+   "page": 431,
+   "label": "Voz de homem",
+   "text": "Dei o crédito a Sitri pela morte de Andromalius, para mantermos um perfil baixo.",
+   "candidates": []
+  },
+  {
+   "page": 434,
+   "label": "homem de cabelo prateado",
+   "text": "...Entendi. Então, Lorde Nahen.",
+   "candidates": []
+  },
+  {
+   "page": 446,
+   "label": "Mulher de orelhas de raposa",
+   "text": "Você está sugerindo uma aliança com ele?",
+   "candidates": []
+  },
+  {
+   "page": 448,
+   "label": "Voz de mulher",
+   "text": "Lorde Nahen, o chá está pronto.",
+   "candidates": []
+  },
+  {
+   "page": 472,
+   "label": "Homem sentado à mesa",
+   "text": "Está procurando algo específico?",
+   "candidates": []
+  },
+  {
+   "page": 475,
+   "label": "Figura de cabelo branco",
+   "text": "Entendido.",
+   "candidates": [
+    "Dane"
+   ]
+  },
+  {
+   "page": 479,
+   "label": "Homem de casaco escuro",
+   "text": "Sim. O Rei Demônio Sitri cooperou, então correu tudo bem.",
+   "candidates": [
+    "Dane"
+   ]
+  },
+  {
+   "page": 480,
+   "label": "Voz de homem",
+   "text": "Bem-vinda, Vossa Majestade!",
+   "candidates": [
+    "El Raza"
+   ]
+  },
+  {
+   "page": 480,
+   "label": "Homem de casaco escuro",
+   "text": "Este é o item que o mestre Nahen fez questão de garantir.",
+   "candidates": [
+    "Dane"
+   ]
+  },
+  {
+   "page": 481,
+   "label": "Voz de homem",
+   "text": "Confirme se este é o certo.",
+   "candidates": []
+  },
+  {
+   "page": 483,
+   "label": "Homem de cabelo castanho",
+   "text": "Tem o maior poder de ataque nos estágios iniciais.",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 483,
+   "label": "Homem de cabelo castanho",
+   "text": "O fato de ensinar magia especial ao usuário a torna incrivelmente eficiente.",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 483,
+   "label": "Homem de cabelo castanho",
+   "text": "É um presente para você, Seere.",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 484,
+   "label": "Homem de cabelo castanho",
+   "text": "Tudo bem. Dá para consertar.",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 484,
+   "label": "Homem de cabelo castanho",
+   "text": "Sei exatamente onde estão a lâmina quebrada e a gema.",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 485,
+   "label": "Homem de cabelo castanho",
+   "text": "Vamos terminar de conferir o inventário e depois consertar a espada.",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 485,
+   "label": "Homem de cabelo castanho",
+   "text": "Vai ficar bem brilhante.",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 486,
+   "label": "Homem de cabelo castanho",
+   "text": "Não, não é assim que essa espada é consertada. Está tudo bem.",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 486,
+   "label": "Homem de cabelo castanho",
+   "text": "Vamos conferir o inventário primeiro.",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 487,
+   "label": "Homem de cabelo castanho",
+   "text": "Vamos levar esta lista para o arsenal.",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 487,
+   "label": "Homem de cabelo castanho",
+   "text": "Isto será usado para abastecer os soldados...",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 489,
+   "label": "Homem de cabelo castanho",
+   "text": "Está tudo bem. Tudo aqui é seu.",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 489,
+   "label": "Homem de cabelo castanho",
+   "text": "Não se preocupe com isso. Se quiser algo, é só pegar.",
+   "candidates": [
+    "Albas"
+   ]
+  },
+  {
+   "page": 498,
+   "label": "Voz de homem",
+   "text": "Seere, venha aqui.",
+   "candidates": [
+    "Nahen"
+   ]
+  },
+  {
+   "page": 520,
+   "label": "Figura sentada",
+   "text": "Mas as forças de Dantalion são poderosas.",
+   "candidates": []
+  },
+  {
+   "page": 526,
+   "label": "Voz de homem",
+   "text": "Será que Sua Majestade Sitri vai aceitar o risco?",
+   "candidates": []
+  },
+  {
+   "page": 530,
+   "label": "Mulher de cabelo rosa",
+   "text": "Certo, vamos para o reino demoníaco agora mesmo!",
+   "candidates": []
+  },
+  {
+   "page": 539,
+   "label": "guerreiro musculoso de armadura",
+   "text": "Aliás, os guardiões sumiram do nada.",
+   "candidates": []
+  },
+  {
+   "page": 539,
+   "label": "guerreiro musculoso de armadura",
+   "text": "Não vamos baixar a guarda.",
+   "candidates": []
+  },
+  {
+   "page": 541,
+   "label": "Mulher de cabelo roxo",
+   "text": "A tribo do carneiro fica logo à frente!",
+   "candidates": []
+  },
+  {
+   "page": 543,
+   "label": "figura de manto branco",
+   "text": "Luke, você tem um futuro brilhante pela frente...",
+   "candidates": []
+  },
+  {
+   "page": 543,
+   "label": "figura de manto branco",
+   "text": "Por que não ouvir o Riku e voltar para casa inteiro?",
+   "candidates": []
+  },
+  {
+   "page": 545,
+   "label": "Homem de cabelo castanho",
+   "text": "Eu nunca planejei depender da sua ajuda, de qualquer jeito.",
+   "candidates": []
+  },
+  {
+   "page": 548,
+   "label": "Figura alada",
+   "text": "Achei você. O último ratinho.",
+   "candidates": []
+  },
+  {
+   "page": 555,
+   "label": "Voz de homem",
+   "text": "Capturamos 276 humanos no último mês. Os bens estão guardados no armazém...",
+   "candidates": []
+  },
+  {
+   "page": 555,
+   "label": "Garota de cabelo claro",
+   "text": "Uau, isso é muito!",
+   "candidates": []
+  },
+  {
+   "page": 555,
+   "label": "Figura de costas",
+   "text": "Ainda não é o suficiente.",
+   "candidates": []
+  },
+  {
+   "page": 556,
+   "label": "Voz de homem",
+   "text": "Eu achava que a conexão com o reino humano era uma fraqueza... Mas você transformou isso em terreno de caça.",
+   "candidates": []
+  },
+  {
+   "page": 559,
+   "label": "Homem de casaco escuro",
+   "text": "Hmm, não é bom se a opinião pública oscilar.",
+   "candidates": [
+    "Seir"
+   ]
+  },
+  {
+   "page": 559,
+   "label": "Homem de casaco escuro",
+   "text": "E o número de capturas vem caindo ultimamente.",
+   "candidates": [
+    "Seir"
+   ]
+  },
+  {
+   "page": 559,
+   "label": "Homem de casaco escuro",
+   "text": "Mas ainda preciso de mais humanos. Nesse caso...",
+   "candidates": [
+    "Seir"
+   ]
+  },
+  {
+   "page": 560,
+   "label": "homem de olhos amarelos",
+   "text": "El Raza, você conhece alguém capaz de manipular mentes?",
+   "candidates": [
+    "Nahen"
+   ]
+  },
+  {
+   "page": 561,
+   "label": "homem de olhos amarelos",
+   "text": "Ah, é? Então, para o toque final...",
+   "candidates": [
+    "Nahen"
+   ]
+  },
+  {
+   "page": 561,
+   "label": "homem de olhos amarelos",
+   "text": "Que tal fazermos com que eles queiram vir até aqui?",
+   "candidates": [
+    "Nahen"
+   ]
+  },
+  {
+   "page": 564,
+   "label": "mulher de cabelo alaranjado",
+   "text": "Lá vai ele de novo. Está tão desesperado para ir ao Reino Demoníaco?",
+   "candidates": []
+  },
+  {
+   "page": 564,
+   "label": "homem de armadura clara",
+   "text": "Aquele cara é rank AA.",
+   "candidates": []
+  },
+  {
+   "page": 564,
+   "label": "homem de armadura clara",
+   "text": "Recompensas normais de missão não servem para ele.",
+   "candidates": []
+  },
+  {
+   "page": 565,
+   "label": "figura de casaco claro",
+   "text": "...Luke? O que aconteceu com você?!",
+   "candidates": []
+  },
+  {
+   "page": 567,
+   "label": "Voz de homem fora do quadro",
+   "text": "Vá com calma com ele, Angela. Ele vai ficar abalado com os companheiros presos.",
+   "candidates": []
+  },
+  {
+   "page": 569,
+   "label": "Voz de homem fora do quadro",
+   "text": "Tem certeza de que não sabe?",
+   "candidates": []
+  },
+  {
+   "page": 570,
+   "label": "aventureiro de cabelo castanho",
+   "text": "...Está duvidando de mim, depois que mal escapei com vida?",
+   "candidates": []
+  },
+  {
+   "page": 570,
+   "label": "figura de cabelo escuro",
+   "text": "Um simples aventureiro de classe C como você... escapando sozinho do Reino Demoníaco?",
+   "candidates": []
+  },
+  {
+   "page": 572,
+   "label": "homem de cabelo claro",
+   "text": "...haha, uau. Manipulação mental...",
+   "candidates": []
+  },
+  {
+   "page": 575,
+   "label": "homem de casaco branco-verde",
+   "text": "Angela, avise as outras guildas.",
+   "candidates": []
+  },
+  {
+   "page": 575,
+   "label": "homem de casaco branco-verde",
+   "text": "Diga a elas para tirarem todos do Reino Demoníaco, custe o que custar.",
+   "candidates": []
+  },
+  {
+   "page": 587,
+   "label": "Homem de cabelo lilás",
+   "text": "Vocês ouviram ela, certo? Usem os canhões de rede de mana para capturar o máximo possível.",
+   "candidates": []
+  },
+  {
+   "page": 587,
+   "label": "Soldado",
+   "text": "Sim, vice-comandante!",
+   "candidates": []
+  },
+  {
+   "page": 587,
+   "label": "Voz de mulher",
+   "text": "Agora, comece, Argol.",
+   "candidates": []
+  },
+  {
+   "page": 592,
+   "label": "Mulher de cabelo azul",
+   "text": "Agora.",
+   "candidates": []
+  },
+  {
+   "page": 592,
+   "label": "Mulher de cabelo azul",
+   "text": "Disparem as redes de mana nos canhões onde a formação deles se rompeu.",
+   "candidates": []
+  },
+  {
+   "page": 597,
+   "label": "Jovem de cabelo castanho",
+   "text": "Lorde Rosenbach!",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Garoto de cabelo azul",
+   "text": "Argol sozinho não vai bastar para detê-lo.",
+   "candidates": []
+  },
+  {
+   "page": 599,
+   "label": "Garoto de cabelo azul",
+   "text": "Deixa comigo, comandante.",
+   "candidates": []
+  },
+  {
+   "page": 600,
+   "label": "Homem do Clã Asura",
+   "text": "Isso não vai acontecer de novo.",
+   "candidates": []
+  },
+  {
+   "page": 604,
+   "label": "Voz de homem",
+   "text": "Fujam!",
+   "candidates": []
+  },
+  {
+   "page": 605,
+   "label": "Voz de soldado",
+   "text": "Sim, senhor!",
+   "candidates": []
+  },
+  {
+   "page": 606,
+   "label": "Voz do mestre",
+   "text": "Perdas mínimas, resultados máximos. Nada mal.",
+   "candidates": []
+  },
+  {
+   "page": 606,
+   "label": "Homem de casaco longo",
+   "text": "Só seguimos o seu plano, mestre.",
+   "candidates": []
+  },
+  {
+   "page": 606,
+   "label": "Voz do mestre",
+   "text": "Mas foram vocês que o executaram.",
+   "candidates": []
+  },
+  {
+   "page": 619,
+   "label": "Homem careca de barba branca",
+   "text": "Certo. Quanto eles pedem pelos reféns?",
+   "candidates": []
+  },
+  {
+   "page": 619,
+   "label": "Homem careca de barba branca",
+   "text": "Pelo retorno de 20 pessoas, exigem 50 kg de ouro, 200 kg de prata e cerca de 2 toneladas de minério de ferro.",
+   "candidates": []
+  },
+  {
+   "page": 625,
+   "label": "Homem de olho azul",
+   "text": "Porque um dia vou pagar por essa humilhação.",
+   "candidates": []
+  },
+  {
+   "page": 630,
+   "label": "Voz de mulher",
+   "text": "E aquela não é a professora da Seere?",
+   "candidates": []
+  },
+  {
+   "page": 635,
+   "label": "Mulher loira de olhos vermelhos",
+   "text": "Analisem os equipamentos variados dos humanos.",
+   "candidates": []
+  },
+  {
+   "page": 635,
+   "label": "Mulher loira de olhos vermelhos",
+   "text": "Depois, repliquem-nos com a mesma qualidade.",
+   "candidates": []
+  },
+  {
+   "page": 640,
+   "label": "Velho de barba branca",
+   "text": "Não estou mandando copiá-los por completo.",
+   "candidates": []
+  },
+  {
+   "page": 640,
+   "label": "Velho de barba branca",
+   "text": "Analisem o equipamento e forjem algo novo do jeito de vocês.",
+   "candidates": []
+  },
+  {
+   "page": 641,
+   "label": "Orco de barba trançada",
+   "text": "Doomgrik?!",
+   "candidates": []
+  },
+  {
+   "page": 645,
+   "label": "Goblin de barba castanha",
+   "text": "N-não, claro que não!",
+   "candidates": []
+  },
+  {
+   "page": 648,
+   "label": "Figura de boca azulada",
+   "text": "Este humilde servo...",
+   "candidates": []
+  },
+  {
+   "page": 648,
+   "label": "Homem musculoso de barba",
+   "text": "Seguirei o comando do grande senhor.",
+   "candidates": []
+  },
+  {
+   "page": 662,
+   "label": "Figura de chifres",
+   "text": "Não é exatamente de graça.",
+   "candidates": []
+  },
+  {
+   "page": 667,
+   "label": "Homem de óculos",
+   "text": "Sim, aqui está a lista.",
+   "candidates": []
+  },
+  {
+   "page": 669,
+   "label": "Voz de homem",
+   "text": "Espera. Pare bem aí.",
+   "candidates": []
+  },
+  {
+   "page": 671,
+   "label": "Voz de homem",
+   "text": "Então ele foi capturado junto com você...?",
+   "candidates": []
+  },
+  {
+   "page": 672,
+   "label": "Voz de homem",
+   "text": "Ele era quem operava em Soter City.",
+   "candidates": []
+  },
+  {
+   "page": 679,
+   "label": "Voz de homem",
+   "text": "Vocês dois, juntem-se às minhas fileiras.",
+   "candidates": []
+  },
+  {
+   "page": 690,
+   "label": "Voz de homem",
+   "text": "Treinar.",
+   "candidates": []
+  },
+  {
+   "page": 690,
+   "label": "Voz de homem",
+   "text": "Porque agora você é completamente inútil.",
+   "candidates": []
+  },
+  {
+   "page": 706,
+   "label": "Mulher de cabelo azul-claro",
+   "text": "Ah, é verdade... Falando nisso...",
+   "candidates": []
+  },
+  {
+   "page": 710,
+   "label": "Figura de cabelo escuro azulado",
+   "text": "Um, Nahen-nim.",
+   "candidates": []
+  },
+  {
+   "page": 735,
+   "label": "Homem de pele azul",
+   "text": "Para quando você precisa?",
+   "candidates": []
+  },
+  {
+   "page": 738,
+   "label": "Homem de uniforme escuro",
+   "text": "Majestade, olhe para mim.",
+   "candidates": []
+  },
+  {
+   "page": 738,
+   "label": "Homem de uniforme escuro",
+   "text": "Nahen saiu para resolver um assunto e volta logo.",
+   "candidates": []
+  },
+  {
+   "page": 739,
+   "label": "Criada de cabelo branco",
+   "text": "Nãooo!",
+   "candidates": []
+  },
+  {
+   "page": 750,
+   "label": "Garota de cabelo azul",
+   "text": "Se eu me esforçar ainda mais...",
+   "candidates": []
+  },
+  {
+   "page": 750,
+   "label": "Garota de cabelo azul",
+   "text": "Ele não vai me deixar, né?",
+   "candidates": []
+  },
+  {
+   "page": 750,
+   "label": "Garota de cabelo azul",
+   "text": "Eu nunca vou deixá-lo ir!",
+   "candidates": []
+  },
+  {
+   "page": 756,
+   "label": "Moça de cabelo branco",
+   "text": "Hã? O que é isso?",
+   "candidates": []
+  },
+  {
+   "page": 781,
+   "label": "Voz de homem",
+   "text": "Lorde Bennet, você ouviu?",
+   "candidates": []
+  },
+  {
+   "page": 782,
+   "label": "Mulher ruiva",
+   "text": "Lorde Wayne, notícia sem credibilidade não é notícia. É só boato.",
+   "candidates": []
+  },
+  {
+   "page": 786,
+   "label": "Homem de pele azulada",
+   "text": "Isto não é... o castelo do Rei Demônio?",
+   "candidates": []
+  },
+  {
+   "page": 786,
+   "label": "Homem de orelhas pontudas",
+   "text": "Isso mesmo. É um negócio administrado pelo próprio Rei Demônio.",
+   "candidates": []
+  },
+  {
+   "page": 787,
+   "label": "Homem loiro de roupa escura",
+   "text": "...Sua Majestade Seere também está aqui. Não sabia disso.",
+   "candidates": []
+  },
+  {
+   "page": 790,
+   "label": "Homem de bico de ave",
+   "text": "Se não tiver interesse, pode sair pela porta agora.",
+   "candidates": []
+  },
+  {
+   "page": 790,
+   "label": "Homem de bico de ave",
+   "text": "Mas se ficar, tem que aceitar a troca.",
+   "candidates": []
+  },
+  {
+   "page": 792,
+   "label": "Homem gordo de terno",
+   "text": "Está nos ameaçando, Vossa Majestade?",
+   "candidates": []
+  },
+  {
+   "page": 792,
+   "label": "Voz de mulher",
+   "text": "Ameaça? Estou só avisando com antecedência.",
+   "candidates": [
+    "Sitri"
+   ]
+  },
+  {
+   "page": 795,
+   "label": "Mulher de cabelo ruivo",
+   "text": "...Não era negócio da Majestade Sitri?",
+   "candidates": []
+  },
+  {
+   "page": 799,
+   "label": "Homem de bico de pássaro",
+   "text": "Capital, matéria-prima, mão de obra... deve ser um arranjo complexo.",
+   "candidates": []
+  },
+  {
+   "page": 799,
+   "label": "Homem de bico de pássaro",
+   "text": "Mas, se for armamento de qualidade humana, o lucro de 40% será enorme.",
+   "candidates": []
+  },
+  {
+   "page": 799,
+   "label": "Homem de bico de pássaro",
+   "text": "Só se a qualidade for garantida.",
+   "candidates": []
+  },
+  {
+   "page": 801,
+   "label": "Homem de barba ruiva",
+   "text": "Ter o monopólio de produtos deste calibre por três anos...",
+   "candidates": []
+  },
+  {
+   "page": 801,
+   "label": "Mulher ruiva",
+   "text": "Wayne, você errou desta vez.",
+   "candidates": []
+  },
+  {
+   "page": 801,
+   "label": "Homem de barba ruiva",
+   "text": "Quanto pretendem nos fornecer?",
+   "candidates": []
+  },
+  {
+   "page": 802,
+   "label": "Homem de barba ruiva",
+   "text": "Parece uma quantia pequena para montar um negócio em cima...",
+   "candidates": []
+  },
+  {
+   "page": 802,
+   "label": "Homem de barba ruiva",
+   "text": "Você é rápido com",
+   "candidates": []
+  },
+  {
+   "page": 803,
+   "label": "Homem de barba ruiva",
+   "text": "...números.",
+   "candidates": []
+  },
+  {
+   "page": 803,
+   "label": "Homem de barba ruiva",
+   "text": "Isso quer dizer... armaduras e até capacetes!?",
+   "candidates": []
+  },
+  {
+   "page": 803,
+   "label": "Homem de barba ruiva",
+   "text": "Então os itens que vocês vão nos fornecer são...",
+   "candidates": []
+  },
+  {
+   "page": 805,
+   "label": "Homem de pele verde",
+   "text": "Por enquanto são espadas, lanças, machados, guardas, elmos... e armaduras completas, pesadas e leves.",
+   "candidates": []
+  },
+  {
+   "page": 805,
+   "label": "Homem de pele verde",
+   "text": "Isso já basta para abrir um grande negócio!",
+   "candidates": []
+  },
+  {
+   "page": 807,
+   "label": "Homem de pele verde",
+   "text": "Bennet.",
+   "candidates": []
+  },
+  {
+   "page": 808,
+   "label": "Homem de pele verde",
+   "text": "...O que significa que o valor comercial é incrivelmente alto.",
+   "candidates": []
+  },
+  {
+   "page": 814,
+   "label": "Homem de cabelo castanho",
+   "text": "É arriscado, então não vou forçar vocês.",
+   "candidates": []
+  },
+  {
+   "page": 814,
+   "label": "Homem de barba alaranjada",
+   "text": "Só quem quer negociar deve ficar. O resto de vocês pode sair.",
+   "candidates": []
+  },
+  {
+   "page": 814,
+   "label": "Elfo de pele cinza",
+   "text": "Mesmo como escravos, humanos são difíceis de controlar.",
+   "candidates": []
+  },
+  {
+   "page": 814,
+   "label": "Elfo de pele cinza",
+   "text": "Além disso, a maioria dos demônios despreza humanos.",
+   "candidates": []
+  },
+  {
+   "page": 819,
+   "label": "Homem loiro",
+   "text": "O quê? Úteis?!",
+   "candidates": []
+  },
+  {
+   "page": 819,
+   "label": "Homem loiro",
+   "text": "E escravos de uns demônios malditos?!",
+   "candidates": []
+  },
+  {
+   "page": 819,
+   "label": "Homem loiro",
+   "text": "Você acha que vou apodrecer como seu escravo para sempre?!",
+   "candidates": []
+  },
+  {
+   "page": 819,
+   "label": "Homem loiro",
+   "text": "Seus desgraçados! Só me matem logo!!!",
+   "candidates": []
+  },
+  {
+   "page": 821,
+   "label": "Homem de cabelo castanho",
+   "text": "Hã? Seus malditos, parem com isso agora!",
+   "candidates": []
+  },
+  {
+   "page": 822,
+   "label": "Homem de cabelo castanho",
+   "text": "Escória demoníaca...!!",
+   "candidates": []
+  },
+  {
+   "page": 822,
+   "label": "Homem de cabelo castanho",
+   "text": "Vou matar cada um de vocês...",
+   "candidates": []
+  },
+  {
+   "page": 827,
+   "label": "Voz de homem",
+   "text": "Vocês têm monopólio de mercadorias desta qualidade?!",
+   "candidates": []
+  },
+  {
+   "page": 828,
+   "label": "Voz de homem",
+   "text": "Beck, está tudo pronto do seu lado?",
+   "candidates": []
+  },
+  {
+   "page": 828,
+   "label": "Voz de homem",
+   "text": "Bom. Quando voltarmos, espalhem os boatos sobre o leilão por todo o Reino Demoníaco, focando nos escalões superiores.",
+   "candidates": []
+  },
+  {
+   "page": 829,
+   "label": "Criatura de pele cinza",
+   "text": "Se houver algo, eles vão receber bem.",
+   "candidates": []
+  },
+  {
+   "page": 829,
+   "label": "Criatura de pele cinza",
+   "text": "Os poderosos estão sempre ávidos por brinquedos novos.",
+   "candidates": []
+  },
+  {
+   "page": 832,
+   "label": "Homem de cabelo preto",
+   "text": "Tem muita coisa para ver.",
+   "candidates": []
+  },
+  {
+   "page": 832,
+   "label": "Homem de cabelo preto",
+   "text": "Tenho certeza de que há coisas ainda mais brilhantes lá dentro.",
+   "candidates": []
+  },
+  {
+   "page": 833,
+   "label": "Mulher de cabelo rosa",
+   "text": "Pensar que aquela criança fofa é um Rei Demônio...",
+   "candidates": []
+  },
+  {
+   "page": 833,
+   "label": "Mulher de cabelo prateado",
+   "text": "Parece que estão só fazendo compras. Por que ele nos trouxe?",
+   "candidates": []
+  },
+  {
+   "page": 837,
+   "label": "Mulher de cabelo rosa",
+   "text": "São de alta qualidade... talvez até de topo!",
+   "candidates": []
+  },
+  {
+   "page": 837,
+   "label": "Mulher de cabelo rosa",
+   "text": "Nesse caso...",
+   "candidates": []
+  },
+  {
+   "page": 838,
+   "label": "Mulher de cabelo rosa",
+   "text": "Posso ficar com esta?",
+   "candidates": []
+  },
+  {
+   "page": 839,
+   "label": "Mulher de cabelo rosa",
+   "text": "Como ele...",
+   "candidates": []
+  },
+  {
+   "page": 839,
+   "label": "Mulher de cabelo rosa",
+   "text": "Ela parece quase com ciúme.",
+   "candidates": []
+  },
+  {
+   "page": 870,
+   "label": "Loira de olhos vermelhos",
+   "text": "Cala a boca! Agora eu consigo ficar de pé sozinha, tá?!",
+   "candidates": []
+  },
+  {
+   "page": 870,
+   "label": "Loira de olhos vermelhos",
+   "text": "E mais: sabe por que não consigo visitar o 72º andar—",
+   "candidates": []
+  },
+  {
+   "page": 871,
+   "label": "Loira de olhos vermelhos",
+   "text": "Tá, eu vou visitar mais. O que preciso fazer agora?",
+   "candidates": []
+  },
+  {
+   "page": 874,
+   "label": "Homem de óculos e colete verde",
+   "text": "...não acredito que fizeram isso no...",
+   "candidates": []
+  },
+  {
+   "page": 879,
+   "label": "Loiro de smoking",
+   "text": "Por ora, acalmar os comerciantes e, talvez, liquidar o inventário para garantir os fundos?",
+   "candidates": []
+  },
+  {
+   "page": 879,
+   "label": "Homem de smoking escuro",
+   "text": "A perda seria grande demais.",
+   "candidates": []
+  },
+  {
+   "page": 879,
+   "label": "Loiro de smoking",
+   "text": "Mas não temos outra escolha!",
+   "candidates": []
+  },
+  {
+   "page": 881,
+   "label": "Homem de óculos escuros",
+   "text": "Vou pegar capital emprestado... É melhor engolir o orgulho e depender dos de cima.",
+   "candidates": []
+  },
+  {
+   "page": 881,
+   "label": "Homem de óculos escuros",
+   "text": "...do que ser devorado pela garota que sobe por baixo.",
+   "candidates": []
+  },
+  {
+   "page": 898,
+   "label": "Garota de cabelo azul",
+   "text": "Nossas identidades não podem ser reveladas nesta missão.",
+   "candidates": []
+  },
+  {
+   "page": 898,
+   "label": "Rapaz de cabelo azul",
+   "text": "Então não podemos simplesmente usar força bruta.",
+   "candidates": []
+  },
+  {
+   "page": 899,
+   "label": "Líder de capa com chifres",
+   "text": "A delegação tem quinze membros.",
+   "candidates": []
+  },
+  {
+   "page": 899,
+   "label": "Líder de capa com chifres",
+   "text": "Cada um de vocês pegará dois. Varuna e eu cuidaremos do resto.",
+   "candidates": []
+  },
+  {
+   "page": 899,
+   "label": "Figura de manto marrom",
+   "text": "Bem, pode ser um pouco complicado, mas...",
+   "candidates": []
+  },
+  {
+   "page": 907,
+   "label": "Figura de capa escura",
+   "text": "Isso deve bastar.",
+   "candidates": []
+  },
+  {
+   "page": 920,
+   "label": "Soldado de armadura",
+   "text": "Sim! Deixem comigo.",
+   "candidates": []
+  },
+  {
+   "page": 949,
+   "label": "Homem de chifre",
+   "text": "Segurem-os a todo custo!",
+   "candidates": []
+  },
+  {
+   "page": 949,
+   "label": "Homem de chifre",
+   "text": "Aconteça o que acontecer, não deixem o exército de Decarabia se aproximar.",
+   "candidates": []
+  },
+  {
+   "page": 950,
+   "label": "Voz de homem",
+   "text": "Fogo!",
+   "candidates": []
+  },
+  {
+   "page": 955,
+   "label": "soldado de armadura escura",
+   "text": "Droga!!",
+   "candidates": []
+  },
+  {
+   "page": 955,
+   "label": "figura de roupa escura",
+   "text": "Eles estão atirando sem parar, não conseguimos romper...",
+   "candidates": []
+  },
+  {
+   "page": 961,
+   "label": "Soldado da direita",
+   "text": "Sua Majestade! São muitos deles!",
+   "candidates": []
+  },
+  {
+   "page": 961,
+   "label": "Soldado da esquerda",
+   "text": "Se o pentagrama entrou na luta, não temos chance...",
+   "candidates": []
+  },
+  {
+   "page": 961,
+   "label": "Homem de chifres",
+   "text": "Parem de choramingar e continuem atirando!",
+   "candidates": []
+  },
+  {
+   "page": 966,
+   "label": "Soldado de elmo caveira",
+   "text": "O comandante inimigo está morto! Agora é nossa chance!",
+   "candidates": []
+  },
+  {
+   "page": 966,
+   "label": "Soldado de elmo caveira",
+   "text": "Todas as forças, avancem!",
+   "candidates": []
+  },
+  {
+   "page": 967,
+   "label": "Voz de homem",
+   "text": "Leonardo!",
+   "candidates": []
+  },
+  {
+   "page": 971,
+   "label": "homem da mão",
+   "text": "Você é patético, Dantalion.",
+   "candidates": []
+  },
+  {
+   "page": 975,
+   "label": "Figura de casaco escuro",
+   "text": "Você é...!",
+   "candidates": []
+  },
+  {
+   "page": 988,
+   "label": "Soldado",
+   "text": "Majestade!",
+   "candidates": []
+  },
+  {
+   "page": 988,
+   "label": "Soldado",
+   "text": "Não pode avançar sozinha desse jeito!",
+   "candidates": []
+  },
+  {
+   "page": 988,
+   "label": "Soldado",
+   "text": "El Raza, você chegou?",
+   "candidates": []
+  },
+  {
+   "page": 989,
+   "label": "Homem de cabelo azulado",
+   "text": "Nossa, Majestade, dessa vez você realmente se superou.",
+   "candidates": []
+  },
+  {
+   "page": 990,
+   "label": "Homem de luva negra",
+   "text": "Se matarmos todos aqui, ninguém vai saber.",
+   "candidates": []
+  },
+  {
+   "page": 990,
+   "label": "Homem de luva negra",
+   "text": "Esses não são todos.",
+   "candidates": []
+  },
+  {
+   "page": 990,
+   "label": "Homem de luva negra",
+   "text": "Os outros membros do Pentagrama já devem ter percebido o que está acontecendo.",
+   "candidates": []
+  },
+  {
+   "page": 1016,
+   "label": "Homem de cabelo prateado",
+   "text": "Lorde Nahen, Sua Majestade vai ficar bem-",
+   "candidates": []
+  },
+  {
+   "page": 1020,
+   "label": "Loiro de chifres",
+   "text": "Quem você pensa que é, entrando aqui?",
+   "candidates": [
+    "Eugene"
+   ]
+  },
+  {
+   "page": 1020,
+   "label": "Loiro de chifres",
+   "text": "Você não ouviu?",
+   "candidates": [
+    "Eugene"
+   ]
+  },
+  {
+   "page": 1039,
+   "label": "Homem de rosto suado",
+   "text": "Eu falei grande só para continuar vivo, mas...",
+   "candidates": []
+  },
+  {
+   "page": 1040,
+   "label": "Homem de cabelo verde",
+   "text": "Cruach, você tem algum plano?",
+   "candidates": []
+  },
+  {
+   "page": 1040,
+   "label": "Homem de cabelo verde",
+   "text": "Ha! Como Balthazar morreu? Ele usava armadura mágica!",
+   "candidates": []
+  },
+  {
+   "page": 1041,
+   "label": "Homem de cabelo verde",
+   "text": "Recuar não foi má ideia se o adversário era El Raza.",
+   "candidates": []
+  },
+  {
+   "page": 1042,
+   "label": "Homem de cabelo verde",
+   "text": "É honestamente surpreendente. Imaginar que o jovem Rei Demônio conseguiu montar uma força dessas.",
+   "candidates": []
+  },
+  {
+   "page": 1042,
+   "label": "Homem de cabelo verde",
+   "text": "É por isso que precisamos cortar isso pela raiz agora.",
+   "candidates": []
+  },
+  {
+   "page": 1042,
+   "label": "Homem de cabelo verde",
+   "text": "Quem sabe? Seir von Devata pode até ter reencarnado.",
+   "candidates": []
+  },
+  {
+   "page": 1045,
+   "label": "Homem de cabelo verde",
+   "text": "...O quê?!",
+   "candidates": []
+  },
+  {
+   "page": 1052,
+   "label": "Mulher de cabelo rosa",
+   "text": "Você ainda não confia neles, comandante.",
+   "candidates": []
+  },
+  {
+   "page": 1052,
+   "label": "Mulher de cabelo rosa",
+   "text": "Sim, senhor!",
+   "candidates": []
+  },
+  {
+   "page": 1055,
+   "label": "Homem de cabelo prateado",
+   "text": "Nahen, sinto inimigos logo à frente.",
+   "candidates": []
+  },
+  {
+   "page": 1055,
+   "label": "Mulher de cabelo rosado",
+   "text": "Que recepção calorosa.",
+   "candidates": []
+  },
+  {
+   "page": 1059,
+   "label": "Figura de cabelo verde",
+   "text": "Cruach, isso deve ser uma armadilha.",
+   "candidates": []
+  },
+  {
+   "page": 1059,
+   "label": "Figura de armadura roxa",
+   "text": "Concordo.",
+   "candidates": []
+  },
+  {
+   "page": 1059,
+   "label": "Figura de armadura roxa",
+   "text": "Vamos esperar aqui e mandar um grupo de batedores medir os movimentos deles.",
+   "candidates": []
+  },
+  {
+   "page": 1060,
+   "label": "Figura de cabelo verde",
+   "text": "Talvez tenham fugido?",
+   "candidates": []
+  },
+  {
+   "page": 1060,
+   "label": "Figura de cabelo verde",
+   "text": "Rubia, isso faz algum sentido? Depois de vir até aqui?",
+   "candidates": []
+  },
+  {
+   "page": 1061,
+   "label": "Homem de casaco roxo",
+   "text": "Impossível. Você realmente não sente nenhuma mana?",
+   "candidates": []
+  },
+  {
+   "page": 1061,
+   "label": "Homem de casaco roxo",
+   "text": "Hmm. Se souberem que a Rubia está aqui, podem ter evitado usar magia por completo.",
+   "candidates": []
+  },
+  {
+   "page": 1062,
+   "label": "Homem de casaco roxo",
+   "text": "Espera, Rubia!",
+   "candidates": []
+  },
+  {
+   "page": 1063,
+   "label": "Homem de cabelo loiro claro",
+   "text": "Tsk, essa garota! Ela quer acabar como Balthazar?",
+   "candidates": []
+  },
+  {
+   "page": 1063,
+   "label": "Homem de sorriso largo",
+   "text": "Ela vai ficar bem, se cercou de magia defensiva.",
+   "candidates": []
+  },
+  {
+   "page": 1070,
+   "label": "Voz de homem",
+   "text": "Rubia!!!",
+   "candidates": []
+  },
+  {
+   "page": 1070,
+   "label": "Cavaleiro de casaco roxo",
+   "text": "Quem é você...?!",
+   "candidates": []
+  },
+  {
+   "page": 1080,
+   "label": "Homem de cabelo roxo",
+   "text": "Isso é um desastre... Nunca ouvi falar de um poder assim!",
+   "candidates": []
+  },
+  {
+   "page": 1080,
+   "label": "Cavaleiro de armadura cinza",
+   "text": "Seu desgraçado!!",
+   "candidates": []
+  },
+  {
+   "page": 1083,
+   "label": "Figura de capa escura",
+   "text": "...Certo. Nós fizemos esta escolha.",
+   "candidates": []
+  },
+  {
+   "page": 1083,
+   "label": "Figura de capa escura",
+   "text": "Vai, Dane. Eu te dou cobertura.",
+   "candidates": []
+  },
+  {
+   "page": 1084,
+   "label": "Homem de cabelo prateado",
+   "text": "Conto com você.",
+   "candidates": []
+  },
+  {
+   "page": 1084,
+   "label": "Mulher de cabelo rosa",
+   "text": "Conceda a ele a velocidade do vento.",
+   "candidates": []
+  },
+  {
+   "page": 1086,
+   "label": "Homem de cabelo prateado",
+   "text": "Toma isso!!",
+   "candidates": []
+  },
+  {
+   "page": 1093,
+   "label": "Lorde de cabelo loiro",
+   "text": "Aquele desgraçado... Um simples humano... Como ele ousa...",
+   "candidates": []
+  },
+  {
+   "page": 1095,
+   "label": "garota de cabelo rosa",
+   "text": "Funcionou mesmo?",
+   "candidates": []
+  },
+  {
+   "page": 1096,
+   "label": "Garota de chifres",
+   "text": "Humana, onde está o mestre?",
+   "candidates": []
+  },
+  {
+   "page": 1096,
+   "label": "Mulher de cabelo rosa",
+   "text": "Ele está bem ali embaixo.",
+   "candidates": []
+  },
+  {
+   "page": 1097,
+   "label": "Garota de chifres",
+   "text": "Aha! O mestre fez isso, não foi?",
+   "candidates": []
+  },
+  {
+   "page": 1097,
+   "label": "Garota de chifres",
+   "text": "Não sabia que ele conseguia fazer uma cara dessas.",
+   "candidates": []
+  },
+  {
+   "page": 1097,
+   "label": "Garota de chifres",
+   "text": "Vou conseguir fazer isso um dia também, né?",
+   "candidates": []
+  },
+  {
+   "page": 1097,
+   "label": "Mulher de cabelo rosa",
+   "text": "...Claro! Você é um grande Rei Demônio, Majestade.",
+   "candidates": []
+  },
+  {
+   "page": 1097,
+   "label": "Mulher de cabelo rosa",
+   "text": "Você com certeza sabe o que dizer.",
+   "candidates": []
+  },
+  {
+   "page": 1098,
+   "label": "garota de cabelo rosa",
+   "text": "Mas, Majestade... o Lorde Nahen sabe que você está aqui?",
+   "candidates": []
+  },
+  {
+   "page": 1098,
+   "label": "garota de cabelo rosa",
+   "text": "Desculpe! Falei fora de hora...!",
+   "candidates": []
+  },
+  {
+   "page": 1106,
+   "label": "Homem de cabelo prateado",
+   "text": "Sim, Lorde Nahen!",
+   "candidates": []
+  },
+  {
+   "page": 1112,
+   "label": "Mulher de laço",
+   "text": "Só preciso mantê-lo vivo, certo?",
+   "candidates": []
+  },
+  {
+   "page": 1170,
+   "label": "figura cinza",
+   "text": "Faz um bom tempo que não vamos ao reino humano.",
+   "candidates": []
+  },
+  {
+   "page": 1170,
+   "label": "garota de cabelo rosa",
+   "text": "Pois é.",
+   "candidates": []
+  },
+  {
+   "page": 1171,
+   "label": "figura cinza",
+   "text": "Você se lembra das ordens do Lorde Nahen, certo?",
+   "candidates": []
+  },
+  {
+   "page": 1171,
+   "label": "figura cinza",
+   "text": "O número de humanos invadindo o 72º andar caiu significativamente.",
+   "candidates": []
+  },
+  {
+   "page": 1171,
+   "label": "figura cinza",
+   "text": "Disfarcem-se de aventureiros no reino humano e avaliem a situação.",
+   "candidates": []
+  },
+  {
+   "page": 1177,
+   "label": "bandido de armadura cinza",
+   "text": "Ei, garota.",
+   "candidates": []
+  },
+  {
+   "page": 1178,
+   "label": "Voz de homem",
+   "text": "Entreguem tudo o que têm e sumam!",
+   "candidates": []
+  },
+  {
+   "page": 1178,
+   "label": "bandido de machado",
+   "text": "Faça isso, ou as coisas vão ficar feias.",
+   "candidates": []
+  },
+  {
+   "page": 1179,
+   "label": "Mulher de cabelo rosa",
+   "text": "Mas vocês sabem... não parecem bandidos de verdade. Por que estão fazendo isso?",
+   "candidates": []
+  },
+  {
+   "page": 1179,
+   "label": "Homem barbudo de cabelo escuro",
+   "text": "Bem, isso é...",
+   "candidates": []
+  },
+  {
+   "page": 1179,
+   "label": "Homem ruivo barbudo",
+   "text": "Como ela sabe?",
+   "candidates": []
+  },
+  {
+   "page": 1179,
+   "label": "Homem de cabelo castanho avermelhado",
+   "text": "Com o país neste estado, não tivemos escolha!",
+   "candidates": []
+  },
+  {
+   "page": 1179,
+   "label": "Mulher de cabelo rosa",
+   "text": "O quê?",
+   "candidates": []
+  },
+  {
+   "page": 1183,
+   "label": "Homem de cabelo castanho avermelhado",
+   "text": "Você espera que eu acredite que uma garota viveu sozinha nas montanhas por cinco anos?",
+   "candidates": []
+  },
+  {
+   "page": 1183,
+   "label": "Homem de cabelo castanho avermelhado",
+   "text": "Se os cavaleiros sagrados ouvissem isso, chamariam você de bruxa na hora.",
+   "candidates": []
+  },
+  {
+   "page": 1183,
+   "label": "Mulher de cabelo rosa",
+   "text": "Uma bruxa...?",
+   "candidates": []
+  },
+  {
+   "page": 1186,
+   "label": "Mulher de cabelo rosa",
+   "text": "Algo está errado. Os cavaleiros sagrados se movem sem provas claras?",
+   "candidates": []
+  },
+  {
+   "page": 1186,
+   "label": "Mulher de cabelo rosa",
+   "text": "E os aventureiros foram incitados a se juntar a eles?",
+   "candidates": []
+  },
+  {
+   "page": 1186,
+   "label": "Mulher de cabelo rosa",
+   "text": "Talvez com os de rank baixo, mas seria mais difícil convencer os mestres de guilda.",
+   "candidates": []
+  },
+  {
+   "page": 1190,
+   "label": "Voz de mulher",
+   "text": "Sua Santidade.",
+   "candidates": []
+  },
+  {
+   "page": 1191,
+   "label": "Mulher deitada",
+   "text": "É tudo graças a você.",
+   "candidates": []
+  },
+  {
+   "page": 1191,
+   "label": "Homem ajoelhado",
+   "text": "Ah, você é a única que realmente valoriza meu esforço...",
+   "candidates": []
+  }
+ ]
+}

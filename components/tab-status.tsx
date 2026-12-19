@@ -1,7 +1,7 @@
 'use client';
 // Aba do navegador nas telas de uma obra (/p/<id>/...): título = nome da obra; favicon = etapa atual (1 a 5) ou ✓ quando tudo terminou.
 import { useEffect } from 'react';
-import { stepsDone } from '@/lib/stage';
+import { projectSteps } from '@/lib/stage';
 
 type Job = { kind: string; status: string; startedAt?: number; endedAt?: number };
 
@@ -26,6 +26,7 @@ export function TabStatus({ id }: { id: string }) {
   useEffect(() => {
     let alive = true;
     let title = '';
+    let project: { title?: string; joinOf?: unknown; lastRender?: unknown } | null = null;
     const link = document.createElement('link');
     link.rel = 'icon';
     link.type = 'image/png';
@@ -35,10 +36,13 @@ export function TabStatus({ id }: { id: string }) {
       try {
         const [pr, jr] = await Promise.all([fetch(`/api/projects/${id}`), fetch(`/api/projects/${id}/jobs`)]);
         if (!alive) return;
-        if (pr.ok) title = String(((await pr.json()) as { title?: string }).title ?? '');
+        if (pr.ok) {
+          project = (await pr.json()) as NonNullable<typeof project>;
+          title = String(project.title ?? '');
+        }
         const jobs = jr.ok ? ((await jr.json()) as Job[]) : [];
         if (title) document.title = title;
-        link.href = icon(stepsDone(Array.isArray(jobs) ? jobs : []));
+        link.href = icon(projectSteps(project, Array.isArray(jobs) ? jobs : []));
         old.forEach((l) => l.remove());
         if (!link.isConnected) document.head.appendChild(link);
       } catch {

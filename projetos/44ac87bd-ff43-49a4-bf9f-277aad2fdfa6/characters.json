@@ -1,0 +1,180 @@
+[
+ {
+  "name": "Yun Ha-Jun",
+  "look": "jovem de cabelo escuro, olhos cinza, capacete branco, camiseta preta, colete amarelo",
+  "aliases": [
+   "Ha-Jun",
+   "Hajun",
+   "Yun Hajun",
+   "Yoon Ha-Jun",
+   "Sr. Kim",
+   "Diretor Yoon",
+   "Ha-Jun (pensamento)",
+   "Ha-Jun (pensando)",
+   "Ha-Jun (pensa)"
+  ],
+  "short": "Ha-Jun",
+  "protagonist": true,
+  "identities": []
+ },
+ {
+  "name": "Arthur Brandt",
+  "short": "Arthur",
+  "look": "cavaleiro de cabelo loiro longo e armadura prateada",
+  "aliases": [
+   "Arthur",
+   "Arthur (pensamento)",
+   "cavaleiro loiro"
+  ]
+ },
+ {
+  "name": "Lani",
+  "short": "Lani",
+  "look": "menina de cabelo rosa em maria-chiquinhas, orelhas pontudas, sorriso largo",
+  "aliases": [
+   "Rania",
+   "Garota de cabelo rosa"
+  ]
+ },
+ {
+  "name": "Robin",
+  "short": "Robin",
+  "look": "arqueira de cabelo vermelho longo, capacete amarelo de obra, capa azul-escura"
+ },
+ {
+  "name": "Baek Hwa-rang",
+  "short": "Hwa-rang",
+  "look": "coque castanho com fita vermelha, roupa tradicional branca e marrom",
+  "aliases": [
+   "Hwa-rang",
+   "Hwarang"
+  ]
+ },
+ {
+  "name": "Todd",
+  "short": "Todd",
+  "look": "ursinho marrom de laço vermelho, mercador",
+  "aliases": [
+   "Urso"
+  ]
+ },
+ {
+  "name": "Lee Bo-Jun",
+  "short": "Bo-Jun",
+  "look": "homem de cabelo escuro curto e terno escuro",
+  "aliases": [
+   "Bo-Jun",
+   "Caçador Bo-Jun"
+  ]
+ },
+ {
+  "name": "Zhou Yu",
+  "short": "Zhou Yu",
+  "look": "calvo, rosto redondo, terno escuro sobre camisa clara",
+  "aliases": [
+   "Diretor"
+  ]
+ },
+ {
+  "name": "Min-Wook",
+  "short": "Min-Wook",
+  "look": "mestre de obras, capacete branco, colete amarelo",
+  "aliases": [
+   "Mestre Min-Wook"
+  ]
+ },
+ {
+  "name": "Slime Azul",
+  "short": "Slime",
+  "look": "slime azul de olhos azuis, sorriso pequeno, corpo gelatinoso",
+  "aliases": [
+   "Slime"
+  ]
+ },
+ {
+  "name": "Funcionário",
+  "short": "Funcionário",
+  "look": "rapaz de terno escuro, cabelo castanho, segura tablet com desenho de arma"
+ },
+ {
+  "name": "Pavel",
+  "short": "Pavel",
+  "look": "barbudo, cabelo escuro, sobretudo escuro, luvas pretas"
+ },
+ {
+  "name": "Kim Bong-Gil",
+  "short": "Bong-Gil",
+  "look": "caçador rank D, cabelo loiro curto, olhos amarelos, jaqueta de couro",
+  "aliases": [
+   "Bong-Gil"
+  ]
+ },
+ {
+  "name": "Ji-Hyeok",
+  "short": "Ji-Hyeok",
+  "look": "cabelo castanho claro, gravata marrom, camisa clara, expressão tensa"
+ },
+ {
+  "name": "Subordinado",
+  "look": "terno escuro, de costas ou de lado, figurante"
+ },
+ {
+  "name": "Basilisco",
+  "look": "serpente gigante roxa, olhos vermelhos, presas longas, cauda comprida"
+ },
+ {
+  "name": "Gorila",
+  "look": "gorila gigante de pelo escuro, olhos vermelhos, presas"
+ },
+ {
+  "name": "Ralph",
+  "short": "Ralph",
+  "look": "homem loiro de cabelo penteado, jaqueta escura"
+ },
+ {
+  "name": "Troll",
+  "look": "troll cinza de presas brancas, capacete amarelo e colete de obra"
+ },
+ {
+  "name": "Repórter",
+  "look": "mulher loira de microfone, vista na tela de celular"
+ },
+ {
+  "name": "Wei Jin",
+  "short": "Jin",
+  "look": "rank 1 da China, desaparecido na masmorra",
+  "aliases": [
+   "Jin"
+  ]
+ },
+ {
+  "name": "Lukas Wolf",
+  "short": "Lukas",
+  "look": "homem de cabelo castanho em cama de hospital",
+  "aliases": [
+   "Lukas"
+  ]
+ },
+ {
+  "name": "Visitante",
+  "look": "homem de bota de sola grossa, corpo fora do quadro, invade a sala"
+ },
+ {
+  "name": "Apresentadora",
+  "look": "mulher de cabelo preto curto na altura do queixo, blazer escuro, assustada"
+ },
+ {
+  "name": "Chen Yu",
+  "short": "Chen Yu",
+  "look": "apenas citado, não aparece"
+ },
+ {
+  "name": "Alexei",
+  "short": "Alexei",
+  "look": "caçador rank 1 russo, apenas citado"
+ },
+ {
+  "name": "Entrevistador",
+  "look": "homem de camisa branca, cabelo castanho curto, segura microfone"
+ }
+]

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { transcribe } from '@clipper/ai-providers';
 import { getAppSettings } from '@clipper/shared/server';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { audioDuration } from './media';
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');

@@ -1,0 +1,114 @@
+{
+ "sig": "5f89fcd79f36c5eb",
+ "at": "2026-12-17T17:10:38.759Z",
+ "protagonist": {
+  "name": "Nahen",
+  "short": "Nahen",
+  "aliases": [
+   "Nahm",
+   "Nahin",
+   "O protagonista",
+   "protagonista",
+   "KDH 1336",
+   "Nahen (pensamento)",
+   "Nahen (pensa)",
+   "Nahen (pensando)",
+   "Daniel",
+   "Tutor real",
+   "Lorde Nahen",
+   "Mestre Nahen"
+  ],
+  "identities": [
+   {
+    "name": "Nahen",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Goblin de barba branca",
+   "to": "Doomgrik",
+   "de": 636,
+   "ate": 645
+  },
+  {
+   "from": "Cavaleiro dourado",
+   "to": "Balthazar",
+   "de": 970,
+   "ate": 975
+  },
+  {
+   "from": "moça de cabelo alaranjado e orelhas de r",
+   "to": "Cecil",
+   "de": 25,
+   "ate": 26
+  },
+  {
+   "from": "Seo Joo-heon",
+   "to": "Nahen"
+  },
+  {
+   "from": "Joo-heon",
+   "to": "Nahen"
+  },
+  {
+   "from": "Jooheon",
+   "to": "Nahen"
+  },
+  {
+   "from": "Nahm",
+   "to": "Nahen"
+  },
+  {
+   "from": "Nahin",
+   "to": "Nahen"
+  },
+  {
+   "from": "Daniel",
+   "to": "Nahen"
+  },
+  {
+   "from": "Mestre Nahen",
+   "to": "Nahen"
+  },
+  {
+   "from": "Seiti",
+   "to": "Sitri"
+  },
+  {
+   "from": "Comandante El Raza",
+   "to": "El Raza"
+  },
+  {
+   "from": "Kain",
+   "to": "Cain"
+  },
+  {
+   "from": "Mordomo",
+   "to": "Cain"
+  },
+  {
+   "from": "Gárgula",
+   "to": "Argol"
+  },
+  {
+   "from": "Sábio Baphomet",
+   "to": "Baphomet"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": "Nahen"
+  },
+  {
+   "name": "Joo-heon",
+   "to": "Nahen"
+  },
+  {
+   "name": "Jooheon",
+   "to": "Nahen"
+  }
+ ]
+}

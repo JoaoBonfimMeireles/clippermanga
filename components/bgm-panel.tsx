@@ -7,7 +7,7 @@ import type { StudioProject } from '@/lib/types';
 type Bgm = NonNullable<StudioProject['bgm']>;
 type Track = { id: string; title: string; url: string; uploader?: string; license?: string; cc: boolean; duration: number };
 
-const DEFAULT: Bgm = { volume: 15, start: 0, loop: true, duck: true, fade: 3 };
+const DEFAULT: Bgm = { volume: 2, start: 0, loop: true, duck: true, fade: 3 };
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 
 export function BgmPanel({ bgm, videoSeconds, onChange }: { bgm: Bgm | undefined; videoSeconds?: number; onChange: (b: Bgm | undefined) => void }) {
@@ -16,13 +16,27 @@ export function BgmPanel({ bgm, videoSeconds, onChange }: { bgm: Bgm | undefined
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
 
+  // volume padrão de todas as obras (a caixinha ao lado do volume)
+  const [std, setStd] = useState<number | null>(null);
+  useEffect(() => {
+    fetch('/api/bgm/default').then((r) => r.json()).then((d: { volume: number }) => setStd(d.volume)).catch(() => {});
+  }, []);
+
   const load = () => fetch('/api/bgm').then((r) => r.json()).then(setTracks).catch(() => setErr('Não consegui carregar a biblioteca de músicas'));
   useEffect(() => {
     load();
   }, []);
 
   const cur = tracks.find((t) => t.id === bgm?.trackId);
-  const set = (patch: Partial<Bgm>) => onChange({ ...DEFAULT, ...bgm, ...patch });
+  const set = (patch: Partial<Bgm>) => onChange({ ...DEFAULT, volume: std ?? DEFAULT.volume, ...bgm, ...patch });
+
+  async function makeDefault(volume: number) {
+    setErr('');
+    const r = await fetch('/api/bgm/default', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ volume }) }).catch(() => null);
+    if (!r?.ok) return setErr('Não consegui salvar o volume padrão');
+    setStd(volume);
+    set({ ownAt: undefined });
+  }
 
   async function add() {
     setBusy(true);
@@ -86,11 +100,16 @@ export function BgmPanel({ bgm, videoSeconds, onChange }: { bgm: Bgm | undefined
 
       {bgm?.trackId && (
         <div className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2 xl:grid-cols-3">
-          <label className="flex items-center gap-1">
-            <span className="w-24 shrink-0 whitespace-nowrap text-muted-foreground">volume</span>
-            <input type="range" min={0} max={100} value={bgm.volume} onChange={(e) => set({ volume: Number(e.target.value) })} className="flex-1" />
-            <span className="w-9 text-right">{bgm.volume}%</span>
-          </label>
+          <div className="flex items-center gap-1">
+            <label className="flex flex-1 items-center gap-1">
+              <span className="w-24 shrink-0 whitespace-nowrap text-muted-foreground">volume</span>
+              <input type="range" min={0} max={100} value={bgm.volume} onChange={(e) => set({ volume: Number(e.target.value), ownAt: Date.now() })} className="min-w-0 flex-1" />
+              <span className="w-9 text-right">{bgm.volume}%</span>
+            </label>
+            <label className="flex shrink-0 items-center gap-1" title="Marque para este volume valer em todas as obras, desta em diante. Sem marcar, o ajuste vale só nesta obra.">
+              <input type="checkbox" checked={std === bgm.volume} disabled={std === null} onChange={() => makeDefault(bgm.volume)} /> padrão
+            </label>
+          </div>
           <label className="flex items-center gap-1" title="Segundo do vídeo em que a música começa">
             <span className="w-24 shrink-0 whitespace-nowrap text-muted-foreground">começa aos</span>
             <input className="field w-16 py-0.5" type="number" min={0} step={1} value={bgm.start} onChange={(e) => set({ start: Math.max(0, num(Number(e.target.value), 0)) })} />s

@@ -1,7 +1,7 @@
 import { inheritFromPart } from '@/lib/chapter-limit';
 import { listCovers } from '@/lib/covers';
 import { projectJobs } from '@/lib/jobs';
-import { stepsDone } from '@/lib/stage';
+import { projectSteps } from '@/lib/stage';
 import { seriesKey } from '@/lib/series';
 import { cleanTitle } from '@/lib/youtube';
 import type { StudioProject } from '@/lib/types';
@@ -49,7 +49,7 @@ export function GET() {
       isNew: novos.has(s.id),
       covers: listCovers(s.id),
       doubts: peekProject(s.id)?.doubts?.length ?? 0,
-      steps: stepsDone(projectJobs(s.id)),
+      steps: projectSteps(peekProject(s.id), projectJobs(s.id)),
       job: (() => {
         const j = projectJobs(s.id).filter((x) => x.status === 'running').at(-1);
         return j ? { kind: j.kind, progress: j.progress, message: j.message, startedAt: j.startedAt } : null;

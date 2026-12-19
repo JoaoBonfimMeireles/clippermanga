@@ -1,0 +1,57 @@
+{
+ "hajun": {
+  "name": "Ha-Jun",
+  "file": "hajun.jpg",
+  "score": 8,
+  "from": "44ac87bd-ff43-49a4-bf9f-277aad2fdfa6",
+  "v": 2
+ },
+ "minwook": {
+  "name": "Min-Wook",
+  "file": "minwook.jpg",
+  "score": 8,
+  "from": "44ac87bd-ff43-49a4-bf9f-277aad2fdfa6"
+ },
+ "arthur": {
+  "name": "Arthur",
+  "file": "arthur.jpg",
+  "score": 8,
+  "from": "44ac87bd-ff43-49a4-bf9f-277aad2fdfa6",
+  "v": 2
+ },
+ "robin": {
+  "name": "Robin",
+  "file": "robin.jpg",
+  "score": 7,
+  "from": "44ac87bd-ff43-49a4-bf9f-277aad2fdfa6",
+  "v": 2
+ },
+ "hwarang": {
+  "name": "Hwa-rang",
+  "file": "hwarang.jpg",
+  "score": 7,
+  "from": "44ac87bd-ff43-49a4-bf9f-277aad2fdfa6",
+  "v": 2
+ },
+ "lani": {
+  "name": "Lani",
+  "file": "lani.jpg",
+  "score": 7,
+  "from": "44ac87bd-ff43-49a4-bf9f-277aad2fdfa6",
+  "v": 2
+ },
+ "todd": {
+  "name": "Todd",
+  "file": "todd.jpg",
+  "score": 8,
+  "from": "44ac87bd-ff43-49a4-bf9f-277aad2fdfa6",
+  "v": 2
+ },
+ "zhouyu": {
+  "name": "Zhou Yu",
+  "file": "zhouyu.jpg",
+  "score": 8,
+  "from": "44ac87bd-ff43-49a4-bf9f-277aad2fdfa6",
+  "v": 2
+ }
+}

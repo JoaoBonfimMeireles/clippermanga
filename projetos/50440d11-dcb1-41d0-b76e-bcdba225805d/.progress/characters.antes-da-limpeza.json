@@ -1,0 +1,127 @@
+[
+ {
+  "name": "Seo Jio",
+  "look": "ex-professor de arte, protagonista preso no quadro; cabelo escuro, camisa escura",
+  "short": "Jio",
+  "aliases": [
+   "Jio",
+   "Jio (pensamento)",
+   "Retrato",
+   "Homem do retrato"
+  ],
+  "protagonist": true
+ },
+ {
+  "name": "Yu Seong-un",
+  "look": "caçador classe A, sobretudo escuro, cigarro, mão no rosto",
+  "aliases": [
+   "Seong-un"
+  ]
+ },
+ {
+  "name": "Franjudo",
+  "look": "cabelo claro bagunçado com franja, presilha em X, rosto apreensivo"
+ },
+ {
+  "name": "Bisabeol",
+  "look": "líder da guilda Colecionador, sorridente, sentado, anel na mão",
+  "aliases": [
+   "Homem de Cabelo"
+  ]
+ },
+ {
+  "name": "Funcionário",
+  "look": "terno escuro, crachá triangular na lapela, suando, cabeça baixa"
+ },
+ {
+  "name": "Bubble",
+  "look": "criatura pálida, redonda e brilhante, rosto simples, cercada de brilhos"
+ },
+ {
+  "name": "Coelho",
+  "look": "coelho assustadiço de olhos arregalados, aparece na grama sob a árvore"
+ },
+ {
+  "name": "Gola Alta",
+  "look": "de costas, cabelo claro, sobretudo escuro de gola alta"
+ },
+ {
+  "name": "Robe",
+  "look": "robe longo com capuz, descalço, mãos cruzadas no colo"
+ },
+ {
+  "name": "Avaliador",
+  "look": "cabeça baixa, óculos, terno escuro, cabelo escuro curto"
+ },
+ {
+  "name": "Suado",
+  "look": "terno escuro, crachá triangular na lapela, suando, cabeça baixa"
+ },
+ {
+  "name": "Topete",
+  "look": "cabelo escuro bagunçado com topete e franja, camisa escura de gola alta, olhar baixo"
+ },
+ {
+  "name": "Jaleco",
+  "look": "jaleco branco, gravata escura, cabelo escuro penteado com mecha clara, sentado à mesa"
+ },
+ {
+  "name": "Esquilo",
+  "look": "criatura gorducha de cauda grande e fofa, pelagem escura, orelhas pequenas"
+ },
+ {
+  "name": "Perfil",
+  "look": "perfil pálido, cabelo escuro caindo sobre a testa, cabeça baixa"
+ },
+ {
+  "name": "Castanho",
+  "look": "cabelo castanho ondulado, visto de baixo, na base da tira, em silêncio"
+ },
+ {
+  "name": "Pintor",
+  "look": "mão clara de manga escura segurando pincel longo, em fumaça"
+ },
+ {
+  "name": "Giovanni",
+  "look": "cabelo claro longo e solto, sorriso, manto claro com broche escuro"
+ },
+ {
+  "name": "Argeo",
+  "look": "silhueta de cabelo espetado com tufos, moldura dourada, placa com nome"
+ },
+ {
+  "name": "Aprendiz",
+  "look": "cabelo escuro, sorriso largo, versão chibi com flores ao redor"
+ },
+ {
+  "name": "Fotógrafos",
+  "look": "silhuetas de terno com câmeras, cercando a criatura"
+ },
+ {
+  "name": "Delegado",
+  "look": "pernas de meias escuras e sapatos pretos, sem rosto visível"
+ },
+ {
+  "name": "Delegação",
+  "look": "quatro figuras de capa clara e roupa escura caminhando rumo ao portão"
+ },
+ {
+  "name": "Espectro",
+  "look": "figura encapuzada com véu, olhos negros vazios, textura de glitch"
+ },
+ {
+  "name": "Dan Haera",
+  "look": "presidente da Associação de Caçadores",
+  "aliases": [
+   "Haera"
+  ]
+ },
+ {
+  "name": "Honey",
+  "look": "aparência ainda não vista"
+ },
+ {
+  "name": "Loiro",
+  "look": "(aparência ainda não vista) diz que Jio tem 33 anos."
+ }
+]

@@ -1,0 +1,226 @@
+[
+ {
+  "name": "Cyan Vert",
+  "look": "",
+  "aliases": [
+   "Cyan",
+   "Lorde Cyan",
+   "Lord Cyan",
+   "Jovem Mestre",
+   "Protagonista",
+   "o protagonista",
+   "Sucessor",
+   "Cyan Wiliers",
+   "Cyan (pensamento)",
+   "Cyan (narração)"
+  ],
+  "short": "Cyan",
+  "protagonist": true,
+  "identities": []
+ },
+ {
+  "name": "Arin Severus",
+  "short": "Arin",
+  "look": "princesa de cabelo branco prateado longo, olhos vermelhos, vestido vermelho ou uniforme escuro",
+  "aliases": [
+   "Arin",
+   "Princesa",
+   "Princesa imperial",
+   "Princesa de cabelo prateado"
+  ]
+ },
+ {
+  "name": "Kaeram",
+  "short": "Kaeram",
+  "look": "espada mágica; forma humana de cabelo preto longo, envolta em névoa escura",
+  "aliases": [
+   "Keiram",
+   "espada mágica Kaeram",
+   "Criatura sombria",
+   "Figura sombria"
+  ]
+ },
+ {
+  "name": "Emily Kendrick",
+  "short": "Emily",
+  "look": "empregada de cabelo castanho curto, olhos verdes, uniforme preto com avental branco",
+  "aliases": [
+   "Emily",
+   "empregada"
+  ]
+ },
+ {
+  "name": "Sirica Nicriti",
+  "short": "Sirica",
+  "look": "mulher de cabelo roxo preso, óculos, capa escura com broche vermelho; instrutora",
+  "aliases": [
+   "Sirica"
+  ]
+ },
+ {
+  "name": "Aschel Vert",
+  "short": "Aschel",
+  "look": "cabelo loiro curto, armadura dourada com gola de pele, expressão serena",
+  "aliases": [
+   "Aschel",
+   "Echelle"
+  ]
+ },
+ {
+  "name": "Jurken",
+  "short": "Jurken",
+  "look": "homem barbudo de armadura escura com ombreira branca e capa"
+ },
+ {
+  "name": "Ellis Vert",
+  "short": "Ellis",
+  "look": "mulher de cabelo azul longo, capa escura com detalhes dourados, traje branco e azul",
+  "aliases": [
+   "Ellis",
+   "Alice Vert",
+   "Ellis Wiliers"
+  ]
+ },
+ {
+  "name": "Kranz",
+  "short": "Kranz",
+  "look": "meio-irmão de Cyan, cabelo loiro curto, colete escuro, camisa branca, espadas na cintura"
+ },
+ {
+  "name": "Aer",
+  "short": "Aer",
+  "look": "deus da Névoa Negra, figura no trono"
+ },
+ {
+  "name": "Dione",
+  "short": "Dione",
+  "look": "imperador de cabelo prateado longo, barba, coroa vermelha, capa escura com pele",
+  "aliases": [
+   "Imperador"
+  ]
+ },
+ {
+  "name": "Velkarion",
+  "short": "Velkarion",
+  "look": "cabelo prateado bagunçado, pele escura, orelhas pontudas, olhos vermelhos, armadura escura",
+  "aliases": [
+   "Rei Demônio"
+  ]
+ },
+ {
+  "name": "Resimus Klein",
+  "short": "Resimus",
+  "look": "cabelo rosado, armadura azul-escura com detalhes dourados",
+  "aliases": [
+   "Resimus"
+  ]
+ },
+ {
+  "name": "Margaret",
+  "short": "Margaret",
+  "look": "duquesa loira de cabelo ondulado com trança no alto, vestido verde-amarelado",
+  "aliases": [
+   "Duquesa Margaret"
+  ]
+ },
+ {
+  "name": "Boris",
+  "short": "Boris",
+  "look": "cabelo castanho longo, olho verde, roupa escura com gravata vermelha"
+ },
+ {
+  "name": "Ogro",
+  "look": "criatura enorme e escura, musculosa, olhos vermelhos, boca com presas"
+ },
+ {
+  "name": "Reynold Crimson",
+  "short": "Reynold",
+  "look": "homem preso na caixa, cercado de energia vermelha",
+  "aliases": [
+   "Reynold"
+  ]
+ },
+ {
+  "name": "Capturado",
+  "look": "homem de cabelo castanho-claro curto, capa marrom, pulsos amarrados"
+ },
+ {
+  "name": "Brian Kendrick",
+  "short": "Brian",
+  "look": "cavaleiro de roupa escura, bota preta, muito veloz",
+  "aliases": [
+   "Brian"
+  ]
+ },
+ {
+  "name": "Kundel Kusel",
+  "short": "Kundel",
+  "look": "homem barbudo de cabelo branco, manto escuro com detalhes dourados; chanceler",
+  "aliases": [
+   "Kundel"
+  ]
+ },
+ {
+  "name": "Barrett Luimille",
+  "short": "Barrett",
+  "look": "rapaz de cabelo castanho espetado, uniforme escuro",
+  "aliases": [
+   "Barrett"
+  ]
+ },
+ {
+  "name": "Mordomo",
+  "look": "homem de cabelo grisalho, terno escuro, curvado, figurante"
+ },
+ {
+  "name": "Seth Shaharkan",
+  "short": "Seth",
+  "look": "cabelo castanho-claro curto, colete escuro, magia dourada",
+  "aliases": [
+   "Seth"
+  ]
+ },
+ {
+  "name": "Popper Fenelon",
+  "short": "Popper",
+  "look": "homem loiro de rosto redondo, sorriso largo, terno escuro e gravata",
+  "aliases": [
+   "Popper"
+  ]
+ },
+ {
+  "name": "Cassandra",
+  "short": "Cassandra",
+  "look": "silhueta de mulher de cabelo rosado longo, colar de pérolas com pingente dourado"
+ },
+ {
+  "name": "Cocheiro",
+  "look": "homem de cabelo castanho claro, sorriso largo, na janela da carruagem"
+ },
+ {
+  "name": "Wallace Vert",
+  "short": "Wallace",
+  "look": "homem loiro, capa ou casaco vermelho, duque, pai de Cyan",
+  "aliases": [
+   "Wallace",
+   "Duque",
+   "Duque Cyan",
+   "Duque Wiliers",
+   "Wiliers",
+   "Wiliers Vert"
+  ]
+ },
+ {
+  "name": "Pruina",
+  "short": "Pruina",
+  "look": "segunda irmã mais velha, vive entre elfos brancos no norte; não aparece",
+  "aliases": [
+   "Pruína"
+  ]
+ },
+ {
+  "name": "Beltane",
+  "short": "Beltane",
+  "look": "instrutor de esgrima demitido da academia; não aparece"
+ }
+]

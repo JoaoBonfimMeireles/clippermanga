@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { audioDuration } from './media';
 import { cachedSpeechFile, GeminiQuotaError, synthesizeSpeech, synthesizeWith } from './voice';
 import { DEFAULT_VOICE, VOICES } from './voices';

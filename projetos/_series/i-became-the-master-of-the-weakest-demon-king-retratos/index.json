@@ -1,0 +1,63 @@
+{
+ "cain": {
+  "name": "Cain",
+  "file": "cain.jpg",
+  "score": 7,
+  "from": "a82d326d-dc31-42f0-bccd-2b81d29d822d",
+  "v": 2
+ },
+ "cecily": {
+  "name": "Cecily",
+  "file": "cecily.jpg",
+  "score": 6,
+  "from": "a82d326d-dc31-42f0-bccd-2b81d29d822d"
+ },
+ "nahen": {
+  "name": "Nahen",
+  "file": "nahen.jpg",
+  "score": 8,
+  "from": "a82d326d-dc31-42f0-bccd-2b81d29d822d",
+  "v": 2
+ },
+ "seere": {
+  "name": "Seere",
+  "file": "seere.jpg",
+  "score": 8,
+  "from": "a82d326d-dc31-42f0-bccd-2b81d29d822d",
+  "v": 2
+ },
+ "seir": {
+  "name": "Seir",
+  "file": "seir.jpg",
+  "score": 6,
+  "from": "a82d326d-dc31-42f0-bccd-2b81d29d822d"
+ },
+ "sitri": {
+  "name": "Sitri",
+  "file": "sitri.jpg",
+  "score": 8,
+  "from": "a82d326d-dc31-42f0-bccd-2b81d29d822d",
+  "v": 2
+ },
+ "elraza": {
+  "name": "El Raza",
+  "file": "elraza.jpg",
+  "score": 8,
+  "from": "a82d326d-dc31-42f0-bccd-2b81d29d822d",
+  "v": 2
+ },
+ "andromalius": {
+  "name": "Andromalius",
+  "file": "andromalius.jpg",
+  "score": 8,
+  "from": "a82d326d-dc31-42f0-bccd-2b81d29d822d",
+  "v": 2
+ },
+ "ele": {
+  "name": "Ele",
+  "file": "ele.jpg",
+  "score": 4,
+  "from": "a82d326d-dc31-42f0-bccd-2b81d29d822d",
+  "v": 2
+ }
+}

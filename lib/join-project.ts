@@ -3,8 +3,8 @@
 //
 // Fluxo próprio de junção (diferente do de uma parte): as partes já foram editadas, validadas e ajustadas uma a uma, então aqui
 // não há roteiro, edição, validação nem ajuste no computador. Só:
-//   1. "Revisar emendas" (job `seams`): a IA lê o fim de uma parte com o começo da seguinte e pode reescrever falas das pontas
-//      ou tirar uma fala que repete a outra parte. Não mexe em imagens.
+//   1. "Revisar emendas" (job `seams`): a IA lê o fim de uma parte com o começo da seguinte e reescreve ou tira falas repetidas,
+//      estranhas ou fora de ordem (a imagem de uma fala tirada sai junto).
 //   2. Renderizar.
 //
 // TRAVA: toda página copiada já nasce travada (lockedPages), e cada imagem tem uma impressão digital (`joinOf.snap`) do que
@@ -22,22 +22,29 @@ import { createProject, listProjects, projectDir, readProject, updateProject } f
 import { cleanSpeechText } from './speech-text';
 import type { Shot, StudioPage, StudioProject } from './types';
 
-/** Quantas falas de cada lado da emenda a IA vê. */
-const WINDOW = 8;
-/** Quantas falas a IA pode tirar por emenda (repetição de sentido). */
-const MAX_DROP = 2;
+/** Quantas falas de cada lado da emenda a IA vê (e pode consertar). */
+const WINDOW = 20;
+/** Trava de segurança: quantas falas saem por passada (repetição de sentido). */
+const MAX_DROP = 10;
+/** Passadas por emenda: a seguinte relê o que ficou e conserta o que sobrou; para quando não muda mais nada. */
+const MAX_PASSES = 3;
 
 /** Arquivos da pasta da parte que não vão para o projeto de junção (o projeto próprio, vídeos, publicação e caches). */
 const SKIP = new Set(['project.json', 'videos', 'publish', '.progress', 'page-notes.json', 'page-hashes.json']);
 
 const SYSTEM_SEAM = `Você é o revisor de CONTINUIDADE de um vídeo narrado de mangá, em primeira pessoa pelo protagonista, em português do Brasil.
 Um projeto junta várias partes da mesma história, que foram narradas separadamente. Você recebe as ÚLTIMAS falas da parte anterior e as PRIMEIRAS falas da parte seguinte, numeradas (#n), com o capítulo de cada uma.
-Veja se a emenda faz sentido: a história segue do ponto em que parou, sem salto, sem fala que volta a contar o que já foi contado, sem contradição, sem pular o que ficou no ar.
-Você pode:
-- "edits": reescrever a fala de uma das pontas (no máximo as últimas 3 da parte anterior e as primeiras 3 da seguinte) para a emenda fluir. Mantenha o tamanho parecido, o jeito de narrar e NÃO invente fato novo.
-- "drop": tirar uma fala que só repete o que o outro lado já disse (máximo ${MAX_DROP}). Nunca tire uma fala que traz fato novo necessário.
-- Se a imagem não combina com a fala, NÃO mexa nela: escreva o problema em "notes" para o dono do canal decidir.
-Se a emenda já estiver boa, responda "edits": [], "drop": [] e "ok": true.
+Deixe o trecho inteiro linear e natural, como se o vídeo tivesse sido narrado de uma vez só. Procure e CONSERTE:
+- fala repetida ou duplicada, ou duas falas que contam a mesma coisa com outras palavras (inclusive dentro da mesma parte);
+- fala estranha, sem nexo, truncada ou que não se liga à anterior nem à seguinte;
+- salto, contradição, coisa fora de ordem, pessoa que aparece sem ser apresentada, pergunta ou ação que ficou no ar;
+- recomeço da parte seguinte que volta a contar ou a apresentar o que já foi contado.
+Você tem liberdade para mexer em QUALQUER fala mostrada:
+- "edits": reescrever a fala. Mantenha o jeito de narrar e um tamanho parecido, e NÃO invente fato novo.
+- "drop": tirar a fala que só repete ou que não serve (a imagem dela sai junto). Nunca tire uma fala que traz fato necessário: nesse caso, reescreva.
+- Se a imagem não combina com a fala, NÃO tire por isso: escreva em "notes" para o dono do canal decidir.
+Todo problema de TEXTO que você citar em "notes" tem que vir consertado em "edits" ou "drop": apontar sem consertar deixa o erro ir para o vídeo.
+Se não houver nada a consertar, responda "edits": [], "drop": [] e "ok": true.
 Responda SOMENTE JSON: {"ok": true|false, "notes": "1 frase curta sobre a emenda", "edits": [{"n": 12, "text": "..."}], "drop": [{"n": 13, "why": "..."}]}`;
 
 type SeamResult = { ok: boolean; notes: string; edits: { n: number; text: string }[]; drop: { n: number; why: string }[] };
@@ -198,8 +205,6 @@ export async function reviewJoinSeams(projectId: string, ctx: JobCtx, opts: { ll
   const ids = p.joinOf.ids;
   for (let k = 1; k < ids.length; k++) {
     ctx.progress(0.1 + ((k - 1) / (ids.length - 1)) * 0.85, `Revisando a emenda ${labels[k - 1]} → ${labels[k]}`);
-    const b = shots.findIndex((s) => s.src === ids[k]);
-    if (b <= 0) continue;
     const seam = {
       series: p.series || p.title,
       prevLabel: labels[k - 1],
@@ -207,15 +212,26 @@ export async function reviewJoinSeams(projectId: string, ctx: JobCtx, opts: { ll
       prevCtx: chapterOfSrc(ids[k - 1], 'last'),
       nextCtx: chapterOfSrc(ids[k], 'first'),
     };
+    let note = '';
+    let total = 0;
     try {
-      const r = await reviewSeam(llm, shots, b, seam, chapterOf, ctx);
-      const res = applySeam(shots, b, r, ctx, canEdit);
-      for (const id of res.changed) {
-        const s = shots.find((x) => x.id === id);
-        if (s) snap[id] = hashShot(s);
+      for (let pass = 1; pass <= MAX_PASSES; pass++) {
+        const b = shots.findIndex((s) => s.src === ids[k]);
+        if (b <= 0) break;
+        const r = await reviewSeam(llm, shots, b, seam, chapterOf, ctx);
+        const before = shots.length;
+        const res = applySeam(shots, b, r, ctx, canEdit);
+        for (const id of res.changed) {
+          const s = shots.find((x) => x.id === id);
+          if (s) snap[id] = hashShot(s);
+        }
+        protectedCount += res.protectedCount;
+        note = r.notes || (r.ok ? 'emenda ok' : 'confira a emenda');
+        const done = res.changed.length + (before - shots.length);
+        total += done;
+        if (!done) break;
       }
-      protectedCount += res.protectedCount;
-      notes.push(`${labels[k - 1]} → ${labels[k]}: ${r.notes || (r.ok ? 'emenda ok' : 'confira a emenda')}${res.changed.length ? ` (${res.changed.length} ajuste(s))` : ''}`);
+      if (note) notes.push(`${labels[k - 1]} → ${labels[k]}: ${note}${total ? ` (${total} ajuste(s))` : ''}`);
     } catch (e) {
       if (ctx.signal?.aborted) throw e;
       const msg = (e as Error).message.slice(0, 160);
@@ -252,7 +268,7 @@ async function reviewSeam(
   const raw = await llm.complete({
     system: SYSTEM_SEAM,
     prompt: `Obra: ${seam.series}\nResumo do fim da parte anterior:\n${seam.prevCtx || '(sem resumo)'}\nResumo do começo da parte seguinte:\n${seam.nextCtx || '(sem resumo)'}\n\nFalas (a emenda é entre #${b} e #${b + 1}):\n${lines.join('\n')}`,
-    maxTokens: 1200,
+    maxTokens: 6000,
     temperature: 0.3,
     signal: ctx.signal,
   });
@@ -266,14 +282,15 @@ async function reviewSeam(
 }
 
 /**
- * Aplica a revisão: reescreve falas das pontas e tira as que repetem. Só mexe em imagem que `canEdit` aceita (sem edição sua).
+ * Aplica a revisão: reescreve falas do trecho e tira as que repetem. Só mexe em imagem que `canEdit` aceita (sem edição sua).
  * Devolve os ids das imagens alteradas e quantas foram protegidas.
  */
 function applySeam(shots: Shot[], b: number, r: SeamResult, ctx: JobCtx, canEdit: (s: Shot) => boolean): { changed: string[]; protectedCount: number } {
   const changed: string[] = [];
   let protectedCount = 0;
-  const lo = Math.max(0, b - 3);
-  const hi = Math.min(shots.length, b + 3);
+  // o mesmo trecho que a IA viu: o que ela aponta ali, ela consegue consertar
+  const lo = Math.max(0, b - WINDOW);
+  const hi = Math.min(shots.length, b + WINDOW);
   for (const e of r.edits) {
     const idx = e.n - 1;
     const text = cleanSpeechText(e.text).trim();

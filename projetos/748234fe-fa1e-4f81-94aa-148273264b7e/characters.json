@@ -1,170 +1,307 @@
 [
-  {
-    "name": "Lee Jin-woo",
-    "look": "Jovem de cabelo preto curto, olhos escuros, capa preta e cajado",
-    "aliases": [
-      "Jin-woo",
-      "Lee Jinwoo",
-      "Jinwoo",
-      "Kim Jin-woo",
-      "Príncipe",
-      "Arquimago Imortal",
-      "Mestre da Torre dos Magos",
-      "Senhor de Rainsord",
-      "Presidente",
-      "CEO da FS Games",
-      "Deus da Criação"
-    ],
-    "protagonist": true,
-    "identities": [
-      {
-        "name": "Lee Jin-woo",
-        "from": 1
-      },
-      {
-        "name": "Príncipe",
-        "from": 234
-      }
-    ],
-    "short": "Jin-woo"
-  },
-  {
-    "name": "Jogadores",
-    "look": "Vários aventureiros reunidos com placas de rank D e E"
-  },
-  {
-    "name": "Haebyul",
-    "look": "Elfa de cabelo loiro preso, orelhas pontudas e roupa de aventureira",
-    "aliases": [
-      "Haebyeol",
-      "Haebel"
-    ]
-  },
-  {
-    "name": "Helbi",
-    "look": "Rei demônio temido de silhueta sombria e imensa magia",
-    "aliases": [
-      "Grande Rei Demônio"
-    ]
-  },
-  {
-    "name": "Avô",
-    "look": "Idoso de cabelo e barba grisalhos, terno escuro",
-    "aliases": [
-      "Vovô"
-    ]
-  },
-  {
-    "name": "Han Yongseon",
-    "look": "Homem de óculos, cabelo claro/grisalho e terno escuro",
-    "aliases": [
-      "Yongseon"
-    ]
-  },
-  {
-    "name": "Lich",
-    "look": "Esqueleto de manto escuro, capuz ou coroa e foice"
-  },
-  {
-    "name": "Deris",
-    "look": "Alta elfa de cabelo claro comprido, orelhas pontudas, armadura clara e cajado"
-  },
-  {
-    "name": "Heina",
-    "look": "Mulher de cabelo castanho em rabo de cavalo e armadura de cavaleira"
-  },
-  {
-    "name": "Urugom",
-    "look": "Homem grande e musculoso de pele escura, barba, rabo de cavalo e escudo"
-  },
-  {
-    "name": "Thompson",
-    "look": "Ferreiro baixinho de barba branca, óculos, gorro e avental de couro"
-  },
-  {
-    "name": "Halon",
-    "look": "Idoso careca com barba curta e manto de sacerdote claro"
-  },
-  {
-    "name": "Airi",
-    "look": "Santa de manto branco e véu; súcubo de cabelo claro, chifres, asas e rabo",
-    "aliases": [
-      "Santa"
-    ]
-  },
-  {
-    "name": "Hasman",
-    "look": "Idoso de bigode e cabelo grisalho, aparência ameaçadora, terno escuro"
-  },
-  {
-    "name": "Bardo",
-    "look": "Jovem de cabelo claro, boina, capa e alaúde"
-  },
-  {
-    "name": "Hans",
-    "look": "Capitão da guarda de Vila Gron, cabelo claro curto, barba, armadura e lança"
-  },
-  {
-    "name": "Urubear",
-    "look": "Jovem de cabelo castanho curto, camisa xadrez e celular em bastão de selfie"
-  },
-  {
-    "name": "Jogadora",
-    "look": "mulher de cabelo castanho avermelhado preso, visor ou óculos, roupa casual; depois elfa de orelhas pontudas"
-  },
-  {
-    "name": "Kim Hansu",
-    "look": "Homem alto e musculoso de cabelo escuro curto e terno escuro",
-    "aliases": [
-      "Hansu",
-      "secretário Hansu"
-    ]
-  },
-  {
-    "name": "Bárbaro",
-    "look": "Homem musculoso de barba, capacete com chifres e machado"
-  },
-  {
-    "name": "Mia",
-    "look": "Garota-gato de orelhas e cauda, cabelo curto e roupa de aventureira"
-  },
-  {
-    "name": "Namgung Somyeon",
-    "look": "Homem alto de cabelo comprido, sem camisa, calça escura e espada",
-    "aliases": [
-      "Namgung"
-    ]
-  },
-  {
-    "name": "Buddha",
-    "look": "Homem de cabelo escuro curto, barba por fazer, manto e cajado"
-  },
-  {
-    "name": "Handol",
-    "look": "Homem de óculos, cabelo escuro, jaqueta preta e câmera na mão"
-  },
-  {
-    "name": "Hagod",
-    "look": "Dono da Taverna do Advento, musculoso, cabelo curto claro, camisa clara"
-  },
-  {
-    "name": "Belfit",
-    "look": "Idoso de óculos, cabelo grisalho e terno escuro"
-  },
-  {
-    "name": "Papa",
-    "look": "Idoso de cabelo grisalho e batina branca"
-  },
-  {
-    "name": "Yong-moon",
-    "look": "Funcionário de óculos, cabelo claro e terno escuro"
-  },
-  {
-    "name": "Cheonwoo",
-    "look": "Homem de terno escuro e cabelo escuro citado pelo Avô"
-  },
-  {
-    "name": "Teresa",
-    "look": "Idosa de cabelo comprido grisalho com fita na cabeça e manto claro"
-  }
+ {
+  "name": "Kim Jin-woo",
+  "look": "protagonista de cabelo escuro curto, roupas pretas com detalhes dourados, capa",
+  "aliases": [
+   "Jin-woo",
+   "Jinwoo",
+   "Jin-woo (pensamento)",
+   "O protagonista",
+   "Protagonista",
+   "Jogador",
+   "Arsilan",
+   "Eu",
+   "Presidente Jin-woo",
+   "Lorde Jin-woo"
+  ],
+  "short": "Jin-woo",
+  "protagonist": true,
+  "identities": [
+   {
+    "name": "Kim Jin-woo",
+    "from": 1
+   },
+   {
+    "name": "Arsilan",
+    "from": 1
+   }
+  ]
+ },
+ {
+  "name": "Leon",
+  "short": "Leon",
+  "look": "cabelo loiro claro, olhos azuis, cachecol azul, armadura dourada e azul",
+  "aliases": [
+   "Príncipe",
+   "Príncipe Leon",
+   "Lorde Leon"
+  ]
+ },
+ {
+  "name": "Helbi",
+  "short": "Helbi",
+  "look": "cabelo preto longo, chifres e olhos roxos, vestido preto com detalhes roxos",
+  "aliases": [
+   "Helvi"
+  ]
+ },
+ {
+  "name": "Heina",
+  "short": "Heina",
+  "look": "cavaleira de cabelo vermelho comprido, armadura de couro e metal, espada"
+ },
+ {
+  "name": "Haebyeol",
+  "short": "Haebyeol",
+  "look": "elfa loira de orelhas pontudas, capa verde-azulada, arco de árvore-flor",
+  "aliases": [
+   "Haebyul"
+  ]
+ },
+ {
+  "name": "Deris",
+  "short": "Deris",
+  "look": "elfa loira alta de cabelo longo, capa branca e roupa preta"
+ },
+ {
+  "name": "Vovô",
+  "short": "Vovô",
+  "look": "avô idoso de Jin-woo",
+  "aliases": [
+   "avô de Jin-woo"
+  ]
+ },
+ {
+  "name": "Han Yongseon",
+  "short": "Yongseon",
+  "look": "idoso de óculos redondos, cabelo grisalho, jaqueta verde",
+  "aliases": [
+   "Yongseon"
+  ]
+ },
+ {
+  "name": "Erosão",
+  "look": "massa sombria roxa e disforme com tentáculos, devora o mundo",
+  "guide": "Massa sombria disforme, de cor roxa escura quase preta, com contornos ondulados e tentáculos, que se ergue como ondas ou figuras gigantes, muitas vezes sob chuva. Não tem rosto visível. É cortada por feixes de luz azul e colorida de Jin-woo. Não confundir com a capa escura de Jin-woo ou com o fundo sombrio das cenas."
+ },
+ {
+  "name": "Urugom",
+  "short": "Urugom",
+  "look": "homem musculoso com escudo redondo"
+ },
+ {
+  "name": "Airi",
+  "short": "Airi",
+  "look": "súcubo de cabelo branco, asas e cauda de demônio, vestido marrom",
+  "aliases": [
+   "Santa",
+   "Súcubo",
+   "Irmã Airi"
+  ]
+ },
+ {
+  "name": "Halon",
+  "short": "Halon",
+  "look": "velho calvo, barba branca, túnica branca de sacerdote"
+ },
+ {
+  "name": "Apresentador",
+  "look": "homem de terno cinza, sorridente, segura microfone no palco"
+ },
+ {
+  "name": "Thompson",
+  "short": "Thompson",
+  "look": "ferreiro barbudo idoso, macacão azul, bandana"
+ },
+ {
+  "name": "Jogadora",
+  "look": "elfa loira de orelhas pontudas, olhos verdes, roupa marrom de couro"
+ },
+ {
+  "name": "Hasman",
+  "short": "Hasman",
+  "look": "homem de bigode grosso e casaco escuro",
+  "aliases": [
+   "Barão Hasman Agast"
+  ]
+ },
+ {
+  "name": "Bardo",
+  "short": "Bardo",
+  "look": "cabelo loiro, chapéu de feltro com fita, capa azul, alaúde"
+ },
+ {
+  "name": "Tiris",
+  "short": "Tiris",
+  "look": "mulher loira de vestido branco e botas pretas altas"
+ },
+ {
+  "name": "Mia",
+  "short": "Mia",
+  "look": "garota de cabelo castanho claro, orelhas de gato, olhos vermelhos, coleira preta"
+ },
+ {
+  "name": "Troll",
+  "short": "Troll",
+  "look": "monstro musculoso de pele escura, dentes afiados, olhos brancos brilhantes"
+ },
+ {
+  "name": "Hans",
+  "short": "Hans",
+  "look": "capitão da guarda da Vila Gron"
+ },
+ {
+  "name": "Kim Hansu",
+  "short": "Hansu",
+  "look": "homem robusto de terno marrom, gravata vermelha, sorridente",
+  "aliases": [
+   "Hansu",
+   "secretário Hansu"
+  ]
+ },
+ {
+  "name": "Urubear",
+  "short": "Urubear",
+  "look": "cabelo castanho curto, camisa xadrez, sorriso largo, selfie stick"
+ },
+ {
+  "name": "Raposa",
+  "short": "Raposa",
+  "look": "figura com orelhas de raposa e cabelo claro"
+ },
+ {
+  "name": "Dark Priest",
+  "short": "Dark Priest",
+  "look": "caveira encapuzada, manto escuro, dentes expostos, tecido vermelho na boca"
+ },
+ {
+  "name": "Hagod",
+  "short": "Hagod",
+  "look": "homem robusto de sorriso largo, camisa bege de cadarço, dono da taverna"
+ },
+ {
+  "name": "Cheonwoo",
+  "short": "Cheonwoo",
+  "look": "homem de cabelo castanho curto, camisa clara, sorridente"
+ },
+ {
+  "name": "Papa",
+  "short": "Papa",
+  "look": "cabelo loiro claro, túnica branca de sacerdote, gola clerical"
+ },
+ {
+  "name": "Lich",
+  "short": "Lich",
+  "look": "esqueleto de capuz escuro, crânio com barba de ossos, magia verde"
+ },
+ {
+  "name": "Ryan Belfit",
+  "short": "Ryan",
+  "look": "homem de óculos e terno escuro, cabelo castanho curto",
+  "aliases": [
+   "Ryan"
+  ]
+ },
+ {
+  "name": "Black Piggy",
+  "short": "Black Piggy",
+  "look": "jogador do chat do sistema; sem aparência desenhada",
+  "aliases": [
+   "Black",
+   "Black Piggy Piggy"
+  ]
+ },
+ {
+  "name": "Somyeon",
+  "short": "Somyeon",
+  "look": "homem de cabelo verde comprido, sem camisa, sunga vermelha"
+ },
+ {
+  "name": "Magicamon",
+  "short": "Magicamon",
+  "look": "bonecos azuis tipo gato, sorriso largo, orelhas, manto azul"
+ },
+ {
+  "name": "Boneca",
+  "look": "boneca infantil de cabelo castanho, orelhas de animal, laço vermelho, roupa preta"
+ },
+ {
+  "name": "Ma Chun-sik",
+  "short": "Ma Chun-sik",
+  "look": "jogador do chat do sistema; sem aparência desenhada"
+ },
+ {
+  "name": "Yong-moon",
+  "short": "Yong-moon",
+  "look": "gola alta preta, óculos, cabelo claro"
+ },
+ {
+  "name": "Handol",
+  "short": "Handol",
+  "look": "homem de óculos, cabelo castanho, jaqueta bege, câmera"
+ },
+ {
+  "name": "Harullara",
+  "look": "nome de jogador no chat do sistema; sem aparência desenhada"
+ },
+ {
+  "name": "Kkari-Dugyeong",
+  "look": "nome de jogador no chat do sistema; sem aparência desenhada"
+ },
+ {
+  "name": "Walcha-yeong",
+  "look": "nome de jogador no chat do sistema; sem aparência desenhada"
+ },
+ {
+  "name": "Takutaku",
+  "look": "nome de jogador no chat do sistema; sem aparência desenhada"
+ },
+ {
+  "name": "Toyit",
+  "look": "nome de jogador no chat do sistema; sem aparência desenhada"
+ },
+ {
+  "name": "Rawberry",
+  "look": "nome de jogador no chat do sistema; sem aparência desenhada"
+ },
+ {
+  "name": "Wochwayong",
+  "look": "nome de jogador no chat do sistema; sem aparência desenhada"
+ },
+ {
+  "name": "Surin",
+  "look": "nome de jogador no mural, sem aparência desenhada"
+ },
+ {
+  "name": "Lee Woon-sung",
+  "short": "Woon-sung",
+  "look": "chairman citado nas falas; não aparece",
+  "aliases": [
+   "Woon-sung",
+   "Lee Unseong"
+  ]
+ },
+ {
+  "name": "Volani Ursis",
+  "short": "Volani",
+  "look": "Arch-dragão citado; aparência não vista",
+  "aliases": [
+   "Volani"
+  ]
+ },
+ {
+  "name": "Teresa",
+  "short": "Teresa",
+  "look": "santa idosa de 200 anos; aparência não vista"
+ },
+ {
+  "name": "Ella",
+  "short": "Ella",
+  "look": "divindade citada; não aparece"
+ },
+ {
+  "name": "Oseong",
+  "short": "Oseong",
+  "look": "citado; não aparece"
+ }
 ]

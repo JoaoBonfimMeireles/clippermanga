@@ -1,0 +1,81 @@
+{
+ "sig": "e7fa434c514f50a7",
+ "at": "2026-12-16T19:37:08.767Z",
+ "protagonist": {
+  "name": "Raiyu",
+  "short": "Raiyu",
+  "aliases": [
+   "Cavaleiro Demoníaco",
+   "Cavaleiro Demônio",
+   "Cavaleiro demônio",
+   "Protagonista",
+   "Raiyu (pensamento)",
+   "Raiyu (pensa)",
+   "Pensamento de Raiyu"
+  ]
+ },
+ "rules": [
+  {
+   "from": "Voz de homem",
+   "to": "Raiyu",
+   "de": 307,
+   "ate": 307
+  },
+  {
+   "from": "Arquimago ondulado",
+   "to": "Arquimago",
+   "de": 322,
+   "ate": 325
+  },
+  {
+   "from": "Maga de cabelo branco",
+   "to": "Arquimago",
+   "de": 411,
+   "ate": 707
+  },
+  {
+   "from": "maga de cabelo branco",
+   "to": "Arquimago",
+   "de": 411,
+   "ate": 707
+  },
+  {
+   "from": "Figura de cabelo verde",
+   "to": "Mercenário",
+   "de": 111,
+   "ate": 112
+  },
+  {
+   "from": "atendente da guilda",
+   "to": "Izren",
+   "de": 64,
+   "ate": 65
+  },
+  {
+   "from": "Inquisidor",
+   "to": "Inquisidora"
+  },
+  {
+   "from": "Arquimaga",
+   "to": "Arquimago"
+  },
+  {
+   "from": "Sábio",
+   "to": "Arquimago"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Jooheon",
+   "to": ""
+  }
+ ]
+}

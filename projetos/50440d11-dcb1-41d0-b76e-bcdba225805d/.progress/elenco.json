@@ -1,0 +1,73 @@
+{
+ "sig": "2fb641cb0a13a46d",
+ "at": "2026-12-18T01:50:58.866Z",
+ "protagonist": {
+  "name": "Seo Jio",
+  "short": "Jio",
+  "aliases": [
+   "Jio",
+   "Jio (pensamento)",
+   "Retrato",
+   "Homem do retrato",
+   "Ji-o",
+   "Ji-O",
+   "Robe",
+   "Ii-o",
+   "Capa Preta"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "Ele",
+   "to": "Seong-un",
+   "de": 635,
+   "ate": 635
+  },
+  {
+   "from": "Retrato",
+   "to": "Jio"
+  },
+  {
+   "from": "Robe",
+   "to": "Jio"
+  },
+  {
+   "from": "Ii-o",
+   "to": "Jio"
+  },
+  {
+   "from": "Yoo Seongwoon",
+   "to": "Seong-un"
+  },
+  {
+   "from": "Yoo Sung-woon",
+   "to": "Seong-un"
+  },
+  {
+   "from": "Sung-woon",
+   "to": "Seong-un"
+  },
+  {
+   "from": "Curador",
+   "to": "Seong-un"
+  },
+  {
+   "from": "Bisabol",
+   "to": "Bisabeol"
+  },
+  {
+   "from": "Sabol",
+   "to": "Bisabeol"
+  },
+  {
+   "from": "I-sol",
+   "to": "Yi-sol"
+  },
+  {
+   "from": "I-sol Yi-sol",
+   "to": "Yi-sol"
+  }
+ ],
+ "wrong": []
+}

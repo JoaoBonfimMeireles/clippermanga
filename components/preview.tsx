@@ -141,7 +141,7 @@ export function Preview({ projectId, format, shots, pages, selected, onSelect, s
                   <div className="absolute inset-x-0" style={{ height: `${100 / (band[1] - band[0])}%`, top: `${(-band[0] / (band[1] - band[0])) * 100}%` }}>
                     <div className="absolute overflow-hidden" style={holder}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={pageUrl(projectId, pg)} alt="" className="absolute" style={cropStyle} />
+                      <img key={pg.id} src={pageUrl(projectId, pg)} alt="" className="absolute" style={cropStyle} />
                     </div>
                   </div>
                 </div>
@@ -150,7 +150,7 @@ export function Preview({ projectId, format, shots, pages, selected, onSelect, s
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <div className="absolute overflow-hidden" style={holder}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={pageUrl(projectId, pg)} alt="" className="absolute" style={cropStyle} />
+                    <img key={pg.id} src={pageUrl(projectId, pg)} alt="" className="absolute" style={cropStyle} />
                   </div>
               </div>
             </div>

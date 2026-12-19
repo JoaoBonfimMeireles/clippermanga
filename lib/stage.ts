@@ -29,3 +29,15 @@ export function stepsDone(jobs: JobLike[]): number {
   const i = STEPS.findIndex((k) => !stepDone(jobs, k));
   return i < 0 ? STEPS.length : i;
 }
+
+/**
+ * Passos prontos levando o projeto em conta. Projeto de junção não tem os passos 1 a 4 (as partes já passaram por eles): o
+ * render é a etapa 5, ou seja, renderizado = finalizado. Vale o vídeo gravado no projeto, que não some com o registro dos jobs.
+ * Render rodando, com erro ou cancelado depois = volta a faltar só o render (4).
+ */
+export function projectSteps(p: { joinOf?: unknown; lastRender?: unknown } | null | undefined, jobs: JobLike[]): number {
+  if (!p?.joinOf) return stepsDone(jobs);
+  const render = jobs.filter((j) => j.kind === 'render').sort((a, b) => Number(a.status === 'running') - Number(b.status === 'running') || (a.startedAt ?? 0) - (b.startedAt ?? 0)).at(-1);
+  if (render && render.status !== 'done') return 4;
+  return p.lastRender ? STEPS.length : 4;
+}

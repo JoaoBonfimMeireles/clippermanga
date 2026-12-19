@@ -13,6 +13,7 @@ import { ShortsPanel } from './shorts-panel';
 import { LastRenderInfo } from './last-render';
 import { PaidAsk } from './paid-ask';
 import { fmtDuration } from '@/lib/duration';
+import { PauseButton } from './pause-button';
 
 const fmtTime = (t: number) => fmtDuration(t);
 const KIND: Record<JobInfo['kind'], string> = { import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', read: 'Leitura das páginas', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês', restyle: 'Meu estilo', audit: 'Auditoria do gestor', test: 'Teste finalizado', hooks: 'Ganchos da parte', join: 'Juntar partes', seams: 'Revisão das emendas', replicate: 'Replicar ajustes', model: 'Ajuste no computador', youtube: 'Envio ao YouTube' };
@@ -128,8 +129,9 @@ export function FinalStudio({ id }: { id: string }) {
       {recent.map((j) => (
         <details key={j.id} className="rounded-md border p-2 text-sm">
           <summary className={`cursor-pointer ${j.status === 'error' ? 'text-destructive' : ''}`}>
-            {KIND[j.kind]}: {j.message} · {Math.round(j.progress * 100)}%
+            {KIND[j.kind]}: {j.pausedAt ? '⏸ Pausado · ' : ''}{j.message} · {Math.round(j.progress * 100)}%
             <PaidAsk job={j} projectId={id} />
+            <PauseButton projectId={id} job={j} className="btn ml-2" />
             {j.status === 'running' && (
               <button className="btn ml-2" onClick={() => fetch(`/api/projects/${id}/jobs?job=${j.id}`, { method: 'DELETE' })}>
                 Cancelar

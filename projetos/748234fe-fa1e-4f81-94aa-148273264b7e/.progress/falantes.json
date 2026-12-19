@@ -1,0 +1,3269 @@
+{
+ "sig": "e5fbf25168cc1f88",
+ "at": "2026-12-19T16:27:16.630Z",
+ "vagas": 537,
+ "changed": [
+  {
+   "page": 136,
+   "from": "Ele",
+   "to": "Hansu",
+   "conf": 4
+  }
+ ],
+ "unsure": [
+  {
+   "page": 39,
+   "label": "Ele",
+   "text": "Todos os equipamentos do hospital ainda estão funcionando.",
+   "candidates": []
+  },
+  {
+   "page": 39,
+   "label": "Ele",
+   "text": "E essa energia incomum... Você também sente, certo?",
+   "candidates": []
+  },
+  {
+   "page": 40,
+   "label": "Ele",
+   "text": "Isso não é algo que simplesmente desliga.",
+   "candidates": []
+  },
+  {
+   "page": 40,
+   "label": "Ele",
+   "text": "Ah, esse homem...!",
+   "candidates": []
+  },
+  {
+   "page": 40,
+   "label": "Ele",
+   "text": "Ouvi dizer que a saúde dele estava ruim, mas ele estava deitado assim?!",
+   "candidates": []
+  },
+  {
+   "page": 41,
+   "label": "Ele",
+   "text": "Isso não é \"saúde frágil\"...",
+   "candidates": []
+  },
+  {
+   "page": 41,
+   "label": "Ele",
+   "text": "Ele já está praticamente morto...",
+   "candidates": []
+  },
+  {
+   "page": 41,
+   "label": "Ele",
+   "text": "Não há nenhuma alma presente.",
+   "candidates": []
+  },
+  {
+   "page": 41,
+   "label": "Ele",
+   "text": "Em algumas horas, a respiração dele vai parar de vez.",
+   "candidates": []
+  },
+  {
+   "page": 41,
+   "label": "Ele",
+   "text": "Sinto muito, mas este corpo é exatamente o que eu precisava agora.",
+   "candidates": []
+  },
+  {
+   "page": 41,
+   "label": "Ele",
+   "text": "É absolutamente perfeito para uma possessão.",
+   "candidates": []
+  },
+  {
+   "page": 42,
+   "label": "Ele",
+   "text": "Com a minha magia, restaurar o corpo vai ser fácil...",
+   "candidates": []
+  },
+  {
+   "page": 45,
+   "label": "Homem de jaqueta marrom",
+   "text": "Jin-woo...?!",
+   "candidates": []
+  },
+  {
+   "page": 45,
+   "label": "Homem de jaqueta marrom",
+   "text": "C-como...!",
+   "candidates": []
+  },
+  {
+   "page": 45,
+   "label": "Homem de jaqueta marrom",
+   "text": "Ahhh! Eu achei que tinha acabado!",
+   "candidates": []
+  },
+  {
+   "page": 45,
+   "label": "Homem de jaqueta marrom",
+   "text": "Isso não é um sonho, né?",
+   "candidates": []
+  },
+  {
+   "page": 46,
+   "label": "Ele",
+   "text": "Ah, Jin-woo!!!",
+   "candidates": []
+  },
+  {
+   "page": 46,
+   "label": "Homem grisalho",
+   "text": "É um milagre!!!",
+   "candidates": []
+  },
+  {
+   "page": 47,
+   "label": "Homem de terno azul",
+   "text": "Você está bem? Dói alguma coisa?!",
+   "candidates": []
+  },
+  {
+   "page": 47,
+   "label": "Homem grisalho",
+   "text": "O que vocês estão fazendo?! O nosso Jin-woo disse que está desconfortável!",
+   "candidates": []
+  },
+  {
+   "page": 47,
+   "label": "Homem grisalho",
+   "text": "Saiam! Rápido, agora!!!",
+   "candidates": []
+  },
+  {
+   "page": 67,
+   "label": "Velho de barba",
+   "text": "Está falando desses malditos jogos eletrônicos?",
+   "candidates": []
+  },
+  {
+   "page": 69,
+   "label": "Ele",
+   "text": "Jogos são ótimos!",
+   "candidates": []
+  },
+  {
+   "page": 69,
+   "label": "Ele",
+   "text": "Jin-woo finalmente tem um interesse da idade dele!",
+   "candidates": []
+  },
+  {
+   "page": 69,
+   "label": "Ela",
+   "text": "Né? O menino que só falava de neurociência e IA o tempo todo!",
+   "candidates": []
+  },
+  {
+   "page": 70,
+   "label": "Ele",
+   "text": "Serve.",
+   "candidates": []
+  },
+  {
+   "page": 80,
+   "label": "Homem de cabelo azul",
+   "text": "O que fazer com alguém assim para que trabalhe desesperadamente por nós?",
+   "candidates": []
+  },
+  {
+   "page": 97,
+   "label": "Ele",
+   "text": "Ohh?! Sim, entendido!",
+   "candidates": []
+  },
+  {
+   "page": 103,
+   "label": "Ele",
+   "text": "Meu Deus, senhor!!!",
+   "candidates": []
+  },
+  {
+   "page": 103,
+   "label": "Ele",
+   "text": "Não é esta a roupa que um sacerdote das trevas usa?!",
+   "candidates": []
+  },
+  {
+   "page": 103,
+   "label": "Figura de manto branco e dourado",
+   "text": "Eu, virar sacerdote das trevas?! Ella, me perdoe!!!",
+   "candidates": []
+  },
+  {
+   "page": 103,
+   "label": "Esqueleto de manto preto",
+   "text": "Bom, como esperado, combina com você.",
+   "candidates": []
+  },
+  {
+   "page": 103,
+   "label": "Voz de homem",
+   "text": "Sacrilégio, é sacrilégio!!!",
+   "candidates": []
+  },
+  {
+   "page": 109,
+   "label": "Figura de manto roxo",
+   "text": "O quadro geral está completo.",
+   "candidates": []
+  },
+  {
+   "page": 109,
+   "label": "Figura de manto roxo",
+   "text": "Mas falta alguma coisa.",
+   "candidates": []
+  },
+  {
+   "page": 109,
+   "label": "Figura de manto roxo",
+   "text": "Como Heina é cavaleira, façamos uma cena em que ela protege alguém enquanto enfrenta aqueles dois.",
+   "candidates": []
+  },
+  {
+   "page": 109,
+   "label": "Figura de manto roxo",
+   "text": "Por exemplo, uma santa delicada e bondosa.",
+   "candidates": []
+  },
+  {
+   "page": 111,
+   "label": "Mulher de vestido rosa",
+   "text": "Airi, você está superlenta!",
+   "candidates": []
+  },
+  {
+   "page": 111,
+   "label": "Mulher de vestido rosa",
+   "text": "Crianças, não corram dentro do castelo onde o Senhor reside!",
+   "candidates": []
+  },
+  {
+   "page": 111,
+   "label": "Menino de camisa laranja",
+   "text": "É o Senhor!",
+   "candidates": []
+  },
+  {
+   "page": 114,
+   "label": "Voz de homem",
+   "text": "Perfeito, você se encaixa ainda melhor.",
+   "candidates": []
+  },
+  {
+   "page": 117,
+   "label": "Voz de mulher",
+   "text": "Mestre da Torre Mágica, arquimago misterioso e glorioso senhor de Rainsword...",
+   "candidates": []
+  },
+  {
+   "page": 119,
+   "label": "Mulher de véu branco",
+   "text": "Roleplay?",
+   "candidates": []
+  },
+  {
+   "page": 119,
+   "label": "Mulher de véu branco",
+   "text": "Não faço ideia do que você quer dizer.",
+   "candidates": []
+  },
+  {
+   "page": 121,
+   "label": "Mago de capuz da esquerda",
+   "text": "Eu até consigo abrir o Portão das Almas e contatar outro mundo.",
+   "candidates": []
+  },
+  {
+   "page": 121,
+   "label": "Mago de capuz do centro",
+   "text": "Oh! Então você finalmente despertou!",
+   "candidates": []
+  },
+  {
+   "page": 121,
+   "label": "Homem loiro de capa vermelha",
+   "text": "Vou invocar heróis imunes à corrupção pelo Portão das Almas.",
+   "candidates": []
+  },
+  {
+   "page": 121,
+   "label": "Homem loiro de capa vermelha",
+   "text": "Heróis do mesmo mundo de onde eu vim.",
+   "candidates": []
+  },
+  {
+   "page": 121,
+   "label": "Ele",
+   "text": "Seu trabalho é garantir que esses",
+   "candidates": []
+  },
+  {
+   "page": 122,
+   "label": "Ele",
+   "text": "...pode lutar em Jin-woo.",
+   "candidates": []
+  },
+  {
+   "page": 122,
+   "label": "Mago de capuz da frente",
+   "text": "Primeiro, pegue isso.",
+   "candidates": []
+  },
+  {
+   "page": 122,
+   "label": "Mago de capuz",
+   "text": "Isso é...?",
+   "candidates": []
+  },
+  {
+   "page": 122,
+   "label": "Mago de capuz da frente",
+   "text": "Contém um vídeo de vocês todos atuando juntos.",
+   "candidates": []
+  },
+  {
+   "page": 123,
+   "label": "Ele",
+   "text": "Deixe mais grandioso e sagrado.",
+   "candidates": []
+  },
+  {
+   "page": 123,
+   "label": "Ele",
+   "text": "Acrescente mais esqueletos e detalhe mais o fundo.",
+   "candidates": []
+  },
+  {
+   "page": 124,
+   "label": "Mago de capa escura",
+   "text": "Sim... o quê?!",
+   "candidates": []
+  },
+  {
+   "page": 124,
+   "label": "Mago de robe branco",
+   "text": "M-mas...!",
+   "candidates": []
+  },
+  {
+   "page": 135,
+   "label": "Homem de óculos",
+   "text": "Então esse é o Jin-woo...?",
+   "candidates": []
+  },
+  {
+   "page": 135,
+   "label": "Homem de óculos",
+   "text": "A aura dele é inacreditável!",
+   "candidates": []
+  },
+  {
+   "page": 138,
+   "label": "homem de terno preto",
+   "text": "Me desculpe. É tudo culpa minha.",
+   "candidates": []
+  },
+  {
+   "page": 138,
+   "label": "Ele",
+   "text": "Eu sabia. Ele veio aqui para fechar a FS Games e começar um novo...",
+   "candidates": [
+    "Yongseon"
+   ]
+  },
+  {
+   "page": 138,
+   "label": "homem de terno preto",
+   "text": "Bom. Gostei disso.",
+   "candidates": []
+  },
+  {
+   "page": 139,
+   "label": "homem de terno preto",
+   "text": "Tudo já desabou, então agora podemos limpar tudo e começar do zero.",
+   "candidates": []
+  },
+  {
+   "page": 139,
+   "label": "homem de óculos",
+   "text": "Você tem razão!",
+   "candidates": []
+  },
+  {
+   "page": 139,
+   "label": "Ele",
+   "text": "Exatamente! Podemos recomeçar!",
+   "candidates": []
+  },
+  {
+   "page": 141,
+   "label": "mulher de cabelo castanho",
+   "text": "Isso é excelente. A construção do mundo é sólida e se destaca.",
+   "candidates": []
+  },
+  {
+   "page": 141,
+   "label": "homem de camisa azul",
+   "text": "Parece medieval, mas ao mesmo tempo moderno.",
+   "candidates": []
+  },
+  {
+   "page": 142,
+   "label": "homem de óculos",
+   "text": "Mas diz que a plataforma é RV...",
+   "candidates": []
+  },
+  {
+   "page": 142,
+   "label": "homem de óculos",
+   "text": "Não acho que um jogo de RV vai vender bem quando a RV ainda não é muito usada.",
+   "candidates": []
+  },
+  {
+   "page": 142,
+   "label": "homem de óculos",
+   "text": "E é realidade virtual... acho que o público vai reagir mal.",
+   "candidates": []
+  },
+  {
+   "page": 142,
+   "label": "homem de óculos",
+   "text": "O quê?!",
+   "candidates": []
+  },
+  {
+   "page": 144,
+   "label": "homem de óculos",
+   "text": "Ver para crer.",
+   "candidates": []
+  },
+  {
+   "page": 144,
+   "label": "mulher loira",
+   "text": "Sim, temos um estúdio de captura de movimento com todos os equipamentos retirados.",
+   "candidates": []
+  },
+  {
+   "page": 146,
+   "label": "Homem de jaqueta verde",
+   "text": "Todos estão aqui.",
+   "candidates": [
+    "Yongseon"
+   ]
+  },
+  {
+   "page": 146,
+   "label": "Homem de terno escuro",
+   "text": "Bom. Desliguem as luzes.",
+   "candidates": []
+  },
+  {
+   "page": 153,
+   "label": "Ele",
+   "text": "Corram, todos!!!",
+   "candidates": []
+  },
+  {
+   "page": 153,
+   "label": "homem de paletó verde",
+   "text": "Todos, fiquem calmos. É só um holograma.",
+   "candidates": []
+  },
+  {
+   "page": 164,
+   "label": "Figura de manga branca",
+   "text": "Não se preocupem, pessoal.",
+   "candidates": []
+  },
+  {
+   "page": 172,
+   "label": "Mulher de manto branco",
+   "text": "Todos...",
+   "candidates": []
+  },
+  {
+   "page": 172,
+   "label": "Mulher de manto branco",
+   "text": "Por favor, me emprestem a luz dentro dos seus corações!",
+   "candidates": []
+  },
+  {
+   "page": 173,
+   "label": "Voz fora do quadro",
+   "text": "Parece que eles precisam da nossa força.",
+   "candidates": []
+  },
+  {
+   "page": 182,
+   "label": "Encapuzado de máscara pálida",
+   "text": "Agora é a sua vez.",
+   "candidates": []
+  },
+  {
+   "page": 183,
+   "label": "Mulher loira",
+   "text": "Ajudem a gente!!!",
+   "candidates": []
+  },
+  {
+   "page": 187,
+   "label": "Mulher loira",
+   "text": "Chefe, o que está acontecendo? Quando você desenvolveu algo assim?!",
+   "candidates": []
+  },
+  {
+   "page": 188,
+   "label": "Mulher loira",
+   "text": "Isso não é um dos segredos comerciais do Grupo Ohsung?",
+   "candidates": []
+  },
+  {
+   "page": 188,
+   "label": "Homem de terno escuro",
+   "text": "O valor de um jogo de realidade virtual está além da imaginação!",
+   "candidates": []
+  },
+  {
+   "page": 188,
+   "label": "Homem de terno escuro",
+   "text": "Se essa informação vazar...",
+   "candidates": []
+  },
+  {
+   "page": 189,
+   "label": "Homem de jaqueta cinza",
+   "text": "O que precisamos fazer?!",
+   "candidates": []
+  },
+  {
+   "page": 189,
+   "label": "Mulher loira de vestido branco",
+   "text": "Até seguiríamos você até o fim do inferno!!",
+   "candidates": []
+  },
+  {
+   "page": 191,
+   "label": "Homem de jaqueta azul",
+   "text": "Juntos, podemos fazer isso acontecer.",
+   "candidates": []
+  },
+  {
+   "page": 191,
+   "label": "Ele",
+   "text": "Vamos fazer história!!!",
+   "candidates": [
+    "Jin-woo"
+   ]
+  },
+  {
+   "page": 191,
+   "label": "Ele",
+   "text": "AAAAAAH!!!!",
+   "candidates": []
+  },
+  {
+   "page": 193,
+   "label": "Comentarista 2nd Soft",
+   "text": "Você está doente da cabeça?",
+   "candidates": []
+  },
+  {
+   "page": 225,
+   "label": "Ele",
+   "text": "Haha, aproveite sua refeição.",
+   "candidates": []
+  },
+  {
+   "page": 226,
+   "label": "Homem de camisa clara",
+   "text": "Hmm? Nunca vi essas pessoas em Rainsord antes.",
+   "candidates": []
+  },
+  {
+   "page": 226,
+   "label": "Homem de camisa clara",
+   "text": "Mais alguém se conectou além de nós?",
+   "candidates": []
+  },
+  {
+   "page": 226,
+   "label": "Homem musculoso",
+   "text": "Ah... não, são NPCs.",
+   "candidates": []
+  },
+  {
+   "page": 226,
+   "label": "Homem de cabelo branco",
+   "text": "Quê, conectado? Empeecee...?",
+   "candidates": []
+  },
+  {
+   "page": 227,
+   "label": "Voz de homem",
+   "text": "Parem aí mesmo.",
+   "candidates": []
+  },
+  {
+   "page": 228,
+   "label": "Homem de olhos vermelhos",
+   "text": "Estou discutindo negócios importantes com um VIP. Então saiam daqui.",
+   "candidates": []
+  },
+  {
+   "page": 229,
+   "label": "Voz de homem",
+   "text": "Pe-pedimos desculpas!!!",
+   "candidates": []
+  },
+  {
+   "page": 229,
+   "label": "Homem grisalho",
+   "text": "Acho que sim.",
+   "candidates": []
+  },
+  {
+   "page": 229,
+   "label": "Homem grisalho",
+   "text": "Uma vila iniciante, uma cidade e uma área de caça.",
+   "candidates": []
+  },
+  {
+   "page": 229,
+   "label": "Homem grisalho",
+   "text": "A partir de agora você tem apoio total, então foque só no desenvolvimento.",
+   "candidates": []
+  },
+  {
+   "page": 230,
+   "label": "Homem grisalho",
+   "text": "Aliás, você vai levar isto?",
+   "candidates": []
+  },
+  {
+   "page": 231,
+   "label": "Homem de óculos",
+   "text": "Hã... fica com ele por enquanto. Eu te aviso quando puder se conectar de novo.",
+   "candidates": []
+  },
+  {
+   "page": 234,
+   "label": "Homem loiro de capa azul",
+   "text": "Haa, Leon...!",
+   "candidates": []
+  },
+  {
+   "page": 235,
+   "label": "Mulher de cabelo castanho longo",
+   "text": "Ele é o personagem da minha vida. Quero vê-lo se mover de verdade!!",
+   "candidates": []
+  },
+  {
+   "page": 235,
+   "label": "Mulher de coque e óculos",
+   "text": "Não é? Ele é tão bonito.",
+   "candidates": []
+  },
+  {
+   "page": 236,
+   "label": "Mulher de cabelo castanho longo",
+   "text": "Gerente geral, ouvi dizer que você não tem voltado para casa ultimamente?",
+   "candidates": []
+  },
+  {
+   "page": 236,
+   "label": "Mulher de cabelo castanho longo",
+   "text": "Você está na sala de testes todo dia.",
+   "candidates": []
+  },
+  {
+   "page": 236,
+   "label": "Mulher de cabelo castanho longo",
+   "text": "Brincar sozinho é tão divertido assim?",
+   "candidates": []
+  },
+  {
+   "page": 237,
+   "label": "Homem de terno escuro",
+   "text": "Olá, chefe!",
+   "candidates": []
+  },
+  {
+   "page": 237,
+   "label": "Homem de terno escuro",
+   "text": "Boa tarde!",
+   "candidates": []
+  },
+  {
+   "page": 238,
+   "label": "Homem de terno escuro",
+   "text": "O dispositivo de conexão acabou de passar no teste de estabilidade.",
+   "candidates": []
+  },
+  {
+   "page": 238,
+   "label": "Homem de terno escuro",
+   "text": "E um dos diretores vai fazer um anúncio importante.",
+   "candidates": []
+  },
+  {
+   "page": 239,
+   "label": "Mulher de cabelo castanho longo",
+   "text": "Nossos jogos da FS Games também vão participar!",
+   "candidates": []
+  },
+  {
+   "page": 240,
+   "label": "Homem de terno escuro",
+   "text": "Vocês aguentaram tanta coisa até agora.",
+   "candidates": []
+  },
+  {
+   "page": 240,
+   "label": "Homem de terno escuro",
+   "text": "Agora é hora de transformar tudo isso em aplausos e elogios!",
+   "candidates": []
+  },
+  {
+   "page": 241,
+   "label": "Homem de terno escuro",
+   "text": "Quando a apresentação acabar, vou distribuir os modelos de ponta para todos.",
+   "candidates": []
+  },
+  {
+   "page": 241,
+   "label": "Homem de jaqueta marrom",
+   "text": "Também faremos um teste interno em larga escala.",
+   "candidates": []
+  },
+  {
+   "page": 246,
+   "label": "Homem de boné cinza",
+   "text": "Se hypam realidade virtual e lançam outro VR que fracassa, são golpistas.",
+   "candidates": []
+  },
+  {
+   "page": 247,
+   "label": "Ele",
+   "text": "Se for um VR muito melhorado, pode roubar a atenção.",
+   "candidates": []
+  },
+  {
+   "page": 247,
+   "label": "Ela",
+   "text": "Já vejo você destruindo isso num vídeo de review.",
+   "candidates": []
+  },
+  {
+   "page": 259,
+   "label": "Ela",
+   "text": "Onde é isso...?!",
+   "candidates": []
+  },
+  {
+   "page": 270,
+   "label": "Homem de armadura branca",
+   "text": "Espera um minuto!!!",
+   "candidates": []
+  },
+  {
+   "page": 270,
+   "label": "Voz de homem",
+   "text": "Dono Hagod, sua atuação está estranha!",
+   "candidates": []
+  },
+  {
+   "page": 270,
+   "label": "Voz de homem",
+   "text": "Atue de forma mais natural!",
+   "candidates": []
+  },
+  {
+   "page": 271,
+   "label": "Homem de casaco bege",
+   "text": "Sim... entendido.",
+   "candidates": []
+  },
+  {
+   "page": 274,
+   "label": "Homem de túnica roxa",
+   "text": "A taxa de sucesso do aprimoramento é 99%. Precisa falhar de propósito?",
+   "candidates": []
+  },
+  {
+   "page": 274,
+   "label": "Homem grandalhão de armadura",
+   "text": "Assim a pessoa se envolve, e no cenário também é assim.",
+   "candidates": []
+  },
+  {
+   "page": 274,
+   "label": "Mulher de cabelo preto",
+   "text": "É tipo um vício em apostas.",
+   "candidates": []
+  },
+  {
+   "page": 274,
+   "label": "Elfa de tiara",
+   "text": "Você está indo bem.",
+   "candidates": []
+  },
+  {
+   "page": 274,
+   "label": "Elfa de tiara",
+   "text": "Lorde Jin-woo!",
+   "candidates": []
+  },
+  {
+   "page": 276,
+   "label": "Ele",
+   "text": "Definitivamente precisamos de mais tropas.",
+   "candidates": []
+  },
+  {
+   "page": 276,
+   "label": "Ele",
+   "text": "Mesmo assim, não há necessidade de pressa.",
+   "candidates": []
+  },
+  {
+   "page": 290,
+   "label": "Ela",
+   "text": "Perfeito!",
+   "candidates": []
+  },
+  {
+   "page": 290,
+   "label": "Elfa de tiara",
+   "text": "Ele é ainda mais legal do que o Leon que eu imaginei!",
+   "candidates": []
+  },
+  {
+   "page": 290,
+   "label": "Elfa de tiara",
+   "text": "Trabalhei nisso um mês sem descansar.",
+   "candidates": []
+  },
+  {
+   "page": 290,
+   "label": "Elfa de tiara",
+   "text": "Os ossos são de dragão, e os músculos são fibras sintéticas feitas com EST derretido, então a capacidade física é excelente.",
+   "candidates": []
+  },
+  {
+   "page": 294,
+   "label": "Voz fora do quadro",
+   "text": "Tcharam! Esta é a versão normal do Soul Link!",
+   "candidates": []
+  },
+  {
+   "page": 296,
+   "label": "Mulher de cabelo rosa",
+   "text": "Ah, quando mudo para as configurações de transmissão, a janela do chat aparece bem na frente dos meus olhos?",
+   "candidates": []
+  },
+  {
+   "page": 296,
+   "label": "Mulher de cabelo rosa",
+   "text": "Acho que posso usar isso nas minhas transmissões normais?",
+   "candidates": []
+  },
+  {
+   "page": 296,
+   "label": "Mulher de cabelo rosa",
+   "text": "Ah! Já são 10 horas!",
+   "candidates": []
+  },
+  {
+   "page": 301,
+   "label": "Mulher de cabelo rosa",
+   "text": "Ah... onde eu estou...?",
+   "candidates": []
+  },
+  {
+   "page": 302,
+   "label": "Catchphrase Creator Lim",
+   "text": "Realidade virtual é literalmente incrível.",
+   "candidates": []
+  },
+  {
+   "page": 302,
+   "label": "Praise Hansu Sinwoo",
+   "text": "Deus Jinwoo! Que diabos, você fez isso mesmo?",
+   "candidates": []
+  },
+  {
+   "page": 306,
+   "label": "Boardinghouse Sock Tower",
+   "text": "O ponto de vista está lotado!",
+   "candidates": []
+  },
+  {
+   "page": 307,
+   "label": "Elfa loira de colar",
+   "text": "Ah, obrigada!",
+   "candidates": []
+  },
+  {
+   "page": 310,
+   "label": "Homem de cabelo laranja",
+   "text": "Uau! Unseong Jin-woo é um deus!",
+   "candidates": []
+  },
+  {
+   "page": 310,
+   "label": "Homem musculoso de braçadeiras",
+   "text": "Ei, você! Quer subir de nível junto?",
+   "candidates": []
+  },
+  {
+   "page": 311,
+   "label": "Homem de cabelo roxo",
+   "text": "Com licença, sabe onde estamos?",
+   "candidates": []
+  },
+  {
+   "page": 311,
+   "label": "Homem de cabelo roxo",
+   "text": "Eu estava claramente cruzando lâminas com o Demônio Celestial, mas quando acordei...",
+   "candidates": []
+  },
+  {
+   "page": 311,
+   "label": "Homem de cabelo verde",
+   "text": "Ah, esse é o 'conteúdo' da dívida de Murim?",
+   "candidates": []
+  },
+  {
+   "page": 317,
+   "label": "Elfa de cabelo prateado",
+   "text": "No instante em que chegamos ao portão da vila, ele simplesmente foi embora.",
+   "candidates": []
+  },
+  {
+   "page": 317,
+   "label": "Homem de capa azul",
+   "text": "Pelo clima, não acho que ele era jogador.",
+   "candidates": []
+  },
+  {
+   "page": 320,
+   "label": "Ele",
+   "text": "Como esperado,",
+   "candidates": []
+  },
+  {
+   "page": 323,
+   "label": "Elfa loira de colar",
+   "text": "Então esta é a Guilda de Aventureiros...?",
+   "candidates": []
+  },
+  {
+   "page": 326,
+   "label": "xhRrhseb21",
+   "text": "Se existem anjos, será que é essa pessoa?",
+   "candidates": []
+  },
+  {
+   "page": 328,
+   "label": "Elfa loira de roupa bege",
+   "text": "Muito obrigada, linda irmã mais velha!",
+   "candidates": []
+  },
+  {
+   "page": 328,
+   "label": "Elfa loira de olhos dourados",
+   "text": "Nossa... obrigada.",
+   "candidates": []
+  },
+  {
+   "page": 329,
+   "label": "Elfa loira de olhos dourados",
+   "text": "Acabei de conhecer uma heroína chamada Haebyeol, e ela é absolutamente adorável.",
+   "candidates": []
+  },
+  {
+   "page": 329,
+   "label": "Elfa loira de olhos dourados",
+   "text": "Me dá vontade de atormentá-la.",
+   "candidates": []
+  },
+  {
+   "page": 329,
+   "label": "Elfa loira de olhos dourados",
+   "text": "Quero me apressar e afogá-la em sofrimento, ver os olhos dela transbordarem de lágrimas.",
+   "candidates": []
+  },
+  {
+   "page": 329,
+   "label": "Elfa loira de olhos dourados",
+   "text": "Todos os heróis invocados são tão perversos assim?",
+   "candidates": []
+  },
+  {
+   "page": 329,
+   "label": "Elfa loira de olhos dourados",
+   "text": "Quem sabe, mas, ei, até trouxemos um veterano de verdade de outro mundo.",
+   "candidates": []
+  },
+  {
+   "page": 330,
+   "label": "Ele",
+   "text": "Hã? Como assim, 'veterano'...?",
+   "candidates": []
+  },
+  {
+   "page": 330,
+   "label": "Homem musculoso de cabelo rosa",
+   "text": "Eu desço!",
+   "candidates": []
+  },
+  {
+   "page": 330,
+   "label": "Homem musculoso de cabelo rosa",
+   "text": "Que tédio. Este mundo é tão sem graça que eu poderia morrer de tédio.",
+   "candidates": []
+  },
+  {
+   "page": 330,
+   "label": "Homem musculoso de cabelo rosa",
+   "text": "Garoto, traga macarrão e saquê de sal de bambu!",
+   "candidates": []
+  },
+  {
+   "page": 331,
+   "label": "Voz de homem",
+   "text": "Bom trabalho.",
+   "candidates": []
+  },
+  {
+   "page": 332,
+   "label": "Voz do sistema",
+   "text": "Ei, pessoal, vocês ganham um título se deixarem a Tia constrangida.",
+   "candidates": []
+  },
+  {
+   "page": 333,
+   "label": "Voz do sistema",
+   "text": "Passei três semanas e ainda não encontrei ninguém. Procuro alguém corajoso o bastante para atormentar a irmã mais velha.",
+   "candidates": []
+  },
+  {
+   "page": 336,
+   "label": "Homem de terno preto",
+   "text": "Me desculpem.",
+   "candidates": []
+  },
+  {
+   "page": 336,
+   "label": "Homem de terno preto",
+   "text": "Desde o início, não, até antes disso, eu duvidei desta situação.",
+   "candidates": []
+  },
+  {
+   "page": 336,
+   "label": "Homem de terno preto",
+   "text": "Causei grande alvoroço com comentários que passaram do limite e alegações sem verificação.",
+   "candidates": []
+  },
+  {
+   "page": 336,
+   "label": "Homem de terno preto",
+   "text": "Peço muitas desculpas! Vou refletir sobre minhas ações a partir de agora.",
+   "candidates": []
+  },
+  {
+   "page": 338,
+   "label": "Funcionária de óculos",
+   "text": "Olá, presidente!",
+   "candidates": []
+  },
+  {
+   "page": 338,
+   "label": "Homem de jaqueta preta",
+   "text": "Presidente, viu os caminhões na frente da empresa?",
+   "candidates": []
+  },
+  {
+   "page": 339,
+   "label": "Yong-moon",
+   "text": "Sou Yong-moon, e já acolhi até o mais novo da equipe.",
+   "candidates": []
+  },
+  {
+   "page": 339,
+   "label": "Yong-moon",
+   "text": "O boom do Soul Link tomou forma, e estamos recebendo ligações.",
+   "candidates": []
+  },
+  {
+   "page": 339,
+   "label": "Homem de camisa branca",
+   "text": "Haha, todos vocês trabalharam duro.",
+   "candidates": []
+  },
+  {
+   "page": 339,
+   "label": "Voz de homem",
+   "text": "Então, quando podemos lançar o pacote de estoque de continuação?",
+   "candidates": []
+  },
+  {
+   "page": 339,
+   "label": "Voz de homem",
+   "text": "Abriremos a pré-venda da segunda rodada como planejado.",
+   "candidates": []
+  },
+  {
+   "page": 339,
+   "label": "Voz de homem",
+   "text": "Preparamos unidades suficientes para 50 mil jogadores, talvez mais.",
+   "candidates": []
+  },
+  {
+   "page": 340,
+   "label": "Homem de jaqueta preta",
+   "text": "Em breve também vamos atualizar a história principal.",
+   "candidates": []
+  },
+  {
+   "page": 340,
+   "label": "Mulher de saia amarela",
+   "text": "Leon finalmente!!!!",
+   "candidates": []
+  },
+  {
+   "page": 341,
+   "label": "Mulher de coque",
+   "text": "Kyaaah! Eu quero todos também!",
+   "candidates": []
+  },
+  {
+   "page": 341,
+   "label": "Ele",
+   "text": "Leon... é tão ruim assim?",
+   "candidates": []
+  },
+  {
+   "page": 344,
+   "label": "Mulher de franja ruiva",
+   "text": "Ó viajante de olhos tristes, portador da luz da tragédia.",
+   "candidates": []
+  },
+  {
+   "page": 344,
+   "label": "Mulher de franja ruiva",
+   "text": "P-por favor, não continue nesse tom.",
+   "candidates": []
+  },
+  {
+   "page": 350,
+   "label": "Ele",
+   "text": "Chegou um convidado e você nem sai para me cumprimentar.",
+   "candidates": []
+  },
+  {
+   "page": 365,
+   "label": "Ele",
+   "text": "Magia espacial!?",
+   "candidates": []
+  },
+  {
+   "page": 365,
+   "label": "Criatura de olhos vermelhos",
+   "text": "O que você está tramando?!",
+   "candidates": []
+  },
+  {
+   "page": 371,
+   "label": "Voz de homem",
+   "text": "Subjugar goblins, hein?",
+   "candidates": []
+  },
+  {
+   "page": 371,
+   "label": "Buddha Jumps Over the Wall",
+   "text": "A irmã mais velha Tia disse que os goblins têm espadas raras.",
+   "candidates": []
+  },
+  {
+   "page": 372,
+   "label": "Ele",
+   "text": "Eles devem aparecer logo.",
+   "candidates": []
+  },
+  {
+   "page": 375,
+   "label": "Figura de cabelo verde-azulado",
+   "text": "Eles são enormes e roxos.",
+   "candidates": []
+  },
+  {
+   "page": 376,
+   "label": "Homem de cabelo azul",
+   "text": "Termino isso em três movimentos!",
+   "candidates": []
+  },
+  {
+   "page": 379,
+   "label": "Homem de cabelo vermelho",
+   "text": "Vocês... desgraçados!",
+   "candidates": []
+  },
+  {
+   "page": 379,
+   "label": "Homem de cabelo vermelho",
+   "text": "Bola de fogo!!!",
+   "candidates": []
+  },
+  {
+   "page": 402,
+   "label": "Mulher de cabelo claro",
+   "text": "Uau... até as costas dele são bonitas.",
+   "candidates": []
+  },
+  {
+   "page": 413,
+   "label": "Ele",
+   "text": "Obrigado!!",
+   "candidates": []
+  },
+  {
+   "page": 413,
+   "label": "Mulher ruiva",
+   "text": "Hehe! Fui elogiada pelo Leon...!",
+   "candidates": []
+  },
+  {
+   "page": 414,
+   "label": "Homem careca",
+   "text": "Você vai ficar bem dando tudo assim, Leon?",
+   "candidates": []
+  },
+  {
+   "page": 414,
+   "label": "Homem careca",
+   "text": "Não vai sobrar nada para você.",
+   "candidates": []
+  },
+  {
+   "page": 416,
+   "label": "Ela",
+   "text": "Ele me chamou de guerreira, então achei que devia criar coragem como ele.",
+   "candidates": []
+  },
+  {
+   "page": 418,
+   "label": "Figura de botas pretas",
+   "text": "Então devo acelerar um pouco mais o plano?",
+   "candidates": []
+  },
+  {
+   "page": 423,
+   "label": "Homem sorridente",
+   "text": "É a sua vez.",
+   "candidates": []
+  },
+  {
+   "page": 424,
+   "label": "garoto de cabelo castanho",
+   "text": "Para virar goblins.",
+   "candidates": []
+  },
+  {
+   "page": 427,
+   "label": "velho calvo",
+   "text": "Ouvimos dizer que há algo que podemos fazer por Jin-woo.",
+   "candidates": []
+  },
+  {
+   "page": 428,
+   "label": "Homem de terno escuro",
+   "text": "A Tiris não te contou?",
+   "candidates": []
+  },
+  {
+   "page": 428,
+   "label": "Homem de terno escuro",
+   "text": "Então eu explico quando a Tia chegar também.",
+   "candidates": []
+  },
+  {
+   "page": 428,
+   "label": "Homem de cabelo castanho",
+   "text": "Estou aqui, Jin-woo...",
+   "candidates": []
+  },
+  {
+   "page": 429,
+   "label": "mulher de trança longa",
+   "text": "Algum problema?",
+   "candidates": []
+  },
+  {
+   "page": 431,
+   "label": "Homem musculoso",
+   "text": "Por que a Torre dos Magos não para de criar títulos inúteis?!",
+   "candidates": []
+  },
+  {
+   "page": 431,
+   "label": "Homem musculoso",
+   "text": "Aquele maldito herói... quer dizer, o herói disse que se eu fizesse um bom trabalho, eu ganharia um título!",
+   "candidates": []
+  },
+  {
+   "page": 431,
+   "label": "Figura de cabelo escuro",
+   "text": "Calma aí.",
+   "candidates": []
+  },
+  {
+   "page": 433,
+   "label": "Figura roxa de cabeça careca",
+   "text": "Hmph... talvez eu deva simplesmente matar todos.",
+   "candidates": []
+  },
+  {
+   "page": 438,
+   "label": "Criatura roxa",
+   "text": "O que foi aquela última parte, de novo...?",
+   "candidates": []
+  },
+  {
+   "page": 438,
+   "label": "Criatura roxa",
+   "text": "Devo ter ouvido errado.",
+   "candidates": []
+  },
+  {
+   "page": 440,
+   "label": "Elfa de tiara",
+   "text": "Assim?",
+   "candidates": []
+  },
+  {
+   "page": 440,
+   "label": "Elfa de tiara",
+   "text": "Nossa, ela se mexeu!",
+   "candidates": []
+  },
+  {
+   "page": 442,
+   "label": "Mulher de cabelo castanho-avermelhado",
+   "text": "Parece bom.",
+   "candidates": []
+  },
+  {
+   "page": 442,
+   "label": "Mulher de cabelo castanho-avermelhado",
+   "text": "Às vezes quis controlar alguém de mente clara exatamente como eu quisesse.",
+   "candidates": []
+  },
+  {
+   "page": 442,
+   "label": "Homem de casaco escuro",
+   "text": "Estratégia e tática também são minha especialidade.",
+   "candidates": []
+  },
+  {
+   "page": 452,
+   "label": "Mulher de manto roxo",
+   "text": "Vamos juntos!",
+   "candidates": []
+  },
+  {
+   "page": 452,
+   "label": "Mulher de manto roxo",
+   "text": "Vi que a guilda de aventureiros publicou um aviso de recrutamento para Rovel!",
+   "candidates": []
+  },
+  {
+   "page": 452,
+   "label": "Homem musculoso de costas",
+   "text": "Vamos acabar com essas malditas!",
+   "candidates": []
+  },
+  {
+   "page": 452,
+   "label": "Homem de cabelo preto",
+   "text": "Ah! Minhas ervas! Minha carne!!!",
+   "candidates": []
+  },
+  {
+   "page": 452,
+   "label": "Ele",
+   "text": "Dez horas de trabalho duro, perdidas num instante.",
+   "candidates": []
+  },
+  {
+   "page": 454,
+   "label": "Ela",
+   "text": "Kyaaat!",
+   "candidates": []
+  },
+  {
+   "page": 458,
+   "label": "Elfa de tiara",
+   "text": "Qual é o gosto disso, hein?! Khahahaha!!!",
+   "candidates": []
+  },
+  {
+   "page": 459,
+   "label": "Elfa de tiara",
+   "text": "Ah, você chegou?",
+   "candidates": []
+  },
+  {
+   "page": 459,
+   "label": "Elfa de tiara",
+   "text": "Os rostos deles estão completamente esgotados.",
+   "candidates": []
+  },
+  {
+   "page": 459,
+   "label": "Elfa de tiara",
+   "text": "Será que estão jogando sem parar?",
+   "candidates": []
+  },
+  {
+   "page": 461,
+   "label": "Elfa de tiara",
+   "text": "Hahaha! Morram, todos vocês, morram!!!!",
+   "candidates": []
+  },
+  {
+   "page": 462,
+   "label": "Registro de batalha",
+   "text": "Há 24 minutos, matou Yang Man-du-dok",
+   "candidates": []
+  },
+  {
+   "page": 462,
+   "label": "Registro de batalha",
+   "text": "Há 12 minutos, matou Hehejwae-jeok",
+   "candidates": []
+  },
+  {
+   "page": 462,
+   "label": "Registro de batalha",
+   "text": "Há 1 minuto, matou \"a garota que arremessou um urso",
+   "candidates": []
+  },
+  {
+   "page": 468,
+   "label": "Elfa de tiara",
+   "text": "Kahaha! O que os heróis conseguem fazer contra nós?!!!!",
+   "candidates": []
+  },
+  {
+   "page": 468,
+   "label": "Elfa de tiara",
+   "text": "Absolutamente nada, né?!!!",
+   "candidates": []
+  },
+  {
+   "page": 475,
+   "label": "Homem barbudo ruivo",
+   "text": "Caramba, você fala demais. Estou pronto, então vamos começar.",
+   "candidates": []
+  },
+  {
+   "page": 478,
+   "label": "Homem de gola de pele",
+   "text": "Pelo menos você manteve o escudo, tem sorte. Hahaha!",
+   "candidates": []
+  },
+  {
+   "page": 484,
+   "label": "Garota chibi",
+   "text": "Nosso Leon é tão fofo.",
+   "candidates": []
+  },
+  {
+   "page": 492,
+   "label": "Barbudo da direita",
+   "text": "Oh, onde ela conseguiu isso? Talvez um perdedor sem +5 nem enxergue?",
+   "candidates": []
+  },
+  {
+   "page": 492,
+   "label": "Chun-sik",
+   "text": "Falar de item seguro kkk",
+   "candidates": []
+  },
+  {
+   "page": 494,
+   "label": "Homem de cabelo roxo",
+   "text": "Hum, Leon...",
+   "candidates": []
+  },
+  {
+   "page": 496,
+   "label": "Ele",
+   "text": "Divirta-se com isso.",
+   "candidates": []
+  },
+  {
+   "page": 497,
+   "label": "Ele",
+   "text": "Certo! Leon, Thompson! Contamos com vocês!!!",
+   "candidates": []
+  },
+  {
+   "page": 497,
+   "label": "Ele",
+   "text": "Hora de melhorar...!!!",
+   "candidates": []
+  },
+  {
+   "page": 497,
+   "label": "Ele",
+   "text": "Tem muita gente aqui, por favor, mantenham a fila organizada!",
+   "candidates": []
+  },
+  {
+   "page": 498,
+   "label": "Homem de capacete",
+   "text": "Eu queimei... estou completamente esgotado...",
+   "candidates": []
+  },
+  {
+   "page": 499,
+   "label": "Ele",
+   "text": "Incrível.",
+   "candidates": []
+  },
+  {
+   "page": 501,
+   "label": "Ele",
+   "text": "Que sua luz brilhe dentro do martelo...",
+   "candidates": []
+  },
+  {
+   "page": 503,
+   "label": "Elfa de tiara",
+   "text": "Mas essa cor de alma...",
+   "candidates": []
+  },
+  {
+   "page": 503,
+   "label": "Elfa de tiara",
+   "text": "Parece estranhamente familiar.",
+   "candidates": []
+  },
+  {
+   "page": 504,
+   "label": "Homem de terno preto",
+   "text": "Irmão!!",
+   "candidates": []
+  },
+  {
+   "page": 505,
+   "label": "Mulher ruiva",
+   "text": "Eu vou liderar, então só me sigam sem falar nada.",
+   "candidates": []
+  },
+  {
+   "page": 506,
+   "label": "Homem de casaco escuro",
+   "text": "Bem, cães de caça costumam ir primeiro, então vou permitir.",
+   "candidates": []
+  },
+  {
+   "page": 506,
+   "label": "Mulher ruiva",
+   "text": "O quê? Esse desgraçado perdeu a cabeça?",
+   "candidates": []
+  },
+  {
+   "page": 507,
+   "label": "Homem de casaco escuro",
+   "text": "Não latam com tanta fúria.",
+   "candidates": []
+  },
+  {
+   "page": 507,
+   "label": "Homem de casaco escuro",
+   "text": "Sinto vontade de ferver coisas que latem para tudo.",
+   "candidates": []
+  },
+  {
+   "page": 507,
+   "label": "Mulher ruiva",
+   "text": "Olha essa atitude. Quer resolver isso agora?",
+   "candidates": []
+  },
+  {
+   "page": 508,
+   "label": "Mulher ruiva",
+   "text": "Ah... Leon!",
+   "candidates": []
+  },
+  {
+   "page": 508,
+   "label": "Homem de casaco escuro",
+   "text": "Eu acabei mostrando um lado constrangedor.",
+   "candidates": []
+  },
+  {
+   "page": 509,
+   "label": "Mulher ruiva",
+   "text": "Então esse é o novo corpo do vovô, mas...",
+   "candidates": []
+  },
+  {
+   "page": 510,
+   "label": "mulher de coque castanha",
+   "text": "Jinwoo, fiz lámen. Quer?",
+   "candidates": []
+  },
+  {
+   "page": 510,
+   "label": "mulher de cabelo castanho curto",
+   "text": "Jinwoo, olha isso, não é fofo?",
+   "candidates": []
+  },
+  {
+   "page": 510,
+   "label": "Voz de mulher",
+   "text": "Como minha irmã acabou assim...",
+   "candidates": []
+  },
+  {
+   "page": 512,
+   "label": "Ele",
+   "text": "Será que isso está mesmo funcionando direito?",
+   "candidates": []
+  },
+  {
+   "page": 514,
+   "label": "Mulher de cabelo claro",
+   "text": "Olhos tristes.",
+   "candidates": []
+  },
+  {
+   "page": 514,
+   "label": "Mulher de cabelo claro",
+   "text": "Obrigada por atender ao meu pedido.",
+   "candidates": []
+  },
+  {
+   "page": 514,
+   "label": "Homem de moicano",
+   "text": "Claro! Afinal, vocês nos ajudaram!",
+   "candidates": []
+  },
+  {
+   "page": 514,
+   "label": "Homem de armadura vermelha",
+   "text": "Nero Pero.",
+   "candidates": []
+  },
+  {
+   "page": 514,
+   "label": "Homem de armadura vermelha",
+   "text": "Aço nº 18.",
+   "candidates": []
+  },
+  {
+   "page": 514,
+   "label": "Loira de mãos no rosto",
+   "text": "O pote de mel é meu.",
+   "candidates": []
+  },
+  {
+   "page": 516,
+   "label": "Homem de roupa preta",
+   "text": "Claro!",
+   "candidates": []
+  },
+  {
+   "page": 516,
+   "label": "Homem de roupa preta",
+   "text": "Vamos fazer isso juntos!",
+   "candidates": []
+  },
+  {
+   "page": 516,
+   "label": "Homem de roupa preta",
+   "text": "Yeahhh!",
+   "candidates": []
+  },
+  {
+   "page": 523,
+   "label": "Homem de elmo com chifres",
+   "text": "Uau! Essa vista é insana!",
+   "candidates": []
+  },
+  {
+   "page": 524,
+   "label": "Homem de jaqueta preta e vermelha",
+   "text": "Trouxe licor de frutas. Quer?",
+   "candidates": []
+  },
+  {
+   "page": 524,
+   "label": "Homem calvo",
+   "text": "Por favor, chega de heavy metal estranho...",
+   "candidates": []
+  },
+  {
+   "page": 530,
+   "label": "Ele",
+   "text": "O que é isso?",
+   "candidates": []
+  },
+  {
+   "page": 530,
+   "label": "Homem de elmo com chifres",
+   "text": "De onde surgiu essa névoa de repente?",
+   "candidates": []
+  },
+  {
+   "page": 530,
+   "label": "Homem de jaqueta verde",
+   "text": "Não consigo ver o caminho.",
+   "candidates": []
+  },
+  {
+   "page": 530,
+   "label": "Homem de elmo com chifres",
+   "text": "Isso é intenso. Eles realmente se empenharam no cenário.",
+   "candidates": []
+  },
+  {
+   "page": 534,
+   "label": "Homem de elmo com chifres",
+   "text": "Recuem!",
+   "candidates": []
+  },
+  {
+   "page": 534,
+   "label": "Homem de elmo com chifres",
+   "text": "É um ataque da Erosão!",
+   "candidates": []
+  },
+  {
+   "page": 536,
+   "label": "Homem de elmo com chifres",
+   "text": "Que diabos é isso...!",
+   "candidates": []
+  },
+  {
+   "page": 542,
+   "label": "Figura de cabelo prateado",
+   "text": "S-sim...! Graças a você, Sir Leon.",
+   "candidates": []
+  },
+  {
+   "page": 542,
+   "label": "Mulher de cabelo castanho",
+   "text": "Olhem o céu. Tem algo errado.",
+   "candidates": []
+  },
+  {
+   "page": 547,
+   "label": "Ele",
+   "text": "Pessoal, acho que estamos ferrados.",
+   "candidates": []
+  },
+  {
+   "page": 547,
+   "label": "Ele",
+   "text": "São muito mais deles do que deveria.",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "Homem de bigode",
+   "text": "Como há tantos deles?",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "Mulher de cabelo rosa",
+   "text": "E esses goblins parecem completamente selvagens. Estamos perdidos.",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "Mão de luva preta",
+   "text": "Tudo isso é culpa minha.",
+   "candidates": []
+  },
+  {
+   "page": 551,
+   "label": "Mão de luva preta",
+   "text": "Ainda é cedo para vocês, heróis, encararem essa escuridão.",
+   "candidates": []
+  },
+  {
+   "page": 554,
+   "label": "Ele",
+   "text": "Espera! E você, Sir Leon?!",
+   "candidates": []
+  },
+  {
+   "page": 556,
+   "label": "homem barbudo da direita",
+   "text": "Bem dito, garota elfa!",
+   "candidates": []
+  },
+  {
+   "page": 556,
+   "label": "homem barbudo da direita",
+   "text": "Acha que temos medo desses malditos goblins?",
+   "candidates": []
+  },
+  {
+   "page": 556,
+   "label": "homem barbudo da esquerda",
+   "text": "Vamos lutar!!!",
+   "candidates": []
+  },
+  {
+   "page": 557,
+   "label": "Ele",
+   "text": "Caçadores! Preparem-se para a caçada!",
+   "candidates": []
+  },
+  {
+   "page": 557,
+   "label": "Homem de cabelo vermelho espetado",
+   "text": "Carne de goblin no cardápio hoje à noite!",
+   "candidates": []
+  },
+  {
+   "page": 557,
+   "label": "Arqueiro de capuz",
+   "text": "Vou fazer sopa de batata com goblin!",
+   "candidates": []
+  },
+  {
+   "page": 557,
+   "label": "Homem barbudo de elmo",
+   "text": "E que tal barriga de goblin?",
+   "candidates": []
+  },
+  {
+   "page": 558,
+   "label": "Homem barbudo da direita",
+   "text": "Acham que temos medo de uns goblins?!",
+   "candidates": []
+  },
+  {
+   "page": 560,
+   "label": "Espadachim de manto branco",
+   "text": "Obrigado.",
+   "candidates": []
+  },
+  {
+   "page": 560,
+   "label": "Espadachim de manto branco",
+   "text": "Enquanto vocês não desistirem, heróis...",
+   "candidates": []
+  },
+  {
+   "page": 560,
+   "label": "Espadachim de manto branco",
+   "text": "Vou ficar ao lado de vocês, mesmo que minha alma seja despedaçada.",
+   "candidates": []
+  },
+  {
+   "page": 561,
+   "label": "Homem de cabelo castanho",
+   "text": "Isto é... um buff?!",
+   "candidates": []
+  },
+  {
+   "page": 572,
+   "label": "Ele",
+   "text": "Bloqueiem eles!",
+   "candidates": []
+  },
+  {
+   "page": 572,
+   "label": "Ele",
+   "text": "Segurem a linha, todos!!",
+   "candidates": []
+  },
+  {
+   "page": 574,
+   "label": "Ele",
+   "text": "Urugom!",
+   "candidates": []
+  },
+  {
+   "page": 574,
+   "label": "Ele",
+   "text": "I'M (texto cortado na imagem)",
+   "candidates": []
+  },
+  {
+   "page": 580,
+   "label": "homem loiro de capa roxa",
+   "text": "Eu vou proteger os heróis.",
+   "candidates": [
+    "Leon"
+   ]
+  },
+  {
+   "page": 582,
+   "label": "Ele",
+   "text": "Isso!!!",
+   "candidates": []
+  },
+  {
+   "page": 588,
+   "label": "Homem de cabelo preto preso",
+   "text": "Valhalla.",
+   "candidates": []
+  },
+  {
+   "page": 588,
+   "label": "Homem loiro de olhos amarelos",
+   "text": "Unidade de ataque à distância, pronta para atirar!!!",
+   "candidates": []
+  },
+  {
+   "page": 589,
+   "label": "Ele",
+   "text": "Fogo!!!",
+   "candidates": []
+  },
+  {
+   "page": 589,
+   "label": "Kkari-Dugyeong",
+   "text": "Que belos atributos, caramba.",
+   "candidates": []
+  },
+  {
+   "page": 589,
+   "label": "Walcha-yeong",
+   "text": "É, parece que sim.",
+   "candidates": []
+  },
+  {
+   "page": 590,
+   "label": "Ele",
+   "text": "Abaixem a voz!!!",
+   "candidates": []
+  },
+  {
+   "page": 590,
+   "label": "Homem de roupa preta",
+   "text": "Corte de vento!",
+   "candidates": []
+  },
+  {
+   "page": 590,
+   "label": "Homem de roupa preta",
+   "text": "Míssil mágico!",
+   "candidates": []
+  },
+  {
+   "page": 592,
+   "label": "Homem de cabelo escuro espetado",
+   "text": "Vamos ficar sem mana logo!",
+   "candidates": []
+  },
+  {
+   "page": 592,
+   "label": "Homem de cabelo escuro espetado",
+   "text": "Mesmo assim, não vai ser o bastante.",
+   "candidates": []
+  },
+  {
+   "page": 594,
+   "label": "Homem loiro de chapéu",
+   "text": "Espera, desde que ele começou a tocar... a mana está se gerando ao redor do corpo dele?!",
+   "candidates": []
+  },
+  {
+   "page": 594,
+   "label": "Homem loiro de chapéu",
+   "text": "Tocar restaura a própria vida e a mana dele?!",
+   "candidates": []
+  },
+  {
+   "page": 595,
+   "label": "Homem de cabelo escuro espetado",
+   "text": "Todos, se estiverem com pouca mana, absorvam do bardo romântico!",
+   "candidates": []
+  },
+  {
+   "page": 595,
+   "label": "Homem de cabelo escuro espetado",
+   "text": "Vamos drenar a mana de vocês, então continuem tocando!",
+   "candidates": []
+  },
+  {
+   "page": 595,
+   "label": "Homem de casaco azul",
+   "text": "Oh! Se minha apresentação ajudar, com prazer!",
+   "candidates": []
+  },
+  {
+   "page": 597,
+   "label": "Ele",
+   "text": "Não importa quantos goblins existam, talvez a gente vença!",
+   "candidates": []
+  },
+  {
+   "page": 605,
+   "label": "Mulher loira de armadura dourada",
+   "text": "Eu sou seu oponente!!!",
+   "candidates": []
+  },
+  {
+   "page": 606,
+   "label": "Criatura roxa",
+   "text": "KIIIEEE!!",
+   "candidates": []
+  },
+  {
+   "page": 611,
+   "label": "Criatura roxa",
+   "text": "Kekekeke!!!",
+   "candidates": []
+  },
+  {
+   "page": 613,
+   "label": "Ele",
+   "text": "Como paramos isso?",
+   "candidates": [
+    "Leon"
+   ]
+  },
+  {
+   "page": 613,
+   "label": "Ele",
+   "text": "Se meu palpite estiver certo, deve haver um núcleo no centro.",
+   "candidates": [
+    "Leon"
+   ]
+  },
+  {
+   "page": 613,
+   "label": "Ele",
+   "text": "Vou abrir caminho o máximo que puder, então vocês, heróis, devem...",
+   "candidates": [
+    "Leon"
+   ]
+  },
+  {
+   "page": 615,
+   "label": "Ele",
+   "text": "Excelente!",
+   "candidates": [
+    "Leon"
+   ]
+  },
+  {
+   "page": 615,
+   "label": "Ele",
+   "text": "Vamos juntos!",
+   "candidates": [
+    "Leon"
+   ]
+  },
+  {
+   "page": 619,
+   "label": "Ele",
+   "text": "O caminho está aberto!",
+   "candidates": [
+    "Leon"
+   ]
+  },
+  {
+   "page": 619,
+   "label": "Ele",
+   "text": "Corre!",
+   "candidates": [
+    "Leon"
+   ]
+  },
+  {
+   "page": 620,
+   "label": "Ela",
+   "text": "Haebyeol!",
+   "candidates": [
+    "Heina"
+   ]
+  },
+  {
+   "page": 624,
+   "label": "Ele",
+   "text": "Só continuem correndo para a frente!",
+   "candidates": [
+    "Urugom"
+   ]
+  },
+  {
+   "page": 624,
+   "label": "Ele",
+   "text": "Vamos bloqueá-los com nossos corpos!",
+   "candidates": [
+    "Urugom"
+   ]
+  },
+  {
+   "page": 626,
+   "label": "Ele",
+   "text": "Como ainda sobraram tantos?!",
+   "candidates": []
+  },
+  {
+   "page": 627,
+   "label": "Ele",
+   "text": "Vocês dois!",
+   "candidates": []
+  },
+  {
+   "page": 627,
+   "label": "Ele",
+   "text": "Continuem correndo até o fim!",
+   "candidates": []
+  },
+  {
+   "page": 630,
+   "label": "figura de cabelo amarelo-esverdeado",
+   "text": "Você tem que destruir o núcleo!",
+   "candidates": []
+  },
+  {
+   "page": 632,
+   "label": "Homem barbudo idoso",
+   "text": "Não parem!!",
+   "candidates": []
+  },
+  {
+   "page": 632,
+   "label": "Homem barbudo idoso",
+   "text": "Não podemos deixar os sacrifícios de Leon e dos nossos aliados irem em vão!",
+   "candidates": []
+  },
+  {
+   "page": 632,
+   "label": "Homem de cabelo escuro",
+   "text": "Eu sei, velho!",
+   "candidates": []
+  },
+  {
+   "page": 635,
+   "label": "Ele",
+   "text": "Conseguimos! Destruímos o núcleo!",
+   "candidates": []
+  },
+  {
+   "page": 636,
+   "label": "Figura da espada",
+   "text": "Enfim acabou...!",
+   "candidates": []
+  },
+  {
+   "page": 636,
+   "label": "Figura na energia verde",
+   "text": "Quem disse que você podia decidir quando acabou?",
+   "candidates": []
+  },
+  {
+   "page": 637,
+   "label": "Criatura esquelética",
+   "text": "Insolentes! Agora vão lidar comigo.",
+   "candidates": []
+  },
+  {
+   "page": 647,
+   "label": "Esqueleto de capuz",
+   "text": "Hah. Vocês, insetos, não sabem a hora de desistir.",
+   "candidates": []
+  },
+  {
+   "page": 648,
+   "label": "Esqueleto de capuz",
+   "text": "Acabem com o resto deles.",
+   "candidates": []
+  },
+  {
+   "page": 650,
+   "label": "Voz de homem",
+   "text": "Não é verdade, heróis?",
+   "candidates": []
+  },
+  {
+   "page": 652,
+   "label": "Ele",
+   "text": "Carga!!!",
+   "candidates": [
+    "Leon"
+   ]
+  },
+  {
+   "page": 658,
+   "label": "Loiro de jaqueta azul",
+   "text": "Espera, até quem está assistindo à transmissão pode entrar?!",
+   "candidates": []
+  },
+  {
+   "page": 662,
+   "label": "Voz de homem",
+   "text": "Está queimando o troll!",
+   "candidates": []
+  },
+  {
+   "page": 665,
+   "label": "Ele",
+   "text": "Graças a você, finalmente podemos esperar por um futuro livre deste pesadelo.",
+   "candidates": []
+  },
+  {
+   "page": 665,
+   "label": "Homem barbudo",
+   "text": "Estamos com você!",
+   "candidates": []
+  },
+  {
+   "page": 678,
+   "label": "Ele",
+   "text": "Espera?!",
+   "candidates": []
+  },
+  {
+   "page": 680,
+   "label": "homem de elmo com chifres",
+   "text": "Bwahaha! Voltei à vida!",
+   "candidates": []
+  },
+  {
+   "page": 680,
+   "label": "homem de elmo com chifres",
+   "text": "Eu sabia que não iam simplesmente nos apagar!",
+   "candidates": []
+  },
+  {
+   "page": 680,
+   "label": "Ele",
+   "text": "Caramba, conseguimos sobreviver!",
+   "candidates": []
+  },
+  {
+   "page": 680,
+   "label": "Ele",
+   "text": "Eu voltei.",
+   "candidates": []
+  },
+  {
+   "page": 680,
+   "label": "homem de cabelo verde",
+   "text": "Isso é uma loucura! Eu fui revivido!",
+   "candidates": []
+  },
+  {
+   "page": 681,
+   "label": "homem de cabelo escuro com espada",
+   "text": "Muito obrigado aos espectadores que acompanham a transmissão!",
+   "candidates": []
+  },
+  {
+   "page": 681,
+   "label": "arqueiro de cabelo castanho",
+   "text": "Espero que todos ganhem um link de alma no próximo drop!",
+   "candidates": []
+  },
+  {
+   "page": 683,
+   "label": "Ele",
+   "text": "Vamos nessa!",
+   "candidates": []
+  },
+  {
+   "page": 683,
+   "label": "Ele",
+   "text": "Pela glória de Jin-woo!",
+   "candidates": []
+  },
+  {
+   "page": 684,
+   "label": "Ele",
+   "text": "Atacar!!",
+   "candidates": []
+  },
+  {
+   "page": 684,
+   "label": "Ele",
+   "text": "Defendam Jin-woo a todo custo!!!",
+   "candidates": []
+  },
+  {
+   "page": 687,
+   "label": "Voz de homem",
+   "text": "Todos os cálculos mágicos estão colidindo!",
+   "candidates": []
+  },
+  {
+   "page": 688,
+   "label": "Mago de cabelo branco",
+   "text": "Passamos totalmente do limite de processamento da torre!",
+   "candidates": []
+  },
+  {
+   "page": 688,
+   "label": "Mago de cabelo branco",
+   "text": "As barreiras ilusórias estão desabando!!!",
+   "candidates": []
+  },
+  {
+   "page": 689,
+   "label": "Homem de pele escura",
+   "text": "Convertam a fumaça preta em partículas de luz simples e desliguem os efeitos visuais não essenciais.",
+   "candidates": []
+  },
+  {
+   "page": 689,
+   "label": "Mago de cabelo cinza",
+   "text": "A torre mágica vai explodir! Conectem seus tubos de mana e resolvam os números vocês mesmos!",
+   "candidates": []
+  },
+  {
+   "page": 689,
+   "label": "Mago de capa azul",
+   "text": "Entendido!!!",
+   "candidates": []
+  },
+  {
+   "page": 692,
+   "label": "Cavaleiro de armadura escura",
+   "text": "Urgh!",
+   "candidates": []
+  },
+  {
+   "page": 693,
+   "label": "Mulher de véu dourado",
+   "text": "Levantem-se, heróis!!",
+   "candidates": []
+  },
+  {
+   "page": 694,
+   "label": "Homem de cabelo roxo",
+   "text": "É a bênção da Airi!!!",
+   "candidates": []
+  },
+  {
+   "page": 697,
+   "label": "Esqueleto de capuz",
+   "text": "Como ousam!",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Guerreira de rabo de cavalo",
+   "text": "Aaargh?!",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de cabelo castanho",
+   "text": "Obrigado, santa!!!",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de cabelo castanho",
+   "text": "Esse é o buff da santa? Me sinto incrível! Hehehe!!!",
+   "candidates": []
+  },
+  {
+   "page": 700,
+   "label": "Figura de presas",
+   "text": "Continuem lutando.",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "Figura de véu dourado",
+   "text": "HRAAAAH!",
+   "candidates": []
+  },
+  {
+   "page": 704,
+   "label": "Homem calvo",
+   "text": "Vou usar todos os buffs!!!",
+   "candidates": []
+  },
+  {
+   "page": 704,
+   "label": "Figura de luz dourada",
+   "text": "Derrotem o troll!!!",
+   "candidates": []
+  },
+  {
+   "page": 708,
+   "label": "Figura de capa vermelha",
+   "text": "Está... desaparecendo.",
+   "candidates": []
+  },
+  {
+   "page": 708,
+   "label": "Cavaleiro branco de elmo",
+   "text": "Finalmente!!",
+   "candidates": []
+  },
+  {
+   "page": 709,
+   "label": "Ela",
+   "text": "Derrotamos o troll!!!",
+   "candidates": []
+  },
+  {
+   "page": 709,
+   "label": "Chat do sistema — CHAMPIONMOMO",
+   "text": "Incrível!",
+   "candidates": []
+  },
+  {
+   "page": 709,
+   "label": "Chat do sistema — No Answer",
+   "text": "Isso foi demais!",
+   "candidates": []
+  },
+  {
+   "page": 709,
+   "label": "Chat do sistema — TomTom",
+   "text": "Eu consigo fazer isso também, né? Por favor, me diz que consigo.",
+   "candidates": []
+  },
+  {
+   "page": 709,
+   "label": "Chat do sistema — Pakedmone",
+   "text": "Desculpa, estou mudando minha nacionalidade para Jin-woo.",
+   "candidates": []
+  },
+  {
+   "page": 714,
+   "label": "Ele",
+   "text": "Vou tomar emprestado o poder da luz de todos.",
+   "candidates": []
+  },
+  {
+   "page": 729,
+   "label": "Figura de capuz verde",
+   "text": "Bwahaha! Obrigado, Dark!",
+   "candidates": []
+  },
+  {
+   "page": 730,
+   "label": "Ele",
+   "text": "Só espere, Leon!",
+   "candidates": []
+  },
+  {
+   "page": 737,
+   "label": "Homem de camisa verde",
+   "text": "Aaah! O Soul Link está no ar!",
+   "candidates": []
+  },
+  {
+   "page": 737,
+   "label": "Homem de camiseta branca",
+   "text": "Preciso chegar à Coreia agora!",
+   "candidates": []
+  },
+  {
+   "page": 745,
+   "label": "Homem de terno escuro",
+   "text": "Falta uma hora para a manutenção do servidor.",
+   "candidates": []
+  },
+  {
+   "page": 746,
+   "label": "Voz de homem",
+   "text": "A praça de eventos está movimentada, chefe.",
+   "candidates": []
+  },
+  {
+   "page": 746,
+   "label": "Homem de robe branco",
+   "text": "Isso porque, quando a manutenção começar, eles não vão conseguir entrar por uma semana.",
+   "candidates": []
+  },
+  {
+   "page": 747,
+   "label": "Chefe de terno azul",
+   "text": "...quanto vou sentir falta disso.",
+   "candidates": []
+  },
+  {
+   "page": 747,
+   "label": "Chefe de terno azul",
+   "text": "Todo mundo se esforçou muito durante o período de acesso antecipado.",
+   "candidates": []
+  },
+  {
+   "page": 747,
+   "label": "Chefe de terno azul",
+   "text": "Um bônus especial será pago hoje.",
+   "candidates": []
+  },
+  {
+   "page": 747,
+   "label": "Chefe de terno azul",
+   "text": "Estou ansioso para trabalhar com todos vocês daqui para frente.",
+   "candidates": []
+  },
+  {
+   "page": 747,
+   "label": "Funcionário de camisa clara",
+   "text": "Uau, viva o chefe!",
+   "candidates": []
+  },
+  {
+   "page": 748,
+   "label": "Chefe de terno azul",
+   "text": "Então deixo o embrulho com você, diretor.",
+   "candidates": []
+  },
+  {
+   "page": 748,
+   "label": "Chefe de terno azul",
+   "text": "Estou indo para o laboratório.",
+   "candidates": []
+  },
+  {
+   "page": 749,
+   "label": "Mulher de cabelo branco",
+   "text": "Heina, estou no nível 13 agora!",
+   "candidates": []
+  },
+  {
+   "page": 750,
+   "label": "Garota de cabelo castanho",
+   "text": "Eek~ fui repreendida pela Heina!",
+   "candidates": []
+  },
+  {
+   "page": 750,
+   "label": "Homem loiro de cruz no pescoço",
+   "text": "Airi! Quando voltarmos, podemos vir brincar na igreja?",
+   "candidates": []
+  },
+  {
+   "page": 751,
+   "label": "Figura de véu vista de cima",
+   "text": "Ahh, vou pensar na Airi dia e noite.",
+   "candidates": []
+  },
+  {
+   "page": 752,
+   "label": "Homem de mohawk vermelho",
+   "text": "Tia, prova um pouco disso.",
+   "candidates": []
+  },
+  {
+   "page": 752,
+   "label": "Homem barbudo",
+   "text": "Já ouviu falar? Tampa de caldeirão... não, barriga de porco-escudo!",
+   "candidates": []
+  },
+  {
+   "page": 752,
+   "label": "Mulher loira de chapéu vermelho",
+   "text": "Oh! Está com um cheiro muito bom!",
+   "candidates": []
+  },
+  {
+   "page": 752,
+   "label": "Homem de cabelo preto",
+   "text": "Vamos ver...",
+   "candidates": []
+  },
+  {
+   "page": 753,
+   "label": "Mulher loira de chapéu vermelho",
+   "text": "Nossa! É um sabor que não existia em Ebent!",
+   "candidates": []
+  },
+  {
+   "page": 753,
+   "label": "Mulher loira de chapéu vermelho",
+   "text": "Crocante por fora, macia e mastigável por dentro!",
+   "candidates": []
+  },
+  {
+   "page": 753,
+   "label": "Mulher loira de chapéu vermelho",
+   "text": "Pensar que só grelhar carne de porco daria um sabor tão profundo?!",
+   "candidates": []
+  },
+  {
+   "page": 755,
+   "label": "Herói de armadura verde",
+   "text": "Leon!!",
+   "candidates": []
+  },
+  {
+   "page": 756,
+   "label": "Herói de cabelo castanho",
+   "text": "Por favor, lembrem-se de nós!",
+   "candidates": []
+  },
+  {
+   "page": 756,
+   "label": "Herói de cabelo azul",
+   "text": "Voltaremos logo!!!",
+   "candidates": []
+  },
+  {
+   "page": 757,
+   "label": "Homem de casaco cinza",
+   "text": "Não disseram que não haveria reinício mesmo depois do fim do acesso antecipado?",
+   "candidates": []
+  },
+  {
+   "page": 758,
+   "label": "Homem de casaco cinza",
+   "text": "Isso é catarro escorrendo dos seus olhos?",
+   "candidates": []
+  },
+  {
+   "page": 759,
+   "label": "Mulher de cabelo verde",
+   "text": "Mandei um pedido de amizade, nos vemos no lançamento oficial!",
+   "candidates": []
+  },
+  {
+   "page": 759,
+   "label": "Homem de armadura marrom",
+   "text": "Sim! Eu entro em contato assim que eu logar.",
+   "candidates": []
+  },
+  {
+   "page": 759,
+   "label": "Voz de homem",
+   "text": "Ah, como vou aguentar uma semana? Não quero sair do jogo.",
+   "candidates": []
+  },
+  {
+   "page": 763,
+   "label": "figura de robe branco",
+   "text": "Parece estranho com tudo tão quieto. Já foi assim, porém...",
+   "candidates": []
+  },
+  {
+   "page": 771,
+   "label": "Mulher loira sorridente",
+   "text": "Kekeuk... em vez de reformar, que tal destruir tudo de uma vez?",
+   "candidates": []
+  },
+  {
+   "page": 772,
+   "label": "Mulher de cabelo castanho",
+   "text": "Podemos queimar Ebent e destruí-la por completo.",
+   "candidates": []
+  },
+  {
+   "page": 772,
+   "label": "Mulher de cabelo castanho",
+   "text": "Depois, podemos mobilizar os heróis para o trabalho de construção, certo?",
+   "candidates": []
+  },
+  {
+   "page": 773,
+   "label": "Mulher de boina vermelha",
+   "text": "Se um morador de Ebent morrer ali, o efeito seria multiplicado!",
+   "candidates": []
+  },
+  {
+   "page": 774,
+   "label": "Mulher de boina vermelha",
+   "text": "Por exemplo, e se a Heina morresse?",
+   "candidates": []
+  },
+  {
+   "page": 774,
+   "label": "Mulher de boina vermelha",
+   "text": "Ou e se eu lutasse até o fim para proteger a Guilda de Aventureiros e morresse?",
+   "candidates": []
+  },
+  {
+   "page": 777,
+   "label": "Elfa de vestido branco",
+   "text": "Não, vai ficar absolutamente bem.",
+   "candidates": []
+  },
+  {
+   "page": 780,
+   "label": "Figura de capa azul",
+   "text": "Enfim, quantas camadas de barreira existem? As defesas dela continuam de ferro, como sempre.",
+   "candidates": []
+  },
+  {
+   "page": 784,
+   "label": "Ele",
+   "text": "Espera, eu vim porque tenho algo a dizer.",
+   "candidates": [
+    "Leon"
+   ]
+  },
+  {
+   "page": 786,
+   "label": "Mago de capa azul",
+   "text": "Droga, eu sabia que ia acabar assim!",
+   "candidates": []
+  },
+  {
+   "page": 786,
+   "label": "Figura de cabelo azulado",
+   "text": "Não tem jeito!",
+   "candidates": []
+  },
+  {
+   "page": 786,
+   "label": "Figura de cabelo azulado",
+   "text": "Não tenho escolha a não ser revidar um pouco!",
+   "candidates": []
+  },
+  {
+   "page": 787,
+   "label": "Figura de armadura azul",
+   "text": "Tudo bem, manda ver!",
+   "candidates": []
+  },
+  {
+   "page": 790,
+   "label": "Figura na chama roxa",
+   "text": "Você disse que queria conversar?",
+   "candidates": [
+    "Helbi"
+   ]
+  },
+  {
+   "page": 790,
+   "label": "Figura de armadura escura",
+   "text": "Então uma forma humana seria mais confortável.",
+   "candidates": []
+  },
+  {
+   "page": 801,
+   "label": "Mulher de cabelo escuro",
+   "text": "Acho que aquele homem era o Papa.",
+   "candidates": []
+  },
+  {
+   "page": 804,
+   "label": "Mulher de roupa roxa",
+   "text": "E assim, tudo o que ele possuía tornou-se meu.",
+   "candidates": []
+  },
+  {
+   "page": 804,
+   "label": "Mulher de roupa roxa",
+   "text": "Este templo também foi recuperado naquela época,",
+   "candidates": []
+  },
+  {
+   "page": 804,
+   "label": "Mulher de roupa roxa",
+   "text": "junto com tudo o que pertencia a todos esses heróis de Jin-woo.",
+   "candidates": []
+  },
+  {
+   "page": 805,
+   "label": "Mulher de roupa roxa",
+   "text": "Os humanos são completamente, totalmente vis.",
+   "candidates": []
+  },
+  {
+   "page": 805,
+   "label": "Mulher de roupa roxa",
+   "text": "Passei minha vida provando essa verdade simples.",
+   "candidates": []
+  },
+  {
+   "page": 805,
+   "label": "Mulher de roupa roxa",
+   "text": "Que visão magnífica é esta.",
+   "candidates": []
+  },
+  {
+   "page": 810,
+   "label": "Velho de cabelo branco",
+   "text": "Nem você encontraria saída, morrendo milhares e dezenas de milhares de vezes só para suportar.",
+   "candidates": []
+  },
+  {
+   "page": 810,
+   "label": "Velho de cabelo branco",
+   "text": "E mesmo assim você acredita que um herói patético pode salvar Arsillan?",
+   "candidates": []
+  },
+  {
+   "page": 811,
+   "label": "Ele",
+   "text": "Hella é uma existência extremamente alienígena, mesmo dentro de Jin-woo.",
+   "candidates": []
+  },
+  {
+   "page": 811,
+   "label": "Ele",
+   "text": "Quanto tempo ela deve sofrer antes de ser consumida e corrompida pela Erosão?",
+   "candidates": []
+  },
+  {
+   "page": 811,
+   "label": "Ele",
+   "text": "Deve levar uma eternidade.",
+   "candidates": []
+  },
+  {
+   "page": 836,
+   "label": "Voz de homem",
+   "text": "Você está mentindo, né? Está blefando?!",
+   "candidates": []
+  },
+  {
+   "page": 836,
+   "label": "Voz de homem",
+   "text": "Até a Ella só deu conta de três, como você poderia...",
+   "candidates": []
+  },
+  {
+   "page": 845,
+   "label": "Homem do celular",
+   "text": "Uau! O...",
+   "candidates": []
+  },
+  {
+   "page": 845,
+   "label": "Homem do celular",
+   "text": "Bom, eles ainda nem chegam perto da beleza da Tia e da Heina.",
+   "candidates": []
+  },
+  {
+   "page": 849,
+   "label": "Homem de camisa xadrez",
+   "text": "Espera, é aquilo?",
+   "candidates": []
+  },
+  {
+   "page": 850,
+   "label": "Homem de terno da direita",
+   "text": "Um papelão do Leon!",
+   "candidates": []
+  },
+  {
+   "page": 850,
+   "label": "Homem de terno da esquerda",
+   "text": "A popularidade dele é absurda.",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Homem de moletom verde",
+   "text": "Por favor...",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Homem de moletom verde",
+   "text": "Por favor, faça eu ganhar um Soul Link no sorteio.",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Homem de óculos",
+   "text": "Estão rezando para um papelão?!",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Mulher de cabelo castanho",
+   "text": "Vocês ouviram?",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Mulher de cabelo castanho",
+   "text": "Até o chairman Woon-sung parou para rezar aqui.",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Homem de camisa xadrez",
+   "text": "Por que o chairman faria isso?",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Homem de jaqueta escura",
+   "text": "Quem sabe? Talvez ele também seja jogador de Jin-woo.",
+   "candidates": []
+  },
+  {
+   "page": 854,
+   "label": "Homem de camisa xadrez",
+   "text": "Ofereço minha gratidão de longe também, ó Senhor da Criação.",
+   "candidates": []
+  },
+  {
+   "page": 854,
+   "label": "Ele",
+   "text": "Certo, o showcase começa em breve; vamos para o salão de eventos.",
+   "candidates": []
+  },
+  {
+   "page": 861,
+   "label": "Vocalista de casaco verde",
+   "text": "Obrigado, Oseong!",
+   "candidates": []
+  },
+  {
+   "page": 861,
+   "label": "Vocalista de casaco verde",
+   "text": "Obrigado, Coreia!!",
+   "candidates": []
+  },
+  {
+   "page": 861,
+   "label": "Vocalista de casaco verde",
+   "text": "Obrigado, Arsillan!!!",
+   "candidates": []
+  },
+  {
+   "page": 868,
+   "label": "Voz de homem",
+   "text": "vamos lançar nossa primeira filial piloto no começo do ano e expandir para mais locais depois.",
+   "candidates": []
+  },
+  {
+   "page": 868,
+   "label": "Homem de jaqueta azul",
+   "text": "Isso! Minhas próximas férias são na sala de Soul Link!",
+   "candidates": []
+  },
+  {
+   "page": 868,
+   "label": "Voz de homem",
+   "text": "Por que ainda se dar ao trabalho de reservar voo? Rs.",
+   "candidates": []
+  },
+  {
+   "page": 869,
+   "label": "Voz de homem",
+   "text": "O que foi isso?",
+   "candidates": []
+  },
+  {
+   "page": 869,
+   "label": "Voz de homem",
+   "text": "Algo deu errado?",
+   "candidates": []
+  },
+  {
+   "page": 870,
+   "label": "Voz de homem",
+   "text": "É o CEO da FS Games, Jin-woo!",
+   "candidates": []
+  },
+  {
+   "page": 874,
+   "label": "Homem de faixa",
+   "text": "Tudo bem! Esperamos o tempo que for preciso!!!",
+   "candidates": []
+  },
+  {
+   "page": 877,
+   "label": "Homem de terno",
+   "text": "As coisas acabaram assim por causa das suas escolhas! A FS Games não fez nada de errado!",
+   "candidates": []
+  },
+  {
+   "page": 879,
+   "label": "Mulher de cabelo branco",
+   "text": "Aaah, homens-fera?!",
+   "candidates": []
+  },
+  {
+   "page": 879,
+   "label": "Mulher de cabelo branco",
+   "text": "Orelhas de gato!!",
+   "candidates": []
+  },
+  {
+   "page": 879,
+   "label": "Voz de homem",
+   "text": "Fiquem atentos para descobrir as outras vilas também.",
+   "candidates": []
+  },
+  {
+   "page": 879,
+   "label": "Voz de homem",
+   "text": "Elas vão oferecer uma experiência realmente especial.",
+   "candidates": []
+  },
+  {
+   "page": 879,
+   "label": "Mulher loira",
+   "text": "É isso!",
+   "candidates": []
+  },
+  {
+   "page": 879,
+   "label": "Mulher de cabelo preto longo",
+   "text": "Agora sim é fantasia de verdade!",
+   "candidates": []
+  },
+  {
+   "page": 882,
+   "label": "Voz de homem",
+   "text": "Esperamos que vocês cresçam nas aventuras e, no fim, salvem Arsillan.",
+   "candidates": []
+  },
+  {
+   "page": 884,
+   "label": "Ele",
+   "text": "Ó misericordioso Deus da criação!",
+   "candidates": []
+  },
+  {
+   "page": 886,
+   "label": "Ele",
+   "text": "Por favor, pare de causar problemas e apenas complete suas missões com diligência.",
+   "candidates": []
+  },
+  {
+   "page": 888,
+   "label": "Ele",
+   "text": "Capitã da guarda, você tem algo a dizer aos heróis?",
+   "candidates": []
+  },
+  {
+   "page": 888,
+   "label": "Ele",
+   "text": "Oh, isso é um pouco intimidador.",
+   "candidates": []
+  },
+  {
+   "page": 892,
+   "label": "Ele",
+   "text": "Vou verificar isso pessoalmente!",
+   "candidates": [
+    "Leon"
+   ]
+  },
+  {
+   "page": 893,
+   "label": "homem de cabelo ruivo",
+   "text": "Preciso ir para Ebent agora!",
+   "candidates": []
+  },
+  {
+   "page": 893,
+   "label": "homem de suéter amarelo",
+   "text": "Me deixem entrar!",
+   "candidates": []
+  },
+  {
+   "page": 913,
+   "label": "Rapaz de cabelo azul",
+   "text": "Finalmente estou em Jin-woo!!!",
+   "candidates": []
+  },
+  {
+   "page": 915,
+   "label": "Homem de cabelo branco",
+   "text": "Ah, achei um coelho logo à frente!",
+   "candidates": []
+  },
+  {
+   "page": 915,
+   "label": "Homem de cabelo branco",
+   "text": "Você será a primeira vítima da minha espada mágica!",
+   "candidates": []
+  },
+  {
+   "page": 917,
+   "label": "Mulher de cabelo preto",
+   "text": "O herói morreu?!",
+   "candidates": []
+  },
+  {
+   "page": 919,
+   "label": "Homem de cabelo branco",
+   "text": "Ah, isso é difícil.",
+   "candidates": []
+  },
+  {
+   "page": 919,
+   "label": "Homem de cabelo roxo",
+   "text": "Cara, você precisa pegar seu equipamento inicial na vila primeiro.",
+   "candidates": []
+  },
+  {
+   "page": 919,
+   "label": "Homem de cabelo branco",
+   "text": "O coelho chifrudo é absurdamente forte.",
+   "candidates": []
+  },
+  {
+   "page": 919,
+   "label": "Homem de casaco marrom",
+   "text": "Eu aprendi algumas artes marciais, mas isso ainda não é fácil.",
+   "candidates": []
+  },
+  {
+   "page": 919,
+   "label": "Homem de cabelo roxo",
+   "text": "Os vanguardas não são reverenciados à toa. São veteranos de verdade.",
+   "candidates": []
+  },
+  {
+   "page": 920,
+   "label": "Ele",
+   "text": "Essas almas de heróis...",
+   "candidates": []
+  },
+  {
+   "page": 920,
+   "label": "Ele",
+   "text": "São diferentes dos nativos de Jin-woo.",
+   "candidates": []
+  },
+  {
+   "page": 933,
+   "label": "Mural da loja de moedas de platina",
+   "text": "Surin (Lunati): 132 tiaras de orelha de lobo, 164 de coelho e 154 de gato esgotaram.",
+   "candidates": []
+  },
+  {
+   "page": 952,
+   "label": "Ele",
+   "text": "Saímos tarde! O grupo de avanço chegou há séculos!",
+   "candidates": []
+  },
+  {
+   "page": 961,
+   "label": "Homem barbudo de elmo",
+   "text": "Ei, ei! Para com isso! Você está fazendo ela chorar!",
+   "candidates": []
+  },
+  {
+   "page": 961,
+   "label": "Homem barbudo de elmo",
+   "text": "Quer isso?",
+   "candidates": []
+  },
+  {
+   "page": 962,
+   "label": "Homem barbudo de elmo",
+   "text": "Toma, pega isso!",
+   "candidates": []
+  },
+  {
+   "page": 962,
+   "label": "Homem barbudo de elmo",
+   "text": "Isso! Sua voz também é fofa, ehehe.",
+   "candidates": []
+  },
+  {
+   "page": 969,
+   "label": "Homem de vermelho",
+   "text": "Pensando bem, os humanos de Jin-woo...",
+   "candidates": []
+  },
+  {
+   "page": 969,
+   "label": "Homem de vermelho",
+   "text": "...sempre discriminaram muito os sub-humanos.",
+   "candidates": []
+  },
+  {
+   "page": 972,
+   "label": "Mulher loira de toga",
+   "text": "Uwaang~ Helbi!",
+   "candidates": []
+  },
+  {
+   "page": 975,
+   "label": "Ele",
+   "text": "Olha, eles estão se dando muito bem, não estão?",
+   "candidates": [
+    "Jin-woo"
+   ]
+  },
+  {
+   "page": 982,
+   "label": "Mulher de cabelo laranja",
+   "text": "Você tem mantido a guarda direitinho?",
+   "candidates": []
+  },
+  {
+   "page": 982,
+   "label": "Mulher de cabelo laranja",
+   "text": "Não tem nada de especial. Pode pegar.",
+   "candidates": []
+  },
+  {
+   "page": 983,
+   "label": "Mulher de cabelo laranja",
+   "text": "Bom, mais ou menos isso.",
+   "candidates": []
+  },
+  {
+   "page": 987,
+   "label": "Ela",
+   "text": "O que é isso?",
+   "candidates": []
+  },
+  {
+   "page": 992,
+   "label": "Homem de armadura escura",
+   "text": "Ataque inimigo!!",
+   "candidates": []
+  },
+  {
+   "page": 993,
+   "label": "Homem loiro de armadura",
+   "text": "Um Cavaleiro da Morte apareceu!!",
+   "candidates": []
+  },
+  {
+   "page": 993,
+   "label": "Homem loiro de armadura",
+   "text": "Bloqueiem todos os portões!!",
+   "candidates": []
+  },
+  {
+   "page": 994,
+   "label": "Homem loiro de armadura",
+   "text": "Ei! Entrem logo!",
+   "candidates": []
+  },
+  {
+   "page": 994,
+   "label": "Homem loiro de armadura",
+   "text": "Droga, espera! Este javali...!",
+   "candidates": []
+  },
+  {
+   "page": 997,
+   "label": "guarda",
+   "text": "Não! O Hans vai ficar sozinho!",
+   "candidates": []
+  },
+  {
+   "page": 998,
+   "label": "Ele",
+   "text": "Hans!!!",
+   "candidates": []
+  }
+ ]
+}

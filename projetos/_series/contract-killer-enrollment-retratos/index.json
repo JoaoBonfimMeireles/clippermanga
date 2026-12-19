@@ -9,24 +9,62 @@
   "name": "Kang-min",
   "file": "kangmin.jpg",
   "score": 8,
-  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8"
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8",
+  "v": 2
  },
  "hayeon": {
   "name": "Ha-yeon",
   "file": "hayeon.jpg",
   "score": 7,
-  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8"
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8",
+  "v": 2
  },
  "hyeonsu": {
   "name": "Hyeon-su",
   "file": "hyeonsu.jpg",
-  "score": 6,
-  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8"
+  "score": 8,
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8",
+  "v": 2
  },
  "altofalante": {
   "name": "Alto-falante",
   "file": "altofalante.jpg",
   "score": 8,
   "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8"
+ },
+ "seolah": {
+  "name": "Seol-ah",
+  "file": "seolah.jpg",
+  "score": 8,
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8",
+  "v": 2
+ },
+ "yongsu": {
+  "name": "Yong-su",
+  "file": "yongsu.jpg",
+  "score": 6,
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8",
+  "v": 2
+ },
+ "jihun": {
+  "name": "Ji-hun",
+  "file": "jihun.jpg",
+  "score": 8,
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8",
+  "v": 2
+ },
+ "daniel": {
+  "name": "Daniel",
+  "file": "daniel.jpg",
+  "score": 7,
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8",
+  "v": 2
+ },
+ "veterana": {
+  "name": "Veterana",
+  "file": "veterana.jpg",
+  "score": 8,
+  "from": "b2cc07a2-a4af-45f6-9549-663cb4f1efa8",
+  "v": 2
  }
 }

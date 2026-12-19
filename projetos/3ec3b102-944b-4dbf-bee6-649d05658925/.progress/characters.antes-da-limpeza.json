@@ -1,0 +1,51 @@
+[
+ {
+  "name": "Hyun-yul",
+  "look": "Cabelo preto longo preso em rabo, terno escuro, gravata preta, expressão apática",
+  "guide": "Visto só em close (img. 11): cabelo preto-escuro e desgrenhado, franja caindo no rosto, olhos claros arregalados, olhar sombrio, rosto jovem e magro. Terno escuro, camisa branca e gravata preta (podem mudar). O rabo de cabelo da ficha não aparece nos quadros; não confie nele para reconhecê-lo. Nunca visto de costas nem de corpo inteiro."
+ },
+ {
+  "name": "Shin Dae-ho",
+  "look": "Cabelo curto escuro, terno vinho, gravata preta, gerente",
+  "guide": "Homem de cabelo curto, escuro e bagunçado, barba curta por fazer, rosto sempre ensanguentado. Tem canetas/objetos pretos espetados na cabeça, o que o identifica. Camisa branca de gola aberta, corrente dourada no pescoço e paletó verde-oliva escuro (pode mudar). Aparece gritando ou ferido. Não confundir com Do-jin, que também tem barba."
+ },
+ {
+  "name": "Hae-ryeon",
+  "look": "Mulher de cabelo loiro longo ondulado, terno escuro com cinto; líder da Equipe 3",
+  "guide": "Mulher de cabelo loiro longo e ondulado, repartido ao meio, até a cintura; olhos dourados/castanho-claros, rosto fino e adulto. Uniforme verde-acinzentado estilo militar, com ombreiras e frisos brancos, camisa branca e gravata preta (podem mudar). De costas, o cabelo loiro longo a identifica. Aparece com Ju-hyeon e Do-jin. Cuidado: Ju-hyeon é mais baixa e tem cabelo roxo."
+ },
+ {
+  "name": "Do-jin",
+  "look": "Homem grande, barba castanha, cabelo grisalho para trás, terno escuro; líder da Equipe 2",
+  "guide": "Homem grande, alto e robusto, com barba escura. Nos quadros de corredor (img. 10 e 15) usa roupa toda preta e o cabelo parece escuro, não grisalho. Costuma apontar o dedo e falar alto. Anda com Hae-ryeon e Ju-hyeon, e é bem maior que as duas. Pode ser confundido com Dae-ho pela barba, mas Do-jin não tem sangue nem canetas na cabeça. Rosto nítido ainda não visto."
+ },
+ {
+  "name": "Ju-hyeon",
+  "look": "Mulher de cabelo roxo ondulado em rabo, terno escuro, corrente na cintura; líder da Equipe 7",
+  "guide": "Mulher de cabelo liso lilás-acinzentado em rabo alto de lado, olhos cinza, expressão irritada ou debochada. Mais baixa que Hae-ryeon e Do-jin. Jaqueta verde de uniforme com frisos brancos, cinto preto com corrente na cintura (podem mudar). Costuma cruzar os braços. Caminha ao lado de Do-jin e Hae-ryeon. Diferencie de Hae-ryeon pelo cabelo roxo e pela corrente."
+ },
+ {
+  "name": "Baek Sinwoo",
+  "look": "homem de costas, cabelo castanho escuro, terno preto (pág. 4-5)"
+ },
+ {
+  "name": "Kim Namhun",
+  "look": "homem de costas à esquerda, uniforme escuro, cabelo curto; líder da Equipe 5"
+ },
+ {
+  "name": "Chu Na-yun",
+  "look": "não aparece nestas páginas; citada em fala"
+ },
+ {
+  "name": "Lee Jeongmin",
+  "look": "médico de óculos, cabelo castanho, jaleco branco, estetoscópio"
+ },
+ {
+  "name": "Ji-hwan",
+  "look": "cabelo branco cacheado, terno escuro com gola, gravata preta; placa 'Team 3'"
+ },
+ {
+  "name": "Instrutor",
+  "look": "homem de terno marrom em pé (pág.1); de óculos, cabelo loiro e terno escuro em outra cena"
+ }
+]

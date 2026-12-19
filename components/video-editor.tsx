@@ -18,6 +18,7 @@ import { fmtClock, fmtDuration } from '@/lib/duration';
 import { Preview, pageUrl } from './preview';
 import { LastRenderInfo } from './last-render';
 import { PaidAsk } from './paid-ask';
+import { PauseButton } from './pause-button';
 
 const parseTime = (v: string) => {
   const m = v.trim().replace(',', '.').match(/^(\d+):(\d+(?:\.\d+)?)$/);
@@ -525,7 +526,7 @@ export function VideoEditor({ id }: { id: string }) {
     };
   }, [p === null]);
 
-  // atalhos (teclas trocáveis na tela /comandos); Ctrl+Z/Ctrl+Y são fixos
+  // atalhos (teclas trocáveis na tela /comandos); Ctrl+Y / Ctrl+Shift+Z (refazer) são fixos
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
@@ -545,7 +546,7 @@ export function VideoEditor({ id }: { id: string }) {
         redo();
         return;
       }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      if (cmd === 'undo' && !(e.altKey && code !== 'Alt') && !(e.shiftKey && code !== 'Shift')) {
         e.preventDefault();
         undo();
         return;
@@ -707,6 +708,16 @@ export function VideoEditor({ id }: { id: string }) {
     syncBgm(time);
   }, [p?.bgm, bgmTracks, total, time]);
 
+  // páginas das partes vizinhas já baixadas: passar para a próxima desenha na hora
+  useEffect(() => {
+    if (!p) return;
+    const byId = new Map(p.pages.map((x) => [x.id, x]));
+    for (const s of p.shots.slice(Math.max(0, sel - 2), sel + 6))
+      for (const v of [s, ...(s.extra ?? [])]) {
+        const page = byId.get(v.pageId ?? s.pageId);
+        if (page) new Image().src = pageUrl(p.id, page);
+      }
+  }, [p, sel]);
   if (!p) return <p className="p-4 text-muted-foreground">Carregando…</p>;
   const shot = p.shots[sel];
   const item = items[sel];
@@ -875,8 +886,10 @@ export function VideoEditor({ id }: { id: string }) {
     setSel(j);
   };
   const remove = () => {
+    const spoken = !!p.shots[sel]?.text.trim() && !p.shots[sel]?.hook;
     edit((d) => d.shots.splice(sel, 1));
     setSel((s) => Math.max(0, Math.min(s, p.shots.length - 2)));
+    if (spoken) setErr('Parte apagada: no próximo render a IA ajusta as falas em volta para a história não pular.');
   };
   deleteRef.current = remove; // tecla Delete apaga a parte selecionada
   const duplicate = () => edit((d) => d.shots.splice(sel + 1, 0, { ...d.shots[sel], id: newId(), text: '', audioCuts: undefined, duration: 2 }));
@@ -901,7 +914,7 @@ export function VideoEditor({ id }: { id: string }) {
   // partes só com imagem, sem fala nenhuma
   const silentCount = p.shots.filter((s) => !s.text.trim()).length;
   const removeSilent = () => {
-    if (!silentCount || !confirm(`Excluir ${silentCount} parte(s) que estão só com imagem, sem fala? Dá para desfazer com Ctrl+Z.`)) return;
+    if (!silentCount || !confirm(`Excluir ${silentCount} parte(s) que estão só com imagem, sem fala? Dá para desfazer com ${keyOf('undo')}.`)) return;
     const keepSel = p.shots[sel];
     edit((d) => (d.shots = d.shots.filter((s) => s.text.trim())));
     const rest = p.shots.filter((s) => s.text.trim());
@@ -970,7 +983,7 @@ export function VideoEditor({ id }: { id: string }) {
     });
     setSel(Math.max(0, Math.min(at(a), p.shots.length - 1 - drop.size)));
     setAiTo(a);
-    setErr(`Trecho ${fmt(a)}–${fmt(b)} apagado: ${drop.size} parte(s) inteira(s) e ${partial.length} cortada(s) nas pontas. Vale no próximo render (Ctrl+Z desfaz).`);
+    setErr(`Trecho ${fmt(a)}–${fmt(b)} apagado: ${drop.size} parte(s) inteira(s) e ${partial.length} cortada(s) nas pontas. Vale no próximo render (${keyOf('undo')} desfaz).`);
   };
 
   // janela visível da linha do tempo
@@ -1157,7 +1170,7 @@ export function VideoEditor({ id }: { id: string }) {
             </>
           );
         })()}
-        <button className="btn" onClick={undo} disabled={!history.current.length} title="Ctrl+Z">
+        <button className="btn" onClick={undo} disabled={!history.current.length} title={keyOf('undo')}>
           ↶ Desfazer
         </button>
         <button className="btn" onClick={redo} disabled={!future.current.length} title="Ctrl+Y">
@@ -1201,7 +1214,7 @@ export function VideoEditor({ id }: { id: string }) {
         <div className={`rounded-lg border p-2 text-xs ${lastJob.status === 'error' ? 'border-destructive' : lastJob.status === 'done' ? 'border-emerald-500' : 'border-primary'}`}>
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-medium">
-              {lastJob.status === 'running' ? `⏳ ${KIND[lastJob.kind] ?? lastJob.kind}` : lastJob.status === 'done' ? '✅ Pronto' : '⚠ Falhou'}: {lastJob.message}
+              {lastJob.status === 'running' ? `${lastJob.pausedAt ? '⏸ Pausado:' : '⏳'} ${KIND[lastJob.kind] ?? lastJob.kind}` : lastJob.status === 'done' ? '✅ Pronto' : '⚠ Falhou'}: {lastJob.message}
             </span>
             <PaidAsk job={lastJob} projectId={id} />
             <span className="font-mono">{Math.round(lastJob.progress * 100)}%{jobEta(lastJob) ? ` · ${jobEta(lastJob)}` : ''}</span>
@@ -1210,6 +1223,7 @@ export function VideoEditor({ id }: { id: string }) {
                 ⚡ {quotaText(lastJob.quotaUsed ?? quotaFromLogs(lastJob.logs) ?? 0)}{lastJob.quotaUsed === undefined ? ' (estimado)' : ''} do plano
               </span>
             )}
+            <PauseButton projectId={id} job={lastJob} />
             {lastJob.status === 'running' && (
               <button className="btn px-2 py-0.5 text-xs" onClick={() => fetch(`/api/projects/${id}/jobs?job=${lastJob.id}`, { method: 'DELETE' })}>
                 Cancelar
@@ -1723,12 +1737,14 @@ export function VideoEditor({ id }: { id: string }) {
                     }}
                   />
                 )}
-                {shot && !playing && adjusting && (
+                {/* PARADO, a tela é sempre desenhada a partir da parte selecionada (página + recorte), nunca do quadro do vídeo:
+                    num vídeo de horas o salto demora e o quadro antigo ficava na tela enquanto os ajustes iam para outra parte */}
+                {shot && !playing && (
                   <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black">
                     <div style={{ width: Math.min(stageSize.w, stageSize.h * (p.format === 'vertical' ? 9 / 16 : 16 / 9)) }}>
-                      <Preview projectId={p.id} format={p.format} shots={viewIdx > 0 && curView ? p.shots.map((x, j) => (j === sel ? { ...x, ...curView } : x)) : p.shots} pages={p.pages} selected={sel} onSelect={setSel} subtitles={!!p.subtitles} onEditShot={patchView} hideControls />
+                      <Preview projectId={p.id} format={p.format} shots={viewIdx > 0 && curView ? p.shots.map((x, j) => (j === sel ? { ...x, ...curView } : x)) : p.shots} pages={p.pages} selected={sel} onSelect={setSel} subtitles={!!p.subtitles} hideControls />
                     </div>
-                    <p className="absolute bottom-1 rounded bg-black/70 px-2 py-0.5 text-[11px] text-amber-300">✋ Ajustando a parte {sel + 1}: arraste para mover · Ctrl + rolagem: zoom · Shift + rolagem: recorte mais alto · Alt + rolagem: mais largo · clique ou ▶ Tocar volta ao vídeo</p>
+                    {adjusting && <p className="absolute bottom-1 rounded bg-black/70 px-2 py-0.5 text-[11px] text-amber-300">✋ Ajustando a parte {sel + 1}: arraste para mover · Ctrl + rolagem: zoom · Shift + rolagem: recorte mais alto · Alt + rolagem: mais largo · clique ou ▶ Tocar volta ao vídeo</p>}
                   </div>
                 )}
                 {shot?.newImage && !playing && (
@@ -1784,7 +1800,7 @@ export function VideoEditor({ id }: { id: string }) {
                   </button>
                 ))}
               </div>
-              <p className="mt-1 text-[11px] text-muted-foreground">Prévia com as edições (cortes, partes apagadas, velocidade) sobre o último render; partes novas só aparecem depois de renderizar.</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">Parado: a imagem é montada na hora, da parte selecionada. Tocando: o último render com as edições (cortes, partes apagadas, velocidade).</p>
             </>
           ) : (
             <p className="m-auto text-muted-foreground">Ainda não renderizado: clique em Renderizar vídeo.</p>

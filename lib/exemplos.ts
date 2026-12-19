@@ -12,7 +12,7 @@ import { createMangaLLM } from './llm';
 import { visualLessonsPrompt } from './review';
 import { transcribe } from '@clipper/ai-providers';
 import { getAppSettings } from '@clipper/shared/server';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 
 export const MAX_EXEMPLOS = 5;
 /** Shorts que deram errado: também até 15. A IA lê o motivo e passa a evitar o mesmo erro (vale para todos os projetos). */

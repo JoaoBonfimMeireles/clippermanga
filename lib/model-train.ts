@@ -3,9 +3,11 @@
 import { execFile, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { freeze } from './pause';
 
 const dir = () => process.env.CROP_MODEL_DIR || path.resolve(process.cwd(), '..', 'modelo-recorte');
 const stateFile = () => path.join(dir(), 'treino-estado.json');
+const pauseFile = () => path.join(dir(), 'treino-pausa.json');
 const python = () => path.join(dir(), '.venv', 'Scripts', 'python.exe');
 
 export interface TrainState {
@@ -16,6 +18,9 @@ export interface TrainState {
   startedAt?: number;
   updatedAt?: number;
   endedAt?: number;
+  /** Pausado por você (o processo fica congelado). */
+  pausedAt?: number;
+  pausedMs?: number;
 }
 
 const alive = (pid?: number) => {
@@ -32,6 +37,14 @@ export function trainState(): TrainState | null {
     s = JSON.parse(fs.readFileSync(stateFile(), 'utf8')) as TrainState;
   } catch {
     return null;
+  }
+  if (s.status === 'running') {
+    try {
+      const h = JSON.parse(fs.readFileSync(pauseFile(), 'utf8')) as { pid: number; pausedAt?: number; pausedMs?: number };
+      if (h.pid === s.pid) s = { ...s, pausedAt: h.pausedAt, pausedMs: h.pausedMs };
+    } catch {
+      /* nunca foi pausado */
+    }
   }
   // "rodando" sem processo: o computador foi desligado ou o treino caiu
   if (s.status === 'running' && !alive(s.pid)) return { ...s, status: 'error', message: 'Interrompido (o computador reiniciou ou o treino foi fechado). Clique em retreinar de novo.' };
@@ -51,9 +64,19 @@ export function startTraining(): TrainState {
   });
   child.unref();
   fs.closeSync(log);
+  fs.rmSync(pauseFile(), { force: true });
   const s: TrainState = { status: 'running', progress: 0, message: 'Começando', pid: child.pid, startedAt: Date.now() };
   fs.writeFileSync(stateFile(), JSON.stringify(s), 'utf8');
   return s;
+}
+
+export async function holdTraining(paused: boolean): Promise<void> {
+  const s = trainState();
+  if (s?.status !== 'running' || !s.pid) throw new Error('Não há retreino rodando');
+  if (!!s.pausedAt === paused) return;
+  await freeze(s.pid, paused);
+  const pausedMs = (s.pausedMs ?? 0) + (paused ? 0 : Date.now() - (s.pausedAt ?? Date.now()));
+  fs.writeFileSync(pauseFile(), JSON.stringify({ pid: s.pid, pausedAt: paused ? Date.now() : undefined, pausedMs }), 'utf8');
 }
 
 export async function stopTraining(): Promise<void> {

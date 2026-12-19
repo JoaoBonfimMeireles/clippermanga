@@ -3,19 +3,22 @@
   "name": "Theo",
   "file": "theo.jpg",
   "score": 8,
-  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b"
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b",
+  "v": 2
  },
  "cecilia": {
   "name": "Cecília",
   "file": "cecilia.jpg",
-  "score": 8,
-  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b"
+  "score": 7,
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b",
+  "v": 2
  },
  "evelyn": {
   "name": "Evelyn",
   "file": "evelyn.jpg",
   "score": 8,
-  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b"
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b",
+  "v": 2
  },
  "axion": {
   "name": "Axion",
@@ -27,7 +30,8 @@
   "name": "Wellington",
   "file": "wellington.jpg",
   "score": 8,
-  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b"
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b",
+  "v": 2
  },
  "emil": {
   "name": "Emil",
@@ -39,6 +43,28 @@
   "name": "Julius",
   "file": "julius.jpg",
   "score": 8,
-  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b"
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b",
+  "v": 2
+ },
+ "rendon": {
+  "name": "Rendon",
+  "file": "rendon.jpg",
+  "score": 5.6,
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b",
+  "v": 2
+ },
+ "kirson": {
+  "name": "Kirson",
+  "file": "kirson.jpg",
+  "score": 8,
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b",
+  "v": 2
+ },
+ "civile": {
+  "name": "Civile",
+  "file": "civile.jpg",
+  "score": 8,
+  "from": "634bee8c-d5fa-4a80-b3c7-fb9464e50d7b",
+  "v": 2
  }
 }

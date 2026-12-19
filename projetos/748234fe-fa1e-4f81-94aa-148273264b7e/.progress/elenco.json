@@ -1,108 +1,129 @@
 {
- "sig": "1de591d37c203615",
- "at": "2026-12-08T23:21:59.032Z",
+ "sig": "45751d2c5d279b1b",
+ "at": "2026-12-19T16:25:23.238Z",
  "protagonist": {
-  "name": "Lee Jin-woo",
+  "name": "Kim Jin-woo",
   "short": "Jin-woo",
   "aliases": [
-   "Lee Jinwoo",
    "Jinwoo",
-   "Kim Jin-woo",
-   "Príncipe",
-   "Arquimago Imortal",
-   "Mestre da Torre dos Magos",
-   "Senhor de Rainsord",
-   "Presidente",
-   "CEO da FS Games",
-   "Deus da Criação"
+   "Jin-woo (pensamento)",
+   "O protagonista",
+   "Protagonista",
+   "Jogador",
+   "Arsilan",
+   "Eu",
+   "Presidente Jin-woo",
+   "Lorde Jin-woo"
   ],
   "identities": [
    {
-    "name": "Lee Jin-woo",
+    "name": "Kim Jin-woo",
     "from": 1
    },
    {
-    "name": "Príncipe",
-    "from": 234
+    "name": "Arsilan",
+    "from": 1
    }
   ]
  },
  "rules": [
   {
-   "from": "Príncipe",
+   "from": "Jin-woo de cabelo castanho",
+   "to": "Jin-woo",
+   "de": 656,
+   "ate": 657
+  },
+  {
+   "from": "Black Piggy Piggy",
+   "to": "Black Piggy"
+  },
+  {
+   "from": "Homem de terno marrom",
+   "to": "Hansu",
+   "de": 134,
+   "ate": 136
+  },
+  {
+   "from": "Elfa de trança loira",
+   "to": "Deris",
+   "de": 284,
+   "ate": 285
+  },
+  {
+   "from": "Esqueleto de capuz",
+   "to": "Lich",
+   "de": 170,
+   "ate": 171
+  },
+  {
+   "from": "Homem de calça escura",
+   "to": "Heina",
+   "de": 482,
+   "ate": 482
+  },
+  {
+   "from": "Jogador de cabelo castanho",
+   "to": "Jin-woo",
+   "de": 459,
+   "ate": 657
+  },
+  {
+   "from": "Jogador",
    "to": "Jin-woo"
   },
   {
-   "from": "Santa",
-   "to": "Airi"
-  },
-  {
-   "from": "Vovô",
-   "to": "Avô"
-  },
-  {
-   "from": "garota-gato",
-   "to": "Mia",
-   "de": 953,
-   "ate": 961
-  },
-  {
-   "from": "Jogadora",
-   "to": "Haebyul",
-   "de": 295,
-   "ate": 304
-  },
-  {
-   "from": "Haebel",
-   "to": "Haebyul",
-   "de": 295,
-   "ate": 304
-  },
-  {
-   "from": "Haebel",
-   "to": "Haebyul"
-  },
-  {
-   "from": "Lee Jinwoo",
+   "from": "Arsilan",
    "to": "Jin-woo"
   },
   {
-   "from": "Kim Jin-woo",
-   "to": "Jin-woo"
+   "from": "Príncipe Leon",
+   "to": "Leon"
   },
   {
-   "from": "Arquimago Imortal",
-   "to": "Jin-woo"
-  },
-  {
-   "from": "Haebyeol",
-   "to": "Haebyul"
-  },
-  {
-   "from": "Haebel",
-   "to": "Haebyul"
-  },
-  {
-   "from": "Grande Rei Demônio",
+   "from": "Helvi",
    "to": "Helbi"
   },
   {
-   "from": "Vovô",
-   "to": "Avô"
+   "from": "Haebyul",
+   "to": "Haebyeol"
   },
   {
    "from": "Santa",
    "to": "Airi"
+  },
+  {
+   "from": "Súcubo",
+   "to": "Airi"
+  },
+  {
+   "from": "Irmã Airi",
+   "to": "Airi"
+  },
+  {
+   "from": "Barão Hasman Agast",
+   "to": "Hasman"
+  },
+  {
+   "from": "Black Piggy Piggy",
+   "to": "Black Piggy"
+  },
+  {
+   "from": "Lee Unseong",
+   "to": "Woon-sung"
   }
  ],
  "wrong": [
   {
-   "name": "Príncipe Leon",
+   "name": "Seo Joo-heon",
    "to": ""
   },
   {
-   "name": "Haebel",
-   "to": "Haebyul"
+   "name": "Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Jooheon",
+   "to": ""
   }
  ]
 }

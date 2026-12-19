@@ -2,6 +2,7 @@
 // Shorts (página de Publicação, embaixo): botão que cria os vídeos curtos verticais com os melhores momentos e a
 // lista deles. Cada short abre um modal para ajustar o corte (começo/fim, tirar partes, cortar segundos) vendo a
 // prévia ao vivo, editar a legenda do YouTube daquele trecho (título, descrição, tags) e renderizar só ele.
+import { commandOf, keyOf } from '@/lib/hotkeys';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { JobInfo, PlanItem, Rect, ShortInfo, StudioProject } from '@/lib/types';
 import { FocusEditor } from './focus-editor';
@@ -16,6 +17,7 @@ const VERT = MANGA_SIZES.vertical.w / MANGA_SIZES.vertical.h;
 
 const fileUrl = (projectId: string, f: string, v: string) => `/api/file?project=${projectId}&f=${encodeURIComponent(f)}&v=${encodeURIComponent(v)}`;
 import { shortDescription } from '@/lib/youtube';
+import { PauseButton } from './pause-button';
 
 const MAX_SHORT = 180; // o YouTube aceita shorts de até 3 minutos
 /** "1:05,3" — tempo do short com décimos, para os cortes em segundos. */
@@ -216,7 +218,7 @@ function ShortEditor({
     seekRel(Math.max(0, ra - 1.5)); // volta um pouco antes para ouvir como ficou
   };
 
-  // atalhos: Ctrl+Z desfaz, Ctrl+Y / Ctrl+Shift+Z refaz, espaço toca/pausa, Esc fecha
+  // atalhos: desfazer (tecla trocável em /comandos, padrão Ctrl+Z), Ctrl+Y / Ctrl+Shift+Z refaz, espaço toca/pausa, Esc fecha
   const keys = useRef({ undo, redo, play, onClose });
   keys.current = { undo, redo, play, onClose };
   useEffect(() => {
@@ -224,7 +226,7 @@ function ShortEditor({
       const tag = (e.target as HTMLElement)?.tagName;
       const typing = tag === 'INPUT' || tag === 'TEXTAREA';
       const ctrl = e.ctrlKey || e.metaKey;
-      if (ctrl && !typing && e.key.toLowerCase() === 'z' && !e.shiftKey) keys.current.undo();
+      if (!typing && !e.shiftKey && !e.altKey && commandOf(e) === 'undo') keys.current.undo();
       else if (ctrl && !typing && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) keys.current.redo();
       else if (e.key === ' ' && !typing) keys.current.play();
       else if (e.key === 'Escape') keys.current.onClose();
@@ -299,9 +301,9 @@ function ShortEditor({
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
             <p className="font-medium">✂ Editar short: {short.title}</p>
-            <p className="text-xs text-muted-foreground">Ajuste o corte embaixo; a prévia muda na hora. Ctrl+Z desfaz, Ctrl+Y refaz, espaço toca, Esc fecha.</p>
+            <p className="text-xs text-muted-foreground">Ajuste o corte embaixo; a prévia muda na hora. {keyOf('undo')} desfaz, Ctrl+Y refaz, espaço toca, Esc fecha.</p>
           </div>
-          <button className="btn px-2 py-0.5 text-xs" disabled={!past.length} onClick={undo} title="Desfazer (Ctrl+Z)">
+          <button className="btn px-2 py-0.5 text-xs" disabled={!past.length} onClick={undo} title={`Desfazer (${keyOf('undo')})`}>
             ↶ Desfazer
           </button>
           <button className="btn px-2 py-0.5 text-xs" disabled={!future.length} onClick={redo} title="Refazer (Ctrl+Y)">
@@ -750,7 +752,8 @@ export function ShortsPanel({
       {running && (
         <div className="space-y-1 text-xs">
           <div className="flex items-center gap-2">
-            <span className="flex-1">{job.message}</span>
+            <span className="flex-1">{job.pausedAt ? '⏸ Pausado · ' : ''}{job.message}</span>
+            <PauseButton projectId={p.id} job={job} />
             <PaidAsk job={job} projectId={p.id} />
             <span className="tabular-nums text-muted-foreground">{Math.round(job.progress * 100)}%</span>
           </div>

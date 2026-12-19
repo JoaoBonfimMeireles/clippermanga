@@ -1,0 +1,69 @@
+[
+ {
+  "name": "Irina",
+  "look": "menina de longos cabelos brancos, vestido branco; irmã caçula do protagonista",
+  "guide": "Menina pequena, cabelo muito longo, liso a ondulado, branco-prateado (pode parecer azulado), sem mechas pretas. Vestido branco de mangas compridas e sapatos claros de tira (roupa pode mudar). De costas: a longa cabeleira branca solta. Aparece em cenas de lembrança ligadas ao protagonista, às vezes ferida, com mancha vermelha no vestido. Não confundir com Raiyu: ele é adulto, de cabelo curto bicolor."
+ },
+ {
+  "name": "Raiyu",
+  "look": "protagonista (nome no jogo): cabelo branco com mechas pretas, sobretudo escuro, colete vermelho, braço de armadura",
+  "guide": "Homem jovem, cabelo curto metade preto, metade branco, franja caída. Tapa-olho/faixa vermelho-escura num olho; o outro é cinza, com olheiras. Bandagens no pescoço. Roupas (podem mudar): sobretudo escuro, colete vermelho, camisa branca, luvas pretas. De costas/lado: mechas pretas espetadas e faixa vermelha. Em close sombrio, o cabelo pode parecer todo claro, rosado. Costuma falar com Izren."
+ },
+ {
+  "name": "Izren",
+  "look": "cabelo castanho longo em rabo de cavalo, camisa branca; atendente da guilda",
+  "guide": "Jovem de cabelo castanho longo, preso em rabo de cavalo alto, com mechas soltas emoldurando o rosto e um fio espetado no topo. Olhos castanho-dourados, sorriso aberto. Roupa clara, branca/creme (pode mudar); já apareceu segurando papéis. De costas: cabelo castanho amarrado e ombro branco. Atende Raiyu na guilda. O cabelo castanho preso distingue dos demais."
+ },
+ {
+  "name": "Mensageiro",
+  "look": "homem gritando, cabelo castanho-esverdeado, camisa bege"
+ },
+ {
+  "name": "Ovo",
+  "look": "ovo pequeno sobre o chão, abaixo da montanha"
+ },
+ {
+  "name": "Medusa",
+  "look": "demônio de centenas de cobras, cobra vermelha no centro, olhos amarelos"
+ },
+ {
+  "name": "Arquimaga",
+  "look": "cabelo vermelho, olhos verdes, gola clerical; chamada de Inquisidora, do templo"
+ },
+ {
+  "name": "Arquimago",
+  "look": "cabelo branco longo, focinho e orelhas animalescas, robe azul com bordas douradas, colar de pérolas"
+ },
+ {
+  "name": "Satanás",
+  "look": "Rei dos Demônios, citado no diálogo; não aparece nestas páginas"
+ },
+ {
+  "name": "Draugr",
+  "look": "criatura espectral com olhos vermelhos brilhantes, surge da pedra e da escuridão"
+ },
+ {
+  "name": "Gretchen",
+  "look": "citada como traidora; aparência não aparece nesta leitura"
+ },
+ {
+  "name": "Yeosugirizeti",
+  "look": "curandeiro de manto branco, cabelo longo, cajado com orbe vermelho; Lv 250"
+ },
+ {
+  "name": "Buddhaoutwatstrat",
+  "look": "xamã cercado de fogo; Lv 250"
+ },
+ {
+  "name": "Corvos",
+  "look": "dois corvos pretos de bicos grandes, pousados sobre sangue"
+ },
+ {
+  "name": "Knocker",
+  "look": "serpente de cabeça alongada, amarela e avermelhada, marca vermelha no corpo"
+ },
+ {
+  "name": "Skylar",
+  "look": "mulher de cabelo loiro-prateado em rabo, óculos de armação fina, blusa clara"
+ }
+]

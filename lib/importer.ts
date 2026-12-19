@@ -7,7 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { getEnvValue, runProcess } from '@clipper/shared/server';
-import { probe, runFfmpeg } from '@clipper/video-processing';
+import { probe } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { projectDir, readProject, updateProject } from './store';
 import type { JobCtx } from './jobs';
 import { addPagesToTimeline } from './timeline';
@@ -17,6 +18,7 @@ import { mapPool } from './pool';
 import { stitchChapter } from './stitch';
 import { needsReader, readerImagesFromHtml, readerOpenChapter } from './reader';
 import type { StudioPage } from './types';
+import { pauseGate } from './pause';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 
@@ -172,6 +174,8 @@ export async function importFromUrl(projectId: string, url: string, chapter: str
   let done = 0;
   const worker = async () => {
     while (next < urls.length) {
+      await pauseGate();
+      if (next >= urls.length) break;
       const k = next++;
       try {
         // alguns sites (comix.to) servem as imagens com referrerpolicy=no-referrer: sem Referer se o normal falhar

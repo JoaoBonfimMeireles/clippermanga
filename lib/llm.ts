@@ -16,6 +16,7 @@ import { studioDir } from './store';
 import { supervise } from './review';
 import { createOmniRouteLLM, fmtWait, omniConfigured, OmniRouteError } from './omniroute';
 import { getAiMode, markExhausted, markWorking, type AiProviderKey } from './ai-mode';
+import { pauseGate } from './pause';
 import { applyClaudeAccount, withClaudeAccounts } from './claude-accounts';
 
 applyClaudeAccount(); // com 2+ pastas ~/.claude-*: já começa na conta livre (vale também para quem chama o CLI direto)
@@ -251,6 +252,7 @@ function withQuotaWait<T extends LLMProvider>(inner: T): T {
   const complete = inner.complete.bind(inner);
   inner.complete = async (req: LLMRequest) => {
     for (let attempt = 1; ; attempt++) {
+      await pauseGate();
       try {
         const out = await complete(req);
         if (attempt > QUICK_RETRIES + 1) inner.onNotice?.('Limite da IA voltou; continuando de onde parou');

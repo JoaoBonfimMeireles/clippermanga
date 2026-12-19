@@ -1,5 +1,5 @@
 'use client';
-import { stepDone as stepOk } from '@/lib/stage';
+import { projectSteps, stepDone as stepOk } from '@/lib/stage';
 // Estúdio do projeto: importar páginas → montar a linha do tempo (ordem, duração, foco, movimento, texto)
 // com a prévia ao lado → escolher a narração → gerar roteiro pela IA (opcional) → renderizar.
 import { ChapterLimitControl } from './chapter-limit-control';
@@ -8,7 +8,7 @@ import { PaidAsk } from './paid-ask';
 import { useStickBottom } from './use-stick-bottom';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MANGA_SIZES, type MangaFormat } from '@clipper/shared';
-import { FULL, jobEta, quotaFromLogs, quotaText, MOTIONS, type JobInfo, type Motion, type Rect, type Shot, type StudioPage, type StudioProject } from '@/lib/types';
+import { FULL, jobElapsedMs, jobEta, quotaFromLogs, quotaText, MOTIONS, type JobInfo, type Motion, type Rect, type Shot, type StudioPage, type StudioProject } from '@/lib/types';
 import { expandChapters, hasVar, numbersIn, parseRange } from '@/lib/ranges';
 import { OBRA_MAX, OBRA_MIN, temSinopse } from '@/lib/obra';
 import { addPagesToTimeline, buildTimeline, chapterNum, chaptersInOrder } from '@/lib/timeline';
@@ -21,6 +21,7 @@ import { baseOf, shotsDelta, type ShotsBase } from '@/lib/shots-merge';
 import { ImportPause } from './import-pause';
 import { pageUrl, Preview } from './preview';
 import { fmtDuration } from '@/lib/duration';
+import { PauseButton } from './pause-button';
 
 const fmtTime = (t: number) => fmtDuration(t);
 const srtT = (t: number) => {
@@ -32,7 +33,12 @@ const srtT = (t: number) => {
 /** Nome do passo + posição na ordem 1 roteiro → 2 edição → 3 validação → 4 render. */
 const STEP_NO: Record<string, number> = { script: 1, edit: 2, check: 3, render: 4 };
 const JOB_NAMES: Record<string, string> = { seams: 'Revisão das emendas', test: 'Teste finalizado', import: 'Importar', script: 'Roteiro', edit: 'Edição', check: 'Validação', render: 'Render', context: 'Resumos', read: 'Leitura das páginas', polish: 'Polir', publish: 'Publicação', subs: 'Legendas', shorts: 'Shorts', english: 'Inglês' };
-const jobLabel = (kind: string) => `${JOB_NAMES[kind] ?? kind}${STEP_NO[kind] ? ` (${STEP_NO[kind]}/4)` : ''}`;
+/** Projeto de junção tem só dois passos: 1 revisar emendas → 2 render. */
+const JOIN_STEP_NO: Record<string, number> = { seams: 1, render: 2 };
+const jobLabel = (kind: string, join?: boolean) => {
+  const steps = join ? JOIN_STEP_NO : STEP_NO;
+  return `${JOB_NAMES[kind] ?? kind}${steps[kind] ? ` (${steps[kind]}/${join ? 2 : 4})` : ''}`;
+};
 
 function dl(p: StudioProject, kind: 'txt' | 'srt') {
   const en = p.englishTexts ?? {};
@@ -419,13 +425,13 @@ export function Studio({ id }: { id: string }) {
           {!!p.minMinutes && p.minMinutes >= 60 && <span className="text-muted-foreground">({Math.floor(p.minMinutes / 60)}h{String(Math.round(p.minMinutes % 60)).padStart(2, '0')})</span>}
         </label>
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <label className="flex cursor-pointer items-center gap-1 text-sm" title="Ao terminar um passo sem erro, já começa o próximo: baixar capítulos → roteiro → editar com IA → validar → ajustar no computador → renderizar. Clique no passo de onde quer começar.">
+          <label className="flex cursor-pointer items-center gap-1 text-sm" title={p.joinOf ? 'Ao terminar a revisão das emendas sem erro, já começa o render. Marque antes de clicar no passo 1.' : 'Ao terminar um passo sem erro, já começa o próximo: baixar capítulos → roteiro → editar com IA → validar → ajustar no computador → renderizar. Clique no passo de onde quer começar.'}>
             <input type="checkbox" checked={!!p.auto} onChange={(e) => edit((d) => (d.auto = e.target.checked))} />
             Automático
           </label>
           {p.auto && !autoSaved && <span className="text-xs text-amber-500">salvando…</span>}
           {p.auto && autoSaved && (
-            <span className="rounded bg-emerald-600/25 px-1.5 py-0.5 text-xs font-medium text-emerald-300" title="Ativo e salvo no servidor: o próximo passo começa sozinho quando o anterior terminar, mesmo com esta tela fechada, recarregada ou o computador sem ninguém. Download → roteiro → edição → validação → ajuste no computador → render (→ inglês, se marcado).">
+            <span className="rounded bg-emerald-600/25 px-1.5 py-0.5 text-xs font-medium text-emerald-300" title={`Ativo e salvo no servidor: o próximo passo começa sozinho quando o anterior terminar, mesmo com esta tela fechada, recarregada ou o computador sem ninguém. ${p.joinOf ? 'Revisão das emendas → render' : 'Download → roteiro → edição → validação → ajuste no computador → render'} (→ inglês, se marcado).`}>
               ✔ Automático ativo
             </span>
           )}
@@ -451,18 +457,18 @@ export function Studio({ id }: { id: string }) {
             </>
           )}
           {p.joinOf && (
-            <button className="btn" disabled={running || !p.shots.length} onClick={() => start({ kind: 'seams' })} title="Revisa cada emenda entre as partes: a IA ajusta só as falas das pontas e tira o que repete. Não mexe em nenhuma imagem, e nada que você editou à mão.">
+            <button className={stepCls('seams')} disabled={running || !p.shots.length} onClick={() => start({ kind: 'seams' })} title="Revisa cada emenda entre as partes: a IA reescreve ou tira falas repetidas, sem nexo ou fora de ordem em volta da emenda. Não mexe em nada que você editou à mão.">
               🔗 1 · Revisar emendas (IA)
             </button>
           )}
           <LastRenderInfo p={p} />
           <button
-            className={stepDone('render') ? 'btn border-green-500 bg-green-600 text-white' : 'btn-primary'}
+            className={(p.joinOf ? projectSteps(p, jobs) >= 5 : stepDone('render')) ? 'btn border-green-500 bg-green-600 text-white' : 'btn-primary'}
             disabled={running || !p.shots.length || (!p.joinOf && needsPanelCrops(p)) || (!p.joinOf && !Object.keys(p.pageScript ?? {}).length)}
             title={p.joinOf ? 'Renderiza a junção como está (as partes já foram validadas e ajustadas uma a uma)' : needsPanelCrops(p) ? 'Travado: faça o passo 2 (Editar com IA) antes' : !Object.keys(p.pageScript ?? {}).length ? 'Travado: faça o passo 1 (Gerar roteiro) antes' : 'Passo 5: renderiza o vídeo'}
             onClick={() => start({ kind: 'render' })}
           >
-            5 · Renderizar vídeo
+            {p.joinOf ? '2' : '5'} · Renderizar vídeo
           </button>
           {/* salva sozinho (fora do salvamento geral), para uma tela desatualizada não remarcar o que o servidor desmarcou */}
           <label className="flex cursor-pointer items-center gap-1 text-sm" title="Marque quando o próximo render for o definitivo: ao terminar, gera título, descrição, tags e os shorts. Vale uma vez só, depois desmarca sozinho.">
@@ -580,7 +586,7 @@ export function Studio({ id }: { id: string }) {
             .filter((j) => j.status === 'running')
             .map((j) => (
               <span key={j.id} className="text-xs text-muted-foreground">
-                {jobLabel(j.kind)} rodando · {Math.round(j.progress * 100)}%{jobEta(j) ? ` · ${jobEta(j)}` : ''}{estimate ? ` · vídeo ≈ ${estimate}` : ''}
+                {jobLabel(j.kind, !!p.joinOf)} {j.pausedAt ? '⏸ pausado' : 'rodando'} · {Math.round(j.progress * 100)}%{jobEta(j) ? ` · ${jobEta(j)}` : ''}{estimate ? ` · vídeo ≈ ${estimate}` : ''}
               </span>
             ))}
         </summary>
@@ -592,7 +598,7 @@ export function Studio({ id }: { id: string }) {
               <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <span className={`flex-1 ${j.status === 'error' ? 'text-destructive' : ''}`}>
-              {jobLabel(j.kind)}: {j.message}
+              {jobLabel(j.kind, !!p.joinOf)}: {j.pausedAt ? '⏸ Pausado · ' : ''}{j.message}
               {j.status === 'running' && estimate ? <span className="ml-2 text-xs text-muted-foreground">· vídeo ≈ {estimate}</span> : null}
             </span>
             <PaidAsk job={j} projectId={id} />
@@ -607,12 +613,13 @@ export function Studio({ id }: { id: string }) {
               </span>
             )}
             <span className="tabular-nums text-muted-foreground">
-              {j.startedAt ? `${Math.round(((j.endedAt ?? Date.now()) - j.startedAt) / 1000)} s · ` : ''}
+              {j.startedAt ? `${Math.round(jobElapsedMs(j) / 1000)} s · ` : ''}
               {Math.round(j.progress * 100)}%{jobEta(j) ? ` · ${jobEta(j)}` : ''}
             </span>
             {j.status === 'done' && (
               <span className="rounded border border-green-600/40 bg-green-600/15 px-2 py-0.5 text-xs font-medium text-green-500">✔ Processo finalizado</span>
             )}
+            <PauseButton projectId={id} job={j} className="rounded border px-2 py-0.5 text-xs hover:bg-muted" />
             {j.status === 'running' && (
               <button
                 className="rounded border px-2 py-0.5 text-xs hover:bg-muted"

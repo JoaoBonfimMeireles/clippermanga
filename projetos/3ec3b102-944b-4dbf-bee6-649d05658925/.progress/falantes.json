@@ -1,0 +1,1823 @@
+{
+ "sig": "a185b282c4e6cc8c",
+ "at": "2026-12-19T06:20:00.344Z",
+ "vagas": 291,
+ "changed": [
+  {
+   "page": 12,
+   "from": "Ele",
+   "to": "Hyun-yul",
+   "conf": 4
+  },
+  {
+   "page": 183,
+   "from": "Ele",
+   "to": "Hyun-yul",
+   "conf": 4
+  },
+  {
+   "page": 186,
+   "from": "Ele",
+   "to": "Sinwoo",
+   "conf": 4
+  },
+  {
+   "page": 210,
+   "from": "Voz de homem",
+   "to": "Hyun-yul",
+   "conf": 4
+  },
+  {
+   "page": 222,
+   "from": "Voz de mulher",
+   "to": "Na-yun",
+   "conf": 4
+  },
+  {
+   "page": 560,
+   "from": "Ele",
+   "to": "Hyun-yul",
+   "conf": 4
+  },
+  {
+   "page": 657,
+   "from": "Ele",
+   "to": "Ji-hwan",
+   "conf": 4
+  },
+  {
+   "page": 657,
+   "from": "Ele",
+   "to": "Ji-hwan",
+   "conf": 4
+  }
+ ],
+ "unsure": [
+  {
+   "page": 17,
+   "label": "Homem de cicatriz",
+   "text": "Venha conosco. Vou fazer de você uma estrela.",
+   "candidates": []
+  },
+  {
+   "page": 17,
+   "label": "Homem de cicatriz",
+   "text": "Claro.",
+   "candidates": []
+  },
+  {
+   "page": 33,
+   "label": "Ela",
+   "text": "Enfim, o sujeito que derrubou Dae-ho está aqui.",
+   "candidates": []
+  },
+  {
+   "page": 33,
+   "label": "Ele",
+   "text": "Precisamos descobrir o que ele quer.",
+   "candidates": []
+  },
+  {
+   "page": 34,
+   "label": "Ele",
+   "text": "Esse é ele?",
+   "candidates": []
+  },
+  {
+   "page": 34,
+   "label": "Ela",
+   "text": "Hmm, ele não é nada feio.",
+   "candidates": [
+    "Na-yun"
+   ]
+  },
+  {
+   "page": 44,
+   "label": "Ela",
+   "text": "Não dizia para não matar. Não é basicamente a mesma coisa?",
+   "candidates": [
+    "Ju-won"
+   ]
+  },
+  {
+   "page": 48,
+   "label": "Ele",
+   "text": "Calma, não tome decisões precipitadas!",
+   "candidates": [
+    "Namhun"
+   ]
+  },
+  {
+   "page": 48,
+   "label": "Ele",
+   "text": "Líder de equipe Do-jin!",
+   "candidates": [
+    "Subordinado"
+   ]
+  },
+  {
+   "page": 49,
+   "label": "Ele",
+   "text": "Os três líderes de equipe que restam têm plena autoridade agora, e por acaso estamos na mesma sala.",
+   "candidates": []
+  },
+  {
+   "page": 49,
+   "label": "Ele",
+   "text": "Vilão ou não, eu voto sim.",
+   "candidates": []
+  },
+  {
+   "page": 50,
+   "label": "Ele",
+   "text": "Deu empate. Cabe a você decidir, Ha-yeon.",
+   "candidates": []
+  },
+  {
+   "page": 73,
+   "label": "Ele",
+   "text": "O que é isso?!",
+   "candidates": []
+  },
+  {
+   "page": 80,
+   "label": "Homem de máscara preta",
+   "text": "Responda, seus malditos!",
+   "candidates": []
+  },
+  {
+   "page": 95,
+   "label": "Voz de homem",
+   "text": "Hyun-yul?",
+   "candidates": []
+  },
+  {
+   "page": 96,
+   "label": "Ele",
+   "text": "Ela disse... cedo?",
+   "candidates": []
+  },
+  {
+   "page": 110,
+   "label": "Funcionária de cabelo castanho",
+   "text": "Ah! São os gerentes que nos dão suporte.",
+   "candidates": []
+  },
+  {
+   "page": 110,
+   "label": "Funcionária de cabelo castanho",
+   "text": "O nome oficial deles é 'Pardal Branco'.",
+   "candidates": []
+  },
+  {
+   "page": 117,
+   "label": "Ele",
+   "text": "...esgotado...",
+   "candidates": [
+    "Sinwoo"
+   ]
+  },
+  {
+   "page": 127,
+   "label": "Ele",
+   "text": "...então é você.",
+   "candidates": []
+  },
+  {
+   "page": 154,
+   "label": "Ele",
+   "text": "Eu sabia...",
+   "candidates": [
+    "Sinwoo"
+   ]
+  },
+  {
+   "page": 156,
+   "label": "Homem de uniforme militar",
+   "text": "Tudo bem, você fica aqui. Eu vou...",
+   "candidates": []
+  },
+  {
+   "page": 163,
+   "label": "Ele",
+   "text": "Você vai encarar seu trauma!",
+   "candidates": []
+  },
+  {
+   "page": 163,
+   "label": "Ele",
+   "text": "Fique parado!",
+   "candidates": []
+  },
+  {
+   "page": 163,
+   "label": "refém de óculos",
+   "text": "Por favor, me poupe!",
+   "candidates": []
+  },
+  {
+   "page": 163,
+   "label": "Ele",
+   "text": "Logo vão começar a testar a tolerância às drogas dos reféns.",
+   "candidates": []
+  },
+  {
+   "page": 163,
+   "label": "Ele",
+   "text": "Se faltar tolerância...",
+   "candidates": []
+  },
+  {
+   "page": 163,
+   "label": "Ele",
+   "text": "Vão matá-los na hora.",
+   "candidates": []
+  },
+  {
+   "page": 166,
+   "label": "figura de costas",
+   "text": "Até agora, nenhum sinal da Black Eagle.",
+   "candidates": []
+  },
+  {
+   "page": 174,
+   "label": "Voz de homem",
+   "text": "Como estão as coisas do lado do Sinwoo?",
+   "candidates": [
+    "Hyun-yul"
+   ]
+  },
+  {
+   "page": 175,
+   "label": "Refém de óculos",
+   "text": "Por favor, me ajude!",
+   "candidates": []
+  },
+  {
+   "page": 177,
+   "label": "Refém de cabelo preto",
+   "text": "O-o que você está tentando fazer...?!",
+   "candidates": []
+  },
+  {
+   "page": 184,
+   "label": "homem de cabelo prateado",
+   "text": "Você está falando sério?! Hyun-yul lidou com todos aqueles caras desse jeito?!",
+   "candidates": []
+  },
+  {
+   "page": 189,
+   "label": "Figura de capuz prateado",
+   "text": "Um ex-cobaia trabalhava para uma empresa de vilões?",
+   "candidates": []
+  },
+  {
+   "page": 190,
+   "label": "Figura chibi de capuz",
+   "text": "Não é surpresa que ele não tenha hesitado em matá-los.",
+   "candidates": []
+  },
+  {
+   "page": 192,
+   "label": "Homem de capuz cinza",
+   "text": "Ainda assim, acho melhor ficar de olho na condição física dele.",
+   "candidates": []
+  },
+  {
+   "page": 196,
+   "label": "Figura chibi de cabelo claro",
+   "text": "Saindo do expediente!!!",
+   "candidates": [
+    "Ha-yeon"
+   ]
+  },
+  {
+   "page": 216,
+   "label": "Voz de homem",
+   "text": "Estou esperando por você.",
+   "candidates": [
+    "Do-jin"
+   ]
+  },
+  {
+   "page": 216,
+   "label": "Voz de homem",
+   "text": "Novato!",
+   "candidates": [
+    "Do-jin"
+   ]
+  },
+  {
+   "page": 222,
+   "label": "Voz de mulher",
+   "text": "Líder, ali!",
+   "candidates": [
+    "Na-yun"
+   ]
+  },
+  {
+   "page": 225,
+   "label": "Voz de homem",
+   "text": "Arrumando confusão logo de manhã, não é, líder de equipe Do-jin?",
+   "candidates": []
+  },
+  {
+   "page": 227,
+   "label": "figura de costas",
+   "text": "Então é melhor ficar de olho nele.",
+   "candidates": []
+  },
+  {
+   "page": 250,
+   "label": "Voz do aparelho",
+   "text": "Surto de gás venenoso relatado num prédio da cidade!!",
+   "candidates": []
+  },
+  {
+   "page": 250,
+   "label": "Voz do aparelho",
+   "text": "Todas as outras equipes estão com falta de pessoal! Pedindo reforço da Equipe 3!!",
+   "candidates": []
+  },
+  {
+   "page": 263,
+   "label": "Ele",
+   "text": "Você consegue me ver? O gás venenoso devia estar encobrindo sua visão.",
+   "candidates": []
+  },
+  {
+   "page": 265,
+   "label": "homem de terno escuro",
+   "text": "Ainda não, ou os vilões podem escapar.",
+   "candidates": []
+  },
+  {
+   "page": 265,
+   "label": "homem de terno escuro",
+   "text": "Destrua quando eu der o sinal.",
+   "candidates": []
+  },
+  {
+   "page": 269,
+   "label": "Homem de terno cinza",
+   "text": "Vai levar 20 minutos para invadir os dados internos da empresa, então fiquem em alerta máximo.",
+   "candidates": []
+  },
+  {
+   "page": 275,
+   "label": "Ele",
+   "text": "Cuidado!!",
+   "candidates": []
+  },
+  {
+   "page": 275,
+   "label": "Ele",
+   "text": "Eles têm um sniper-!!",
+   "candidates": []
+  },
+  {
+   "page": 278,
+   "label": "homem de raios dourados",
+   "text": "Pequeno pássaro arrogante.",
+   "candidates": []
+  },
+  {
+   "page": 279,
+   "label": "homem de raios dourados",
+   "text": "Morra!!!",
+   "candidates": []
+  },
+  {
+   "page": 280,
+   "label": "Homem de cabelo branco",
+   "text": "Um superhumano!",
+   "candidates": []
+  },
+  {
+   "page": 281,
+   "label": "Mulher de cabelo rosa",
+   "text": "Ei, seu desgraçado! Parem de implicar com nosso novato!!",
+   "candidates": []
+  },
+  {
+   "page": 281,
+   "label": "Ele",
+   "text": "Uma metralhadora?",
+   "candidates": []
+  },
+  {
+   "page": 283,
+   "label": "Ele",
+   "text": "Eles são exibidos demais.",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "Mulher de rabo preto",
+   "text": "Droga, o médico vai me dar bronca.",
+   "candidates": []
+  },
+  {
+   "page": 286,
+   "label": "Mulher de rabo preto",
+   "text": "Você está bem?",
+   "candidates": []
+  },
+  {
+   "page": 286,
+   "label": "Mulher de rabo preto",
+   "text": "Pra mim você não parece nada bem, não é?",
+   "candidates": []
+  },
+  {
+   "page": 288,
+   "label": "Voz de homem",
+   "text": "Ah?! Espera um minuto!!",
+   "candidates": []
+  },
+  {
+   "page": 288,
+   "label": "Voz de homem",
+   "text": "Hyun-yul!!",
+   "candidates": []
+  },
+  {
+   "page": 288,
+   "label": "Homem de pé de terno",
+   "text": "Ei, anda logo.",
+   "candidates": []
+  },
+  {
+   "page": 288,
+   "label": "Homem sentado com notebook",
+   "text": "Sim, entendido.",
+   "candidates": []
+  },
+  {
+   "page": 289,
+   "label": "homem de paletó malva",
+   "text": "Tsc, você é lento demais...",
+   "candidates": []
+  },
+  {
+   "page": 290,
+   "label": "Homem de terno rosado",
+   "text": "Que diabos?! De repente...!",
+   "candidates": []
+  },
+  {
+   "page": 292,
+   "label": "Mulher de cabelo escuro comprido",
+   "text": "E isso também, numa empresa em que Dae-ho cuidava da distribuição.",
+   "candidates": []
+  },
+  {
+   "page": 294,
+   "label": "Ele",
+   "text": "Não, talvez seja justamente porque ele morreu.",
+   "candidates": []
+  },
+  {
+   "page": 296,
+   "label": "Ele",
+   "text": "Você estava tentando roubar as informações da empresa e disfarçar como obra do Veneno do Veneno.",
+   "candidates": []
+  },
+  {
+   "page": 296,
+   "label": "Homem de terno preto",
+   "text": "Hyun-yul!! Você está bem?!",
+   "candidates": []
+  },
+  {
+   "page": 301,
+   "label": "Homem de cabelo branco",
+   "text": "Aaah...",
+   "candidates": []
+  },
+  {
+   "page": 301,
+   "label": "Homem de cabelo branco",
+   "text": "Qu-quem diabos é você?!",
+   "candidates": []
+  },
+  {
+   "page": 307,
+   "label": "Voz de homem",
+   "text": "Srta. Na-yun é excepcionalmente positiva, até para a Equipe 3...",
+   "candidates": []
+  },
+  {
+   "page": 309,
+   "label": "Homem de cabelo penteado",
+   "text": "não temos escolha senão fazê-lo sair andando com as próprias pernas.",
+   "candidates": []
+  },
+  {
+   "page": 337,
+   "label": "Ele",
+   "text": "Espera, não é o seu contrato?",
+   "candidates": [
+    "Dae-ho"
+   ]
+  },
+  {
+   "page": 337,
+   "label": "Ele",
+   "text": "Ha-yeon.",
+   "candidates": []
+  },
+  {
+   "page": 337,
+   "label": "Ele",
+   "text": "Vou imprimir outra via, então espere aqui! Não mude de ideia enquanto eu estiver fora.",
+   "candidates": [
+    "Dae-ho"
+   ]
+  },
+  {
+   "page": 338,
+   "label": "Ele",
+   "text": "Parece um sonho...",
+   "candidates": []
+  },
+  {
+   "page": 338,
+   "label": "Ele",
+   "text": "Voltando do trabalho com o sol ainda alto.",
+   "candidates": []
+  },
+  {
+   "page": 338,
+   "label": "Ele",
+   "text": "Ei, tem certeza que é ele?",
+   "candidates": []
+  },
+  {
+   "page": 339,
+   "label": "Ele",
+   "text": "Não sei... só segui ele sem conferir.",
+   "candidates": []
+  },
+  {
+   "page": 339,
+   "label": "Homem careca de terno preto",
+   "text": "Droga, não consigo ver por causa dessa maldita magia de percepção.",
+   "candidates": []
+  },
+  {
+   "page": 339,
+   "label": "Homem de cabelo claro de terno",
+   "text": "Eu já vi a foto dele... é assim que ele era?",
+   "candidates": []
+  },
+  {
+   "page": 342,
+   "label": "Homem de sorriso largo",
+   "text": "Mandaram a gente descobrir onde ele mora.",
+   "candidates": []
+  },
+  {
+   "page": 342,
+   "label": "Homem agachado de terno",
+   "text": "Isso está me deixando louco.",
+   "candidates": []
+  },
+  {
+   "page": 352,
+   "label": "Menino de cabelo preto",
+   "text": "...Você pode me tratar?",
+   "candidates": []
+  },
+  {
+   "page": 359,
+   "label": "Ele",
+   "text": "Nunca vou desistir de você.",
+   "candidates": [
+    "Jeongmin"
+   ]
+  },
+  {
+   "page": 359,
+   "label": "Ele",
+   "text": "Eu sei.",
+   "candidates": [
+    "Hyun-yul"
+   ]
+  },
+  {
+   "page": 386,
+   "label": "Homem de óculos",
+   "text": "T-team leader?",
+   "candidates": []
+  },
+  {
+   "page": 392,
+   "label": "Ela",
+   "text": "Sério? Que alívio~",
+   "candidates": []
+  },
+  {
+   "page": 394,
+   "label": "Voz de homem",
+   "text": "Afinal, você agora é um orgulhoso membro da Águia Negra!",
+   "candidates": []
+  },
+  {
+   "page": 398,
+   "label": "Voz de homem",
+   "text": "Demitido.",
+   "candidates": [
+    "Dae-ho"
+   ]
+  },
+  {
+   "page": 399,
+   "label": "Personagem de cabelo castanho-rosado",
+   "text": "Estou morto!",
+   "candidates": []
+  },
+  {
+   "page": 399,
+   "label": "Homem de terno preto com estrela branca",
+   "text": "Se eu for demitido e voltar, aquela pessoa pode mesmo me matar!!",
+   "candidates": []
+  },
+  {
+   "page": 401,
+   "label": "homem de cabelo castanho-avermelhado",
+   "text": "Meu irmãozinho é tão gentil...!",
+   "candidates": []
+  },
+  {
+   "page": 410,
+   "label": "Ele",
+   "text": "Você deve ter uma vida bem fácil.",
+   "candidates": []
+  },
+  {
+   "page": 418,
+   "label": "Voz de homem",
+   "text": "Ah, e o que aconteceu com o local secundário do caso de sequestro?",
+   "candidates": []
+  },
+  {
+   "page": 422,
+   "label": "Voz de mulher",
+   "text": "Hyun-yul...",
+   "candidates": [
+    "Ha-yeon"
+   ]
+  },
+  {
+   "page": 441,
+   "label": "Ela",
+   "text": "Nayoon,",
+   "candidates": []
+  },
+  {
+   "page": 442,
+   "label": "Homem de rabo preto",
+   "text": "Sim, eu vi.",
+   "candidates": [
+    "Hyun-yul"
+   ]
+  },
+  {
+   "page": 459,
+   "label": "Ele",
+   "text": "O que você está falando?",
+   "candidates": []
+  },
+  {
+   "page": 459,
+   "label": "Ele",
+   "text": "Meu amigo foi encontrado morto em casa ontem!",
+   "candidates": []
+  },
+  {
+   "page": 464,
+   "label": "Ele",
+   "text": "Um esper de rastreamento temporal confirmou, não há dúvida!",
+   "candidates": []
+  },
+  {
+   "page": 466,
+   "label": "Ele",
+   "text": "Deve ter escapado sem que ninguém percebesse.",
+   "candidates": []
+  },
+  {
+   "page": 466,
+   "label": "Ele",
+   "text": "Não é como se ele tivesse ficado sentado o tempo todo!",
+   "candidates": []
+  },
+  {
+   "page": 467,
+   "label": "Homem de cabelo castanho",
+   "text": "Não pode ser...",
+   "candidates": []
+  },
+  {
+   "page": 469,
+   "label": "Ele",
+   "text": "Vocês entendem?",
+   "candidates": [
+    "Instrutor"
+   ]
+  },
+  {
+   "page": 473,
+   "label": "mulher de cabelo rosa",
+   "text": "Prefiro não. Por favor, fale comigo no horário de trabalho amanhã.",
+   "candidates": []
+  },
+  {
+   "page": 474,
+   "label": "mulher de cabelo rosa",
+   "text": "É importante, então venha comigo.",
+   "candidates": []
+  },
+  {
+   "page": 480,
+   "label": "Homem de franja",
+   "text": "...Não foi só aquele homem que se envolveu.",
+   "candidates": []
+  },
+  {
+   "page": 480,
+   "label": "Homem de franja",
+   "text": "Havia algo mais organizado acontecendo.",
+   "candidates": []
+  },
+  {
+   "page": 482,
+   "label": "Figura de costas",
+   "text": "Parece que se formou uma divisão dentro da organização.",
+   "candidates": []
+  },
+  {
+   "page": 488,
+   "label": "Homem de cabelo verde-claro",
+   "text": "Seu incompetente.",
+   "candidates": []
+  },
+  {
+   "page": 488,
+   "label": "Homem de cabelo escuro",
+   "text": "Você nem consegue cuidar de uma pessoa só?",
+   "candidates": []
+  },
+  {
+   "page": 489,
+   "label": "Voz de homem",
+   "text": "...O que foi?",
+   "candidates": []
+  },
+  {
+   "page": 491,
+   "label": "Mulher de rabo de cavalo",
+   "text": "Agora que o incidente escalou,",
+   "candidates": []
+  },
+  {
+   "page": 494,
+   "label": "Figura de capuz roxo",
+   "text": "Vim pedir desculpas pelo erro do meu subordinado.",
+   "candidates": []
+  },
+  {
+   "page": 496,
+   "label": "Figura encapuzada",
+   "text": "Se você recusar,",
+   "candidates": []
+  },
+  {
+   "page": 497,
+   "label": "Figura encapuzada",
+   "text": "Vou eliminar todos que vivem nesta área.",
+   "candidates": []
+  },
+  {
+   "page": 498,
+   "label": "Figura encapuzada",
+   "text": "Fico feliz que você tenha feito a escolha certa.",
+   "candidates": []
+  },
+  {
+   "page": 501,
+   "label": "Ele",
+   "text": "Sinwoo.",
+   "candidates": [
+    "Hyun-yul"
+   ]
+  },
+  {
+   "page": 504,
+   "label": "Figura fora do quadro",
+   "text": "Pense de novo no lugar do karaokê.",
+   "candidates": []
+  },
+  {
+   "page": 504,
+   "label": "Homem de terno",
+   "text": "Talvez eu deva só me deitar e me recusar a sair do lugar?",
+   "candidates": []
+  },
+  {
+   "page": 504,
+   "label": "Homem de veias na testa",
+   "text": "...Sim, entendido.",
+   "candidates": []
+  },
+  {
+   "page": 507,
+   "label": "Mulher de capuz vermelho",
+   "text": "Não estou satisfeita.",
+   "candidates": []
+  },
+  {
+   "page": 507,
+   "label": "Mulher de capuz vermelho",
+   "text": "Perdão?",
+   "candidates": []
+  },
+  {
+   "page": 509,
+   "label": "Mulher de capuz vermelho",
+   "text": "Ah, me desculpe.",
+   "candidates": []
+  },
+  {
+   "page": 509,
+   "label": "Mulher de capuz vermelho",
+   "text": "Não consegui me conter ao ver como você está confiante.",
+   "candidates": []
+  },
+  {
+   "page": 509,
+   "label": "Mulher de capuz vermelho",
+   "text": "Enquanto o Veneno procura gente experiente para uma grande missão,",
+   "candidates": []
+  },
+  {
+   "page": 509,
+   "label": "Mulher de capuz vermelho",
+   "text": "você é apenas uma peça no tabuleiro.",
+   "candidates": []
+  },
+  {
+   "page": 509,
+   "label": "Mulher de capuz vermelho",
+   "text": "Nem mais, nem menos.",
+   "candidates": []
+  },
+  {
+   "page": 513,
+   "label": "Mulher de capa vinho",
+   "text": "Seu desgraçado!!",
+   "candidates": []
+  },
+  {
+   "page": 525,
+   "label": "Ele",
+   "text": "Endurecimento?",
+   "candidates": []
+  },
+  {
+   "page": 525,
+   "label": "Ele",
+   "text": "Parece uma habilidade boa demais para alguém tão descartável.",
+   "candidates": []
+  },
+  {
+   "page": 526,
+   "label": "Ele",
+   "text": "Não ousem menosprezar meu orgulho e minha alegria!!!",
+   "candidates": []
+  },
+  {
+   "page": 527,
+   "label": "Mulher de cabelo escuro comprido",
+   "text": "Onde você está atirando?!—",
+   "candidates": []
+  },
+  {
+   "page": 530,
+   "label": "Ele",
+   "text": "Que desperdício inútil do meu tempo.",
+   "candidates": [
+    "Hyun-yul"
+   ]
+  },
+  {
+   "page": 532,
+   "label": "Mulher de cabelo castanho",
+   "text": "Hyun-yul!! Você está bem?!",
+   "candidates": []
+  },
+  {
+   "page": 533,
+   "label": "Mulher de cabelo castanho",
+   "text": "Ufa... que alívio.",
+   "candidates": []
+  },
+  {
+   "page": 533,
+   "label": "Mulher de cabelo castanho",
+   "text": "Você disse que tinha sido sequestrado!!",
+   "candidates": []
+  },
+  {
+   "page": 533,
+   "label": "Mulher de cabelo castanho",
+   "text": "A líder Ju-won estava prestes a rastrear sua localização!!",
+   "candidates": []
+  },
+  {
+   "page": 563,
+   "label": "Criança de cabelo castanho",
+   "text": "Eu já fiz!!",
+   "candidates": []
+  },
+  {
+   "page": 569,
+   "label": "Criança de meias brancas",
+   "text": "Senhor.",
+   "candidates": []
+  },
+  {
+   "page": 570,
+   "label": "Garotinha de cabelo loiro cacheado",
+   "text": "Por que está recuando?!",
+   "candidates": []
+  },
+  {
+   "page": 570,
+   "label": "Garotinha de cabelo loiro cacheado",
+   "text": "Alguém rabiscou seu rosto! Eu vou limpar!!",
+   "candidates": []
+  },
+  {
+   "page": 572,
+   "label": "Menino de cabelo castanho",
+   "text": "Não sai?",
+   "candidates": []
+  },
+  {
+   "page": 572,
+   "label": "Garotinha de cabelo loiro cacheado",
+   "text": "Você é tão alto, senhor.",
+   "candidates": []
+  },
+  {
+   "page": 581,
+   "label": "Menina loira",
+   "text": "Hm... você veio me procurar?",
+   "candidates": []
+  },
+  {
+   "page": 582,
+   "label": "Menina loira",
+   "text": "...Eu saí escondida.",
+   "candidates": []
+  },
+  {
+   "page": 583,
+   "label": "GaROTA",
+   "text": "O quê?!",
+   "candidates": []
+  },
+  {
+   "page": 584,
+   "label": "Garota",
+   "text": "Meu professor não fez nada de errado!!",
+   "candidates": []
+  },
+  {
+   "page": 585,
+   "label": "Garota",
+   "text": "Estou bem.",
+   "candidates": []
+  },
+  {
+   "page": 586,
+   "label": "Mulher",
+   "text": "Serin... Serin é um monstro.",
+   "candidates": []
+  },
+  {
+   "page": 586,
+   "label": "Garota",
+   "text": "Eu machuquei minha amiga hoje de manhã também...",
+   "candidates": []
+  },
+  {
+   "page": 587,
+   "label": "Ele",
+   "text": "Já aconteceu isso com você, senhor?",
+   "candidates": []
+  },
+  {
+   "page": 589,
+   "label": "Menina loira",
+   "text": "Sério??!",
+   "candidates": []
+  },
+  {
+   "page": 592,
+   "label": "Menina loira",
+   "text": "Toda vez que eu faço fogo, todos se machucam.",
+   "candidates": []
+  },
+  {
+   "page": 594,
+   "label": "Menina loira",
+   "text": "Me proteger?",
+   "candidates": []
+  },
+  {
+   "page": 597,
+   "label": "Menina loira",
+   "text": "Então não preciso me livrar do meu poder?",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Menina loira",
+   "text": "É segredo dos professores, mas hoje vou encontrar o 'homem de barba'.",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Menina loira",
+   "text": "Ele disse que vai me deixar melhor!",
+   "candidates": []
+  },
+  {
+   "page": 599,
+   "label": "Voz de homem",
+   "text": "Você combinou de encontrar aquele homem?",
+   "candidates": []
+  },
+  {
+   "page": 600,
+   "label": "Homem barbudo",
+   "text": "O pirralho vai chegar logo.",
+   "candidates": []
+  },
+  {
+   "page": 600,
+   "label": "Homem barbudo",
+   "text": "Vai se esconder.",
+   "candidates": []
+  },
+  {
+   "page": 600,
+   "label": "Homem de boné",
+   "text": "Sim, senhor.",
+   "candidates": []
+  },
+  {
+   "page": 610,
+   "label": "Homem de boné",
+   "text": "Quando ele chegou aqui?!",
+   "candidates": []
+  },
+  {
+   "page": 612,
+   "label": "Homem de boné",
+   "text": "Fiquem para trás!!!",
+   "candidates": []
+  },
+  {
+   "page": 614,
+   "label": "Homem de boné",
+   "text": "Ngh, me mate...",
+   "candidates": []
+  },
+  {
+   "page": 614,
+   "label": "Homem de boné",
+   "text": "Me mata logo, seu desgraçado!!",
+   "candidates": []
+  },
+  {
+   "page": 616,
+   "label": "figura de olho vermelho",
+   "text": "Preciso ver você gritar mais um pouco.",
+   "candidates": []
+  },
+  {
+   "page": 627,
+   "label": "Ele",
+   "text": "...Ji-hwan.",
+   "candidates": [
+    "Hyun-yul"
+   ]
+  },
+  {
+   "page": 630,
+   "label": "Mulher de cabelo rosa",
+   "text": "Que cara é esse...?",
+   "candidates": []
+  },
+  {
+   "page": 632,
+   "label": "Voz de homem",
+   "text": "Por que não consigo pegar esses desgraçados?!",
+   "candidates": []
+  },
+  {
+   "page": 632,
+   "label": "Homem calvo",
+   "text": "Tch. Então não há outra escolha.",
+   "candidates": []
+  },
+  {
+   "page": 632,
+   "label": "Homem calvo",
+   "text": "Mova primeiro as crianças que já capturamos.",
+   "candidates": []
+  },
+  {
+   "page": 633,
+   "label": "Homem calvo",
+   "text": "Vou logo atrás.",
+   "candidates": []
+  },
+  {
+   "page": 633,
+   "label": "Homem calvo",
+   "text": "Como vocês já sabem, o Veneno do Veneno está esperando.",
+   "candidates": []
+  },
+  {
+   "page": 635,
+   "label": "Ele",
+   "text": "Aaargh?!",
+   "candidates": []
+  },
+  {
+   "page": 636,
+   "label": "homem careca",
+   "text": "Q-quem diabos é você...?!",
+   "candidates": []
+  },
+  {
+   "page": 639,
+   "label": "homem careca",
+   "text": "Hyun-yul, o que você está fazendo?",
+   "candidates": []
+  },
+  {
+   "page": 639,
+   "label": "homem careca",
+   "text": "Você tá de sacanagem comigo, moleque?!",
+   "candidates": []
+  },
+  {
+   "page": 645,
+   "label": "Homem calvo",
+   "text": "L-larguem as armas!!",
+   "candidates": []
+  },
+  {
+   "page": 646,
+   "label": "Homem calvo",
+   "text": "Hyun-yul, onde você está agora?",
+   "candidates": []
+  },
+  {
+   "page": 647,
+   "label": "Homem calvo",
+   "text": "O quê?! Eu mandei você proteger as crianças! Como você...?!",
+   "candidates": []
+  },
+  {
+   "page": 650,
+   "label": "Homem calvo",
+   "text": "No veículo lá fora.",
+   "candidates": []
+  },
+  {
+   "page": 655,
+   "label": "Ele",
+   "text": "Você está pronto, Ji-hwan?",
+   "candidates": [
+    "Hyun-yul"
+   ]
+  },
+  {
+   "page": 658,
+   "label": "Ele",
+   "text": "Para se redimir do tempo de vilão antes de morrer!!!",
+   "candidates": []
+  },
+  {
+   "page": 660,
+   "label": "Homem de cabelo castanho",
+   "text": "Que diabos está acontecendo?!",
+   "candidates": []
+  },
+  {
+   "page": 661,
+   "label": "Voz de homem",
+   "text": "Vão assustar as crianças. Fiquem quietos—",
+   "candidates": []
+  },
+  {
+   "page": 661,
+   "label": "Homem de óculos e máscara",
+   "text": "Todos estão a salvo.",
+   "candidates": []
+  },
+  {
+   "page": 662,
+   "label": "Voz de homem",
+   "text": "Ji-hwan, agora.",
+   "candidates": [
+    "Hyun-yul"
+   ]
+  },
+  {
+   "page": 663,
+   "label": "Homem de cabelo escuro",
+   "text": "Se você está disposto a dar sua vida para eliminar os vilões,",
+   "candidates": []
+  },
+  {
+   "page": 663,
+   "label": "Homem de cabelo escuro",
+   "text": "Então, como seu companheiro de equipe,",
+   "candidates": []
+  },
+  {
+   "page": 671,
+   "label": "figura de cabelo azul",
+   "text": "Quem diabos é esse...?",
+   "candidates": []
+  },
+  {
+   "page": 671,
+   "label": "Voz de homem",
+   "text": "Matem ele!!",
+   "candidates": []
+  },
+  {
+   "page": 672,
+   "label": "Figura de cabelo azul",
+   "text": "Esse uniforme... Águia Negra, entendi.",
+   "candidates": []
+  },
+  {
+   "page": 675,
+   "label": "Vilão de óculos",
+   "text": "Haha. Gosto dessa confiança.",
+   "candidates": [
+    "Veneno"
+   ]
+  },
+  {
+   "page": 676,
+   "label": "Vilão de óculos",
+   "text": "Ah, parece que houve um mal-entendido.",
+   "candidates": []
+  },
+  {
+   "page": 676,
+   "label": "Vilão de óculos",
+   "text": "Essas coisas são minha mercadoria.",
+   "candidates": []
+  },
+  {
+   "page": 677,
+   "label": "Homem de jaleco",
+   "text": "Eu costumava fazer todo tipo de experimento.",
+   "candidates": []
+  },
+  {
+   "page": 677,
+   "label": "Homem de jaleco",
+   "text": "Mas parei agora.",
+   "candidates": []
+  },
+  {
+   "page": 677,
+   "label": "Vilão de óculos",
+   "text": "Cada criança traz centenas de milhões.",
+   "candidates": []
+  },
+  {
+   "page": 677,
+   "label": "Vilão de óculos",
+   "text": "Eu perderia dinheiro se não fizesse isso.",
+   "candidates": []
+  },
+  {
+   "page": 679,
+   "label": "Homem de cabelo claro",
+   "text": "Era só a resposta que eu esperaria de um lix-",
+   "candidates": []
+  },
+  {
+   "page": 680,
+   "label": "Homem de cabelo claro",
+   "text": "Ah, meu Deus. Parece que finalmente está fazendo efeito.",
+   "candidates": []
+  },
+  {
+   "page": 681,
+   "label": "Homem de sobretudo",
+   "text": "Esta sala já está contaminada.",
+   "candidates": []
+  },
+  {
+   "page": 681,
+   "label": "Homem de sobretudo",
+   "text": "Mas eu tenho um antídoto.",
+   "candidates": []
+  },
+  {
+   "page": 682,
+   "label": "Homem de cabelo claro",
+   "text": "E então, o que você diz?",
+   "candidates": []
+  },
+  {
+   "page": 682,
+   "label": "Homem de cabelo claro",
+   "text": "Quer vir para o meu lado?",
+   "candidates": []
+  },
+  {
+   "page": 683,
+   "label": "Homem de cabelo claro",
+   "text": "A Black Eagle não é o que você acha que é.",
+   "candidates": []
+  },
+  {
+   "page": 684,
+   "label": "Homem de pele azulada",
+   "text": "A própria ideia de que somos vilões... está errada desde o começo.",
+   "candidates": []
+  },
+  {
+   "page": 684,
+   "label": "Ele",
+   "text": "A justa Águia Negra que protege o Império?",
+   "candidates": []
+  },
+  {
+   "page": 686,
+   "label": "Criatura branca",
+   "text": "Você sabe por que a Águia Negra foi criada?",
+   "candidates": []
+  },
+  {
+   "page": 686,
+   "label": "Figura de pele pálida",
+   "text": "Sirva sob meu comando e eu te conto...",
+   "candidates": []
+  },
+  {
+   "page": 687,
+   "label": "Homem de pele azulada",
+   "text": "...onde está o verdadeiro inimigo.",
+   "candidates": []
+  },
+  {
+   "page": 689,
+   "label": "Ele",
+   "text": "...Não, eu fico.",
+   "candidates": []
+  },
+  {
+   "page": 691,
+   "label": "Ele",
+   "text": "O que é tão engraçado?",
+   "candidates": []
+  },
+  {
+   "page": 692,
+   "label": "Homem de cabelo branco",
+   "text": "Achei que ele estava cuspindo sangue! Que nojeira é essa?!",
+   "candidates": []
+  },
+  {
+   "page": 694,
+   "label": "Homem de cabelo branco",
+   "text": "(grito) Aaaagh!!",
+   "candidates": []
+  },
+  {
+   "page": 696,
+   "label": "Homem de cabelo branco",
+   "text": "Seu pássaro insolente, desgraçado!!",
+   "candidates": []
+  },
+  {
+   "page": 697,
+   "label": "Homem de cabelo branco",
+   "text": "Como assim?!",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Homem de cabelo branco",
+   "text": "Estou decepcionado.",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de cabelo branco",
+   "text": "Este poder...",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de cabelo branco",
+   "text": "Não pode ser?!",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de cabelo branco",
+   "text": "Você... foi você!",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de cabelo branco",
+   "text": "O sujeito experimental que matou Dae-ho...!",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "Ele",
+   "text": "Para um Veneno, você fala demais.",
+   "candidates": []
+  },
+  {
+   "page": 706,
+   "label": "Voz de homem",
+   "text": "Sou um dos subordinados do Veneno. Vou esperar no estacionamento subterrâneo.",
+   "candidates": []
+  },
+  {
+   "page": 706,
+   "label": "Voz de mulher",
+   "text": "Nos vemos em breve.",
+   "candidates": []
+  },
+  {
+   "page": 710,
+   "label": "Mulher de óculos escuros",
+   "text": "Quem é esse cara?",
+   "candidates": []
+  },
+  {
+   "page": 716,
+   "label": "Ele",
+   "text": "A bruxa.",
+   "candidates": []
+  },
+  {
+   "page": 731,
+   "label": "Ela",
+   "text": "Tem alguém aí?!",
+   "candidates": []
+  },
+  {
+   "page": 734,
+   "label": "Ele",
+   "text": "Aquela bruxa... fugindo depois de causar todo esse caos...",
+   "candidates": []
+  },
+  {
+   "page": 745,
+   "label": "Homem roxo de presas",
+   "text": "Haha, seu sangue é claro como o dia.",
+   "candidates": []
+  },
+  {
+   "page": 749,
+   "label": "Voz de homem",
+   "text": "Segundo as informações do celular que vocês nos deram, há gente dentro da Black Eagle envolvida também.",
+   "candidates": []
+  },
+  {
+   "page": 752,
+   "label": "Ela",
+   "text": "Vocês ouviram?",
+   "candidates": []
+  },
+  {
+   "page": 752,
+   "label": "Ele",
+   "text": "Estão falando da prisão do Veneno, né?",
+   "candidates": []
+  },
+  {
+   "page": 752,
+   "label": "Ele",
+   "text": "Não acredito que ele pegou alguém tão grande assim...",
+   "candidates": []
+  },
+  {
+   "page": 758,
+   "label": "Ele",
+   "text": "A pessoa mais barulhenta daqui é...!",
+   "candidates": []
+  },
+  {
+   "page": 760,
+   "label": "Homem de terno",
+   "text": "Tsc. Não percebe que é isso que o torna um monstro?",
+   "candidates": []
+  },
+  {
+   "page": 760,
+   "label": "Homem de terno",
+   "text": "Não enfrentem. Vamos.",
+   "candidates": []
+  },
+  {
+   "page": 761,
+   "label": "Ela",
+   "text": "Por favor, não...",
+   "candidates": []
+  },
+  {
+   "page": 768,
+   "label": "Voz de mulher",
+   "text": "Vamos, mostrem uns passos!",
+   "candidates": []
+  },
+  {
+   "page": 777,
+   "label": "Homem de terno",
+   "text": "Não é à toa que está tão silencioso. É uma entrada subterrânea.",
+   "candidates": []
+  },
+  {
+   "page": 778,
+   "label": "Homem de cabelo castanho",
+   "text": "Vou abaixar a barreira por um momento.",
+   "candidates": []
+  },
+  {
+   "page": 778,
+   "label": "Homem de cabelo castanho",
+   "text": "Entrem enquanto ela estiver abaixada.",
+   "candidates": []
+  },
+  {
+   "page": 781,
+   "label": "Ele",
+   "text": "Entrada confirmada. Fechando a barreira de novo.",
+   "candidates": []
+  },
+  {
+   "page": 790,
+   "label": "Mulher de óculos",
+   "text": "P-posto de vigilância! Também reunimos informações sobre outras facções...!",
+   "candidates": []
+  },
+  {
+   "page": 791,
+   "label": "Mulher de óculos",
+   "text": "N-nada...",
+   "candidates": []
+  },
+  {
+   "page": 792,
+   "label": "Ele",
+   "text": "Não adianta esconder o que está à vista.",
+   "candidates": []
+  },
+  {
+   "page": 794,
+   "label": "Ele",
+   "text": "Parece que você não estava mentindo.",
+   "candidates": [
+    "Hyun-yul"
+   ]
+  },
+  {
+   "page": 794,
+   "label": "Ele",
+   "text": "Os caras que acabaram de ser expulsos estão aqui dentro.",
+   "candidates": [
+    "Hyun-yul"
+   ]
+  },
+  {
+   "page": 794,
+   "label": "Ele",
+   "text": "Se este lugar reúne informações sobre vilões,",
+   "candidates": [
+    "Hyun-yul"
+   ]
+  },
+  {
+   "page": 794,
+   "label": "Ele",
+   "text": "isto deve ser uma lista de colaboradores escondidos na Black Eagle.",
+   "candidates": [
+    "Hyun-yul"
+   ]
+  },
+  {
+   "page": 795,
+   "label": "Homem de óculos",
+   "text": "Que é isso (proposta de usar a Black Eagle como cobaias experimentais)?",
+   "candidates": []
+  },
+  {
+   "page": 795,
+   "label": "Homem de óculos",
+   "text": "Isso é...!!",
+   "candidates": []
+  },
+  {
+   "page": 797,
+   "label": "Homem de óculos",
+   "text": "Espera!!",
+   "candidates": []
+  },
+  {
+   "page": 797,
+   "label": "Homem de óculos",
+   "text": "Eu conto tudo, então não—",
+   "candidates": []
+  },
+  {
+   "page": 806,
+   "label": "Homem de terno castanho",
+   "text": "S-senhora bruxa! Por favor, me dê outra chance!",
+   "candidates": []
+  },
+  {
+   "page": 807,
+   "label": "Homem loiro ensanguentado",
+   "text": "Eu, hum... mandei alguns homens para a nossa fonte de informação.",
+   "candidates": []
+  },
+  {
+   "page": 839,
+   "label": "Ele",
+   "text": "Ei. Escolha um.",
+   "candidates": []
+  },
+  {
+   "page": 842,
+   "label": "Figura de máscara branca",
+   "text": "Você disse que eu podia escolher...",
+   "candidates": []
+  },
+  {
+   "page": 844,
+   "label": "Homem de rabo castanho",
+   "text": "O que foi isso? Acho que o prédio acabou de tremer.",
+   "candidates": []
+  },
+  {
+   "page": 844,
+   "label": "Homem de rabo castanho",
+   "text": "Então,",
+   "candidates": []
+  },
+  {
+   "page": 845,
+   "label": "Homem de rabo castanho",
+   "text": "Os outros infiltrados estão todos mortos?",
+   "candidates": []
+  },
+  {
+   "page": 846,
+   "label": "Homem de cabelo branco",
+   "text": "Depois de todo o meu esforço...",
+   "candidates": []
+  },
+  {
+   "page": 850,
+   "label": "Mulher loira de máscara",
+   "text": "Você consegue!",
+   "candidates": []
+  },
+  {
+   "page": 852,
+   "label": "Cartaz da Mulher mascarada",
+   "text": "Um inimigo...?",
+   "candidates": []
+  },
+  {
+   "page": 858,
+   "label": "Homem da mão com pedra vermelha",
+   "text": "Hyun-yul!!",
+   "candidates": []
+  },
+  {
+   "page": 867,
+   "label": "Homem de terno escuro",
+   "text": "Achei você.",
+   "candidates": []
+  },
+  {
+   "page": 868,
+   "label": "Homem de terno escuro",
+   "text": "Hmm? O que um ratinho está fazendo aqui?",
+   "candidates": []
+  },
+  {
+   "page": 875,
+   "label": "Homem de sombra",
+   "text": "Certo, a construção quase acabou, então vim checar o local. E o que encontro? Vocês invadindo.",
+   "candidates": []
+  },
+  {
+   "page": 875,
+   "label": "Homem de sombra",
+   "text": "Mas tudo bem. Sempre posso reconstruir tudo.",
+   "candidates": []
+  },
+  {
+   "page": 876,
+   "label": "Homem de sombra",
+   "text": "Façam o que quiserem.",
+   "candidates": []
+  },
+  {
+   "page": 876,
+   "label": "Homem de sombra",
+   "text": "Tenho muito dinheiro.",
+   "candidates": []
+  },
+  {
+   "page": 884,
+   "label": "Homem de olhos brilhantes",
+   "text": "A construção está quase pronta; vim checar o local e encontro vocês invadindo.",
+   "candidates": []
+  },
+  {
+   "page": 884,
+   "label": "Homem de olhos brilhantes",
+   "text": "Mas tudo bem, sempre posso reconstruir tudo.",
+   "candidates": []
+  },
+  {
+   "page": 885,
+   "label": "Homem de olhos brilhantes",
+   "text": "Faça o que quiser, tenho dinheiro de sobra.",
+   "candidates": []
+  },
+  {
+   "page": 891,
+   "label": "Ele",
+   "text": "Vasculhamos o ninho de cima a baixo e não o encontramos.",
+   "candidates": [
+    "Dongu"
+   ]
+  },
+  {
+   "page": 892,
+   "label": "Homem de óculos",
+   "text": "Eu não consegui contar a vocês.",
+   "candidates": [
+    "Dongu"
+   ]
+  },
+  {
+   "page": 892,
+   "label": "Homem de óculos",
+   "text": "Tinha medo de ainda haver um infiltrado entre vocês...",
+   "candidates": [
+    "Dongu"
+   ]
+  },
+  {
+   "page": 892,
+   "label": "Homem de óculos",
+   "text": "Desculpem.",
+   "candidates": [
+    "Dongu"
+   ]
+  },
+  {
+   "page": 895,
+   "label": "Homem de cabelo prateado",
+   "text": "Por favor, agradeçam ao novo recruta por mim.",
+   "candidates": [
+    "Hyeonho"
+   ]
+  },
+  {
+   "page": 896,
+   "label": "Ele",
+   "text": "Que surpresa... O líder Bong Hyeonho não é do tipo que fala assim.",
+   "candidates": []
+  }
+ ]
+}

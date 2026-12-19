@@ -1,0 +1,2967 @@
+{
+ "sig": "82b48767b36501ea",
+ "at": "2026-12-16T19:22:30.705Z",
+ "vagas": 486,
+ "changed": [
+  {
+   "page": 388,
+   "from": "Ele",
+   "to": "Gijun",
+   "conf": 4
+  },
+  {
+   "page": 751,
+   "from": "Ele",
+   "to": "Kwang-yeon",
+   "conf": 4
+  },
+  {
+   "page": 760,
+   "from": "Ele",
+   "to": "Kwang-yeon",
+   "conf": 4
+  },
+  {
+   "page": 760,
+   "from": "Ele",
+   "to": "Kwang-yeon",
+   "conf": 4
+  },
+  {
+   "page": 862,
+   "from": "Homem de camisa preta",
+   "to": "Gijun",
+   "conf": 4
+  },
+  {
+   "page": 1022,
+   "from": "Mulher de cabelo castanho preso",
+   "to": "Yu-young",
+   "conf": 4
+  },
+  {
+   "page": 1022,
+   "from": "Mulher de cabelo castanho preso",
+   "to": "Yu-young",
+   "conf": 4
+  }
+ ],
+ "unsure": [
+  {
+   "page": 2,
+   "label": "funcionária",
+   "text": "Ah, senhor, chegou cedo hoje.",
+   "candidates": []
+  },
+  {
+   "page": 3,
+   "label": "funcionário",
+   "text": "Diretor Son, a diretoria executiva chegou.",
+   "candidates": []
+  },
+  {
+   "page": 12,
+   "label": "Ele",
+   "text": "Ah, diretor Son!",
+   "candidates": []
+  },
+  {
+   "page": 12,
+   "label": "homem de bigode grisalho",
+   "text": "Nossa carta na manga chegou.",
+   "candidates": []
+  },
+  {
+   "page": 18,
+   "label": "Mulher de cabelo castanho-claro",
+   "text": "Oppa... qual é o seu sonho?",
+   "candidates": [
+    "Yu-young"
+   ]
+  },
+  {
+   "page": 51,
+   "label": "Voz misteriosa",
+   "text": "Você se saiu bem.",
+   "candidates": []
+  },
+  {
+   "page": 51,
+   "label": "Voz misteriosa",
+   "text": "Vou te mandar de volta.",
+   "candidates": []
+  },
+  {
+   "page": 51,
+   "label": "Voz misteriosa",
+   "text": "Se fizer tudo direito, talvez consiga trazer de volta a vida de três pessoas.",
+   "candidates": []
+  },
+  {
+   "page": 52,
+   "label": "Voz misteriosa",
+   "text": "Espero que tenha uma vida feliz...",
+   "candidates": []
+  },
+  {
+   "page": 57,
+   "label": "Colega de classe",
+   "text": "Isso, cheguei primeiro!!!",
+   "candidates": []
+  },
+  {
+   "page": 57,
+   "label": "Colega de classe",
+   "text": "Ué, o Jin-hyuk chegou primeiro.",
+   "candidates": []
+  },
+  {
+   "page": 57,
+   "label": "Colega de classe",
+   "text": "Ah, droga! Achei que eu era o primeiro.",
+   "candidates": []
+  },
+  {
+   "page": 74,
+   "label": "Voz de homem",
+   "text": "Jin-hyuk!",
+   "candidates": []
+  },
+  {
+   "page": 79,
+   "label": "Menina de cabelo castanho",
+   "text": "Não sei?",
+   "candidates": []
+  },
+  {
+   "page": 105,
+   "label": "Voz de homem",
+   "text": "Oh, Jinhyuk, é você?",
+   "candidates": [
+    "Jeolheon"
+   ]
+  },
+  {
+   "page": 107,
+   "label": "Homem de jaqueta",
+   "text": "Desculpa... me desculpe muito...",
+   "candidates": []
+  },
+  {
+   "page": 111,
+   "label": "Ele",
+   "text": "Jinhyuk?!",
+   "candidates": []
+  },
+  {
+   "page": 116,
+   "label": "Voz de homem",
+   "text": "Nesse ritmo, o Jin-hyuk não vai causar um problemão... hmm?",
+   "candidates": []
+  },
+  {
+   "page": 116,
+   "label": "Voz de homem",
+   "text": "Fogos de artifício?!",
+   "candidates": []
+  },
+  {
+   "page": 118,
+   "label": "mulher de cabelo castanho solto",
+   "text": "Querido...",
+   "candidates": []
+  },
+  {
+   "page": 120,
+   "label": "Voz fora do quadro",
+   "text": "Mãe, pai.",
+   "candidates": []
+  },
+  {
+   "page": 122,
+   "label": "Voz de homem",
+   "text": "Vocês trabalharam bem. Agora, todos, voltem para casa em segurança.",
+   "candidates": []
+  },
+  {
+   "page": 122,
+   "label": "Voz de mulher",
+   "text": "Sim, muito obrigada por hoje. Já vamos entrar.",
+   "candidates": []
+  },
+  {
+   "page": 122,
+   "label": "Voz de homem",
+   "text": "Jinhyuk, diga tchau.",
+   "candidates": []
+  },
+  {
+   "page": 150,
+   "label": "Ele",
+   "text": "Um pouco para a esquerda...",
+   "candidates": [
+    "Jin-hyuk"
+   ]
+  },
+  {
+   "page": 155,
+   "label": "Ela",
+   "text": "Como um homem que só estudou em Seul tem tanta força?",
+   "candidates": []
+  },
+  {
+   "page": 156,
+   "label": "Mulher de camisa branca",
+   "text": "Está fazendo! E muito bem, ainda por cima!",
+   "candidates": []
+  },
+  {
+   "page": 156,
+   "label": "Mulher de cabelo preto cacheado",
+   "text": "Ai, meu Deus...",
+   "candidates": []
+  },
+  {
+   "page": 156,
+   "label": "Garota de cabelo laranja",
+   "text": "Ai, meu Deus...",
+   "candidates": []
+  },
+  {
+   "page": 156,
+   "label": "Mulher de camisa branca",
+   "text": "Ele é melhor que o meu marido!!",
+   "candidates": []
+  },
+  {
+   "page": 160,
+   "label": "Garota de cabelo claro e blusa rosa",
+   "text": "Jin-hyuk...?",
+   "candidates": []
+  },
+  {
+   "page": 161,
+   "label": "Voz de fora do quadro",
+   "text": "Jin-hyuk, força!!!",
+   "candidates": []
+  },
+  {
+   "page": 162,
+   "label": "Voz de fora do quadro",
+   "text": "Time azul vence!!",
+   "candidates": []
+  },
+  {
+   "page": 162,
+   "label": "Voz de fora do quadro",
+   "text": "Você conseguiu!!",
+   "candidates": []
+  },
+  {
+   "page": 168,
+   "label": "Mulher de boné vermelho",
+   "text": "JINHYUK!",
+   "candidates": []
+  },
+  {
+   "page": 200,
+   "label": "Menina de coque",
+   "text": "Pra que vai usar?",
+   "candidates": [
+    "Yu-jin"
+   ]
+  },
+  {
+   "page": 205,
+   "label": "Voz de mulher",
+   "text": "Jin-hyuk-",
+   "candidates": []
+  },
+  {
+   "page": 206,
+   "label": "Mulher de vestido branco",
+   "text": "O que você está fazendo aqui?",
+   "candidates": []
+  },
+  {
+   "page": 206,
+   "label": "Mulher de vestido branco",
+   "text": "Maçãs?",
+   "candidates": []
+  },
+  {
+   "page": 207,
+   "label": "Mulher de vestido branco",
+   "text": "O que é isso? Estamos numa experiência de colheita de maçãs?",
+   "candidates": []
+  },
+  {
+   "page": 207,
+   "label": "Mulher de vestido branco",
+   "text": "Você pode pegar uma, Jin-hyuk?",
+   "candidates": []
+  },
+  {
+   "page": 208,
+   "label": "Mulher de vestido branco",
+   "text": "Acho que seria bom se Jin-hyuk fosse quem escolhesse.",
+   "candidates": []
+  },
+  {
+   "page": 214,
+   "label": "Homem de tarja preta",
+   "text": "Não existe nenhum item de regressão assim?",
+   "candidates": []
+  },
+  {
+   "page": 223,
+   "label": "menina de verde",
+   "text": "Vou ficar surda.",
+   "candidates": []
+  },
+  {
+   "page": 224,
+   "label": "Ela",
+   "text": "Ora, olha a cara do Jin-hyuk. Está feliz porque vai ter irmãos?",
+   "candidates": []
+  },
+  {
+   "page": 224,
+   "label": "Ela",
+   "text": "Parabéns, Jin-hyuk!",
+   "candidates": []
+  },
+  {
+   "page": 227,
+   "label": "Voz de mulher",
+   "text": "Então o Jin-hyuk é quem teve o sonho pré-natal?",
+   "candidates": []
+  },
+  {
+   "page": 237,
+   "label": "Voz de homem",
+   "text": "Ele parece estar curtindo isso, esse pirralho.",
+   "candidates": []
+  },
+  {
+   "page": 237,
+   "label": "Voz de homem",
+   "text": "O peixe-gobi que te dei de manhã deve ter caído bem no seu gosto, hein?",
+   "candidates": []
+  },
+  {
+   "page": 252,
+   "label": "mulher de manga branca",
+   "text": "Jinhyuk, você está bem? Machucou em algum lugar?!",
+   "candidates": []
+  },
+  {
+   "page": 257,
+   "label": "Voz de mulher",
+   "text": "Jin-hyuk, vai sair correndo de novo? Aonde você vai?",
+   "candidates": [
+    "Yu-young"
+   ]
+  },
+  {
+   "page": 258,
+   "label": "Homem de boné e jaqueta marrom",
+   "text": "Claro, a estrada está escorregadia, então cuidado~",
+   "candidates": []
+  },
+  {
+   "page": 266,
+   "label": "Voz de mulher",
+   "text": "Jinhyuk já é um bom oppa.",
+   "candidates": [
+    "Yu-young"
+   ]
+  },
+  {
+   "page": 271,
+   "label": "homem de suéter escuro",
+   "text": "Oh? É o Jinhyuk!",
+   "candidates": []
+  },
+  {
+   "page": 272,
+   "label": "homem de suéter escuro",
+   "text": "Por que você e o Jinhyuk estão aqui?",
+   "candidates": []
+  },
+  {
+   "page": 272,
+   "label": "homem de suéter escuro",
+   "text": "Pinheiro? Se o Jinhyuk pede, claro que eu dou!",
+   "candidates": []
+  },
+  {
+   "page": 274,
+   "label": "homem de suéter escuro",
+   "text": "Ah, por que você traz essas coisas entre nós?",
+   "candidates": []
+  },
+  {
+   "page": 275,
+   "label": "homem de suéter escuro",
+   "text": "Ai meu Deus...",
+   "candidates": []
+  },
+  {
+   "page": 275,
+   "label": "homem de suéter escuro",
+   "text": "O Jinhyuk mandou você fazer isso, então não posso recusar.",
+   "candidates": []
+  },
+  {
+   "page": 275,
+   "label": "homem de suéter escuro",
+   "text": "Jinhyuk, ahjussi vai escolher uma árvore forte e te dar!",
+   "candidates": []
+  },
+  {
+   "page": 276,
+   "label": "velho de bengala",
+   "text": "Estou muito satisfeito com o jeito como vocês vivem agora.",
+   "candidates": []
+  },
+  {
+   "page": 276,
+   "label": "velho de bengala",
+   "text": "No começo, eu me preocupava com um rapaz de Seul e uma jovem grávida, que chegaram aqui de mãos vazias.",
+   "candidates": []
+  },
+  {
+   "page": 277,
+   "label": "Ele",
+   "text": "Ah, mas você cuida bem da plantação e se dá bem com os moradores.",
+   "candidates": []
+  },
+  {
+   "page": 277,
+   "label": "Ele",
+   "text": "Não imaginava que um rapaz de Seul, que nunca encostava na terra, ficaria rico com terras nesta vila!",
+   "candidates": []
+  },
+  {
+   "page": 277,
+   "label": "Homem de óculos",
+   "text": "Tudo graças a você, hyung, haha!",
+   "candidates": []
+  },
+  {
+   "page": 278,
+   "label": "Ele",
+   "text": "Mas... a preparação está indo bem, né?",
+   "candidates": []
+  },
+  {
+   "page": 278,
+   "label": "Ele",
+   "text": "Não é fácil descobrir. Não temos muito tempo...",
+   "candidates": []
+  },
+  {
+   "page": 278,
+   "label": "Ele",
+   "text": "Também é problema mesmo com a criança já crescida. Tenho filhos demais, então é difícil.",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "Homem de óculos escuros",
+   "text": "Faço isso pela minha família.",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "Homem de óculos escuros",
+   "text": "Me irrita ter cedido à injustiça, mas não vou chorar.",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "Homem de óculos escuros",
+   "text": "Porque é assim que um homem de verdade se comporta!",
+   "candidates": []
+  },
+  {
+   "page": 289,
+   "label": "Ela",
+   "text": "Não pode ser, você morreu!",
+   "candidates": []
+  },
+  {
+   "page": 290,
+   "label": "Ela",
+   "text": "Jinhyuk, você está com sono? Dorme primeiro.",
+   "candidates": []
+  },
+  {
+   "page": 292,
+   "label": "Ela",
+   "text": "Jinhyuk, você vai dormir?",
+   "candidates": []
+  },
+  {
+   "page": 301,
+   "label": "Ele",
+   "text": "Não acredito que já é junho? Parece que o semestre acabou de começar.",
+   "candidates": []
+  },
+  {
+   "page": 301,
+   "label": "Ela",
+   "text": "Como o tempo voa, né?",
+   "candidates": []
+  },
+  {
+   "page": 302,
+   "label": "Ele",
+   "text": "Falando nisso, o Jin-hyuk não está mais alto que os do quarto ano?",
+   "candidates": []
+  },
+  {
+   "page": 302,
+   "label": "Ela",
+   "text": "É, ele cresceu nas férias de inverno.",
+   "candidates": []
+  },
+  {
+   "page": 302,
+   "label": "Ele",
+   "text": "Ei, Jin-hyuk, qual é o seu segredo? Conta!",
+   "candidates": []
+  },
+  {
+   "page": 302,
+   "label": "Ele",
+   "text": "Jin-hyuk?",
+   "candidates": []
+  },
+  {
+   "page": 302,
+   "label": "Ele",
+   "text": "Jin-hyuk!",
+   "candidates": []
+  },
+  {
+   "page": 304,
+   "label": "Menina de bob castanho",
+   "text": "A Mikyung tem razão, você está estranho, Jin-hyuk. Aconteceu alguma coisa?",
+   "candidates": []
+  },
+  {
+   "page": 328,
+   "label": "Voz de mulher",
+   "text": "Meu Deus! Jin-hyuk, sua mãe finalmente está voltando a si!",
+   "candidates": []
+  },
+  {
+   "page": 329,
+   "label": "Voz de mulher",
+   "text": "Empurra! Tem que empurrar agora!",
+   "candidates": []
+  },
+  {
+   "page": 330,
+   "label": "Homem de camiseta branca",
+   "text": "Dói tanto, vovó... Aaah!!",
+   "candidates": []
+  },
+  {
+   "page": 336,
+   "label": "mulher grisalha",
+   "text": "Jin-hyuk fez tudo sozinho, do jeito que eu lhe ensinei da última vez.",
+   "candidates": []
+  },
+  {
+   "page": 336,
+   "label": "Voz de criança",
+   "text": "Vovó!!!",
+   "candidates": [
+    "Mikyung"
+   ]
+  },
+  {
+   "page": 346,
+   "label": "Homem de chapéu marrom",
+   "text": "Este ano não parece tão quente quanto o passado, então pode ser que fique bem.",
+   "candidates": []
+  },
+  {
+   "page": 346,
+   "label": "Homem de chapéu marrom",
+   "text": "Mas devemos ficar de olho na temperatura da água.",
+   "candidates": []
+  },
+  {
+   "page": 346,
+   "label": "Homem de camisa verde",
+   "text": "Lembra quando... uns 10 anos atrás?",
+   "candidates": []
+  },
+  {
+   "page": 347,
+   "label": "Homem xadrez",
+   "text": "Quase arruinou a colheita da temporada inteira.",
+   "candidates": []
+  },
+  {
+   "page": 348,
+   "label": "Homem xadrez",
+   "text": "Esse cara salvou um garoto da cidade grande de apanhar dos aldeões, hahah!",
+   "candidates": []
+  },
+  {
+   "page": 348,
+   "label": "Homem xadrez",
+   "text": "Haha, brincadeira. Já vou voltar.",
+   "candidates": []
+  },
+  {
+   "page": 371,
+   "label": "Voz fora do quadro",
+   "text": "Jin-hyuk, venha comer frutas~!",
+   "candidates": [
+    "Yu-young"
+   ]
+  },
+  {
+   "page": 386,
+   "label": "Ele",
+   "text": "Presidente Sera!",
+   "candidates": []
+  },
+  {
+   "page": 393,
+   "label": "Menina de trança",
+   "text": "Eu disse, me solta!",
+   "candidates": []
+  },
+  {
+   "page": 393,
+   "label": "Menina de camisa branca",
+   "text": "Soo-jeong, o que aconteceu?!",
+   "candidates": []
+  },
+  {
+   "page": 393,
+   "label": "Menina de trança",
+   "text": "Você se machucou?",
+   "candidates": []
+  },
+  {
+   "page": 393,
+   "label": "Menina de trança",
+   "text": "Parece que não te assustou tanto.",
+   "candidates": []
+  },
+  {
+   "page": 397,
+   "label": "Ela",
+   "text": "Um Yu-jin! Um Yu-jin!",
+   "candidates": [
+    "Sera"
+   ]
+  },
+  {
+   "page": 411,
+   "label": "Homem de bigode",
+   "text": "O acidente naquela época deve ter sido grave... Será que saiu ileso?",
+   "candidates": []
+  },
+  {
+   "page": 424,
+   "label": "mulher de blusa verde",
+   "text": "Ah, já ouvi falar disso.",
+   "candidates": []
+  },
+  {
+   "page": 424,
+   "label": "mulher de blusa verde",
+   "text": "Ele disse que havia pessoas que importavam mais para ele do que a própria vida.",
+   "candidates": []
+  },
+  {
+   "page": 429,
+   "label": "Mulher de camisa branca",
+   "text": "Realmente admirável.",
+   "candidates": []
+  },
+  {
+   "page": 433,
+   "label": "homem da mão com hashi",
+   "text": "Enfim, não vou vender o terreno. Mesmo que fosse, agora não é a hora certa.",
+   "candidates": []
+  },
+  {
+   "page": 440,
+   "label": "Ele",
+   "text": "...todo ano, as pessoas plantam os mesmos tipos de cultura.",
+   "candidates": []
+  },
+  {
+   "page": 442,
+   "label": "Ele",
+   "text": "Oh? Quando eu terminei tudo?",
+   "candidates": [
+    "Gijun"
+   ]
+  },
+  {
+   "page": 442,
+   "label": "Ele",
+   "text": "Espera, vou pegar mais.",
+   "candidates": [
+    "Gijun"
+   ]
+  },
+  {
+   "page": 449,
+   "label": "Mulher de bob castanho",
+   "text": "Hora de trazer as crianças para dentro...",
+   "candidates": []
+  },
+  {
+   "page": 449,
+   "label": "Mulher de bob castanho",
+   "text": "Ai, meu Deus.",
+   "candidates": []
+  },
+  {
+   "page": 463,
+   "label": "Voz de mulher",
+   "text": "Toma, pega uma fruta.",
+   "candidates": []
+  },
+  {
+   "page": 463,
+   "label": "Voz de homem",
+   "text": "Ai, meu Deus, obrigado.",
+   "candidates": []
+  },
+  {
+   "page": 467,
+   "label": "Homem de camiseta branca",
+   "text": "Hahaha!",
+   "candidates": []
+  },
+  {
+   "page": 468,
+   "label": "Mulher de blusa azul",
+   "text": "Nem fala.",
+   "candidates": []
+  },
+  {
+   "page": 468,
+   "label": "Mulher de blusa azul",
+   "text": "Da última vez, alguém disse que seria bom se as estradas fossem como uma planície de safári.",
+   "candidates": []
+  },
+  {
+   "page": 469,
+   "label": "rapaz de cabelo castanho",
+   "text": "Olha, olha!",
+   "candidates": []
+  },
+  {
+   "page": 471,
+   "label": "Voz de homem",
+   "text": "Declaro aberta a 24ª edição dos Jogos Olímpicos Modernos, os Jogos Olímpicos de Seul!",
+   "candidates": []
+  },
+  {
+   "page": 471,
+   "label": "mulher de casaco verde",
+   "text": "Uau, isso é incrível!",
+   "candidates": []
+  },
+  {
+   "page": 471,
+   "label": "Ele",
+   "text": "Não seria assustador ficar tão alto?",
+   "candidates": []
+  },
+  {
+   "page": 476,
+   "label": "Ela",
+   "text": "Tudo bem, Jin-hyuk. O pai aceita as consequências da aposta dele...",
+   "candidates": []
+  },
+  {
+   "page": 483,
+   "label": "Ela",
+   "text": "Jin-hyuk, você chegou.",
+   "candidates": []
+  },
+  {
+   "page": 483,
+   "label": "Ela",
+   "text": "Jin-hyuk, você correu de novo?",
+   "candidates": []
+  },
+  {
+   "page": 483,
+   "label": "Ela",
+   "text": "O que aconteceu com você...?",
+   "candidates": []
+  },
+  {
+   "page": 488,
+   "label": "Voz de homem",
+   "text": "Isso mesmo, Soo-jeong. Desculpe por isso.",
+   "candidates": []
+  },
+  {
+   "page": 490,
+   "label": "Ele",
+   "text": "Então, no ano que vem vou para a escola, e tem tanta coisa para fazer!",
+   "candidates": []
+  },
+  {
+   "page": 490,
+   "label": "Ele",
+   "text": "Tenho que fazer lição de casa, tocar piano, nadar e até escrever um diário!",
+   "candidates": []
+  },
+  {
+   "page": 492,
+   "label": "Soo-jeong adulta",
+   "text": "Você gosta tanto assim de correr?",
+   "candidates": []
+  },
+  {
+   "page": 494,
+   "label": "Voz de mulher",
+   "text": "...Soo-jeong, onde você aprendeu a falar isso?",
+   "candidates": []
+  },
+  {
+   "page": 497,
+   "label": "Ele",
+   "text": "Yu-jin já está falando? Crescem tão rápido.",
+   "candidates": []
+  },
+  {
+   "page": 497,
+   "label": "Ela",
+   "text": "Quantos anos ela tem agora?",
+   "candidates": []
+  },
+  {
+   "page": 497,
+   "label": "Ele",
+   "text": "Dois anos.",
+   "candidates": []
+  },
+  {
+   "page": 498,
+   "label": "Ela",
+   "text": "Para o trabalho em grupo, deveríamos nos encontrar na casa do Jin-hyuk, não acha, Sung-chan?",
+   "candidates": []
+  },
+  {
+   "page": 498,
+   "label": "Ela",
+   "text": "Sung-chan, o que você acha?",
+   "candidates": []
+  },
+  {
+   "page": 498,
+   "label": "Ela",
+   "text": "Sung-chan?",
+   "candidates": []
+  },
+  {
+   "page": 498,
+   "label": "Ela",
+   "text": "Sung-chan, você está ouvindo?",
+   "candidates": []
+  },
+  {
+   "page": 499,
+   "label": "Ela",
+   "text": "Bom... J-Jinhyuk, venha aqui um segundo!",
+   "candidates": []
+  },
+  {
+   "page": 510,
+   "label": "Voz de mulher",
+   "text": "Jinhyuk?",
+   "candidates": []
+  },
+  {
+   "page": 510,
+   "label": "Voz de homem",
+   "text": "...ou nunca",
+   "candidates": []
+  },
+  {
+   "page": 518,
+   "label": "Homem de casaco marrom",
+   "text": "Te peguei, moleque!",
+   "candidates": []
+  },
+  {
+   "page": 518,
+   "label": "Homem de casaco marrom",
+   "text": "Por que está gritando? Fica parado!",
+   "candidates": []
+  },
+  {
+   "page": 520,
+   "label": "Homem de casaco marrom",
+   "text": "Jinhyuk, aonde você está indo?",
+   "candidates": []
+  },
+  {
+   "page": 520,
+   "label": "Homem de casaco marrom",
+   "text": "Seu pai está procurando você!",
+   "candidates": []
+  },
+  {
+   "page": 520,
+   "label": "Homem de casaco marrom",
+   "text": "Volta pra casa, moleque!!!",
+   "candidates": []
+  },
+  {
+   "page": 522,
+   "label": "Ele",
+   "text": "Se eu fizer a cirurgia, até os subordinados do departamento Hong vão zombar de mim nas férias...",
+   "candidates": []
+  },
+  {
+   "page": 522,
+   "label": "Ele",
+   "text": "Não quero que os seniores do trabalho debochem de mim por algo assim...!!!",
+   "candidates": []
+  },
+  {
+   "page": 526,
+   "label": "menino de cabelo vermelho",
+   "text": "Papai!!",
+   "candidates": []
+  },
+  {
+   "page": 531,
+   "label": "Ela",
+   "text": "Ai, que ridículo!",
+   "candidates": []
+  },
+  {
+   "page": 536,
+   "label": "Homem de jaqueta escura",
+   "text": "Parece que ele não percebeu.",
+   "candidates": []
+  },
+  {
+   "page": 538,
+   "label": "Ele",
+   "text": "Nossa, quando você chegou?",
+   "candidates": []
+  },
+  {
+   "page": 539,
+   "label": "Menino de boné verde",
+   "text": "Ah... Ano Novo, hein? Se alguma coisa, quem deveria retribuir sou eu.",
+   "candidates": []
+  },
+  {
+   "page": 539,
+   "label": "Menino de boné verde",
+   "text": "Obrigado! Vou cuidar bem deles.",
+   "candidates": []
+  },
+  {
+   "page": 540,
+   "label": "Homem de jaqueta escura",
+   "text": "Jin-hyuk costuma limpar muito bem...",
+   "candidates": []
+  },
+  {
+   "page": 542,
+   "label": "Homem de óculos",
+   "text": "Vamos resolver isso sem cirurgia.",
+   "candidates": []
+  },
+  {
+   "page": 543,
+   "label": "Ele",
+   "text": "Será que a gente deveria se mudar para cá também?",
+   "candidates": []
+  },
+  {
+   "page": 548,
+   "label": "Homem musculoso",
+   "text": "Chicken Louis!!!",
+   "candidates": []
+  },
+  {
+   "page": 550,
+   "label": "Garoto de cachecol vermelho",
+   "text": "Ack! Vai!!!",
+   "candidates": []
+  },
+  {
+   "page": 553,
+   "label": "Ele",
+   "text": "Hahaha, claro.",
+   "candidates": []
+  },
+  {
+   "page": 553,
+   "label": "Ele",
+   "text": "Pescar capelim não é atividade de outono?",
+   "candidates": []
+  },
+  {
+   "page": 553,
+   "label": "Ele",
+   "text": "Alguns peixes hibernam, então dá para pegar no inverno.",
+   "candidates": []
+  },
+  {
+   "page": 555,
+   "label": "Ele",
+   "text": "Cuidado, Soo-jeong! Se cair, machuca o cóccix.",
+   "candidates": []
+  },
+  {
+   "page": 555,
+   "label": "Ela",
+   "text": "Pegue bastante! Peixe-lodo de inverno faz bem para a saúde.",
+   "candidates": []
+  },
+  {
+   "page": 555,
+   "label": "Ela",
+   "text": "Muitos!",
+   "candidates": []
+  },
+  {
+   "page": 558,
+   "label": "Figura de capuz",
+   "text": "Bom, eles também deveriam aproveitar a vida.",
+   "candidates": []
+  },
+  {
+   "page": 560,
+   "label": "Homem de jaqueta cinza",
+   "text": "Seu pai tem razão.",
+   "candidates": []
+  },
+  {
+   "page": 564,
+   "label": "Ele",
+   "text": "Um é hana!",
+   "candidates": []
+  },
+  {
+   "page": 564,
+   "label": "Ele",
+   "text": "Dois é dul!",
+   "candidates": []
+  },
+  {
+   "page": 564,
+   "label": "Ele",
+   "text": "Três é set!!!",
+   "candidates": []
+  },
+  {
+   "page": 568,
+   "label": "Voz de homem",
+   "text": "Ah, McCanter Primeiro! McCanter Segundo! McCanter Caçula~!",
+   "candidates": []
+  },
+  {
+   "page": 568,
+   "label": "Voz de homem",
+   "text": "E quando os três guerreiros McCanter se unem...!!!",
+   "candidates": []
+  },
+  {
+   "page": 575,
+   "label": "Ele",
+   "text": "O quê?",
+   "candidates": []
+  },
+  {
+   "page": 576,
+   "label": "Ele",
+   "text": "Se você sabia, devia ter me impedido...",
+   "candidates": []
+  },
+  {
+   "page": 577,
+   "label": "mulher de suéter vermelho",
+   "text": "Olha o que você fez, você deixou sua...",
+   "candidates": []
+  },
+  {
+   "page": 584,
+   "label": "Garoto de cabelo escuro",
+   "text": "Ei, Mikyung!",
+   "candidates": []
+  },
+  {
+   "page": 584,
+   "label": "Garoto de cabelo escuro",
+   "text": "Seu irmão está falando!!",
+   "candidates": []
+  },
+  {
+   "page": 584,
+   "label": "Garoto de cabelo escuro",
+   "text": "Enfim... a Mikyung tem razão.",
+   "candidates": []
+  },
+  {
+   "page": 586,
+   "label": "Mulher de cabelo escuro",
+   "text": "Querido, você está bem?",
+   "candidates": []
+  },
+  {
+   "page": 586,
+   "label": "Mulher de cabelo escuro",
+   "text": "Você parece muito mal. Talvez devesse só descansar...",
+   "candidates": []
+  },
+  {
+   "page": 588,
+   "label": "Garota de cabelo escuro",
+   "text": "Jin-hyuk escala o Monte Gubong o tempo todo, ele deve conhecer bem a montanha, né?",
+   "candidates": []
+  },
+  {
+   "page": 591,
+   "label": "Mulher de cabelo castanho",
+   "text": "Devia ter tido mais um filho para ajudar o Jin-hyuk?",
+   "candidates": []
+  },
+  {
+   "page": 591,
+   "label": "Garoto de agasalho vermelho",
+   "text": "Bom... se insiste...",
+   "candidates": []
+  },
+  {
+   "page": 591,
+   "label": "Garoto de agasalho vermelho",
+   "text": "Acho que não tenho escolha...",
+   "candidates": []
+  },
+  {
+   "page": 592,
+   "label": "Garoto de agasalho vermelho",
+   "text": "Como a Mikyung pediu tanto antes, vou te levar junto só desta vez!",
+   "candidates": []
+  },
+  {
+   "page": 592,
+   "label": "Garoto de agasalho vermelho",
+   "text": "Jin-hyuk, é só me seguir!",
+   "candidates": []
+  },
+  {
+   "page": 593,
+   "label": "Garoto de agasalho vermelho",
+   "text": "Mikyung... ufa... vivia falando de você, muito... ufa...",
+   "candidates": []
+  },
+  {
+   "page": 594,
+   "label": "Garoto de agasalho vermelho",
+   "text": "Ontem, quando te vi pela primeira vez, achei que você era aluno do fundamental.",
+   "candidates": []
+  },
+  {
+   "page": 594,
+   "label": "Garoto de agasalho vermelho",
+   "text": "Haha...",
+   "candidates": []
+  },
+  {
+   "page": 595,
+   "label": "Voz de menino",
+   "text": "Qual é a desse garoto?",
+   "candidates": []
+  },
+  {
+   "page": 595,
+   "label": "Voz de menino",
+   "text": "Como um aluno do fundamental é tão bom em cavar?",
+   "candidates": []
+  },
+  {
+   "page": 601,
+   "label": "Voz de homem",
+   "text": "Mikyung, ele ainda é seu irmão. Valorize sua família, garoto.",
+   "candidates": []
+  },
+  {
+   "page": 619,
+   "label": "mulher de hanbok verde",
+   "text": "Hã? Ah, é você...",
+   "candidates": []
+  },
+  {
+   "page": 619,
+   "label": "mulher de hanbok verde",
+   "text": "Jin-hyuk.",
+   "candidates": []
+  },
+  {
+   "page": 631,
+   "label": "Mulher de coque",
+   "text": "Ele se alistou no exército, dizendo que queria vingar a morte dos amigos.",
+   "candidates": []
+  },
+  {
+   "page": 631,
+   "label": "Mulher de coque",
+   "text": "Acabou morrendo lá.",
+   "candidates": []
+  },
+  {
+   "page": 631,
+   "label": "Mulher de coque",
+   "text": "Ainda assim, ele teve sorte. Pelo menos encontraram o corpo dele.",
+   "candidates": []
+  },
+  {
+   "page": 632,
+   "label": "Mulher de coque",
+   "text": "Jinhyuk, você sabe qual é o outro nome desta montanha?",
+   "candidates": []
+  },
+  {
+   "page": 632,
+   "label": "Mulher de coque",
+   "text": "É a Montanha Bukmang.",
+   "candidates": []
+  },
+  {
+   "page": 633,
+   "label": "Mulher de hanbok",
+   "text": "Jinhyuk.",
+   "candidates": []
+  },
+  {
+   "page": 633,
+   "label": "Mulher de hanbok",
+   "text": "Quer ir junto?",
+   "candidates": []
+  },
+  {
+   "page": 634,
+   "label": "Mulher de hanbok",
+   "text": "Hahaha! Só brincando, só brincando! Ai meu Deus, sua cara de choque é igual à dele!",
+   "candidates": []
+  },
+  {
+   "page": 635,
+   "label": "Mulher de hanbok",
+   "text": "Não há nada para deixar para trás. Você vem quando é a hora e vai quando é a hora.",
+   "candidates": []
+  },
+  {
+   "page": 635,
+   "label": "Mulher de hanbok",
+   "text": "Que bom que, no fim, eu pude ver Jinhyuk.",
+   "candidates": []
+  },
+  {
+   "page": 635,
+   "label": "Mulher de hanbok",
+   "text": "Mas me incomoda um pouco que só o filho de Youngguu não tenha recebido isso.",
+   "candidates": []
+  },
+  {
+   "page": 636,
+   "label": "Mulher de hanbok",
+   "text": "O xamã disse que, se eu receber ele, vou viver bem, então andei por essas montanhas por causa disso.",
+   "candidates": []
+  },
+  {
+   "page": 636,
+   "label": "Mulher de hanbok",
+   "text": "Quer ouvir os delírios de uma velha maluca?",
+   "candidates": []
+  },
+  {
+   "page": 637,
+   "label": "Mulher de hanbok",
+   "text": "Não há o que dizer. Vou te visitar nos seus sonhos esta noite.",
+   "candidates": []
+  },
+  {
+   "page": 637,
+   "label": "Mulher de hanbok",
+   "text": "Você não tem nada contra isso, certo, Jinhyuk?",
+   "candidates": []
+  },
+  {
+   "page": 638,
+   "label": "Mulher de cabelo preso",
+   "text": "Fique bem, garoto.",
+   "candidates": []
+  },
+  {
+   "page": 638,
+   "label": "Mulher de cabelo preso",
+   "text": "Viva com alegria. Não tem graça envelhecer cedo demais.",
+   "candidates": []
+  },
+  {
+   "page": 638,
+   "label": "Mulher de cabelo preso",
+   "text": "Cuide bem dos seus pais e irmãos...",
+   "candidates": []
+  },
+  {
+   "page": 638,
+   "label": "Mulher de cabelo preso",
+   "text": "Jin-hyuk, você é quem pode proteger sua família.",
+   "candidates": []
+  },
+  {
+   "page": 639,
+   "label": "Mulher idosa de cabelo grisalho",
+   "text": "Obrigada por carregar esse fardo.",
+   "candidates": []
+  },
+  {
+   "page": 643,
+   "label": "Homem de terno",
+   "text": "Jin-hyuk, você pode limpar esta mesa quando terminar aí?",
+   "candidates": []
+  },
+  {
+   "page": 646,
+   "label": "Mulher de rabo de cavalo",
+   "text": "Jinhyuk! Mamãe disse para descansar e comer.",
+   "candidates": []
+  },
+  {
+   "page": 648,
+   "label": "Ela",
+   "text": "Mas é bom que tanta gente tenha vindo.",
+   "candidates": [
+    "Mikyung"
+   ]
+  },
+  {
+   "page": 648,
+   "label": "Homem de terno preto",
+   "text": "É mesmo?",
+   "candidates": []
+  },
+  {
+   "page": 650,
+   "label": "Mulher de coque",
+   "text": "Você sabe?",
+   "candidates": []
+  },
+  {
+   "page": 654,
+   "label": "Menina de cabelo castanho curto",
+   "text": "Né? Mas a mamãe diz que vamos fazer uma cerimônia memorial na Pedra Seonnyeo.",
+   "candidates": [
+    "Yu-jin"
+   ]
+  },
+  {
+   "page": 655,
+   "label": "Menina de cabelo castanho curto",
+   "text": "Certo, tenho certeza de que a vovó vai gostar.",
+   "candidates": [
+    "Yu-jin"
+   ]
+  },
+  {
+   "page": 655,
+   "label": "Voz em lembrança",
+   "text": "Garoto, viva bem.",
+   "candidates": []
+  },
+  {
+   "page": 657,
+   "label": "Menina de cabelo castanho curto",
+   "text": "...Cheira como a vovó.",
+   "candidates": [
+    "Yu-jin"
+   ]
+  },
+  {
+   "page": 659,
+   "label": "Menino da turma",
+   "text": "Não é a primeira vez~!",
+   "candidates": []
+  },
+  {
+   "page": 683,
+   "label": "Jung-im",
+   "text": "Certo, vou chamar as pessoas agora. Venham pegar o remédio.",
+   "candidates": []
+  },
+  {
+   "page": 687,
+   "label": "Voz sombria",
+   "text": "Filho... Jin-hyuk...",
+   "candidates": [
+    "Mikyung"
+   ]
+  },
+  {
+   "page": 691,
+   "label": "Ele",
+   "text": "Para com isso, seu desgra...",
+   "candidates": []
+  },
+  {
+   "page": 692,
+   "label": "Homem de terno escuro",
+   "text": "Onde será a classificatória regional do campeonato juvenil de esportes no mês que vem?",
+   "candidates": []
+  },
+  {
+   "page": 692,
+   "label": "Homem de terno escuro",
+   "text": "Provavelmente? Temos o maior número de alunos da região.",
+   "candidates": []
+  },
+  {
+   "page": 693,
+   "label": "Homem calvo de terno marrom",
+   "text": "Bom, mais do que conhecer, ele é mais como um... inimigo meu.",
+   "candidates": []
+  },
+  {
+   "page": 693,
+   "label": "Homem calvo de terno marrom",
+   "text": "Nossa escola não vai bem nas competições acadêmicas ultimamente, e é por causa desse cara.",
+   "candidates": []
+  },
+  {
+   "page": 694,
+   "label": "Homem de terno azul-marinho",
+   "text": "Vocês tentaram recrutar um aluno do ensino fundamental?",
+   "candidates": []
+  },
+  {
+   "page": 694,
+   "label": "Homem de casaco escuro",
+   "text": "Se a escola tiver bons resultados, o orçamento aumenta...",
+   "candidates": []
+  },
+  {
+   "page": 695,
+   "label": "Homem de casaco escuro",
+   "text": "Se o diretor descobrir, o que ele vai dizer...",
+   "candidates": []
+  },
+  {
+   "page": 697,
+   "label": "Homem de camisa azul",
+   "text": "Todo ano o Festival Juvenil de Esportes acontece em Chungcheongnam-do.",
+   "candidates": []
+  },
+  {
+   "page": 697,
+   "label": "Homem de camisa azul",
+   "text": "Cada escola precisa mandar atletas, é isso que significa.",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Homem de camisa azul",
+   "text": "Pela nossa escola, a única pessoa que podíamos mandar era você, Jinhyuk, então inscrevemos seu nome por enquanto.",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Homem de camisa azul",
+   "text": "Desculpe, mas o prazo para entregar os documentos estava acabando.",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Homem de camisa azul",
+   "text": "Não tive tempo de perguntar para você.",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de camisa cinza",
+   "text": "Um treinador da Escola Primária Taeyang está vindo.",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de camisa cinza",
+   "text": "Quando chamarem seu nome, vá para o campo.",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem de camisa cinza",
+   "text": "Já avisei seu Eungmook da sala, então não se preocupe.",
+   "candidates": []
+  },
+  {
+   "page": 701,
+   "label": "homem de jaqueta azul-marinho",
+   "text": "Mas o número de ônibus para a cidade aumentou, né?",
+   "candidates": []
+  },
+  {
+   "page": 701,
+   "label": "Voz de homem",
+   "text": "Ultimamente se fala muito em transformar esta área em atração turística.",
+   "candidates": []
+  },
+  {
+   "page": 701,
+   "label": "Voz de homem",
+   "text": "Ah, aí estão eles.",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "homem de agasalho cinza",
+   "text": "Ei, Jinhyuk. Olha para lá.",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "homem de agasalho cinza",
+   "text": "Quando o Eungmook ali levantar a bandeira assim, pum! É aí que você começa.",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "homem de agasalho cinza",
+   "text": "Entendeu?",
+   "candidates": []
+  },
+  {
+   "page": 703,
+   "label": "garoto de cabelo castanho",
+   "text": "Não é o Youngtae?",
+   "candidates": []
+  },
+  {
+   "page": 703,
+   "label": "homem de agasalho cinza",
+   "text": "Haha. Este é o Jinhyuk, presidente do conselho estudantil da nossa escola.",
+   "candidates": []
+  },
+  {
+   "page": 704,
+   "label": "garoto de cabelo castanho",
+   "text": "Nossa, esse aluno é alto.",
+   "candidates": []
+  },
+  {
+   "page": 704,
+   "label": "garoto de cabelo castanho",
+   "text": "Eu acreditaria se você dissesse que ele é do fundamental II.",
+   "candidates": []
+  },
+  {
+   "page": 705,
+   "label": "Voz de homem",
+   "text": "Mandamos um aviso oficial, mas...",
+   "candidates": []
+  },
+  {
+   "page": 705,
+   "label": "Voz de homem",
+   "text": "Primeiro, vamos medir os recordes de 100m por escola.",
+   "candidates": []
+  },
+  {
+   "page": 707,
+   "label": "Homem de jaqueta cinza",
+   "text": "Jinhyuk, não fique nervoso!",
+   "candidates": []
+  },
+  {
+   "page": 707,
+   "label": "Homem de jaqueta cinza",
+   "text": "Respire fundo, hu-uu, respire fundo!",
+   "candidates": []
+  },
+  {
+   "page": 709,
+   "label": "Ele",
+   "text": "Você está me dizendo para não ficar nervoso?",
+   "candidates": []
+  },
+  {
+   "page": 715,
+   "label": "Garoto de bandeira vermelha",
+   "text": "Eungmook! Me ajuda a conferir o tempo de novo.",
+   "candidates": []
+  },
+  {
+   "page": 717,
+   "label": "Voz de homem",
+   "text": "Preparar... Já!",
+   "candidates": []
+  },
+  {
+   "page": 724,
+   "label": "Homem de agasalho cinza",
+   "text": "Jin-hyuk! Não fique nervoso, tá bem?",
+   "candidates": []
+  },
+  {
+   "page": 725,
+   "label": "Homem de agasalho cinza",
+   "text": "Assim que ouvir o tiro, corra, entendeu?!",
+   "candidates": []
+  },
+  {
+   "page": 726,
+   "label": "Homem fora do quadro",
+   "text": "Jin-hyuk, você talvez não saiba, mas...",
+   "candidates": []
+  },
+  {
+   "page": 726,
+   "label": "Homem fora do quadro",
+   "text": "desde que a nossa escola foi fundada...",
+   "candidates": []
+  },
+  {
+   "page": 727,
+   "label": "homem de agasalho cinza",
+   "text": "É a primeira vez que participamos de um torneio local como este.",
+   "candidates": []
+  },
+  {
+   "page": 727,
+   "label": "homem de agasalho cinza",
+   "text": "Mesmo sendo só as preliminares, os professores estão muito orgulhosos de você.",
+   "candidates": []
+  },
+  {
+   "page": 728,
+   "label": "Voz de homem",
+   "text": "Grupo 4 final... grupo 4, preparar!",
+   "candidates": []
+  },
+  {
+   "page": 730,
+   "label": "Menino amarelo",
+   "text": "Quem é aquele? O segundo da esquerda?",
+   "candidates": []
+  },
+  {
+   "page": 730,
+   "label": "Menino amarelo",
+   "text": "Ele é muito alto. É aluno do fundamental? Parece do ginásio.",
+   "candidates": []
+  },
+  {
+   "page": 730,
+   "label": "Menino amarelo",
+   "text": "Ele não tem uns dois anos a mais?",
+   "candidates": []
+  },
+  {
+   "page": 731,
+   "label": "Voz de homem",
+   "text": "Em posição... preparar.",
+   "candidates": []
+  },
+  {
+   "page": 741,
+   "label": "Homem de jaqueta lilás",
+   "text": "Jin-hyuk~!!",
+   "candidates": []
+  },
+  {
+   "page": 741,
+   "label": "Homem de jaqueta lilás",
+   "text": "Talvez o treinador seja tão assustador que não é de admirar que o garoto corra bem.",
+   "candidates": []
+  },
+  {
+   "page": 742,
+   "label": "menino de cabelo castanho",
+   "text": "Preciso ir. Até depois!",
+   "candidates": []
+  },
+  {
+   "page": 744,
+   "label": "Voz de homem",
+   "text": "Uhaha! Vencer o ás por só um segundo e fazer novo recorde da divisão elementar de Chungnam!",
+   "candidates": []
+  },
+  {
+   "page": 748,
+   "label": "Homem de camisa clara",
+   "text": "Tome cuidado quando for. Entendeu?",
+   "candidates": []
+  },
+  {
+   "page": 748,
+   "label": "Homem de camisa clara",
+   "text": "Aqui, pegue um pouco de rabanete em conserva também.",
+   "candidates": []
+  },
+  {
+   "page": 757,
+   "label": "Homem de casaco cinza",
+   "text": "E se Jinhyuk desanimar?",
+   "candidates": []
+  },
+  {
+   "page": 757,
+   "label": "Homem de casaco marrom",
+   "text": "Ninguém passa pela vida sem enfrentar derrotas.",
+   "candidates": []
+  },
+  {
+   "page": 757,
+   "label": "Homem de gravata marrom",
+   "text": "E nós, pais, queremos que nossos filhos não passem por tempos difíceis.",
+   "candidates": []
+  },
+  {
+   "page": 757,
+   "label": "Homem de gravata marrom",
+   "text": "Mas bater em paredes e atravessá-las faz parte da experiência.",
+   "candidates": []
+  },
+  {
+   "page": 758,
+   "label": "Ele",
+   "text": "Você só precisa ajudá-lo a superar isso.",
+   "candidates": []
+  },
+  {
+   "page": 758,
+   "label": "Ele",
+   "text": "Sim, você tem razão.",
+   "candidates": []
+  },
+  {
+   "page": 759,
+   "label": "Homem de cabelo escuro",
+   "text": "Mas o que é que eu sei...",
+   "candidates": []
+  },
+  {
+   "page": 759,
+   "label": "Ele",
+   "text": "Você continua o mesmo, nunca soube dizer o que pensa.",
+   "candidates": []
+  },
+  {
+   "page": 759,
+   "label": "Homem de gravata marrom",
+   "text": "Você ligou para perguntar como apoiar seu filho se ele quer continuar no atletismo, certo?",
+   "candidates": []
+  },
+  {
+   "page": 760,
+   "label": "Homem de gravata marrom",
+   "text": "Vou analisar, não se preocupe.",
+   "candidates": []
+  },
+  {
+   "page": 760,
+   "label": "Homem de gravata marrom",
+   "text": "Vamos nos encontrar quando as crianças estiverem de férias.",
+   "candidates": []
+  },
+  {
+   "page": 760,
+   "label": "Homem de gravata marrom",
+   "text": "Cuide da sua saúde...",
+   "candidates": []
+  },
+  {
+   "page": 761,
+   "label": "Ele",
+   "text": "Kwang-yeon, seu desgraçado!!!",
+   "candidates": []
+  },
+  {
+   "page": 762,
+   "label": "Voz de homem",
+   "text": "Pessoal, vocês se esforçaram muito para chegar até o local da competição.",
+   "candidates": []
+  },
+  {
+   "page": 763,
+   "label": "Ele",
+   "text": "Obrigado pela comida!",
+   "candidates": [
+    "Jin-hyuk"
+   ]
+  },
+  {
+   "page": 764,
+   "label": "Ela",
+   "text": "Jin-hyuk, quer um refrigerante?",
+   "candidates": []
+  },
+  {
+   "page": 765,
+   "label": "Ele",
+   "text": "Acho que... vou morrer...",
+   "candidates": []
+  },
+  {
+   "page": 766,
+   "label": "Ele",
+   "text": "...porque está tão gostoso...",
+   "candidates": []
+  },
+  {
+   "page": 766,
+   "label": "Dona do restaurante",
+   "text": "Nossa, a carne é mesmo tão boa assim? Vou dar uma porção extra para vocês.",
+   "candidates": []
+  },
+  {
+   "page": 769,
+   "label": "Menino de camiseta bege",
+   "text": "Você está pronto?",
+   "candidates": []
+  },
+  {
+   "page": 770,
+   "label": "Ele",
+   "text": "Preparar...",
+   "candidates": []
+  },
+  {
+   "page": 773,
+   "label": "Ele",
+   "text": "Socorro!!",
+   "candidates": []
+  },
+  {
+   "page": 773,
+   "label": "Ele",
+   "text": "Quem jogou um travesseiro no Jin-hyuk?!",
+   "candidates": []
+  },
+  {
+   "page": 775,
+   "label": "Homem da porta",
+   "text": "Já para a cama, seus pivetes!",
+   "candidates": []
+  },
+  {
+   "page": 776,
+   "label": "Menino marrom",
+   "text": "Vamos dormir agora.",
+   "candidates": []
+  },
+  {
+   "page": 777,
+   "label": "Voz de homem",
+   "text": "O que você está fazendo acordada tão tarde, querida?",
+   "candidates": []
+  },
+  {
+   "page": 778,
+   "label": "Ela",
+   "text": "Mas você disse que nenhum dos outros pais foi. Se formos apoiá-lo, as outras crianças podem ficar um pouco magoadas.",
+   "candidates": []
+  },
+  {
+   "page": 778,
+   "label": "Ele",
+   "text": "Você tem razão. Acho que é melhor esperar, né?",
+   "candidates": []
+  },
+  {
+   "page": 780,
+   "label": "Menino verde",
+   "text": "Disseram que só foi inaugurado no outono passado.",
+   "candidates": []
+  },
+  {
+   "page": 792,
+   "label": "garoto de dorsal 1",
+   "text": "Ei, será que eles...",
+   "candidates": []
+  },
+  {
+   "page": 792,
+   "label": "garoto de dorsal 1",
+   "text": "Parece que chegaram atrasados e só sobrou aquele.",
+   "candidates": []
+  },
+  {
+   "page": 792,
+   "label": "garoto de cabelo castanho",
+   "text": "O que eles vão fazer?",
+   "candidates": []
+  },
+  {
+   "page": 793,
+   "label": "garoto de cabelo castanho",
+   "text": "Eles também vão deixar o bastão cair?",
+   "candidates": []
+  },
+  {
+   "page": 795,
+   "label": "Voz de torcida",
+   "text": "Filho, você consegue!",
+   "candidates": []
+  },
+  {
+   "page": 795,
+   "label": "Voz de torcida",
+   "text": "Jibeom, dê o seu melhor!",
+   "candidates": []
+  },
+  {
+   "page": 795,
+   "label": "Voz de torcida",
+   "text": "Byeongtaek, vai!",
+   "candidates": []
+  },
+  {
+   "page": 796,
+   "label": "Voz de torcida",
+   "text": "Jin-hyuk, nosso filho, dê o seu melhor!",
+   "candidates": []
+  },
+  {
+   "page": 797,
+   "label": "Menino de camiseta bege",
+   "text": "Mãe, pai? Até a Yu-jin?!",
+   "candidates": []
+  },
+  {
+   "page": 808,
+   "label": "menina de chapéu bege",
+   "text": "Oppa!!!",
+   "candidates": []
+  },
+  {
+   "page": 809,
+   "label": "Ele",
+   "text": "Vencemos~!!!",
+   "candidates": []
+  },
+  {
+   "page": 810,
+   "label": "amigo de equipe",
+   "text": "Jinhyuk, você conseguiu!!",
+   "candidates": []
+  },
+  {
+   "page": 810,
+   "label": "amigo de equipe de cabelo castanho",
+   "text": "Esse cara, eu sabia que dava para confiar nele!",
+   "candidates": []
+  },
+  {
+   "page": 810,
+   "label": "amigo de equipe",
+   "text": "Aliás, acho que nossos pais chegaram mais cedo.",
+   "candidates": []
+  },
+  {
+   "page": 811,
+   "label": "amigo de equipe de cabelo castanho",
+   "text": "Ah, eu também! Eles realmente vieram?",
+   "candidates": []
+  },
+  {
+   "page": 814,
+   "label": "Homem de óculos escuros",
+   "text": "10,5 segundos? Não é um novo recorde?",
+   "candidates": []
+  },
+  {
+   "page": 814,
+   "label": "Homem de boné azul",
+   "text": "É um novo recorde. Parece que o encontramos.",
+   "candidates": []
+  },
+  {
+   "page": 815,
+   "label": "Ele",
+   "text": "O talento que estávamos procurando.",
+   "candidates": []
+  },
+  {
+   "page": 816,
+   "label": "Garota de mochila rosa",
+   "text": "Uau! Obrigado!",
+   "candidates": []
+  },
+  {
+   "page": 816,
+   "label": "Menino de camiseta cinza",
+   "text": "Ei, o 'campeão 4 vezes' Jin-hyuk, agora você é uma estrela. Parece que a escola inteira já tem seu autógrafo?",
+   "candidates": []
+  },
+  {
+   "page": 816,
+   "label": "Ele",
+   "text": "Aqui, pegue isso.",
+   "candidates": []
+  },
+  {
+   "page": 834,
+   "label": "Ela",
+   "text": "Ai, que fofo, nosso bebê!",
+   "candidates": []
+  },
+  {
+   "page": 836,
+   "label": "Homem de camiseta ANGEL",
+   "text": "Nossa, essa casa é chique.",
+   "candidates": []
+  },
+  {
+   "page": 836,
+   "label": "Homem de camiseta ANGEL",
+   "text": "Proprietários de terra vivem bem diferente.",
+   "candidates": []
+  },
+  {
+   "page": 836,
+   "label": "Ele",
+   "text": "Quem é esse? Por que tanta gente vem ver o terreno?",
+   "candidates": []
+  },
+  {
+   "page": 838,
+   "label": "Homem de camisa vermelha",
+   "text": "Ladrão!",
+   "candidates": [
+    "Gijun"
+   ]
+  },
+  {
+   "page": 838,
+   "label": "Homem de camisa vermelha",
+   "text": "Eu disse que não estou vendendo!",
+   "candidates": [
+    "Gijun"
+   ]
+  },
+  {
+   "page": 840,
+   "label": "Homem de camiseta ANGEL",
+   "text": "Se ele estiver aqui, mande ele sair.",
+   "candidates": []
+  },
+  {
+   "page": 841,
+   "label": "Homem de camiseta ANGEL",
+   "text": "Ei, você não me ouviu?",
+   "candidates": []
+  },
+  {
+   "page": 841,
+   "label": "Homem de camiseta ANGEL",
+   "text": "Se me ouviu, responda.",
+   "candidates": []
+  },
+  {
+   "page": 842,
+   "label": "Voz de mulher",
+   "text": "Sério, deixar só crianças em casa, para onde ele foi?!",
+   "candidates": []
+  },
+  {
+   "page": 842,
+   "label": "Homem de boné",
+   "text": "Que barulheira! Ei, não vai calar ela?!",
+   "candidates": []
+  },
+  {
+   "page": 843,
+   "label": "Voz de homem",
+   "text": "Deixando só crianças em casa, nem preciso ver para saber que bagunça é esta casa!!",
+   "candidates": []
+  },
+  {
+   "page": 843,
+   "label": "Homem de branco",
+   "text": "Esse moleque grosseiro...!",
+   "candidates": []
+  },
+  {
+   "page": 844,
+   "label": "Voz de homem",
+   "text": "Aagh!!!",
+   "candidates": []
+  },
+  {
+   "page": 845,
+   "label": "Homem de branco",
+   "text": "Esse maluco filho da p***!",
+   "candidates": []
+  },
+  {
+   "page": 850,
+   "label": "Ele",
+   "text": "Já chega. Vamos.",
+   "candidates": []
+  },
+  {
+   "page": 869,
+   "label": "Garoto de óculos",
+   "text": "...Eles vieram pedir desculpas.",
+   "candidates": []
+  },
+  {
+   "page": 869,
+   "label": "Garoto de óculos",
+   "text": "Não quis que você visse os que te ameaçaram de novo, então mandei embora.",
+   "candidates": []
+  },
+  {
+   "page": 870,
+   "label": "Garoto de óculos",
+   "text": "...Quer ouvir um pedido de desculpas?",
+   "candidates": []
+  },
+  {
+   "page": 870,
+   "label": "Garoto de óculos",
+   "text": "Devo ligar pra eles de volta?",
+   "candidates": []
+  },
+  {
+   "page": 870,
+   "label": "Garoto de óculos",
+   "text": "Não pediria ajuda a um amigo por algo assim. Só isso, seu pai dá conta sozinho.",
+   "candidates": []
+  },
+  {
+   "page": 871,
+   "label": "Garoto de óculos",
+   "text": "(silêncio)",
+   "candidates": []
+  },
+  {
+   "page": 872,
+   "label": "Garoto de óculos",
+   "text": "Então como você resolveu? Só estou curioso.",
+   "candidates": []
+  },
+  {
+   "page": 873,
+   "label": "Garoto de óculos",
+   "text": "Haha, que constrangedor.",
+   "candidates": []
+  },
+  {
+   "page": 873,
+   "label": "Ele",
+   "text": "Até onde ele foi?!",
+   "candidates": []
+  },
+  {
+   "page": 879,
+   "label": "Homem de camisa cinza",
+   "text": "Já falei com o treinador deles; você, Jin-hyuk, ainda vai competir nas provas de velocidade.",
+   "candidates": []
+  },
+  {
+   "page": 881,
+   "label": "Homem de camisa azul",
+   "text": "Se você desistir da competição também, as outras crianças não vão se sentir melhor.",
+   "candidates": []
+  },
+  {
+   "page": 881,
+   "label": "Homem de camisa azul",
+   "text": "Então vá lá e corra até o coração sair pela boca.",
+   "candidates": []
+  },
+  {
+   "page": 883,
+   "label": "Menino de gola verde",
+   "text": "Des-desculpa...",
+   "candidates": []
+  },
+  {
+   "page": 892,
+   "label": "Homem fora do quadro",
+   "text": "Jin-hyuk?",
+   "candidates": []
+  },
+  {
+   "page": 893,
+   "label": "homem de cabelo claro",
+   "text": "Sim, é mesmo você, Jin-hyuk! Uau, é...",
+   "candidates": []
+  },
+  {
+   "page": 893,
+   "label": "homem de camisa verde",
+   "text": "Faz um tempo! Como você tem andado?",
+   "candidates": []
+  },
+  {
+   "page": 895,
+   "label": "Ele",
+   "text": "Que brilhante, seu maluco imprudente! Nem passou pela sua cabeça que o nosso garoto podia estar por perto?!",
+   "candidates": []
+  },
+  {
+   "page": 895,
+   "label": "Ele",
+   "text": "N-não é isso...",
+   "candidates": []
+  },
+  {
+   "page": 896,
+   "label": "Ele",
+   "text": "Por que você parece ter visto um fantasma?",
+   "candidates": []
+  },
+  {
+   "page": 896,
+   "label": "Menino de camisa azul",
+   "text": "Parece que o Jin-hyuk levou um susto enorme.",
+   "candidates": []
+  },
+  {
+   "page": 896,
+   "label": "Menino de camisa azul",
+   "text": "A gente apareceu sem avisar.",
+   "candidates": []
+  },
+  {
+   "page": 897,
+   "label": "Menino de camisa azul",
+   "text": "Ah, Eungmook, deixa a gente ir também!",
+   "candidates": []
+  },
+  {
+   "page": 897,
+   "label": "Menino de boné vermelho",
+   "text": "Quando ouvimos que você ia participar do torneio, pedimos permissão para vir.",
+   "candidates": []
+  },
+  {
+   "page": 897,
+   "label": "Menino de camisa verde",
+   "text": "O Seulchan não pôde vir por causa da perna.",
+   "candidates": []
+  },
+  {
+   "page": 898,
+   "label": "Homem de camisa verde",
+   "text": "Esses pivetes foram teimosos para vir, né...",
+   "candidates": []
+  },
+  {
+   "page": 898,
+   "label": "Homem de camisa verde",
+   "text": "É bem normal atletas virem assistir a eventos assim.",
+   "candidates": []
+  },
+  {
+   "page": 898,
+   "label": "Homem de camisa verde",
+   "text": "Jin-hyuk! Como está sua condição?",
+   "candidates": []
+  },
+  {
+   "page": 899,
+   "label": "Menino de boné vermelho",
+   "text": "...Está bom.",
+   "candidates": []
+  },
+  {
+   "page": 900,
+   "label": "Ele",
+   "text": "Ah, certo.",
+   "candidates": []
+  },
+  {
+   "page": 900,
+   "label": "Ele",
+   "text": "A gente acabou encontrando seu pai no posto de descanso, mais cedo.",
+   "candidates": []
+  },
+  {
+   "page": 901,
+   "label": "Menino de camisa azul",
+   "text": "Ele disse que precisava abastecer, então pediu para a gente ir na frente e avisar que está chegando.",
+   "candidates": []
+  },
+  {
+   "page": 902,
+   "label": "Gaota de boné vermelho",
+   "text": "O udon que ele comprou pra gente estava bom, né?",
+   "candidates": []
+  },
+  {
+   "page": 902,
+   "label": "Garoto de camiseta verde",
+   "text": "Jin-hyuk, você tem certeza que é seguro ficar andando sozinho assim?",
+   "candidates": []
+  },
+  {
+   "page": 903,
+   "label": "Garoto de camiseta verde",
+   "text": "Não tem acompanhante? Você não vai ter problema saindo sozinho?",
+   "candidates": []
+  },
+  {
+   "page": 904,
+   "label": "Garoto de camiseta verde",
+   "text": "O quê? Por quê?",
+   "candidates": []
+  },
+  {
+   "page": 905,
+   "label": "Garoto de camiseta verde",
+   "text": "Jin-hyuk, você não está sendo ignorado só porque é de outra escola, né?",
+   "candidates": []
+  },
+  {
+   "page": 907,
+   "label": "Menino de camiseta verde",
+   "text": "Você não é de mentir sobre algo assim, então vou acreditar que está bem.",
+   "candidates": []
+  },
+  {
+   "page": 907,
+   "label": "Menino de camiseta verde",
+   "text": "Mas se acontecer alguma coisa, me avise. Entendeu?",
+   "candidates": []
+  },
+  {
+   "page": 907,
+   "label": "Menino de camisa azul",
+   "text": "Jinhyuk! Parece que seu grupo está entrando!",
+   "candidates": []
+  },
+  {
+   "page": 908,
+   "label": "Menino de camiseta verde",
+   "text": "Jinhyuk!",
+   "candidates": []
+  },
+  {
+   "page": 911,
+   "label": "Treinador de preto",
+   "text": "Jinhyuk~!!",
+   "candidates": []
+  },
+  {
+   "page": 911,
+   "label": "Menino de camisa azul",
+   "text": "Parece que o papai ainda não chegou.",
+   "candidates": []
+  },
+  {
+   "page": 911,
+   "label": "Menino de camisa azul",
+   "text": "Estou tão animado.",
+   "candidates": []
+  },
+  {
+   "page": 913,
+   "label": "Garoto de cabelo castanho",
+   "text": "É a sua família?",
+   "candidates": []
+  },
+  {
+   "page": 913,
+   "label": "Garoto de cabelo castanho",
+   "text": "Que legal, até veio torcer por você.",
+   "candidates": []
+  },
+  {
+   "page": 914,
+   "label": "Ele",
+   "text": "Heenam!",
+   "candidates": []
+  },
+  {
+   "page": 925,
+   "label": "Homem de jaqueta verde",
+   "text": "Ah, não, ele não é meu filho.",
+   "candidates": []
+  },
+  {
+   "page": 925,
+   "label": "Homem de jaqueta escura",
+   "text": "Não é à toa, vocês não se parecem em nada~",
+   "candidates": []
+  },
+  {
+   "page": 925,
+   "label": "Homem de jaqueta verde",
+   "text": "...Tem alguma coisa errada com Jin-hyuk?",
+   "candidates": []
+  },
+  {
+   "page": 925,
+   "label": "Homem de jaqueta escura",
+   "text": "Você também sentiu?",
+   "candidates": []
+  },
+  {
+   "page": 925,
+   "label": "Homem de jaqueta verde",
+   "text": "Ele parece meio... como se não quisesse estar aqui.",
+   "candidates": []
+  },
+  {
+   "page": 926,
+   "label": "Ele",
+   "text": "Sim. Quando ele correu com a gente, ele voava.",
+   "candidates": []
+  },
+  {
+   "page": 930,
+   "label": "homem de camisa azul-marinho",
+   "text": "Como um matuto consegue vencer um bando de moleques que só comem, treinam e correm o dia todo?!",
+   "candidates": []
+  },
+  {
+   "page": 930,
+   "label": "homem de camisa azul-marinho",
+   "text": "Se é só isso que vocês têm, então desistam, seus idiotas!",
+   "candidates": []
+  },
+  {
+   "page": 933,
+   "label": "menina de cabelo castanho",
+   "text": "Nossa, o que é isso?",
+   "candidates": []
+  },
+  {
+   "page": 933,
+   "label": "menina de cabelo castanho",
+   "text": "Ele bateu nele? No próprio colega de time?",
+   "candidates": []
+  },
+  {
+   "page": 937,
+   "label": "Ele",
+   "text": "Levanta logo!",
+   "candidates": []
+  },
+  {
+   "page": 937,
+   "label": "Ele",
+   "text": "Isto não é sua sala de estar — até quando vai ficar deitado?!",
+   "candidates": []
+  },
+  {
+   "page": 938,
+   "label": "criança de boné vermelho",
+   "text": "Será que a Escola Baeseong vai ficar bem...?",
+   "candidates": []
+  },
+  {
+   "page": 939,
+   "label": "Ele",
+   "text": "Ei, aquele Eungmook trata o Jin-hyuk assim também?",
+   "candidates": []
+  },
+  {
+   "page": 939,
+   "label": "Ela",
+   "text": "Ai, meu Deus, o Jin-hyuk está bem?",
+   "candidates": []
+  },
+  {
+   "page": 940,
+   "label": "Voz de pessoa fora do quadro",
+   "text": "Jin-hyuk, o que você acha do treinador-chefe?",
+   "candidates": []
+  },
+  {
+   "page": 942,
+   "label": "Rapaz de óculos",
+   "text": "Pai, estou bem. Ele nunca me bateu nem gritou comigo.",
+   "candidates": []
+  },
+  {
+   "page": 943,
+   "label": "Figura em sombra",
+   "text": "Jinhyuk.",
+   "candidates": []
+  },
+  {
+   "page": 945,
+   "label": "Figura de verde",
+   "text": "Isso não parece arroz, parece mais areia.",
+   "candidates": []
+  },
+  {
+   "page": 949,
+   "label": "Voz de homem",
+   "text": "Em suas marcas.",
+   "candidates": []
+  },
+  {
+   "page": 949,
+   "label": "Voz de homem",
+   "text": "Preparar.",
+   "candidates": []
+  },
+  {
+   "page": 951,
+   "label": "Torcedor de óculos escuros",
+   "text": "Força!",
+   "candidates": []
+  },
+  {
+   "page": 955,
+   "label": "Voz de homem",
+   "text": "Muito bem, meu filho~!!",
+   "candidates": []
+  },
+  {
+   "page": 958,
+   "label": "Ele",
+   "text": "Nem pensar, na Coreia não.",
+   "candidates": []
+  },
+  {
+   "page": 958,
+   "label": "Ele",
+   "text": "O atletismo simplesmente não tem esse tipo de apoio.",
+   "candidates": []
+  },
+  {
+   "page": 972,
+   "label": "Garoto de óculos",
+   "text": "Tem certeza de que não quer ver a cerimônia de encerramento?",
+   "candidates": []
+  },
+  {
+   "page": 972,
+   "label": "Garoto de boné vermelho",
+   "text": "Eu vou embora primeiro por causa do ônibus.",
+   "candidates": []
+  },
+  {
+   "page": 973,
+   "label": "Voz de homem",
+   "text": "Jinhyuk, você gosta de correr na pista?",
+   "candidates": []
+  },
+  {
+   "page": 974,
+   "label": "Ele",
+   "text": "Se você quer fazer, eu te apoio em tudo, filho.",
+   "candidates": []
+  },
+  {
+   "page": 974,
+   "label": "Ele",
+   "text": "É por isso que eu trabalho tanto.",
+   "candidates": []
+  },
+  {
+   "page": 975,
+   "label": "Ele",
+   "text": "Jin-hyuk. Se você quer fazer, faz. Se não quer, não faz.",
+   "candidates": []
+  },
+  {
+   "page": 975,
+   "label": "Ele",
+   "text": "Não importa o que você escolha, eu tenho como te apoiar.",
+   "candidates": []
+  },
+  {
+   "page": 979,
+   "label": "Voz de homem",
+   "text": "Ah, não conseguiram parar esse.",
+   "candidates": []
+  },
+  {
+   "page": 979,
+   "label": "Voz de homem",
+   "text": "Isso é de alguma emissora local?",
+   "candidates": []
+  },
+  {
+   "page": 983,
+   "label": "Criança de calça escura",
+   "text": "Não sei.",
+   "candidates": []
+  },
+  {
+   "page": 991,
+   "label": "Ele",
+   "text": "Temos bastante tempo, então vamos com calma. Eu vou te apoiar.",
+   "candidates": []
+  },
+  {
+   "page": 991,
+   "label": "mulher de cabelo castanho longo",
+   "text": "Não é hora de ficar à toa.",
+   "candidates": []
+  },
+  {
+   "page": 991,
+   "label": "mulher de cabelo castanho longo",
+   "text": "O telefone, o telefone!",
+   "candidates": []
+  },
+  {
+   "page": 991,
+   "label": "homem de terno escuro",
+   "text": "Minha camisa...!",
+   "candidates": []
+  },
+  {
+   "page": 993,
+   "label": "Voz de mulher",
+   "text": "Ai, meu, as begônias são tão bonitas.",
+   "candidates": []
+  },
+  {
+   "page": 993,
+   "label": "Menina de laço vermelho",
+   "text": "A mamãe usa esmalte caro para tingir begônias...",
+   "candidates": []
+  },
+  {
+   "page": 994,
+   "label": "Mulher de blusa azul",
+   "text": "Você não... né?",
+   "candidates": []
+  },
+  {
+   "page": 994,
+   "label": "Mulher de cardigã verde",
+   "text": "Se a tintura durar até a primeira neve, seu primeiro amor vai se realizar.",
+   "candidates": []
+  },
+  {
+   "page": 995,
+   "label": "Mulher de blusa azul",
+   "text": "Você gosta tanto assim do Jinhyuk?",
+   "candidates": []
+  },
+  {
+   "page": 995,
+   "label": "Mulher de blusa azul",
+   "text": "Jinhyuk, o que você faria se a Soo-jeong pedisse um beijo?",
+   "candidates": []
+  },
+  {
+   "page": 1010,
+   "label": "Voz de homem",
+   "text": "Que garotinho esperto.",
+   "candidates": []
+  },
+  {
+   "page": 1019,
+   "label": "Ela",
+   "text": "Jin-hyuk beijou?",
+   "candidates": []
+  },
+  {
+   "page": 1019,
+   "label": "Ele",
+   "text": "Garotos normalmente não fazem essas coisas.",
+   "candidates": []
+  },
+  {
+   "page": 1019,
+   "label": "Ela",
+   "text": "Soo-jeong ficava implorando por um beijo.",
+   "candidates": []
+  },
+  {
+   "page": 1021,
+   "label": "Mulher de rabo de cavalo",
+   "text": "Aliás, o Jinhyuk vai entrar no ensino fundamental II.",
+   "candidates": [
+    "Repórter"
+   ]
+  },
+  {
+   "page": 1021,
+   "label": "Mulher de rabo de cavalo",
+   "text": "Você tem alguma aspiração para o futuro? Algo que queira fazer?",
+   "candidates": [
+    "Repórter"
+   ]
+  },
+  {
+   "page": 1022,
+   "label": "Mulher de cabelo castanho curto",
+   "text": "Jinhyuk diz que o sonho dele é viver com a família por muito, muito tempo.",
+   "candidates": []
+  },
+  {
+   "page": 1026,
+   "label": "Rapaz de toalha verde",
+   "text": "Ah, sim... bom dia!",
+   "candidates": []
+  },
+  {
+   "page": 1027,
+   "label": "Rapaz de toalha verde",
+   "text": "Jinhyuk e Yujin, vocês chegaram. Qual é o motivo?",
+   "candidates": []
+  },
+  {
+   "page": 1027,
+   "label": "Rapaz de toalha verde",
+   "text": "Ah, melancia!",
+   "candidates": []
+  },
+  {
+   "page": 1027,
+   "label": "Rapaz de toalha verde",
+   "text": "Hahaha, a Yu-jin tá falando demais!",
+   "candidates": []
+  },
+  {
+   "page": 1028,
+   "label": "Rapaz de toalha verde",
+   "text": "Onde ela aprendeu a falar assim...?",
+   "candidates": []
+  },
+  {
+   "page": 1028,
+   "label": "Rapaz de toalha verde",
+   "text": "Ah, eu montava um ringue de luta improvisado. O centro de treinamento e os dormitórios estão em obra.",
+   "candidates": []
+  },
+  {
+   "page": 1029,
+   "label": "Rapaz de toalha verde",
+   "text": "Sim, alguém fez uma doação, então estão reconstruindo com as tecnologias mais novas.",
+   "candidates": []
+  },
+  {
+   "page": 1029,
+   "label": "Rapaz de toalha verde",
+   "text": "Como não dá para usar o campo de treino durante a obra, vou treinar em casa por enquanto.",
+   "candidates": []
+  },
+  {
+   "page": 1029,
+   "label": "Rapaz de toalha verde",
+   "text": "Era basicamente um barraco de zinco enferrujado quando me formei no fundamental...",
+   "candidates": []
+  },
+  {
+   "page": 1030,
+   "label": "Rapaz de toalha verde",
+   "text": "O treinador diz que ele também não sabe.",
+   "candidates": []
+  },
+  {
+   "page": 1030,
+   "label": "Rapaz de toalha verde",
+   "text": "Uns dizem que é ex-aluno, outros que é daqui mesmo...",
+   "candidates": []
+  },
+  {
+   "page": 1030,
+   "label": "Rapaz de toalha verde",
+   "text": "Ouvi até que é presidente de alguma universidade.",
+   "candidates": []
+  },
+  {
+   "page": 1030,
+   "label": "Rapaz de toalha verde",
+   "text": "São só boatos, na real.",
+   "candidates": []
+  },
+  {
+   "page": 1032,
+   "label": "Ele",
+   "text": "Então com quem você treina agora?",
+   "candidates": []
+  },
+  {
+   "page": 1032,
+   "label": "Homem de colete verde",
+   "text": "...Sim, boa pergunta.",
+   "candidates": []
+  },
+  {
+   "page": 1041,
+   "label": "Garoto musculoso",
+   "text": "Três, dois...",
+   "candidates": []
+  },
+  {
+   "page": 1042,
+   "label": "Garoto musculoso",
+   "text": "Um arremesso...?!",
+   "candidates": []
+  },
+  {
+   "page": 1043,
+   "label": "Garoto musculoso",
+   "text": "Desta vez não...!",
+   "candidates": []
+  },
+  {
+   "page": 1045,
+   "label": "Garoto musculoso",
+   "text": "Estranho...",
+   "candidates": []
+  },
+  {
+   "page": 1045,
+   "label": "Garoto musculoso",
+   "text": "Perdi mais de cinco lutas seguidas...",
+   "candidates": []
+  },
+  {
+   "page": 1045,
+   "label": "Garoto musculoso",
+   "text": "Mesmo assim me sinto muito satisfeito.",
+   "candidates": []
+  },
+  {
+   "page": 1046,
+   "label": "Lutador de sunga vermelha",
+   "text": "Jin-hyuk, posso pedir um favor?",
+   "candidates": []
+  },
+  {
+   "page": 1047,
+   "label": "Garota de blusa verde",
+   "text": "O que é?",
+   "candidates": []
+  },
+  {
+   "page": 1050,
+   "label": "Lutador de sunga vermelha",
+   "text": "Como você sabia que eu estava tentando ganhar peso?",
+   "candidates": []
+  },
+  {
+   "page": 1052,
+   "label": "Menino de short vermelho",
+   "text": "Hyung, minhas articulações estão bem, pelo menos.",
+   "candidates": []
+  },
+  {
+   "page": 1052,
+   "label": "Menino de short vermelho",
+   "text": "Sério? Como?",
+   "candidates": []
+  },
+  {
+   "page": 1054,
+   "label": "Menino de short vermelho",
+   "text": "Ouvi de alguém, então não tenho certeza.",
+   "candidates": []
+  },
+  {
+   "page": 1054,
+   "label": "Menino de short vermelho",
+   "text": "De qualquer jeito, sempre me confundo com o arremesso japchae.",
+   "candidates": []
+  },
+  {
+   "page": 1054,
+   "label": "Menino de short vermelho",
+   "text": "Você devia me deixar ver uma brecha, aí eu vejo se consigo ou não...",
+   "candidates": []
+  },
+  {
+   "page": 1055,
+   "label": "Menino de short vermelho",
+   "text": "Tudo bem, obrigado.",
+   "candidates": []
+  },
+  {
+   "page": 1055,
+   "label": "Menino de short vermelho",
+   "text": "Jin-hyuk, onde você aprendeu luta livre?",
+   "candidates": []
+  },
+  {
+   "page": 1056,
+   "label": "Menino de short vermelho",
+   "text": "Você explica técnicas muito bem e aponta meus erros na hora.",
+   "candidates": []
+  },
+  {
+   "page": 1056,
+   "label": "Menino de short vermelho",
+   "text": "Às vezes acho que você é mais afiado que nosso treinador.",
+   "candidates": []
+  },
+  {
+   "page": 1057,
+   "label": "Menino de short vermelho",
+   "text": "Ah, da TV...",
+   "candidates": []
+  },
+  {
+   "page": 1057,
+   "label": "Menino de short vermelho",
+   "text": "Você aprendeu tudo isso só ouvindo aquilo?",
+   "candidates": []
+  },
+  {
+   "page": 1057,
+   "label": "Menino de short vermelho",
+   "text": "Você é muito inteligente, hein.",
+   "candidates": []
+  },
+  {
+   "page": 1059,
+   "label": "Garoto musculoso",
+   "text": "Só mais uma rodada, hyung.",
+   "candidates": []
+  },
+  {
+   "page": 1068,
+   "label": "Ele",
+   "text": "Jin-hyuk, arrumou tudo?",
+   "candidates": []
+  },
+  {
+   "page": 1069,
+   "label": "Ele",
+   "text": "Eles já saíram. A família da Soo-jeong também vai direto para a escola.",
+   "candidates": []
+  },
+  {
+   "page": 1069,
+   "label": "Ele",
+   "text": "Vamos logo.",
+   "candidates": []
+  },
+  {
+   "page": 1072,
+   "label": "Criatura laranja listrada",
+   "text": "Que brilhante, seu maluco imprudente! Não te ocorreu que nosso garoto podia estar por aí?!",
+   "candidates": []
+  },
+  {
+   "page": 1072,
+   "label": "Rapaz corado",
+   "text": "Não é isso...",
+   "candidates": []
+  }
+ ]
+}

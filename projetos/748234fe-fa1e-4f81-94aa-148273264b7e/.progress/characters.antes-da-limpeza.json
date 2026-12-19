@@ -1,202 +1,54 @@
 [
  {
-  "name": "Jin-woo",
-  "look": "Jovem de cabelo preto curto, olhos escuros, capa preta e cajado"
- },
- {
   "name": "Deris",
-  "look": "Alta elfa de cabelo claro comprido, orelhas pontudas, armadura clara e cajado"
- },
- {
-  "name": "Médico",
-  "look": "Homem de jaleco branco e óculos"
- },
- {
-  "name": "Avô",
-  "look": "Idoso de cabelo e barba grisalhos, terno escuro"
+  "look": "(aparência ainda não vista) alta elfa, discípula de Jin-woo. Dá sermões e, com o Príncipe, planeja trazer a Helbi (cap. 16)."
  },
  {
   "name": "Tia",
-  "look": "Alta elfa de cabelo claro comprido, orelhas pontudas, tiara e armadura clara"
- },
- {
-  "name": "Cheonwoo",
-  "look": "Homem de terno escuro e cabelo escuro citado pelo Avô"
- },
- {
-  "name": "Hasman",
-  "look": "Idoso de bigode e cabelo grisalho, aparência ameaçadora, terno escuro"
- },
- {
-  "name": "Halon",
-  "look": "Idoso careca com barba curta e manto de sacerdote claro"
- },
- {
-  "name": "Heina",
-  "look": "Mulher de cabelo castanho preso em rabo de cavalo e armadura de cavaleira"
- },
- {
-  "name": "Teresa",
-  "look": "Idosa de cabelo comprido grisalho com fita na cabeça e manto claro"
- },
- {
-  "name": "Airi",
-  "look": "Súcubo de cabelo claro, chifres, asas e rabo"
- },
- {
-  "name": "Kim Hansu",
-  "look": "Homem alto e musculoso de cabelo escuro curto e terno escuro"
- },
- {
-  "name": "Han Yongseon",
-  "look": "Homem de óculos, cabelo claro/grisalho e terno escuro"
- },
- {
-  "name": "Lich",
-  "look": "Esqueleto de manto escuro, capuz ou coroa e foice"
- },
- {
-  "name": "Santa",
-  "look": "Mulher de manto branco, véu e auréola de luz"
- },
- {
-  "name": "Príncipe Leon",
-  "look": "Cavaleiro loiro de armadura e capa"
- },
- {
-  "name": "Handol",
-  "look": "Homem de óculos, cabelo escuro, jaqueta preta e câmera na mão"
- },
- {
-  "name": "Hagod",
-  "look": "Homem musculoso de cabelo curto claro, barba por fazer e camisa clara"
- },
- {
-  "name": "Thompson",
-  "look": "Ferreiro baixinho de barba branca, óculos, gorro e avental de couro"
- },
- {
-  "name": "Cavaleiro veterano",
-  "look": "Homem musculoso de cabelo grisalho penteado para trás, cicatriz e armadura"
- },
- {
-  "name": "Haebyul",
-  "look": "Elfa de cabelo loiro preso, orelhas pontudas e roupa de aventureira"
- },
- {
-  "name": "Guarda",
-  "look": "Guarda de armadura completa, capacete e lança"
- },
- {
-  "name": "Jogador musculoso",
-  "look": "Homem musculoso de cabelo escuro curto e roupa de aventureiro"
- },
- {
-  "name": "Artista marcial",
-  "look": "Homem de cabelo escuro preso em rabo de cavalo e roupa de artes marciais"
- },
- {
-  "name": "Jogadores",
-  "look": "Vários aventureiros reunidos com placas de rank D e E"
- },
- {
-  "name": "Yong-moon",
-  "look": "Funcionário de óculos, cabelo claro e terno escuro"
- },
- {
-  "name": "Namgung Somyeon",
-  "look": "Homem alto de cabelo comprido, sem camisa, calça escura e espada"
- },
- {
-  "name": "Buddha",
-  "look": "Homem de cabelo escuro curto, barba por fazer, manto e cajado"
- },
- {
-  "name": "Goblin",
-  "look": "Monstro pequeno de pele escura, orelhas pontudas e dentes afiados"
- },
- {
-  "name": "Mãe",
-  "look": "Mulher de cabelo escuro preso olhando surpresa no corredor"
- },
- {
-  "name": "Urugom",
-  "look": "Homem grande e musculoso de pele escura, barba, rabo de cavalo e escudo"
- },
- {
-  "name": "Bardo",
-  "look": "Jovem de cabelo claro, boina, capa e alaúde"
- },
- {
-  "name": "Guerreira",
-  "look": "Mulher de cabelo médio escuro e roupa de guerreira"
- },
- {
-  "name": "Monstro gigante",
-  "look": "Monstro enorme de pele escura rachada, olhos brilhantes e clava com espinhos"
- },
- {
-  "name": "Espectador",
-  "look": "Rapaz de cabelo cacheado e camiseta preta assistindo à transmissão"
- },
- {
-  "name": "Bárbaro",
-  "look": "Homem musculoso de barba, capacete com chifres e machado"
- },
- {
-  "name": "Magos",
-  "look": "Magos da Torre Mágica em roupas de conjuradores"
- },
- {
-  "name": "Belfit",
-  "look": "Idoso de óculos, cabelo grisalho e terno escuro"
- },
- {
-  "name": "Helbi",
-  "look": "Dragão demoníaco temido com silhueta sombria e imensa magia"
- },
- {
-  "name": "Papa",
-  "look": "Idoso de cabelo grisalho e batina branca"
- },
- {
-  "name": "Urubear",
-  "look": "Jovem de cabelo castanho curto, camisa xadrez e celular em bastão de selfie"
- },
- {
-  "name": "Vocalista da Osiris",
-  "look": "Homem de óculos escuros e jaqueta escura, vocalista da banda Osiris"
- },
- {
-  "name": "Coelho com chifre",
-  "look": "Coelho branco pequeno com um chifre pontudo na testa"
- },
- {
-  "name": "Cavaleiro da Morte",
-  "look": "Monstro esquelético de armadura escura pesada, chifres e aura sombria"
- },
- {
-  "name": "Mia",
-  "look": "Garota-gato de orelhas e cauda de gato, cabelo curto e roupa de aventureira"
- },
- {
-  "name": "Hans",
-  "look": "Capitão da guarda de cabelo claro curto, barba, armadura e lança"
- },
- {
-  "name": "Jogadora de cicatriz",
-  "look": "Mulher alta de cabelo médio, cicatriz no rosto e roupa de pele"
- },
- {
-  "name": "Jogadora",
-  "look": "mulher de cabelo castanho avermelhado preso, visor ou óculos, roupa casual; depois elfa de orelhas pontudas"
- },
- {
-  "name": "Haebel",
-  "look": "streamer famosa, nome visto na tela da transmissão"
+  "look": "(aparência ainda não vista) parente de Jin-woo. Gastou tudo num corpo de Príncipe (cap. 6). Adora o caos (cap. 12). Controla goblins pelo "
  },
  {
   "name": "Vovô",
   "look": "(aparência ainda não vista) avô de Jin-woo, trazido a Arsilan (cap. 4). Pescou um monstro gigante e ajudou a afastar guardas (cap. 5)."
+ },
+ {
+  "name": "Heina",
+  "look": "(aparência ainda não vista) aliada da equipe. Salvou todos com a Santa (cap. 3)."
+ },
+ {
+  "name": "Airi",
+  "look": "(aparência ainda não vista) santa forçada pelo plano (cap. 2). Desintegrou o Lich com luz divina e trouxe Haebyul de volta (cap. 14). Foi "
+ },
+ {
+  "name": "Príncipe",
+  "look": "(aparência ainda não vista) avatar de Jin-woo para os jogadores, tratado como misterioso. Protegeu Haebyul até tombar (cap. 13). Afugentou"
+ },
+ {
+  "name": "Haebyul",
+  "look": "(aparência ainda não vista) streamer com traço rank A Evolução Social, candidata a liderar a purificação (cap. 7)."
+ },
+ {
+  "name": "Helbi",
+  "look": "(aparência ainda não vista) a temida, invocada por Príncipe e Deris (cap. 16). Petrificou o Papa e fez aposta com contrato mágico (cap. 17"
+ },
+ {
+  "name": "Papa",
+  "look": "(aparência ainda não vista) petrificado pela Helbi (cap. 17)."
+ },
+ {
+  "name": "Bardo",
+  "look": "(aparência ainda não vista) alaúde deu mana aos jogadores (cap. 13). Despertou lembranças da família de Jin-woo (cap. 11)."
+ },
+ {
+  "name": "Urugom",
+  "look": "(aparência ainda não vista) escudo melhorado de +3 para +5 com ajuda de Jin-woo (cap. 11)."
+ },
+ {
+  "name": "Guerreira",
+  "look": "(aparência ainda não vista) derrubou o troll junto com Jin-woo e Airi (cap. 15)."
+ },
+ {
+  "name": "Hans",
+  "look": "(aparência ainda não vista) capitão da guarda da Vila Gron (cap. 20). A narração não confirma se é o mesmo Hasman."
  }
 ]

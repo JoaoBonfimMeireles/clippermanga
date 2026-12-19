@@ -84,6 +84,15 @@ export interface TestMode {
   startedAt: string;
 }
 
+/** Trecho com fala que o dono apagou e ainda não foi costurado (lib/gap-fill.ts). */
+export interface ScriptGap {
+  at: string;
+  removed: { id: string; text: string }[];
+  /** ids vizinhos que ficaram, do mais perto para o mais longe */
+  prev: string[];
+  next: string[];
+}
+
 export interface PartInfo {
   /** Número da parte (3 = "parte 3"). */
   number: number;
@@ -140,8 +149,10 @@ export interface StudioProject {
   shots: Shot[];
   /** Palavras cortadas do áudio no render (ex.: ["cara"]), sem gerar a voz de novo. */
   cutWords?: string[];
+  /** partes apagadas esperando a costura do roteiro no próximo render */
+  gaps?: ScriptGap[];
   /** Som de fundo deste vídeo (música da biblioteca, ver lib/bgm.ts). Sem trackId = sem som de fundo. */
-  bgm?: { trackId?: string; volume: number; start: number; length?: number; loop: boolean; duck: boolean; fade: number };
+  bgm?: { trackId?: string; volume: number; start: number; length?: number; loop: boolean; duck: boolean; fade: number; /** quando o volume foi ajustado só nesta obra (ver lib/bgm-default.ts) */ ownAt?: number };
   /** segments: onde cada parte começa no vídeo final (para a linha do tempo seguir o vídeo). */
   /** Material de publicação (etapa 3): thumbnail, título, descrição e tags para o YouTube. */
   publish?: PublishInfo;
@@ -167,6 +178,8 @@ export interface StudioProject {
   scrollEdit?: boolean;
   /** Modo automático (roteiro → edição → validação → render): fica salvo no projeto e é o SERVIDOR que emenda os passos (lib/jobs.ts), então vale mesmo com a tela fechada ou recarregada. */
   auto?: boolean;
+  /** Trava: enquanto ligada, o passo "Editar com IA" (edit) não roda — nem sozinho pela cadeia automática, nem pelo botão. Roteiro e leitura seguem normais. Desligue para liberar. */
+  holdBeforeEdit?: boolean;
   /** Check da tela: quando o próximo render terminar bem, gera título/descrição/tags e os shorts. Vale uma vez (o servidor desmarca). */
   publishAfterRender?: boolean;
   /** Quantos capítulos baixados entram nos processos (roteiro, edição, validação, render), em ordem de capítulo. Vazio = todos. Os demais ficam estacionados (`parked`) e voltam ao aumentar o número ou na próxima parte (lib/chapter-limit.ts). */
@@ -287,6 +300,10 @@ export interface JobInfo {
   paid?: 'yes' | 'no';
   /** Quanto do limite de 5 h do plano do Claude (0 a 1) este processo gastou: soma das subidas do medidor enquanto ele rodou (inclui qualquer outro uso do plano no mesmo período). */
   quotaUsed?: number;
+  /** Pausado por você: desde quando. */
+  pausedAt?: number;
+  /** Tempo total que já passou pausado (não conta na duração nem na previsão). */
+  pausedMs?: number;
 }
 
 export const FULL: Rect = { x0: 0, y0: 0, x1: 1, y1: 1 };
@@ -312,9 +329,15 @@ export function quotaFromLogs(logs: string[] | undefined): number | undefined {
 export const quotaText = (q: number) => (q < 0.005 ? '<1%' : `${Math.round(q * 100)}%`);
 
 /** Tempo restante estimado de um job em andamento ("≈ 11 min"), pelo ritmo até agora; vazio se ainda é cedo. */
-export function jobEta(j: Pick<JobInfo, 'status' | 'progress' | 'startedAt'>): string {
-  if (j.status !== 'running' || !j.startedAt || j.progress < 0.02 || j.progress >= 1) return '';
-  const el = (Date.now() - j.startedAt) / 1000;
+/** Quanto tempo o job passou trabalhando (sem as pausas). */
+export function jobElapsedMs(j: Pick<JobInfo, 'startedAt' | 'endedAt' | 'pausedAt' | 'pausedMs'>): number {
+  if (!j.startedAt) return 0;
+  return Math.max(0, (j.endedAt ?? j.pausedAt ?? Date.now()) - j.startedAt - (j.pausedMs ?? 0));
+}
+
+export function jobEta(j: Pick<JobInfo, 'status' | 'progress' | 'startedAt' | 'pausedAt' | 'pausedMs'>): string {
+  if (j.status !== 'running' || j.pausedAt || !j.startedAt || j.progress < 0.02 || j.progress >= 1) return '';
+  const el = jobElapsedMs(j) / 1000;
   if (el < 15) return '';
   const s = Math.round((el * (1 - j.progress)) / j.progress);
   if (s < 60) return `faltam ≈ ${s} s`;

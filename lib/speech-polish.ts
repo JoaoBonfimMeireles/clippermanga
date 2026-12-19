@@ -5,7 +5,7 @@
 // fica intacto.
 import fs from 'node:fs';
 import path from 'node:path';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { audioDuration } from './media';
 import { mapPool, PROBE_CONCURRENCY } from './pool';
 

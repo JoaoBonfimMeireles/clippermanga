@@ -1,0 +1,288 @@
+[
+ {
+  "name": "Beom Hang",
+  "look": "cabelo preto longo e solto, robe escuro com gola cinza",
+  "aliases": [
+   "Hang",
+   "Hu Gong",
+   "Gong",
+   "Beom",
+   "Protagonista",
+   "Líder da Aliança Murim",
+   "primeiro jovem mestre",
+   "Ele"
+  ],
+  "short": "Hang",
+  "protagonist": true,
+  "identities": [
+   {
+    "name": "Hu Gong",
+    "from": 1
+   },
+   {
+    "name": "Beom Hang",
+    "from": 3
+   }
+  ]
+ },
+ {
+  "name": "Songhwa",
+  "short": "Songhwa",
+  "look": "coque cinza com enfeite branco, robe amarelo-mostarda, gola cinza; guarda-costas",
+  "aliases": [
+   "Songhwa (pensamento)"
+  ]
+ },
+ {
+  "name": "Yoon",
+  "short": "Yoon",
+  "look": "cabelo preto em rabo alto, roupa azul-escura",
+  "aliases": [
+   "Yoon (pensamento)"
+  ]
+ },
+ {
+  "name": "Beom Cheon",
+  "short": "Cheon",
+  "look": "velho de barba e cabelo brancos, coque dourado, robe verde, bolsinha vinho",
+  "aliases": [
+   "Cheon",
+   "Patriarca"
+  ]
+ },
+ {
+  "name": "Bumong",
+  "short": "Bumong",
+  "look": "jovem de coque alto, roupa branca, rosto preocupado"
+ },
+ {
+  "name": "Ximen Oong",
+  "short": "Oong",
+  "look": "cabelo preto longo em rabo, robe verde, sorriso",
+  "aliases": [
+   "Oong"
+  ]
+ },
+ {
+  "name": "Gyo-in",
+  "short": "Gyo-in",
+  "look": "cabelo castanho em coque alto, robe amarelo"
+ },
+ {
+  "name": "Jaegal Hye",
+  "short": "Jaegal",
+  "look": "mulher de cabelo preto longo em rabo alto, roupa cinza-azulada",
+  "aliases": [
+   "Jaegal",
+   "Hye"
+  ]
+ },
+ {
+  "name": "Ban Gwang",
+  "short": "Gwang",
+  "look": "bigode e barba castanhos, coque, robe amarelo-mostarda",
+  "aliases": [
+   "Gwang",
+   "Ban"
+  ]
+ },
+ {
+  "name": "Wang Sohan",
+  "short": "Sohan",
+  "look": "homem gordo de robe marrom-alaranjado, sorriso largo",
+  "aliases": [
+   "Sohan",
+   "Wang"
+  ]
+ },
+ {
+  "name": "Jang Ye",
+  "short": "Jang Ye",
+  "look": "robe vermelho-escuro, rabo alto, sorriso largo, olhos arregalados"
+ },
+ {
+  "name": "Ximen Chu",
+  "short": "Chu",
+  "look": "cabelo castanho em coque, barba curta, robe verde-oliva, pergaminho",
+  "aliases": [
+   "Chu"
+  ]
+ },
+ {
+  "name": "Ximen Heon",
+  "short": "Heon",
+  "look": "terceiro filho do clã Ximen",
+  "aliases": [
+   "Heon"
+  ]
+ },
+ {
+  "name": "Ximen",
+  "short": "Ximen",
+  "look": "cabelo preto preso, robe cinza-esverdeado, sorriso fechado"
+ },
+ {
+  "name": "Jong Mugeuk",
+  "short": "Jong",
+  "look": "homem de coque e roupa marrom-escura, rosto suado e assustado",
+  "aliases": [
+   "Jong"
+  ]
+ },
+ {
+  "name": "Gang",
+  "short": "Gang",
+  "look": "cabelo e barba grisalhos longos, robe cinza; tio de Hang"
+ },
+ {
+  "name": "Vice-capitão",
+  "look": "homem de coque preso, roupa escura, rosto suando de medo"
+ },
+ {
+  "name": "Ela",
+  "look": "voz feminina fora do quadro, perto da xícara de chá"
+ },
+ {
+  "name": "Louchen",
+  "short": "Louchen",
+  "look": "mulher de robe cinza-escuro, coque, mãos juntas"
+ },
+ {
+  "name": "Xiao Xingye",
+  "short": "Xingye",
+  "look": "cabelo castanho cacheado bagunçado, roupa cinza-clara, sorriso",
+  "aliases": [
+   "Xingye"
+  ]
+ },
+ {
+  "name": "Myo",
+  "short": "Myo",
+  "look": "mulher de coque, robe rosa-lilás, copo na mão"
+ },
+ {
+  "name": "Xi Oongye",
+  "short": "Oongye",
+  "look": "cabelo preto bagunçado, barba curta, robe marrom, sorriso largo",
+  "aliases": [
+   "Oongye"
+  ]
+ },
+ {
+  "name": "Ahn Angye",
+  "short": "Angye",
+  "look": "cabelo castanho bagunçado, robe marrom, mãos em V",
+  "aliases": [
+   "Angye"
+  ]
+ },
+ {
+  "name": "Cheon Gyu-in",
+  "short": "Gyu-in",
+  "look": "capitão da escolta, transformado em massa de carne deformada",
+  "aliases": [
+   "Gyu-in"
+  ]
+ },
+ {
+  "name": "Gaeyeong",
+  "short": "Gaeyeong",
+  "look": "cabelo castanho-avermelhado preso, roupa roxo-escura"
+ },
+ {
+  "name": "Xamã",
+  "short": "Xamã",
+  "look": "mulher de cabelo preto longo e liso, roupa azul-escura"
+ },
+ {
+  "name": "Hexa Crest Viper",
+  "short": "Víbora",
+  "look": "serpente vermelha com crista hexagonal amarela e sangue verde",
+  "aliases": [
+   "Víbora",
+   "Hexa"
+  ]
+ },
+ {
+  "name": "Dan Kangmoo",
+  "short": "Dan",
+  "look": "robe cinza-azulado, gola verde-água, mãos juntas",
+  "aliases": [
+   "Dan"
+  ]
+ },
+ {
+  "name": "Mok Goong",
+  "short": "Goong",
+  "look": "cabelo preto preso, robe verde-escuro, braços cruzados",
+  "aliases": [
+   "Goong"
+  ]
+ },
+ {
+  "name": "Ju Yang",
+  "short": "Yang",
+  "look": "cabelo castanho longo solto, robe marrom-claro",
+  "aliases": [
+   "Yang"
+  ]
+ },
+ {
+  "name": "Pa Gol",
+  "short": "Gol",
+  "look": "aparência não clara; pesquisa técnicas",
+  "aliases": [
+   "Gol"
+  ]
+ },
+ {
+  "name": "Músico",
+  "short": "Músico",
+  "look": "cabelo preso em coque alto, robe escuro, toca cítara"
+ },
+ {
+  "name": "Baek Noc",
+  "short": "Noc",
+  "look": "careca, barba branca fina, robe cinza-escuro",
+  "aliases": [
+   "Noc"
+  ]
+ },
+ {
+  "name": "Doutor Pyeon",
+  "short": "Pyeon",
+  "look": "robe marrom-esverdeado, médico",
+  "aliases": [
+   "Pyeon"
+  ]
+ },
+ {
+  "name": "Gwak Do",
+  "short": "Gwak Do",
+  "look": "gerente do clã; aparência não mostrada"
+ },
+ {
+  "name": "Gwi Woonjong",
+  "short": "Woonjong",
+  "look": "aparência não mostrada",
+  "aliases": [
+   "Woonjong"
+  ]
+ },
+ {
+  "name": "Dongye",
+  "short": "Dongye",
+  "look": "velho de barba e cabelo brancos, seita dos mendigos",
+  "aliases": [
+   "Velho de barba branca"
+  ]
+ },
+ {
+  "name": "Muyeon",
+  "short": "Muyeon",
+  "look": "espadachim de roupa escura",
+  "aliases": [
+   "Espadachim Muyeon"
+  ]
+ }
+]

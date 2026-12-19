@@ -1,0 +1,139 @@
+[
+ {
+  "name": "Cyan",
+  "look": "Cabelo preto curto, olhos escuros, capa escura, brinco dourado, névoa vermelha",
+  "guide": "Jovem de cabelo preto curto e rebelde, olhos escuros (ficam vermelhos brilhantes quando usa o poder). Quase sempre cercado de névoa vermelha e sangue no rosto. Visto com cachecol/capa escura e correias de armadura. De costas, é silhueta escura de cabelo bagunçado. Brinco dourado não ficou visível. Não confundir com Boris: o cabelo de Cyan é curto e arrepiado, o de Boris é longo e liso. As roupas podem mudar."
+ },
+ {
+  "name": "Boris",
+  "look": "Cabelo castanho longo, olho verde, roupa escura com gravata vermelha",
+  "guide": "Homem de cabelo castanho-escuro liso e longo, repuxado para trás, com mechas na lateral do rosto. Expressão dura, dentes cerrados. Veste casaco escuro com camisa branca e um emblema/gravata vermelho e dourado no colarinho. Aparece com a mão ferida e sangue. Cor dos olhos não visível. Não confundir com Cyan: Boris tem cabelo longo e traje formal. A roupa pode mudar."
+ },
+ {
+  "name": "Echelle",
+  "look": "Cabelo loiro curto, armadura dourada com gola de pele, expressão serena (provável irmão de Cyan)",
+  "guide": "Homem de cabelo loiro curto e repicado, olhos claros. Visto com armadura prateada/branca de detalhes dourados e gola escura de pelos. Na única imagem clara, grita com raiva, então a expressão serena da ficha não foi confirmada. Pode ser confundido com o outro loiro sentado ao lado de Margaret (casaco vermelho, sem armadura). Echelle usa armadura completa. A roupa pode mudar."
+ },
+ {
+  "name": "Emily",
+  "look": "Empregada de cabelo castanho curto, olhos verdes, uniforme preto com avental branco",
+  "guide": "Moça de cabelo castanho claro em corte chanel curto, de franja reta. Usa uniforme de empregada: vestido preto, avental branco com babados e laço rosado no pescoço. Quando aparece em close, tem olhos verdes. Reage assustada, de boca aberta. Costuma aparecer perto de Cyan. Na última página há uma figura de cabelo castanho e olho verde que combina com ela, mas a lista cita Cyan: confira com cuidado."
+ },
+ {
+  "name": "Kranz",
+  "look": "Meio-irmão de Cyan, cabelo loiro curto, colete escuro, camisa branca, espadas na cintura"
+ },
+ {
+  "name": "Margaret",
+  "look": "Duquesa, loira com cabelo ondulado e trança no alto, vestido verde-amarelado",
+  "guide": "Mulher adulta loira, de cabelo longo ondulado e trança presa no alto da cabeça. Olhos semicerrados e sorriso leve e sereno. Veste vestido verde-amarelado de decote com borda branca. Vista sentada em trono de encosto vermelho, ao lado de um homem loiro de casaco vermelho. Não confundir com Emily (castanha, uniforme de empregada). A roupa pode mudar."
+ },
+ {
+  "name": "Jurken",
+  "look": "homem barbudo de armadura escura com ombreira branca e capa"
+ },
+ {
+  "name": "Wiliers Vert",
+  "look": "homem loiro, capa ou casaco vermelho, duque, visto de costas e de perfil"
+ },
+ {
+  "name": "Ellis",
+  "look": "mulher de cabelo azul longo, capa escura com detalhes dourados, traje branco e azul"
+ },
+ {
+  "name": "Kaeram",
+  "look": "forma humana, cabelo preto longo, envolta em névoa escura"
+ },
+ {
+  "name": "Arin",
+  "look": "cabelo branco prateado longo, olhos vermelhos, vestido vermelho ou uniforme escuro"
+ },
+ {
+  "name": "Imperador",
+  "look": "homem de coroa vermelha, cabelo prateado longo, barba preta"
+ },
+ {
+  "name": "Ogro",
+  "look": "criatura enorme e escura, musculosa, olhos vermelhos, boca com presas"
+ },
+ {
+  "name": "Velkarion",
+  "look": "Rei Demônio: cabelo prateado bagunçado, pele escura, orelhas pontudas, olhos vermelhos, armadura escura."
+ },
+ {
+  "name": "Reynold Crimson",
+  "look": "não aparece nesta leitura; nome citado em fala da página 2"
+ },
+ {
+  "name": "Reynold",
+  "look": "homem preso na caixa, cercado de energia vermelha, boca aberta"
+ },
+ {
+  "name": "Wallace",
+  "look": "homem sentado em poltrona perto da janela, cabelo loiro, roupa escura (provável Duque)"
+ },
+ {
+  "name": "Pruina",
+  "look": "não aparece nestas páginas; citada pelo loiro de olhos roxos"
+ },
+ {
+  "name": "Capturado",
+  "look": "homem de cabelo castanho-claro curto, capa marrom, pulsos amarrados"
+ },
+ {
+  "name": "Mordomo",
+  "look": "homem de cabelo grisalho, terno escuro, curvado, figurante"
+ },
+ {
+  "name": "Brian",
+  "look": "cavaleiro de roupa escura, bota preta, salta em alta velocidade"
+ },
+ {
+  "name": "Cocheiro",
+  "look": "homem de cabelo castanho claro, sorriso largo, na janela da carruagem"
+ },
+ {
+  "name": "Seth Shaharkan",
+  "look": "homem de cabelo castanho-claro curto, colete escuro, magia dourada"
+ },
+ {
+  "name": "Kundel Kusel",
+  "look": "homem barbudo de cabelo branco, manto escuro com detalhes dourados; chanceler da Academia Real"
+ },
+ {
+  "name": "Sirica Nicriti",
+  "look": "mulher de cabelo roxo preso, óculos, capa escura com broche vermelho; instrutora da Academia"
+ },
+ {
+  "name": "Popper Fenelon",
+  "look": "homem loiro de rosto redondo, sorriso largo, terno escuro e gravata"
+ },
+ {
+  "name": "Aer",
+  "look": "deus da Névoa Negra; é a mesma figura no trono da página 5 (p.6)"
+ },
+ {
+  "name": "Resimus Klein",
+  "look": "cabelo rosado, armadura azul-escura com detalhes dourados"
+ },
+ {
+  "name": "Barrett",
+  "look": "rapaz de cabelo castanho espetado, uniforme escuro, empurra"
+ },
+ {
+  "name": "Resimus",
+  "look": "não aparece nestas páginas; citado em fala da página 5"
+ },
+ {
+  "name": "Beltane",
+  "look": "instrutor de esgrima da academia, demitido; não aparece nestas páginas"
+ },
+ {
+  "name": "Dione",
+  "look": "cabelo prateado longo, barba, coroa vermelha, capa escura com pele"
+ },
+ {
+  "name": "Cassandra",
+  "look": "silhueta de mulher de cabelo rosado longo, colar de pérolas com pingente dourado"
+ }
+]

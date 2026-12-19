@@ -1,0 +1,200 @@
+[
+ {
+  "name": "Seo Jio",
+  "look": "ex-professor de arte, protagonista preso no quadro; cabelo escuro, camisa escura",
+  "aliases": [
+   "Jio",
+   "Jio (pensamento)",
+   "Retrato",
+   "Homem do retrato",
+   "Ji-o",
+   "Ji-O",
+   "Robe",
+   "Ii-o",
+   "Capa Preta"
+  ],
+  "short": "Jio",
+  "protagonist": true,
+  "identities": []
+ },
+ {
+  "name": "Yu Seong-un",
+  "short": "Seong-un",
+  "look": "caçador classe A, sobretudo escuro, cigarro, atributo gelo",
+  "aliases": [
+   "Seong-un",
+   "Yoo Seongwoon",
+   "Yoo Sung-woon",
+   "Sung-woon",
+   "Curador"
+  ]
+ },
+ {
+  "name": "Giovanni Batlan",
+  "short": "Giovanni",
+  "look": "cabelo claro longo e solto, sorriso, manto claro com broche escuro",
+  "aliases": [
+   "Giovanni"
+  ]
+ },
+ {
+  "name": "Bisabeol",
+  "short": "Bisabeol",
+  "look": "líder da guilda Colecionador, sorridente, anel na mão",
+  "aliases": [
+   "Bisabol",
+   "Sabol",
+   "Homem de Cabelo"
+  ]
+ },
+ {
+  "name": "Ah-ra",
+  "short": "Ah-ra",
+  "look": "cabelo preto bagunçado, camisa escura, casaco claro, assustada"
+ },
+ {
+  "name": "Honey",
+  "short": "Honey",
+  "look": "pássaro dourado brilhante com gema vermelha junto ao bico"
+ },
+ {
+  "name": "Bubble",
+  "short": "Bubble",
+  "look": "criatura pálida, redonda e brilhante, cercada de brilhos"
+ },
+ {
+  "name": "Yi-sol",
+  "short": "Yi-sol",
+  "look": "cabelo castanho claro bagunçado, olhos dourados, manto de sacerdote marrom e dourado",
+  "aliases": [
+   "I-sol",
+   "Yi Sol",
+   "I-sol Yi-sol"
+  ]
+ },
+ {
+  "name": "Anti-gato",
+  "short": "Anti-gato",
+  "look": "criatura felina branca, pelagem cristalina azulada, olhos claros"
+ },
+ {
+  "name": "Eun-hyuk",
+  "short": "Eun-hyuk",
+  "look": "vendedor de bungeoppang, chapéu preto de aba, avental vermelho"
+ },
+ {
+  "name": "Funcionário",
+  "look": "terno escuro, crachá triangular na lapela, suando, cabeça baixa",
+  "guide": "Homem jovem de cabelo castanho curto, pele morena, visto de perfil e suando, com expressão tensa. Veste terno preto, camisa branca, gravata escura, broche triangular dourado na lapela e um emblema escuro com olho verde na manga. Aparece cabisbaixo e em grupo de colegas. Em outra cena, uma figura escura de costas, de boné, está em primeiro plano. Pode se confundir com outros de terno: o emblema do olho verde ajuda."
+ },
+ {
+  "name": "Carregador",
+  "look": "cabelo preto bagunçado com mechas brancas, casaco branco e colete preto com tiras de couro"
+ },
+ {
+  "name": "Franjudo",
+  "look": "cabelo claro bagunçado com franja, presilha em X, rosto apreensivo"
+ },
+ {
+  "name": "Myeong-mang",
+  "short": "Myeong-mang",
+  "look": "criatura dourada pequena e fofa"
+ },
+ {
+  "name": "Aprendiz",
+  "look": "cabelo escuro, sorriso largo, versão chibi com flores ao redor"
+ },
+ {
+  "name": "Ursinho",
+  "look": "ursinho de pelúcia branco com lenço vermelho no pescoço"
+ },
+ {
+  "name": "Gola Alta",
+  "look": "de costas, cabelo claro, sobretudo escuro de gola alta",
+  "guide": "Não aparece de forma clara nas imagens: só se ouvem falas dele em balões, e o rosto não aparece. Por isso não dá para descrever cabelo, rosto ou porte. Não o identifique por palpite entre as figuras de costas, como as duas mulheres de casaco escuro no corredor. Só a ficha cita sobretudo escuro de gola alta e cabelo claro."
+ },
+ {
+  "name": "Eun-ha",
+  "short": "Eun-ha",
+  "look": "cabelo azul-escuro curto, túnica dourada com símbolo de sol preto"
+ },
+ {
+  "name": "Sereia",
+  "look": "sereia de cabelo longo vermelho e branco, pele pálida, cercada de bolhas"
+ },
+ {
+  "name": "Avaliador",
+  "look": "cabelo verde-escuro curto, óculos, casaco bege sobre camisa escura"
+ },
+ {
+  "name": "Seo-dam",
+  "short": "Seo-dam",
+  "look": "sacerdote alto, cabelo laranja longo, manto claro"
+ },
+ {
+  "name": "Iser",
+  "short": "Iser",
+  "look": "cabelo escuro curto, pele pálida, robe branco com faixa preta, olhos claros"
+ },
+ {
+  "name": "Espectro",
+  "look": "figura encapuzada com véu, olhos negros vazios, textura de glitch"
+ },
+ {
+  "name": "Suado",
+  "look": "terno escuro, crachá triangular na lapela, suando, cabeça baixa"
+ },
+ {
+  "name": "Castanho",
+  "look": "cabelo castanho ondulado, visto de baixo, na base da tira, em silêncio"
+ },
+ {
+  "name": "Pintor",
+  "look": "mão clara de manga escura segurando pincel longo, em fumaça"
+ },
+ {
+  "name": "Delegação",
+  "look": "quatro figuras de capa clara e roupa escura caminhando rumo ao portão"
+ },
+ {
+  "name": "Dan Haera",
+  "short": "Haera",
+  "look": "presidente da Associação de Caçadores",
+  "aliases": [
+   "Haera"
+  ]
+ },
+ {
+  "name": "Argeo",
+  "short": "Argeo",
+  "look": "silhueta de cabelo espetado com tufos, moldura dourada, placa com nome"
+ },
+ {
+  "name": "Coelho",
+  "look": "coelho assustadiço de olhos arregalados, aparece na grama sob a árvore"
+ },
+ {
+  "name": "Topete",
+  "look": "cabelo escuro bagunçado com topete e franja, camisa escura de gola alta, olhar baixo"
+ },
+ {
+  "name": "Jaleco",
+  "look": "jaleco branco, gravata escura, cabelo escuro penteado com mecha clara, sentado à mesa"
+ },
+ {
+  "name": "Esquilo",
+  "look": "criatura gorducha de cauda grande e fofa, pelagem escura, orelhas pequenas"
+ },
+ {
+  "name": "Perfil",
+  "look": "perfil pálido, cabelo escuro caindo sobre a testa, cabeça baixa"
+ },
+ {
+  "name": "Fotógrafos",
+  "look": "silhuetas de terno com câmeras, cercando a criatura"
+ },
+ {
+  "name": "Delegado",
+  "look": "pernas de meias escuras e sapatos pretos, sem rosto visível"
+ }
+]

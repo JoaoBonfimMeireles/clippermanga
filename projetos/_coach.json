@@ -2,12 +2,12 @@
   "edicao": {
     "kinds": {
       "cortado": {
-        "hits": 124,
-        "at": 1797341419457
+        "hits": 148,
+        "at": 1797699475212
       },
       "vazio": {
-        "hits": 8,
-        "at": 1797341419457
+        "hits": 13,
+        "at": 1797699475212
       }
     },
     "works": {
@@ -17,7 +17,7 @@
       },
       "": {
         "lessons": [],
-        "at": 1797322873116
+        "at": 1797699475212
       },
       "Kidnapped Dragons": {
         "lessons": [],
@@ -58,63 +58,67 @@
       "TESTE Sonnet - My Relaxing Academy (cap 1-2)": {
         "lessons": [],
         "at": 1797341419457
+      },
+      "The Painter Who Paints Dungeons": {
+        "lessons": [],
+        "at": 1797560677848
       }
     },
     "global": {
       "lessons": [
-        "Prefira quadros com personagem ou ação visível; evite fundos escuros cheios de linhas e efeitos sem figura reconhecível.",
-        "Evite quadros em que o rosto ou a cabeça encostam na borda superior ou inferior do recorte; prefira quadros com a cabeça inteira dentro do enquadramento.",
-        "Quadros em que o personagem está de costas ou com o cabelo na lateral costumam ser cortados na borda lateral; evite esse tipo de enquadramento em páginas altas.",
-        "Evite recortes que terminam no meio do corpo ou da cabeça de um personagem na borda inferior; prefira quadros em que a figura inteira ou a parte principal esteja contida.",
-        "Quando a narração cita um objeto ou ação específica (faca, bolsa, lobo), escolha o quadro que mostre esse elemento, não só o rosto do personagem.",
-        "Evite close-ups de rosto que cortem a cabeça na borda superior; inclua testa e cabelo inteiros.",
-        "Em cenas de personagem de pé com luz ou efeito, inclua até os pés; não termine o recorte no meio do corpo.",
-        "Ao escolher quadros de personagem, comece o recorte acima da cabeça para não cortar o cabelo ou o rosto na borda superior."
+        "Evite quadros em que a cabeça ou o rosto de um personagem encosta na borda superior ou inferior do recorte; prefira enquadramentos com espaço acima e abaixo da cabeça.",
+        "Ao escolher o recorte, confira se o personagem principal aparece inteiro e não só o topo ou a metade do corpo cortada.",
+        "Evite recortes que cortam cabeça ou cabelo na borda superior ou inferior; prefira quadros em que o personagem esteja inteiro no enquadramento.",
+        "Ao escolher quadro com personagem nas laterais, confirme que o rosto não está encostado na borda esquerda ou direita.",
+        "Evite recortes que cortam personagens ou criaturas nas bordas; prefira quadros com a figura inteira.",
+        "Não use quadros escuros que mostram só efeito de luz, sem personagem ou objeto legível.",
+        "Evite quadros em que o corpo do personagem termina na borda inferior ou superior do recorte; prefira enquadramentos que mostrem a cabeça e o corpo inteiros.",
+        "Ao escolher quadros, confira se a cabeça não está cortada no topo (cabelo e topo da cabeça fora da imagem)."
       ],
-      "at": 1797341419457
+      "at": 1797699475212
     }
   },
   "roteiro": {
     "kinds": {
       "portugues": {
-        "hits": 78,
-        "at": 1797372980863
+        "hits": 97,
+        "at": 1797697485485
       },
       "nome_generico": {
-        "hits": 84,
-        "at": 1797372980863
+        "hits": 111,
+        "at": 1797697485485
       },
       "so_descreve": {
-        "hits": 44,
-        "at": 1797372980863
+        "hits": 52,
+        "at": 1797697485485
       },
       "contradicao": {
-        "hits": 125,
-        "at": 1797372980863
+        "hits": 142,
+        "at": 1797697485485
       },
       "continuidade": {
-        "hits": 58,
-        "at": 1797372980863
+        "hits": 70,
+        "at": 1797697485485
       },
       "grafia_nome": {
-        "hits": 39,
-        "at": 1797372980863
+        "hits": 46,
+        "at": 1797697485485
       },
       "cortado": {
-        "hits": 60,
-        "at": 1797372980863
+        "hits": 69,
+        "at": 1797697485485
       }
     },
     "works": {
       "": {
         "lessons": [
-          "Se o nome de um personagem já apareceu na parte anterior, alterne com \"ela/ele\" ou com o papel (Ayla = \"minha noiva\", Nephterian = \"a espadachim\").",
-          "Se o nome já apareceu nas partes vizinhas, alterne com 'ela/ele' ou um papel simples, como 'a assassina' para Ludica.",
-          "O homem misterioso da montanha deve ser chamado de \"o velho\", nunca de \"homem de capuz\" ou \"velho de capa\".",
-          "O mercador que tenta enganar a Lizzie na venda da pele não é o Gus: Gus é só o chefe da vila; chame o outro sempre de \"o mercador\".",
-          "A briga do capítulo 3 acontece na escola, não num quarto. Só o quarto de Hyeon-su tem cama e câmeras."
+          "O passado do corpo de Hang (tentativas de suicídio, mudança de atitude) é narrado como 'eu', nunca 'o Hang'; 'o Hang' só se usa ao falar da alma original na troca de corpos.",
+          "A mulher loira de vestido branco com livro é a Tiris (não \"Tia\"), e a escritora do cenário é a Deris: use sempre esses nomes.",
+          "A empresa é sempre 'FS Games', o grupo é 'Ohsung' e o projeto do jogo é 'Arsilan Saga' (nunca 'Jin-woo Saga'); quando o narrador aparecer na cena, conte em primeira pessoa.",
+          "Quando alguém chama ou cita Jin-woo, ele é o narrador: escreva 'me chamaram'/'por mim', nunca 'alguém' ou 'o Jin-woo'.",
+          "O Leon é o avatar do narrador Jin-woo em Arsilan: tudo o que o Leon faz ou diz é narrado em primeira pessoa ('eu'), nunca como 'Leon fez'. O Arch-dragão Helbi se chama Volani Ursis."
         ],
-        "at": 1797372980863
+        "at": 1797697485485
       },
       "Kidnapped Dragons": {
         "lessons": [
@@ -199,20 +203,28 @@
       "TESTE Sonnet - My Relaxing Academy (cap 1-2)": {
         "lessons": [],
         "at": 1797341229758
+      },
+      "The Painter Who Paints Dungeons": {
+        "lessons": [
+          "Quem defende reduzir a história de Jio ao nível humano é Seong-un. Não use 'Gola' nem 'um deles' para ele.",
+          "Em Seul, no capítulo 14, quem janta e lembra dos alunos é Jio ('eu') com Seong-un; Giovanni está em outra dimensão e não aparece nessas cenas.",
+          "Não comece partes seguidas com 'Seong-un'. Alterne com 'ele' ou 'o caçador'. E quem dá presentes e cozinha é o Jio, não o contrário."
+        ],
+        "at": 1797558628625
       }
     },
     "global": {
       "lessons": [
-        "Na primeira vez que citar um parentesco (irmã, noiva), diga junto o nome da pessoa, para o ouvinte saber quem é.",
-        "Não repita a mesma palavra ou expressão na mesma frase (ex.: \"de qualquer jeito, arrumar um jeito\"); troque uma delas.",
-        "Não narre letreiros ou títulos que aparecem no quadro (\"surgiu o título\"); transforme a informação em pensamento ou acontecimento do narrador.",
-        "Em fala indireta no passado, mantenha o verbo no passado: \"garanti que conseguiria\", não \"garanti que consigo\".",
-        "Quando o mesmo personagem aparece em várias partes seguidas, diga o nome uma vez e depois alterne com \"ele/ela\" ou o papel dele na história, sem perder a clareza.",
-        "Ao relatar fala em discurso indireto, não junte 'que' com expressão de fala direta (ex.: 'garanti que claro que'); reorganize a frase.",
-        "Em partes seguidas sobre a mesma pessoa, use o nome uma vez e depois 'ele' ou um papel simples, sem identificar ninguém pela roupa (ex.: 'de roupão').",
-        "Em partes seguidas com o mesmo personagem, use o nome uma vez e depois alterne com 'ele' ou um papel já estabelecido ('o artista')."
+        "Não repita o mesmo nome em partes seguidas: depois da primeira menção, use 'ele/ela' ou o papel, e confira que o 'ele' aponta para a pessoa certa.",
+        "Cada parte narra só o que a imagem DELA mostra. Não conte na parte o que pertence à imagem da parte seguinte nem repita o que a anterior já contou.",
+        "Nunca identifique alguém por roupa, cabelo ou corpo (manto branco, gordinho, cabelo comprido). Use o nome da ficha ou um papel simples.",
+        "Se o protagonista não está na cena (os outros falam dele à distância), não o coloque nela com 'eu caí', 'me empurrou' ou 'veio para cima de mim'; narre só o que os presentes fazem.",
+        "Nunca identifique alguém pela roupa (\"o de cardigã\", \"a de terno\"): use o nome da ficha ou um papel simples como \"o homem\" ou \"a mulher\".",
+        "Nunca identifique alguém pela roupa ou pelo cabelo ('homem de terno', 'mulher de cabelo azul'); use o nome da ficha ou um papel simples (o diretor, a espadachim, uma funcionária).",
+        "Nunca identifique alguém pela roupa ou aparência (capa, óculos, boné, armadura); use o nome da ficha ou um papel simples (o goblin, o youtuber, o atendente).",
+        "Nunca identifique alguém por cabelo, roupa ou corpo: use o nome da ficha ou um papel simples (a líder, um jogador, um adversário), sem citar 'figurante' ou 'personagem'."
       ],
-      "at": 1797372980863
+      "at": 1797697485485
     }
   }
 }

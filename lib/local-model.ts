@@ -8,13 +8,14 @@ import path from 'node:path';
 import { QUALITY, cropMetrics } from './crop-quality';
 import { touchCrops, type TouchResult } from './crop-touch';
 import { readJsonRetry, writeJsonAtomic } from './json-file';
-import { bulkSaves, logFile } from './learning';
+import { bulkSaves, logEdits, logFile } from './learning';
 import { lockedSet } from './lock';
 import { readNotes } from './page-notes';
 import { dedupeScenes } from './scene-dedupe';
 import { projectDir, readProject, updateProject } from './store';
 import type { JobCtx } from './jobs';
 import type { Rect, Shot, StudioPage } from './types';
+import { suspendable } from './pause';
 
 const modelDir = () => process.env.CROP_MODEL_DIR || path.resolve(process.cwd(), '..', 'modelo-recorte');
 const python = () => path.join(modelDir(), '.venv', 'Scripts', 'python.exe');
@@ -96,9 +97,9 @@ function runModel(input: string, output: string, ctx: JobCtx): Promise<void> {
     const child = spawn(python(), ['-u', '-W', 'ignore', 'aplicar.py', input, output], {
       cwd: modelDir(),
       signal: ctx.signal,
-      timeout: 2 * 60 * 60_000,
       env: { ...process.env, PYTHONUTF8: '1', TORCH_HOME: path.join(modelDir(), 'pesos') },
     });
+    suspendable(child, { timeoutMs: 2 * 60 * 60_000 });
     let buf = '', err = '';
     child.stdout.on('data', (d: Buffer) => {
       const lines = (buf + d.toString('utf8')).split(/\r?\n/);
@@ -304,4 +305,83 @@ function overlap(a: Rect, b: Rect): number {
   const area = (r: Rect) => Math.max(0, r.x1 - r.x0) * Math.max(0, r.y1 - r.y0);
   const i = area({ x0: Math.max(a.x0, b.x0), y0: Math.max(a.y0, b.y0), x1: Math.min(a.x1, b.x1), y1: Math.min(a.y1, b.y1) });
   return i / (area(a) + area(b) - i || 1);
+}
+
+// ---- Revisão visual do que o modelo mudou (tela /p/<id>/revisao-ia) ----
+
+export interface ReviewItem {
+  shotId: string;
+  part: number;
+  text: string;
+  page: { id: string; file: string; width: number; height: number };
+  /** Caixa que a IA propôs (antes do modelo local). */
+  ai: Rect;
+  /** Caixa que o modelo local deixou. */
+  model: Rect;
+  /** Caixa que está valendo agora no projeto. */
+  current: Rect;
+  /** modelo = como o modelo deixou · ia = você voltou ao da IA · seu = corte feito por você. */
+  status: 'modelo' | 'ia' | 'seu';
+  verdict?: 'ok' | 'voltei' | 'ajustei';
+}
+
+const reviewFile = (id: string) => path.join(projectDir(id), '.progress', 'modelo-revisao.json');
+const readVerdicts = (id: string): Record<string, NonNullable<ReviewItem['verdict']>> => (fs.existsSync(reviewFile(id)) ? readJsonRetry(reviewFile(id)) : {});
+
+const areaOf = (r: Rect) => Math.max(0, r.x1 - r.x0) * Math.max(0, r.y1 - r.y0);
+function iouOf(a: Rect, b: Rect): number {
+  const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+  const i = w > 0 && h > 0 ? w * h : 0;
+  const u = areaOf(a) + areaOf(b) - i;
+  return u > 0 ? i / u : 1;
+}
+
+/** Partes que o modelo local mexeu, da que mais mudou para a que menos mudou. */
+export function reviewList(projectId: string): ReviewItem[] {
+  const p = readProject(projectId);
+  if (!p) throw new Error('Projeto não encontrado');
+  const state = readState(projectId), verdicts = readVerdicts(projectId);
+  const pages = new Map(p.pages.map((x) => [x.id, x]));
+  const out: (ReviewItem & { delta: number })[] = [];
+  p.shots.forEach((s, i) => {
+    const list = state[s.id];
+    const pg = pages.get(s.pageId);
+    if (!list?.length || !pg || list[0].pageId !== s.pageId) return;
+    const ai = list[0].before.focus, model = list[list.length - 1].after.focus;
+    out.push({
+      shotId: s.id, part: i + 1, text: s.text.slice(0, 280), page: { id: pg.id, file: pg.file, width: pg.width, height: pg.height },
+      ai, model, current: s.focus, status: sameRect(s.focus, model) ? 'modelo' : sameRect(s.focus, ai) ? 'ia' : 'seu', verdict: verdicts[s.id], delta: 1 - iouOf(ai, model),
+    });
+  });
+  return out.sort((a, b) => b.delta - a.delta).map(({ delta: _d, ...r }) => r);
+}
+
+/** Decisão do dono sobre UM recorte do modelo: voltar ao da IA, ficar com o do modelo, aprovar ou desenhar o certo. Entra no registro de correções do editor. */
+export function reviewAct(projectId: string, shotId: string, action: 'ai' | 'model' | 'ok' | 'set', focus?: Rect): ReviewItem['verdict'] {
+  const list = readState(projectId)[shotId];
+  if (!list?.length) throw new Error('O modelo local não mexeu nesta parte');
+  const verdict: NonNullable<ReviewItem['verdict']> = action === 'ai' ? 'voltei' : action === 'set' ? 'ajustei' : 'ok';
+  if (action === 'set') {
+    const f = focus;
+    const good = f && [f.x0, f.y0, f.x1, f.y1].every((v) => Number.isFinite(v) && v >= 0 && v <= 1) && f.x1 - f.x0 >= 0.05 && f.y1 - f.y0 >= 0.01;
+    if (!good) throw new Error('Corte inválido: desenhe um retângulo dentro da página');
+  }
+  if (action !== 'ok') {
+    updateProject(projectId, (cur) => {
+      const s = cur.shots.find((x) => x.id === shotId);
+      const pg = s && cur.pages.find((x) => x.id === s.pageId);
+      if (!s || !pg) throw new Error('Parte não encontrada');
+      const snapshot = JSON.parse(JSON.stringify(cur.shots)) as Shot[];
+      if (action === 'ai') Object.assign(s, list[0].before);
+      else if (action === 'model') Object.assign(s, list[list.length - 1].after);
+      else Object.assign(s, fitView(focus!, pg, s, cur.format === 'horizontal'));
+      try {
+        logEdits(projectId, snapshot, cur.shots); // conta como correção do dono (uma só parte por vez, nunca "lote")
+      } catch {
+        /* log é só aprendizado */
+      }
+    });
+  }
+  writeJsonAtomic(reviewFile(projectId), { ...readVerdicts(projectId), [shotId]: verdict });
+  return verdict;
 }

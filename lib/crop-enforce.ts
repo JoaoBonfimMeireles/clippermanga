@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { cropPx } from './camera';
 import { cropMetrics, QUALITY } from './crop-quality';
 import { keptCrops } from './local-model';

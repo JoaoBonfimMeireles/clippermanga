@@ -1,6 +1,7 @@
 // Concorrência limitada para trabalho pesado fora do Node (ffmpeg/ffprobe): roda até `limit` de uma vez,
 // devolvendo os resultados na ordem da entrada. Um erro para de puxar itens novos e rejeita (os que já começaram terminam).
 import os from 'node:os';
+import { pauseGate } from './pause';
 
 export async function mapPool<T, R>(items: readonly T[], limit: number, fn: (item: T, index: number) => Promise<R>): Promise<R[]> {
   const out = new Array<R>(items.length);
@@ -8,6 +9,8 @@ export async function mapPool<T, R>(items: readonly T[], limit: number, fn: (ite
   let failed = false;
   const worker = async () => {
     while (!failed && next < items.length) {
+      await pauseGate(); // pausado: não pega item novo
+      if (failed || next >= items.length) break;
       const i = next++;
       try {
         out[i] = await fn(items[i], i);

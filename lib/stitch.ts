@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { probe, runFfmpeg } from '@clipper/video-processing';
+import { probe } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 
 const SW = 120; // largura da imagem reduzida usada para achar as faixas lisas
 const FLAT_STD = 8; // linha "lisa": quase sem variação de tom

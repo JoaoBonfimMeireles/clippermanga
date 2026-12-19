@@ -23,14 +23,19 @@ export function TrainButton() {
     if (!r?.ok) alert(r ? await r.text() : 'Não consegui falar com o app.');
     await load();
   };
+  const hold = async (paused: boolean) => {
+    const r = await fetch('/api/model/train', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ paused }) }).catch(() => null);
+    if (!r?.ok) alert(r ? await r.text() : 'Não consegui falar com o app.');
+    await load();
+  };
   if (s && running) {
-    const el = Date.now() - (s.startedAt ?? Date.now());
+    const el = (s.pausedAt ?? Date.now()) - (s.startedAt ?? Date.now()) - (s.pausedMs ?? 0);
     // o ritmo só é confiável depois que as voltas de aprendizado começam
-    const left = s.progress > 0.2 ? ` · faltam ≈ ${dur((el * (1 - s.progress)) / s.progress)}` : '';
+    const left = !s.pausedAt && s.progress > 0.2 ? ` · faltam ≈ ${dur((el * (1 - s.progress)) / s.progress)}` : '';
     return (
       <span className="ml-4 flex min-w-0 items-center gap-2 text-xs text-sky-300" title={s.message}>
         <span className="flex w-64 min-w-0 flex-col gap-0.5">
-          <span className="truncate">🧠 {s.message}</span>
+          <span className="truncate">{s.pausedAt ? '⏸ Pausado · ' : '🧠 '}{s.message}</span>
           <span className="h-1.5 overflow-hidden rounded-full bg-muted">
             <span className="block h-full bg-sky-400" style={{ width: `${Math.max(2, s.progress * 100)}%` }} />
           </span>
@@ -39,6 +44,9 @@ export function TrainButton() {
           {Math.round(s.progress * 100)}% · {dur(el)}
           {left}
         </span>
+        <button className="shrink-0 text-muted-foreground hover:text-sky-300" title={s.pausedAt ? 'Retomar o retreino' : 'Pausar o retreino'} onClick={() => void hold(!s.pausedAt)}>
+          {s.pausedAt ? '▶' : '⏸'}
+        </button>
         <button className="shrink-0 text-muted-foreground hover:text-destructive" title="Cancelar o retreino" onClick={() => void send('DELETE', 'Cancelar o retreino? O que foi aprendido nesta rodada se perde; o modelo atual continua.')}>
           ✕
         </button>

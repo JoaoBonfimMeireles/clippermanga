@@ -1,0 +1,207 @@
+{
+ "sig": "e3694c75d14a4291",
+ "at": "2026-12-17T11:29:12.398Z",
+ "protagonist": {
+  "name": "Cyan Vert",
+  "short": "Cyan",
+  "aliases": [
+   "Cyan",
+   "Lorde Cyan",
+   "Lord Cyan",
+   "Jovem Mestre",
+   "Protagonista",
+   "o protagonista",
+   "Sucessor",
+   "Cyan Wiliers",
+   "Cyan (pensamento)",
+   "Cyan (narração)"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "Mulher de cabelo preto longo",
+   "to": "Kaeram",
+   "de": 844,
+   "ate": 848
+  },
+  {
+   "from": "mulher de cabelo preto longo",
+   "to": "Kaeram",
+   "de": 844,
+   "ate": 848
+  },
+  {
+   "from": "Mulher de cabelo preto",
+   "to": "Kaeram",
+   "de": 210,
+   "ate": 211
+  },
+  {
+   "from": "mulher de cabelo preto",
+   "to": "Kaeram",
+   "de": 207,
+   "ate": 211
+  },
+  {
+   "from": "Mulher de cabelo escuro",
+   "to": "Kaeram",
+   "de": 840,
+   "ate": 896
+  },
+  {
+   "from": "Figura sombria",
+   "to": "Kaeram",
+   "de": 900,
+   "ate": 900
+  },
+  {
+   "from": "Rapaz de capa escura",
+   "to": "Resimus",
+   "de": 310,
+   "ate": 314
+  },
+  {
+   "from": "Loiro de uniforme cinza",
+   "to": "Aschel",
+   "de": 646,
+   "ate": 655
+  },
+  {
+   "from": "Loiro de olhos roxos",
+   "to": "Aschel",
+   "de": 665,
+   "ate": 763
+  },
+  {
+   "from": "Homem loiro barbudo",
+   "to": "Wallace",
+   "de": 100,
+   "ate": 110
+  },
+  {
+   "from": "Homem loiro de barba",
+   "to": "Wallace",
+   "de": 367,
+   "ate": 372
+  },
+  {
+   "from": "Figura de cabelo rosa",
+   "to": "Cassandra",
+   "de": 620,
+   "ate": 870
+  },
+  {
+   "from": "Homem de colete escuro",
+   "to": "Aschel",
+   "de": 664,
+   "ate": 664
+  },
+  {
+   "from": "Loiro de capa",
+   "to": "Aschel",
+   "de": 713,
+   "ate": 741
+  },
+  {
+   "from": "Garota de franja",
+   "to": "Ellis",
+   "de": 603,
+   "ate": 603
+  },
+  {
+   "from": "Seo Joo-heon",
+   "to": "Cyan"
+  },
+  {
+   "from": "Joo-heon",
+   "to": "Cyan"
+  },
+  {
+   "from": "Jooheon",
+   "to": "Cyan"
+  },
+  {
+   "from": "Cyan Cyan",
+   "to": "Cyan"
+  },
+  {
+   "from": "Ellis Cyan",
+   "to": "Ellis"
+  },
+  {
+   "from": "Lord Cyan",
+   "to": "Cyan"
+  },
+  {
+   "from": "Sucessor",
+   "to": "Cyan"
+  },
+  {
+   "from": "Cyan Wiliers",
+   "to": "Cyan"
+  },
+  {
+   "from": "Keiram",
+   "to": "Kaeram"
+  },
+  {
+   "from": "Echelle",
+   "to": "Aschel"
+  },
+  {
+   "from": "Alice Vert",
+   "to": "Ellis"
+  },
+  {
+   "from": "Ellis Wiliers",
+   "to": "Ellis"
+  },
+  {
+   "from": "Imperador",
+   "to": "Dione"
+  },
+  {
+   "from": "Duquesa Margaret",
+   "to": "Margaret"
+  },
+  {
+   "from": "Duque Cyan",
+   "to": "Wallace"
+  },
+  {
+   "from": "Duque Wiliers",
+   "to": "Wallace"
+  },
+  {
+   "from": "Wiliers",
+   "to": "Wallace"
+  },
+  {
+   "from": "Wiliers Vert",
+   "to": "Wallace"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": "Cyan"
+  },
+  {
+   "name": "Joo-heon",
+   "to": "Cyan"
+  },
+  {
+   "name": "Jooheon",
+   "to": "Cyan"
+  },
+  {
+   "name": "Cyan Cyan",
+   "to": "Cyan"
+  },
+  {
+   "name": "Ellis Cyan",
+   "to": "Ellis"
+  }
+ ]
+}

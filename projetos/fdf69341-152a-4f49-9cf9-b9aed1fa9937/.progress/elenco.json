@@ -1,0 +1,97 @@
+{
+ "sig": "51170d87a6382f0d",
+ "at": "2026-12-16T19:21:10.722Z",
+ "protagonist": {
+  "name": "Son Jin-hyuk",
+  "short": "Jin-hyuk",
+  "aliases": [
+   "Jinhyuk",
+   "Son Jinhyuk",
+   "diretor Son",
+   "Jin-hyuk adulto",
+   "Protagonista"
+  ],
+  "identities": [
+   {
+    "name": "Son Jin-hyuk",
+    "from": 1
+   }
+  ]
+ },
+ "rules": [
+  {
+   "from": "Gerente Kim Kim",
+   "to": "Gerente Kim",
+   "de": 407,
+   "ate": 407
+  },
+  {
+   "from": "figurante (Eungmook)",
+   "to": "Eungmook",
+   "de": 790,
+   "ate": 790
+  },
+  {
+   "from": "Son Jinhyuk",
+   "to": "Jin-hyuk"
+  },
+  {
+   "from": "Sujeong",
+   "to": "Soo-jeong"
+  },
+  {
+   "from": "Hong Sujeong",
+   "to": "Soo-jeong"
+  },
+  {
+   "from": "Cachorro",
+   "to": "Janggoon"
+  },
+  {
+   "from": "Hong Ki-jun",
+   "to": "Gijun"
+  },
+  {
+   "from": "Ki-jun",
+   "to": "Gijun"
+  },
+  {
+   "from": "Professor Lee",
+   "to": "Eungmook"
+  },
+  {
+   "from": "Seongchan",
+   "to": "Sung-chan"
+  },
+  {
+   "from": "Jinsu",
+   "to": "Jinsoo"
+  },
+  {
+   "from": "Lee Youngtae",
+   "to": "Youngtae"
+  },
+  {
+   "from": "Chicken Louis Louis",
+   "to": "Chicken Louis"
+  },
+  {
+   "from": "Gerente Kim Kim",
+   "to": "Gerente Kim"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Jooheon",
+   "to": ""
+  }
+ ]
+}

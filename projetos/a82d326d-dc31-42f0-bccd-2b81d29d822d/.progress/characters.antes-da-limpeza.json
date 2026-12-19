@@ -1,0 +1,255 @@
+[
+ {
+  "name": "Whitey",
+  "look": "ursinho de pelúcia branco, orelhas redondas, boneco de Seere",
+  "guide": "Ursinho de pelúcia branco, pequeno e fofo, orelhas redondas, focinho claro e olhos pequenos escuros. Em uma cena um laço vermelho aparece no pescoço. Quase sempre nos braços de Seere, mas também aparece sozinho, caindo num fundo escuro estrelado. Pode ser confundido com outras pelúcias; a ligação constante com Seere o identifica."
+ },
+ {
+  "name": "Seere",
+  "look": "menina de cabelo branco em marias-chiquinhas com laços pretos, olhos azuis, vestido escuro, ursinho de pelúcia",
+  "guide": "Menina bem pequena, estilo chibi. Cabelo branco/prateado em duas marias-chiquinhas altas presas por grandes laços pretos (parecem chifrinhos), franja volumosa, olhos grandes azul-claros, bochechas coradas. Quase sempre abraça o ursinho branco Whitey. Vestido escuro estilo marinheiro, gola com laço vermelho, babados nos punhos (pode mudar). Aparece com a moça de orelhas de raposa e no colo de Seir. Não confundir com a moça raposa: Seere é bem menor e branca."
+ },
+ {
+  "name": "Cecil",
+  "look": "moça de cabelo alaranjado, orelhas de raposa, uniforme de empregada"
+ },
+ {
+  "name": "Cain",
+  "look": "velho de cabelo grisalho e óculos",
+  "guide": "Homem idoso de porte elegante. Cabelo e barba grisalhos, bigode, monóculo/óculos redondo no olho. Veste fraque escuro, camisa branca e gravata-borboleta preta. Aparece atrás de um portão/grades de ferro, de olhos fechados e sereno em um quadro. Fala com Nahen. Não visto de costas. Pode ser confundido com outro homem de cabelo claro, mas é o único idoso de monóculo e bigode."
+ },
+ {
+  "name": "Cecily",
+  "look": "Moça ruiva de uniforme de empregada"
+ },
+ {
+  "name": "Mordomo",
+  "look": "Mordomo idoso atrás do portão (é Cain)"
+ },
+ {
+  "name": "Nahen",
+  "look": "homem de cabelo preto longo, olho dourado, casaco escuro com insígnia dourada",
+  "guide": "Homem jovem adulto, alto e esguio. Cabelo preto longo e liso, parte solta nas costas; olho dourado brilhante em close. Já visto de casaco longo escuro por cima de colete azul-escuro ornamentado, com insígnia dourada/losango no ombro e correntinhas douradas; botas escuras (roupas podem mudar). De costas, o cabelo escuro e a insígnia no ombro o entregam. Aparece com Cain e Seere. Pode ser confundido com Seir; Nahen tem cabelo preto, Seir vermelho."
+ },
+ {
+  "name": "Seir",
+  "look": "homem de cabelo vermelho e casaco escuro, antigo Rei Demônio",
+  "guide": "Homem adulto de cabelo vermelho vivo, desalinhado, expressão séria e dura. Veste casaco escuro de ombros largos sobre roupas pretas, com broche no peito. Aparece sentado num trono com asas grandes ao fundo, segurando Seere no colo. Em cena em vermelho, ajoelhado e ferido (visual escurecido pelo vermelho). Não confundir com Nahen: Seir tem cabelo vermelho e curto, Nahen preto e longo."
+ },
+ {
+  "name": "Andromalius",
+  "look": "Rei Demônio; cabelo castanho-avermelhado longo, colete azul ornamentado, casaco escuro, corrente dourada"
+ },
+ {
+  "name": "Dantalion",
+  "look": "homem de óculos, chifres, cabelo loiro preso, rei do 69º andar"
+ },
+ {
+  "name": "Decarabia",
+  "look": "homem de cabelo escuro, olhos roxos, chifre, casaco escuro, rei do 68º andar"
+ },
+ {
+  "name": "Eldin",
+  "look": "elfo de cabelo loiro longo, orelhas pontudas, colete escuro, segura carta"
+ },
+ {
+  "name": "Cocheiro",
+  "look": "chapéu escuro, capa, luvas brancas, segura chicote"
+ },
+ {
+  "name": "Baphomet",
+  "look": "guarda a quem a mulher de cabelo branco manda esperar do lado de fora; aparência pouco visível"
+ },
+ {
+  "name": "Sitri",
+  "look": "mulher adulta de cabelo branco, chifres, brincos roxos, gola escura"
+ },
+ {
+  "name": "Zeta",
+  "look": "mulher de asas de morcego, cabelo castanho preso, roupa escura"
+ },
+ {
+  "name": "Epsilon",
+  "look": "cavaleiro-lagarto de armadura cinza, capacete com chifre, dentes à mostra"
+ },
+ {
+  "name": "Varuna",
+  "look": "mulher de cabelo castanho preso em coque, armadura escura"
+ },
+ {
+  "name": "Rin El Raza",
+  "look": "cabelo azul, orelhas de raposa, olho azul"
+ },
+ {
+  "name": "Rin",
+  "look": "cabelo azul, orelhas de raposa, uniforme militar branco com dourado (atualiza a ficha)"
+ },
+ {
+  "name": "Rhea",
+  "look": "criada de cabelo verde, chifres, uniforme de empregada preto e branco"
+ },
+ {
+  "name": "Mark",
+  "look": "chef de chapéu branco, cabeça de réptil cinza-azulada, segura talher"
+ },
+ {
+  "name": "Eugene",
+  "look": "loiro de chifres, gola de renda, rosto assustado"
+ },
+ {
+  "name": "Aaron",
+  "look": "conde ausente nestas páginas; traidor da facção (Aaron Raiders)"
+ },
+ {
+  "name": "Duncan",
+  "look": "figura encapuzada de capa escura, olhos brancos brilhantes, líder do Tenebris"
+ },
+ {
+  "name": "Mensageiro",
+  "look": "corre de casaco escuro, cabelo escuro"
+ },
+ {
+  "name": "Hidra",
+  "look": "criatura de cabeça de serpente com boca vermelha aberta"
+ },
+ {
+  "name": "Hingomi",
+  "look": "travesseiro ou pelúcia branca que Seere abraça; não confirmado"
+ },
+ {
+  "name": "Leonard",
+  "look": "homem de cabelo prateado, barba grisalha, capa escura, broche de cruz"
+ },
+ {
+  "name": "Albas",
+  "look": "homem de cabelo castanho, óculos redondos, casaco vermelho bordado, ministro de Assuntos Militares"
+ },
+ {
+  "name": "Kain",
+  "look": "não visto nesta página; chamado por Seere e responde 'meu senhor'"
+ },
+ {
+  "name": "Gárgula",
+  "look": "criatura gigante de pedra cinza, olho amarelo brilhante, chifres e asas"
+ },
+ {
+  "name": "Argol",
+  "look": "gárgula cinza-escura, asas grandes, olhos amarelos brilhantes"
+ },
+ {
+  "name": "Dane",
+  "look": "homem de cabelo branco e casaco escuro"
+ },
+ {
+  "name": "Luke",
+  "look": "loiro de uniforme branco com detalhes dourados"
+ },
+ {
+  "name": "Riku",
+  "look": "não aparece nestas páginas; ainda sem aparência"
+ },
+ {
+  "name": "Riku Barbar",
+  "look": "homem musculoso de barba, cabelo castanho-avermelhado, capa clara de ombros largos"
+ },
+ {
+  "name": "Melissa",
+  "look": "citada no balão da página 1; possivelmente a garota de capuz e cabelo loiro da borda da imagem 1"
+ },
+ {
+  "name": "Eri",
+  "look": "cabelo roxo longo, olhos violeta, roupa escura"
+ },
+ {
+  "name": "Angela",
+  "look": "mulher de cabelo ruivo longo; blusa creme e saia vermelha, ou manto marrom"
+ },
+ {
+  "name": "Adelberg Glanz",
+  "look": "homem de cabelo prateado, sobretudo branco, capa verde; mestre de guilda classe S"
+ },
+ {
+  "name": "Adelberg",
+  "look": "homem de cabelo castanho claro, capa clara, luva com brilho azul"
+ },
+ {
+  "name": "Rosenbach",
+  "look": "homem grisalho de armadura roxa, espada, cruzado classe AAA"
+ },
+ {
+  "name": "Claude",
+  "look": "homem loiro de uniforme escuro com detalhes dourados, sentado em trono dourado, imperador"
+ },
+ {
+  "name": "Ele",
+  "look": "falante de balão sem rosto definido nas páginas 1 e 2"
+ },
+ {
+  "name": "Ela",
+  "look": "falante de balão sem rosto definido na página 1"
+ },
+ {
+  "name": "Levin Ebert",
+  "look": "cabelo castanho trançado, casaco vermelho com pingente, marquês"
+ },
+ {
+  "name": "Doomgrik",
+  "look": "homem baixo de pele verde-azulada, orelhas pontudas, barba branca, gorro escuro"
+ },
+ {
+  "name": "Wayne",
+  "look": "homem baixo de cabelo cinza-violeta, orelhas pontudas, rosto redondo, papel na mão"
+ },
+ {
+  "name": "Bennet",
+  "look": "homem gordo de cabelo castanho claro, terno escuro, suado; Lorde"
+ },
+ {
+  "name": "Leiloeiro",
+  "look": "homem de terno escuro, lábios finos, gesto amplo de braços abertos"
+ },
+ {
+  "name": "Beck",
+  "look": "elfo de cabelo loiro, camisa branca, orelhas pontudas"
+ },
+ {
+  "name": "Balthazar",
+  "look": "figura de armadura dourada, elmo de viseira escura, lança dourada; primeira estrela do Pentagrama de Decarabia"
+ },
+ {
+  "name": "Crowley",
+  "look": "mencionado no balão da página 1; não aparece nestas páginas"
+ },
+ {
+  "name": "Cruach",
+  "look": "homem de pele azulada, armadura cinza-azulada, cabelo roxo-azulado"
+ },
+ {
+  "name": "Rubia",
+  "look": "mesma figura de armadura roxa da página 5, nomeada na página 6"
+ },
+ {
+  "name": "Lin",
+  "look": "mulher de cabelo azul, rosto pálido, olhar sério; identidade ainda não confirmada"
+ },
+ {
+  "name": "Leviatã",
+  "look": "criatura pálida de boca enorme cheia de dentes e olho vermelho"
+ },
+ {
+  "name": "Dahak",
+  "look": "lorde nomeado no balão; não visto claramente nestas páginas"
+ },
+ {
+  "name": "Ellie",
+  "look": "garota de cabelo rosa, vestido de empregada, capa verde; nome dito na página 5"
+ },
+ {
+  "name": "Daniel",
+  "look": "homem de cabelo branco, capa escura, espada; nome dito na página 5"
+ },
+ {
+  "name": "Sernius",
+  "look": "velho sorridente, robe branco com detalhes dourados, mãos juntas"
+ }
+]

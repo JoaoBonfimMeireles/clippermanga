@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { imageFromFile, type LLMImage, type LLMProvider } from '@clipper/ai-providers';
 import { extractJson } from '@clipper/editing-planner';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { obraTexto } from './obra';
 import { castShort, isProperName, readCast, readNotes, shortName, writeCast, writeNotes, type CharacterEntry, type PageNote } from './page-notes';
 import { readSeries, seriesKey } from './series';

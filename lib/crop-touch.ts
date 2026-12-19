@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { createLLM, type LLMImage } from '@clipper/ai-providers';
 import { getAppSettings } from '@clipper/shared/server';
 import { extractJson } from '@clipper/editing-planner';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { meter } from './ai-meter';
 import { withClaudeAccounts } from './claude-accounts';
 import { createAntigravityVisionProvider, isModelUnavailableError, isQuotaError } from './llm';

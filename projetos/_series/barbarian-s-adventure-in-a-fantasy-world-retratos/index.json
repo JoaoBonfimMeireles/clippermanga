@@ -1,0 +1,58 @@
+{
+ "ketal": {
+  "name": "Ketal",
+  "file": "ketal.jpg",
+  "score": 8,
+  "from": "a7d84f77-7865-406e-a0a4-dc6025dc3e70",
+  "v": 2
+ },
+ "marcelia": {
+  "name": "Marcelia",
+  "file": "marcelia.jpg",
+  "score": 7,
+  "from": "a7d84f77-7865-406e-a0a4-dc6025dc3e70",
+  "v": 2
+ },
+ "alessandro": {
+  "name": "Alessandro",
+  "file": "alessandro.jpg",
+  "score": 8,
+  "from": "a7d84f77-7865-406e-a0a4-dc6025dc3e70",
+  "v": 2
+ },
+ "kasan": {
+  "name": "Kasan",
+  "file": "kasan.jpg",
+  "score": 7,
+  "from": "a7d84f77-7865-406e-a0a4-dc6025dc3e70",
+  "v": 2
+ },
+ "hayes": {
+  "name": "Hayes",
+  "file": "hayes.jpg",
+  "score": 8,
+  "from": "a7d84f77-7865-406e-a0a4-dc6025dc3e70",
+  "v": 2
+ },
+ "luke": {
+  "name": "Luke",
+  "file": "luke.jpg",
+  "score": 8,
+  "from": "a7d84f77-7865-406e-a0a4-dc6025dc3e70",
+  "v": 2
+ },
+ "mileina": {
+  "name": "Mileina",
+  "file": "mileina.jpg",
+  "score": 8,
+  "from": "a7d84f77-7865-406e-a0a4-dc6025dc3e70",
+  "v": 2
+ },
+ "kane": {
+  "name": "Kane",
+  "file": "kane.jpg",
+  "score": 3.5,
+  "from": "a7d84f77-7865-406e-a0a4-dc6025dc3e70",
+  "v": 2
+ }
+}

@@ -271,7 +271,7 @@ export function FocusEditor({ src, width, height, focus, onChange, zoom = 1, mar
   return (
     <div ref={box} className="relative mx-auto cursor-crosshair touch-none select-none" style={{ aspectRatio: `${width} / ${height}`, width: `calc(min(100%, calc(70vh * ${(width / height).toFixed(4)})) * ${zoom})`, flexShrink: 0 }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={() => { mouseY.current = null; hover.current = false; }} onContextMenu={(e) => e.preventDefault()} data-testid="focus-editor">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" draggable={false} className="pointer-events-none size-full rounded object-contain" />
+      <img key={src} src={src} alt="" draggable={false} className="pointer-events-none size-full rounded object-contain" />
       {note && <div className="pointer-events-none absolute inset-x-1 top-1 z-20 rounded bg-black/85 px-2 py-1 text-[11px] text-amber-300">{note}</div>}
       <div className="pointer-events-none absolute inset-0 overflow-hidden rounded">
         <div className="absolute border-2 border-primary bg-primary/10" style={{ ...frame(focus), boxShadow: '0 0 0 9999px rgb(0 0 0 / 0.45)' }} />

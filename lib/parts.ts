@@ -10,7 +10,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import type { LLMProvider } from '@clipper/ai-providers';
 import { extractJson } from '@clipper/editing-planner';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { getAppSettings, dataPaths } from '@clipper/shared/server';
 import { jobLLM } from './ai-meter';
 import type { JobCtx } from './jobs';

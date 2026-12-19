@@ -15,6 +15,7 @@ import { keptCrops } from './local-model';
 import { lockedSet } from './lock';
 import { projectDir, readProject, updateProject } from './store';
 import type { Rect, Shot, StudioPage } from './types';
+import { suspendable } from './pause';
 
 type View = Pick<Shot, 'pageId' | 'focus' | 'stretch' | 'zoom' | 'fit' | 'rotate' | 'scroll'>;
 export type Boxes = Record<string, [number, number, number, number][]>;
@@ -218,6 +219,7 @@ export async function runBalloonTrim(id: string, ctx: JobCtx): Promise<string> {
   ctx.progress(0.02, 'Procurando os balões nas páginas…');
   await new Promise<void>((resolve, reject) => {
     const child = spawn(python, ['-u', '-W', 'ignore', path.join('scripts', 'projeto.py'), id], { cwd: dir, signal: ctx.signal });
+    suspendable(child);
     let err = '';
     child.stdout.on('data', (d: Buffer) => {
       const m = /(\d+)\/(\d+)\s*$/.exec(d.toString().trim());

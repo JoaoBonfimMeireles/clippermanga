@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { MANGA_SIZES } from '@clipper/shared';
 import { dataPaths, getAppSettings } from '@clipper/shared/server';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { audioDuration, fileHash } from './media';
 import { continuityMap, cropPx, effSize, frameAt, isPan, rotateFilter, bgBandRange, scrollWidth } from './camera';
 import { projectDir, readProject, updateProject } from './store';
@@ -30,6 +30,7 @@ import { findDuplicatePages, stripDuplicatePages } from './page-dedupe';
 import { cleanPages, isClean, shownPage } from './balloons';
 import { readNotes } from './page-notes';
 import { hasPendingNames, smoothNames } from './name-review';
+import { smoothGaps } from './gap-fill';
 import { jobLLM } from './ai-meter';
 import { dedupeScenes } from './scene-dedupe';
 import { lockedSet } from './lock';
@@ -212,6 +213,21 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
     } catch (e) {
       if (signal?.aborted) throw e;
       ctx.log(`Ajuste de nomes não rodou (${(e as Error).message.slice(0, 120)}); segue com os textos como estão`);
+    }
+  }
+  // partes apagadas pelo dono: ajusta as falas em volta do buraco antes de gerar a voz
+  if (!opts.extra && p.narration === 'voice' && p.gaps?.length) {
+    try {
+      if ((await smoothGaps(projectId, jobLLM(ctx), { log: ctx.log, signal })) > 0) {
+        const fresh = new Map((readProject(projectId)?.shots ?? []).map((s) => [s.id, s] as const));
+        for (const s of p.shots) {
+          const f = fresh.get(s.id);
+          if (f && f.text !== s.text) Object.assign(s, { text: f.text, audioCuts: f.audioCuts });
+        }
+      }
+    } catch (e) {
+      if (signal?.aborted) throw e;
+      ctx.log(`Costura do roteiro não rodou (${(e as Error).message.slice(0, 120)}); segue com os textos como estão`);
     }
   }
   // regra fixa: nenhuma página/cena/fala duplicada entra no render final

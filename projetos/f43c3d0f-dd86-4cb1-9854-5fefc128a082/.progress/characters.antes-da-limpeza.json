@@ -1,0 +1,173 @@
+[
+ {
+  "name": "Hu Gong",
+  "look": "Velho de barba e cabelo brancos, coque, robe vinho e dourado, gordinho",
+  "guide": "Velho gordinho de rosto redondo e simpático, barba branca curta e cabelo branco preso em coque com enfeite dourado. Barriga grande. Aparece com robe vinho por cima de roupa amarelo-mostarda (pode mudar). Quase sempre sentado, comendo. Pode ser confundido com Beom: Gong é largo e roliço, de roupa quente; Beom é magro, alto, de verde."
+ },
+ {
+  "name": "Jaegal Hye",
+  "look": "Mulher de cabelo preto longo preso em rabo alto, roupa cinza-azulada, estrategista",
+  "guide": "Nunca aparece com clareza: em uma página só se ouve a voz, fora do quadro. O único vulto possível (imagem 2) tem cabelo preto, longo e liso, solto sobre os olhos, e roupa branca, sem o rabo alto da ficha. Não confirmado. Não confunda com o vulto de cabelo longo e roupa lilás da imagem 5."
+ },
+ {
+  "name": "Muyeon",
+  "look": "Espadachim de roupa escura correndo na floresta, em visão roxa"
+ },
+ {
+  "name": "Beom Cheon",
+  "look": "Velho de barba e cabelo brancos, coque dourado, robe verde, segura bolsinha vinho",
+  "guide": "Velho magro e alto, rosto enrugado com olhos caídos e cansados. Barba branca bem longa e cabelo branco num coque com enfeite dourado. Veste robe verde-acinzentado sobre roupa branca, faixa oliva na cintura, e segura uma bolsinha vinho (roupa pode mudar). Diferente de Gong: é magro, barba comprida e roupa verde."
+ },
+ {
+  "name": "Songhwa",
+  "look": "coque cinza com enfeite branco, robe amarelo-mostarda, gola cinza"
+ },
+ {
+  "name": "Beom Hang",
+  "look": "cabelo preto longo e solto, robe escuro com gola cinza"
+ },
+ {
+  "name": "Patriarca",
+  "look": "figura de costas, robe branco longo, coque, sob lua cheia"
+ },
+ {
+  "name": "Yoon",
+  "look": "cabelo preto em rabo alto, roupa azul-escura"
+ },
+ {
+  "name": "Bumong",
+  "look": "jovem de coque alto, roupa branca, rosto preocupado"
+ },
+ {
+  "name": "Gang",
+  "look": "cabelo longo grisalho, barba grisalha, robe cinza, sentado na cama; tio de Hang"
+ },
+ {
+  "name": "Ju Yang",
+  "look": "cabelo castanho longo e solto, robe marrom-claro, escreve cartas à mesa"
+ },
+ {
+  "name": "Ela",
+  "look": "voz feminina fora do quadro, perto da xícara de chá"
+ },
+ {
+  "name": "Gwak Do",
+  "look": "gerente do clã; aparência ainda não mostrada, citado como 'gerente do clã' na página 6"
+ },
+ {
+  "name": "Jang Ye",
+  "look": "robe vermelho-escuro, rabo alto, sorriso largo, olhos arregalados"
+ },
+ {
+  "name": "Ximen Heon",
+  "look": "Terceiro filho do clã Ximen; aparência ainda não mostrada com clareza."
+ },
+ {
+  "name": "Ximen",
+  "look": "cabelo preto preso, robe cinza-esverdeado, sorriso fechado, mãos juntas"
+ },
+ {
+  "name": "Gaeyeong",
+  "look": "cabelo castanho-avermelhado preso, roupa roxo-escura; filha do mestre da Mansão Baekwha"
+ },
+ {
+  "name": "Gyo-in",
+  "look": "cabelo castanho preso em coque alto, robe amarelo; filha da líder da Seita Azure Moon"
+ },
+ {
+  "name": "Gwi Woonjong",
+  "look": "aparência ainda não mostrada; citado no balão da página 5"
+ },
+ {
+  "name": "Hexa Crest Viper",
+  "look": "serpente vermelha com crista hexagonal amarela e sangue verde"
+ },
+ {
+  "name": "Pyeon",
+  "look": "figura de robe marrom-esverdeado, correndo de costas, nome dito no balão"
+ },
+ {
+  "name": "Pa Gol",
+  "look": "nome citado nas falas da página 2; aparência ainda não mostrada com clareza"
+ },
+ {
+  "name": "Cheon Gyu-in",
+  "look": "massa de carne ensanguentada e deformada; capitão da escolta"
+ },
+ {
+  "name": "Jong Mugeuk",
+  "look": "homem de coque e roupa marrom-escura; rosto suado, assustado, prostrado"
+ },
+ {
+  "name": "Vice-capitão",
+  "look": "homem de coque preso, roupa escura, rosto suando de medo"
+ },
+ {
+  "name": "Ximen Chu",
+  "look": "cabelo castanho preso em coque, barba curta, robe verde-oliva, segura pergaminho"
+ },
+ {
+  "name": "Ban Gwang",
+  "look": "bigode e barba castanhos, coque, robe amarelo-mostarda; pai de Gyo-in"
+ },
+ {
+  "name": "Ban",
+  "look": "mulher de cabelo castanho longo solto, robe amarelo, luvas brancas"
+ },
+ {
+  "name": "Xamã",
+  "look": "mulher de cabelo preto longo e liso, roupa azul-escura"
+ },
+ {
+  "name": "Baek Noc",
+  "look": "careca, barba branca fina, robe cinza-escuro, mãos juntas; estrategista do clã Ximen"
+ },
+ {
+  "name": "Dongye",
+  "look": "Velho de barba e cabelo brancos, rosto sério, apresentado como grande discípulo da seita dos mendigos"
+ },
+ {
+  "name": "Xi Oongye",
+  "look": "cabelo preto bagunçado, barba curta, robe marrom, sorriso largo"
+ },
+ {
+  "name": "Ahn Angye",
+  "look": "cabelo castanho bagunçado, robe marrom, mãos abertas em V"
+ },
+ {
+  "name": "Oong",
+  "look": "Ximen Oong: cabelo preto longo preso em rabo, robe verde, mão no rosto, sorriso"
+ },
+ {
+  "name": "Louchen",
+  "look": "mulher de robe cinza-escuro, coque, mãos juntas"
+ },
+ {
+  "name": "Músico",
+  "look": "cabelo preso em coque alto, robe escuro, toca cítara"
+ },
+ {
+  "name": "Wang Sohan",
+  "look": "homem gordo de robe marrom-alaranjado, sorriso largo, mãos levantadas"
+ },
+ {
+  "name": "Dan Kangmoo",
+  "look": "robe cinza-azulado, gola verde-água, mãos juntas"
+ },
+ {
+  "name": "Mok Goong",
+  "look": "cabelo preto preso, robe verde-escuro, braços cruzados, rosto cansado"
+ },
+ {
+  "name": "Myo",
+  "look": "mulher de coque, robe rosa-lilás, copo na mão"
+ },
+ {
+  "name": "Wang",
+  "look": "homem em pé de robe verde-escuro, rindo, no centro do grupo"
+ },
+ {
+  "name": "Xiao Xingye",
+  "look": "cabelo castanho cacheado bagunçado, roupa cinza-clara, cai de cabeça para baixo, sorriso"
+ }
+]

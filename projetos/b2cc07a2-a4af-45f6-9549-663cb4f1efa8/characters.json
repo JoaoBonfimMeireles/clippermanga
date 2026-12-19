@@ -88,17 +88,17 @@
   "look": "Cabelo preto, óculos, terno azul-escuro com broche, gravata; recruta para a Network"
  },
  {
+  "name": "Franklin",
+  "short": "Franklin",
+  "look": "Homem mais velho, cabelo raspado grisalho, terno marrom"
+ },
+ {
   "name": "Varinha",
   "look": "varinha-brinquedo falante em forma de coração, solta bolhas"
  },
  {
   "name": "Cinegrafista",
   "look": "homem de cabelo grisalho, óculos, casaco cinza, opera câmera de filmagem"
- },
- {
-  "name": "Franklin",
-  "short": "Franklin",
-  "look": "Homem mais velho, cabelo raspado grisalho, terno marrom"
  },
  {
   "name": "Polvo",
@@ -109,15 +109,19 @@
   "look": "interlocutor de Kang-min, só voz, não aparece"
  },
  {
-  "name": "Viúva",
-  "look": "cabelo castanho longo, olhos claros, blusa cinza; perdeu o marido"
- },
- {
   "name": "Impostora",
   "look": "Figura feminina de longos cabelos brancos, corpo com músculos alaranjados expostos"
  },
  {
+  "name": "Viúva",
+  "look": "cabelo castanho longo, olhos claros, blusa cinza; perdeu o marido"
+ },
+ {
   "name": "Funcionário",
   "look": "figurante do cassino: cabelo preto, terno cinza, gravata"
+ },
+ {
+  "name": "Outros",
+  "look": "(aparência ainda não vista) Alto-falante (voz dos anúncios), Varinha (brinquedo falante), Polvo, Cinegrafista, Impostora, Viúva, Funcionár"
  }
 ]

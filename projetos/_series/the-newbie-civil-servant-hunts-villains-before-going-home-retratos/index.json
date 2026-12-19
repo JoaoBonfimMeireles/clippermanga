@@ -1,0 +1,70 @@
+{
+ "hyunyul": {
+  "name": "Hyun-yul",
+  "file": "hyunyul.jpg",
+  "score": 8,
+  "from": "3ec3b102-944b-4dbf-bee6-649d05658925",
+  "v": 2
+ },
+ "haeryeon": {
+  "name": "Hae-ryeon",
+  "file": "haeryeon.jpg",
+  "score": 8,
+  "from": "3ec3b102-944b-4dbf-bee6-649d05658925"
+ },
+ "dojin": {
+  "name": "Do-jin",
+  "file": "dojin.jpg",
+  "score": 8,
+  "from": "3ec3b102-944b-4dbf-bee6-649d05658925",
+  "v": 2
+ },
+ "juhyeon": {
+  "name": "Ju-hyeon",
+  "file": "juhyeon.jpg",
+  "score": 8,
+  "from": "3ec3b102-944b-4dbf-bee6-649d05658925"
+ },
+ "sinwoo": {
+  "name": "Sinwoo",
+  "file": "sinwoo.jpg",
+  "score": 8,
+  "from": "3ec3b102-944b-4dbf-bee6-649d05658925",
+  "v": 2
+ },
+ "nayun": {
+  "name": "Na-yun",
+  "file": "nayun.jpg",
+  "score": 8,
+  "from": "3ec3b102-944b-4dbf-bee6-649d05658925",
+  "v": 2
+ },
+ "instrutor": {
+  "name": "Instrutor",
+  "file": "instrutor.jpg",
+  "score": 8,
+  "from": "3ec3b102-944b-4dbf-bee6-649d05658925",
+  "v": 2
+ },
+ "hayeon": {
+  "name": "Ha-yeon",
+  "file": "hayeon.jpg",
+  "score": 8,
+  "from": "3ec3b102-944b-4dbf-bee6-649d05658925",
+  "v": 2
+ },
+ "juwon": {
+  "name": "Ju-won",
+  "file": "juwon.jpg",
+  "score": 8,
+  "from": "3ec3b102-944b-4dbf-bee6-649d05658925",
+  "v": 2
+ },
+ "jeongmin": {
+  "name": "Jeongmin",
+  "file": "jeongmin.jpg",
+  "score": 7,
+  "from": "3ec3b102-944b-4dbf-bee6-649d05658925",
+  "v": 2
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "gong": {
+  "name": "Gong",
+  "file": "gong.jpg",
+  "score": 8,
+  "from": "f43c3d0f-dd86-4cb1-9854-5fefc128a082"
+ },
+ "jaegal": {
+  "name": "Jaegal",
+  "file": "jaegal.jpg",
+  "score": 7,
+  "from": "f43c3d0f-dd86-4cb1-9854-5fefc128a082"
+ },
+ "beom": {
+  "name": "Beom",
+  "file": "beom.jpg",
+  "score": 8,
+  "from": "f43c3d0f-dd86-4cb1-9854-5fefc128a082"
+ },
+ "songhwa": {
+  "name": "Songhwa",
+  "file": "songhwa.jpg",
+  "score": 8,
+  "from": "f43c3d0f-dd86-4cb1-9854-5fefc128a082"
+ },
+ "yoon": {
+  "name": "Yoon",
+  "file": "yoon.jpg",
+  "score": 8,
+  "from": "f43c3d0f-dd86-4cb1-9854-5fefc128a082"
+ }
+}

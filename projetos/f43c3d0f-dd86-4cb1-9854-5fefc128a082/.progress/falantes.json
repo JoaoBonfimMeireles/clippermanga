@@ -1,0 +1,2209 @@
+{
+ "sig": "0db274c7989ecbc8",
+ "at": "2026-12-19T16:13:31.754Z",
+ "vagas": 356,
+ "changed": [
+  {
+   "page": 600,
+   "from": "Capitão da escolta",
+   "to": "Gyu-in",
+   "conf": 4
+  },
+  {
+   "page": 615,
+   "from": "Homem de rabo alto",
+   "to": "Jang Ye",
+   "conf": 4
+  },
+  {
+   "page": 615,
+   "from": "Homem de rabo alto",
+   "to": "Jang Ye",
+   "conf": 4
+  },
+  {
+   "page": 782,
+   "from": "Jovem de roupa branca",
+   "to": "Bumong",
+   "conf": 4
+  }
+ ],
+ "unsure": [
+  {
+   "page": 30,
+   "label": "Homem de cabelo longo",
+   "text": "Por que raios você fez isso?!",
+   "candidates": []
+  },
+  {
+   "page": 47,
+   "label": "homem de cabelo longo",
+   "text": "Hang...",
+   "candidates": []
+  },
+  {
+   "page": 48,
+   "label": "homem de cabelo longo",
+   "text": "Huhu...",
+   "candidates": []
+  },
+  {
+   "page": 48,
+   "label": "homem de cabelo longo",
+   "text": "Parece que nada que eu faça vai me ajudar a alcançar você...",
+   "candidates": []
+  },
+  {
+   "page": 49,
+   "label": "homem de cabelo longo",
+   "text": "Pensar que tudo seria tão inútil...",
+   "candidates": []
+  },
+  {
+   "page": 49,
+   "label": "homem de cabelo longo",
+   "text": "Mas, Hang... você não será assim para sempre...",
+   "candidates": []
+  },
+  {
+   "page": 49,
+   "label": "homem de cabelo longo",
+   "text": "Eu vi isso na escuridão.",
+   "candidates": []
+  },
+  {
+   "page": 49,
+   "label": "homem de cabelo longo",
+   "text": "Vi você perdendo tudo...",
+   "candidates": []
+  },
+  {
+   "page": 50,
+   "label": "homem de cabelo longo",
+   "text": "Um eu fraco, que até o vento balança...",
+   "candidates": []
+  },
+  {
+   "page": 50,
+   "label": "homem de cabelo longo",
+   "text": "Sua queda...",
+   "candidates": []
+  },
+  {
+   "page": 95,
+   "label": "Figura de cabelo preto",
+   "text": "O quê?",
+   "candidates": [
+    "Hang"
+   ]
+  },
+  {
+   "page": 118,
+   "label": "Voz de homem",
+   "text": "Ele teve sorte dos céus de sair só com essa lesão depois de consumir o veneno do cogumelo de sangue.",
+   "candidates": []
+  },
+  {
+   "page": 121,
+   "label": "homem de robe azul-marinho",
+   "text": "O que você quer dizer com o jovem mestre ter pedido para poupar a vida dele?",
+   "candidates": []
+  },
+  {
+   "page": 121,
+   "label": "homem de robe azul-marinho",
+   "text": "Ótima notícia, mas por que ele diria isso de repente?",
+   "candidates": []
+  },
+  {
+   "page": 122,
+   "label": "Homem de topete",
+   "text": "Ele não me reconheceu?",
+   "candidates": []
+  },
+  {
+   "page": 122,
+   "label": "Homem de topete",
+   "text": "Temos que considerar a possibilidade de o veneno ter afetado o cérebro dele.",
+   "candidates": []
+  },
+  {
+   "page": 122,
+   "label": "Homem de topete",
+   "text": "O veneno está afetando o cérebro dele?",
+   "candidates": []
+  },
+  {
+   "page": 123,
+   "label": "Homem careca pensativo",
+   "text": "Há casos em que as pessoas perdem a memória, e é comum falarem de forma mais grosseira.",
+   "candidates": []
+  },
+  {
+   "page": 125,
+   "label": "Homem de cabelo branco de túnica azul",
+   "text": "Será que ele tem medo de perder a esperança, mesmo com uma pequena chance...?",
+   "candidates": []
+  },
+  {
+   "page": 125,
+   "label": "Homem de cabelo branco de túnica azul",
+   "text": "Acho que o coração dele se abriu para a esperança desde que o neto, que sempre quis morrer, pediu que poupassem a vida dele...",
+   "candidates": []
+  },
+  {
+   "page": 125,
+   "label": "Homem de topete",
+   "text": "Espero que todos os acontecimentos infelizes virem bênçãos desta vez.",
+   "candidates": []
+  },
+  {
+   "page": 127,
+   "label": "Homem de robe branco",
+   "text": "Você está bem?!",
+   "candidates": []
+  },
+  {
+   "page": 127,
+   "label": "Homem de robe branco",
+   "text": "É por isso que eu disse para não beber tanto vinho...",
+   "candidates": []
+  },
+  {
+   "page": 127,
+   "label": "Homem de robe azul",
+   "text": "Cala a boca.",
+   "candidates": []
+  },
+  {
+   "page": 127,
+   "label": "Homem de robe branco",
+   "text": "Mais importante: é verdade que aquele bastardo ainda está vivo?",
+   "candidates": []
+  },
+  {
+   "page": 127,
+   "label": "Homem de robe branco",
+   "text": "Parece que ele está dormindo.",
+   "candidates": []
+  },
+  {
+   "page": 128,
+   "label": "Homem de roupa azul-escura",
+   "text": "Ele está dormindo? Haha. Esse maluco consegue dormir?",
+   "candidates": []
+  },
+  {
+   "page": 128,
+   "label": "Homem de roupa azul-escura",
+   "text": "Provavelmente ele vai viver muito mais que nós.",
+   "candidates": []
+  },
+  {
+   "page": 128,
+   "label": "Homem de robe branco",
+   "text": "Já que o irmão mais velho implorou para poupar a vida dele, talvez tenha mudado de ideia.",
+   "candidates": []
+  },
+  {
+   "page": 128,
+   "label": "Homem de roupa azul-escura",
+   "text": "Irmão mais velho? Cala essa boca antes que eu te mate primeiro!",
+   "candidates": []
+  },
+  {
+   "page": 128,
+   "label": "Homem de robe branco",
+   "text": "Você só tem um irmão mais velho! Aquele cara é um monstro, não é humano!!",
+   "candidates": []
+  },
+  {
+   "page": 129,
+   "label": "Homem de robe branco",
+   "text": "Porra, isso é tão irritante. Não devia ter vindo ver essa loucura.",
+   "candidates": []
+  },
+  {
+   "page": 129,
+   "label": "Homem de robe branco",
+   "text": "Devo ter enlouquecido. Vamos.",
+   "candidates": []
+  },
+  {
+   "page": 155,
+   "label": "Voz de homem",
+   "text": "Dizem que ele é tão gordo que tem tanta papada que os olhos vivem fechados.",
+   "candidates": []
+  },
+  {
+   "page": 155,
+   "label": "Voz de homem",
+   "text": "E quão gordo ele precisa ser para andar desse jeito?",
+   "candidates": []
+  },
+  {
+   "page": 168,
+   "label": "Homem de coque",
+   "text": "Isso mesmo. Não acredito que ele tenha morrido por suicídio, e não por causa do culto demoníaco ou de outras pessoas.",
+   "candidates": []
+  },
+  {
+   "page": 168,
+   "label": "Homem de coque",
+   "text": "Acho que até o homem mais forte do mundo tinha suas próprias preocupações...",
+   "candidates": []
+  },
+  {
+   "page": 169,
+   "label": "Homem de coque",
+   "text": "Ho... parece que ele está tendo um pesadelo.",
+   "candidates": []
+  },
+  {
+   "page": 172,
+   "label": "Figura de olho azul",
+   "text": "Como você pôde fazer isso sendo humano?!?!",
+   "candidates": []
+  },
+  {
+   "page": 172,
+   "label": "Figura de olho azul",
+   "text": "Não deveria ter pelo menos discutido comigo antes?!",
+   "candidates": []
+  },
+  {
+   "page": 174,
+   "label": "Homem de barba grisalha",
+   "text": "...Vocês ouviram isso? Ele não disse que queria morrer, né?",
+   "candidates": []
+  },
+  {
+   "page": 174,
+   "label": "Homem de barba grisalha",
+   "text": "Meu neto continuou vivo por não conseguir morrer...!",
+   "candidates": []
+  },
+  {
+   "page": 174,
+   "label": "Homem de barba grisalha",
+   "text": "Ele costumava perseguir a morte...!!",
+   "candidates": []
+  },
+  {
+   "page": 174,
+   "label": "Homem de cabelo preto curto",
+   "text": "Sim, ouvi com clareza... ele dizendo que vai matar outra pessoa...",
+   "candidates": []
+  },
+  {
+   "page": 175,
+   "label": "Homem de coque preto",
+   "text": "Não há palavras melhores do que essas...!!",
+   "candidates": []
+  },
+  {
+   "page": 177,
+   "label": "Mulher de cabelo longo",
+   "text": "Mas eu ainda não posso desistir assim...",
+   "candidates": []
+  },
+  {
+   "page": 177,
+   "label": "Mulher de cabelo longo",
+   "text": "Songhwa.",
+   "candidates": []
+  },
+  {
+   "page": 181,
+   "label": "Homem de coque",
+   "text": "É verdade.",
+   "candidates": []
+  },
+  {
+   "page": 181,
+   "label": "Homem de coque",
+   "text": "O primeiro jovem mestre vem se dedicando muito ao treino físico há alguns dias.",
+   "candidates": []
+  },
+  {
+   "page": 181,
+   "label": "Homem de coque",
+   "text": "No começo, os braços dele tremiam e ele não parava de cair no chão.",
+   "candidates": []
+  },
+  {
+   "page": 181,
+   "label": "Homem de coque",
+   "text": "Mas agora ele consegue fazer até sete flexões e continua melhorando a cada dia!",
+   "candidates": []
+  },
+  {
+   "page": 184,
+   "label": "Homem de cabelo penteado",
+   "text": "O quê?!",
+   "candidates": []
+  },
+  {
+   "page": 185,
+   "label": "Voz de homem",
+   "text": "Parece que ele vem pedindo refeições.",
+   "candidates": []
+  },
+  {
+   "page": 185,
+   "label": "Voz de homem",
+   "text": "E também está comendo bastante.",
+   "candidates": []
+  },
+  {
+   "page": 186,
+   "label": "homem de preto",
+   "text": "Acho que...",
+   "candidates": []
+  },
+  {
+   "page": 186,
+   "label": "homem de preto",
+   "text": "Sim, é igual ao de um ano atrás.",
+   "candidates": []
+  },
+  {
+   "page": 195,
+   "label": "Voz de homem",
+   "text": "Segundo!!!",
+   "candidates": []
+  },
+  {
+   "page": 195,
+   "label": "Voz de homem",
+   "text": "Como ele consegue abrir as pernas tanto assim?!",
+   "candidates": []
+  },
+  {
+   "page": 199,
+   "label": "Voz de homem",
+   "text": "Fazendo...",
+   "candidates": []
+  },
+  {
+   "page": 199,
+   "label": "Voz de homem",
+   "text": "Um total de sete flexões...?!",
+   "candidates": []
+  },
+  {
+   "page": 209,
+   "label": "Mulher de bandeja",
+   "text": "Mas, Bumong, estou curiosa sobre uma coisa.",
+   "candidates": []
+  },
+  {
+   "page": 211,
+   "label": "Homem amarrado",
+   "text": "Já esqueceram aquela risada? Isso tudo não significa nada.",
+   "candidates": []
+  },
+  {
+   "page": 213,
+   "label": "Voz de homem",
+   "text": "Bumong, escute.",
+   "candidates": []
+  },
+  {
+   "page": 213,
+   "label": "Voz de homem",
+   "text": "Faz um tempo desde que...",
+   "candidates": []
+  },
+  {
+   "page": 215,
+   "label": "Voz de homem",
+   "text": "Ele é muito diferente do passado!!",
+   "candidates": []
+  },
+  {
+   "page": 216,
+   "label": "Homem de cabelo longo",
+   "text": "Eu até consegui ficar feliz quando estive com ele recentemente!!",
+   "candidates": []
+  },
+  {
+   "page": 218,
+   "label": "Homem de cabelo preto longo",
+   "text": "Eu te avisei que eu mesmo te mataria se você o chamasse daquele jeito de novo, não foi?!",
+   "candidates": []
+  },
+  {
+   "page": 220,
+   "label": "Voz de homem",
+   "text": "Ei, jovem!",
+   "candidates": []
+  },
+  {
+   "page": 221,
+   "label": "Homem de robe marrom",
+   "text": "Você devia beber em silêncio",
+   "candidates": []
+  },
+  {
+   "page": 221,
+   "label": "Homem de robe marrom",
+   "text": "em vez de fazer uma algazarra dessas!!",
+   "candidates": []
+  },
+  {
+   "page": 223,
+   "label": "Homem de robe escuro",
+   "text": "Você achou que eu não desviaria desse soco seu só porque está bêbado?",
+   "candidates": []
+  },
+  {
+   "page": 224,
+   "label": "Homem de robe escuro",
+   "text": "Não atrapalhe nossa conversa e suma daqui!",
+   "candidates": []
+  },
+  {
+   "page": 226,
+   "label": "Jovem de roupa branca",
+   "text": "Até quando você pretende fugir?",
+   "candidates": []
+  },
+  {
+   "page": 226,
+   "label": "Homem de robe escuro",
+   "text": "O quê?",
+   "candidates": []
+  },
+  {
+   "page": 236,
+   "label": "Figura de coque escuro",
+   "text": "Lá vamos nós!!!",
+   "candidates": []
+  },
+  {
+   "page": 248,
+   "label": "Voz de mulher",
+   "text": "...é o segundo jovem mestre do Grande Arquivo Celestial.",
+   "candidates": [
+    "Ela"
+   ]
+  },
+  {
+   "page": 251,
+   "label": "Figura de robe branco",
+   "text": "Que você morra rápido.",
+   "candidates": []
+  },
+  {
+   "page": 252,
+   "label": "Figura de robe branco",
+   "text": "Sozinho.",
+   "candidates": []
+  },
+  {
+   "page": 252,
+   "label": "Figura de robe branco",
+   "text": "Em silêncio!",
+   "candidates": []
+  },
+  {
+   "page": 258,
+   "label": "Voz de homem",
+   "text": "Você está louco! Quer me bater com essa coisa??",
+   "candidates": []
+  },
+  {
+   "page": 269,
+   "label": "Figura de costas",
+   "text": "Como ele fez isso??",
+   "candidates": []
+  },
+  {
+   "page": 269,
+   "label": "Figura de costas",
+   "text": "Foi uma coincidência?!",
+   "candidates": []
+  },
+  {
+   "page": 273,
+   "label": "Figura de manga escura",
+   "text": "AAAH!!",
+   "candidates": []
+  },
+  {
+   "page": 290,
+   "label": "Homem assustado",
+   "text": "IRMÃOOO!!!",
+   "candidates": [
+    "Bumong"
+   ]
+  },
+  {
+   "page": 294,
+   "label": "Homem de cabelo longo",
+   "text": "Ainda não terminei.",
+   "candidates": []
+  },
+  {
+   "page": 321,
+   "label": "Homem de robe cinza",
+   "text": "As lágrimas saíram sem querer quando vi aquilo levando a pancada.",
+   "candidates": []
+  },
+  {
+   "page": 323,
+   "label": "Homem sombrio",
+   "text": "Como seu irmão, não posso ficar parado depois de ver pelo que você passou.",
+   "candidates": []
+  },
+  {
+   "page": 323,
+   "label": "Jovem de cabelo castanho",
+   "text": "Eu vou vingar você.",
+   "candidates": []
+  },
+  {
+   "page": 323,
+   "label": "Jovem de cabelo castanho",
+   "text": "Por favor, confie em mim.",
+   "candidates": []
+  },
+  {
+   "page": 324,
+   "label": "Voz de mulher",
+   "text": "Senhor, o senhor foi realmente incrível ontem à noite.",
+   "candidates": [
+    "Songhwa"
+   ]
+  },
+  {
+   "page": 325,
+   "label": "menina de dois coques",
+   "text": "Um batia no outro, enquanto o outro levava os golpes desesperadamente.",
+   "candidates": []
+  },
+  {
+   "page": 325,
+   "label": "menina de dois coques",
+   "text": "No começo eu estava preocupada com você, mas depois fiquei preocupada com o segundo jovem mestre.",
+   "candidates": []
+  },
+  {
+   "page": 330,
+   "label": "Homem de cabelo longo",
+   "text": "O Bumong tem bom discernimento, é um menino educado.",
+   "candidates": []
+  },
+  {
+   "page": 330,
+   "label": "Homem de cabelo longo",
+   "text": "Nunca vi ninguém, entre tantas pessoas que conheci, com olhos tão claros quanto os dele.",
+   "candidates": []
+  },
+  {
+   "page": 330,
+   "label": "Homem de cabelo longo",
+   "text": "Desde quando você conhece tanta gente, se quase nunca sai de casa?",
+   "candidates": []
+  },
+  {
+   "page": 332,
+   "label": "Homem de robe branco",
+   "text": "Seu desgraçado!!!",
+   "candidates": []
+  },
+  {
+   "page": 332,
+   "label": "Homem de robe branco",
+   "text": "Por que Bumong, que tem grande discernimento e é educado, age assim?!",
+   "candidates": []
+  },
+  {
+   "page": 333,
+   "label": "Homem de robe branco",
+   "text": "Ei, Hang!!! Como um irmão mais velho pode fazer isso?!",
+   "candidates": []
+  },
+  {
+   "page": 333,
+   "label": "Homem de robe branco",
+   "text": "O segundo irmão deixou você bater nele de propósito? Como pôde acertar a virilha dele?!",
+   "candidates": []
+  },
+  {
+   "page": 339,
+   "label": "Voz de homem",
+   "text": "Acho que o que aconteceu ontem o trouxe de volta aos sentidos, hein?",
+   "candidates": [
+    "Cheon"
+   ]
+  },
+  {
+   "page": 344,
+   "label": "Homem de robe cinza",
+   "text": "Que ótimo!!",
+   "candidates": []
+  },
+  {
+   "page": 344,
+   "label": "Homem de robe cinza",
+   "text": "Nunca imaginei que esse dia chegaria... estou muito feliz por você.",
+   "candidates": []
+  },
+  {
+   "page": 344,
+   "label": "Pensamento de homem de robe escuro",
+   "text": "Essas mãos são tão fracas.",
+   "candidates": []
+  },
+  {
+   "page": 344,
+   "label": "Homem de robe escuro",
+   "text": "Estou feliz porque você está feliz. Mais importante...",
+   "candidates": []
+  },
+  {
+   "page": 346,
+   "label": "Homem de robe claro",
+   "text": "Não é bem uma doença... é só uma doença da mente, eu vou melhorar logo...",
+   "candidates": []
+  },
+  {
+   "page": 346,
+   "label": "Pensamento de homem de robe escuro",
+   "text": "Ele está evitando meu olhar?",
+   "candidates": []
+  },
+  {
+   "page": 346,
+   "label": "Pensamento de homem de robe escuro",
+   "text": "Esse homem...",
+   "candidates": []
+  },
+  {
+   "page": 347,
+   "label": "Homem de robe escuro",
+   "text": "Então deve ser por causa do Yoon.",
+   "candidates": []
+  },
+  {
+   "page": 348,
+   "label": "Homem de robe escuro",
+   "text": "Claro, vou fazer. Não precisa mais se preocupar.",
+   "candidates": []
+  },
+  {
+   "page": 348,
+   "label": "Homem de robe escuro",
+   "text": "...Então vou me retirar. Por favor, continuem conversando.",
+   "candidates": []
+  },
+  {
+   "page": 349,
+   "label": "Homem de robe claro",
+   "text": "Irmão mais velho, vai voltar para os seus aposentos? Vamos juntos, já que estou indo na mesma direção.",
+   "candidates": []
+  },
+  {
+   "page": 349,
+   "label": "Homem de robe escuro",
+   "text": "Tá bom, vamos nessa.",
+   "candidates": []
+  },
+  {
+   "page": 362,
+   "label": "homem de cabelo preto longo",
+   "text": "Tomara que haja alguma pista sobre as memórias dele.",
+   "candidates": []
+  },
+  {
+   "page": 366,
+   "label": "Homem de robe escuro",
+   "text": "Se este livro tem menos poeira, alguém o leu mais recentemente que os outros?",
+   "candidates": []
+  },
+  {
+   "page": 366,
+   "label": "Homem de robe escuro",
+   "text": "Pode haver algum significado nele estar de cabeça para baixo...",
+   "candidates": []
+  },
+  {
+   "page": 376,
+   "label": "Garota de casaco azul",
+   "text": "Hang, você está com frio?",
+   "candidates": []
+  },
+  {
+   "page": 377,
+   "label": "Mulher de robe rosa",
+   "text": "Mostre as suas mãos.",
+   "candidates": []
+  },
+  {
+   "page": 377,
+   "label": "Mulher de robe rosa",
+   "text": "Meu Deus, olhe como ficaram vermelhas...!",
+   "candidates": []
+  },
+  {
+   "page": 378,
+   "label": "Mulher de robe rosa",
+   "text": "Você deve estar morrendo de frio! Está bem? Vamos voltar?",
+   "candidates": []
+  },
+  {
+   "page": 387,
+   "label": "Mulher de branco",
+   "text": "Sim... estou bem... o mais importante...",
+   "candidates": []
+  },
+  {
+   "page": 387,
+   "label": "Mulher de branco",
+   "text": "É tão bom ver as flores de ameixeira com minha família...",
+   "candidates": []
+  },
+  {
+   "page": 387,
+   "label": "Mulher de branco",
+   "text": "Hihi... a primavera logo vai chegar... Querido...",
+   "candidates": []
+  },
+  {
+   "page": 388,
+   "label": "Mulher de branco",
+   "text": "Eu adoraria, hihi.",
+   "candidates": []
+  },
+  {
+   "page": 389,
+   "label": "Mulher de branco",
+   "text": "Ai meu Deus, Hang...",
+   "candidates": []
+  },
+  {
+   "page": 399,
+   "label": "menino de robe escuro",
+   "text": "Irmão mais velho...!!!",
+   "candidates": []
+  },
+  {
+   "page": 399,
+   "label": "menino de robe escuro",
+   "text": "Irmão... você está bem?",
+   "candidates": []
+  },
+  {
+   "page": 403,
+   "label": "Homem de cabelo castanho",
+   "text": "Vocês dois já estão vendo as flores de ameixa juntos em outro lugar?",
+   "candidates": []
+  },
+  {
+   "page": 406,
+   "label": "Mulher ferida",
+   "text": "Estou só indo para o lugar onde devo estar.",
+   "candidates": []
+  },
+  {
+   "page": 409,
+   "label": "Voz de homem",
+   "text": "Senhor!!",
+   "candidates": []
+  },
+  {
+   "page": 410,
+   "label": "mulher de franja",
+   "text": "Senhor... você está bem?",
+   "candidates": []
+  },
+  {
+   "page": 415,
+   "label": "Voz de homem",
+   "text": "Senhor!!",
+   "candidates": []
+  },
+  {
+   "page": 415,
+   "label": "Voz de homem",
+   "text": "Irmão mais velho!!",
+   "candidates": [
+    "Bumong"
+   ]
+  },
+  {
+   "page": 415,
+   "label": "Voz de homem",
+   "text": "Hang!!!",
+   "candidates": [
+    "Cheon"
+   ]
+  },
+  {
+   "page": 416,
+   "label": "Voz de homem",
+   "text": "...Songhwa.",
+   "candidates": []
+  },
+  {
+   "page": 417,
+   "label": "Voz de homem",
+   "text": "Yoon, Bumong.",
+   "candidates": []
+  },
+  {
+   "page": 417,
+   "label": "Voz de homem",
+   "text": "E o avô.",
+   "candidates": []
+  },
+  {
+   "page": 425,
+   "label": "Figura no rochedo",
+   "text": "Escute bem.",
+   "candidates": []
+  },
+  {
+   "page": 440,
+   "label": "Velho de cabelo branco",
+   "text": "por que sinto inquietação se isso deveria ser um bom sinal...?",
+   "candidates": []
+  },
+  {
+   "page": 440,
+   "label": "Jovem de cabelo escuro",
+   "text": "vô, o senhor está falando alto demais.",
+   "candidates": []
+  },
+  {
+   "page": 441,
+   "label": "Velho de cabelo branco",
+   "text": "oh? é mesmo?",
+   "candidates": []
+  },
+  {
+   "page": 456,
+   "label": "Figura de robe cinza",
+   "text": "Vou pessoalmente escolher só os bons para você. Espere aqui por mim!",
+   "candidates": []
+  },
+  {
+   "page": 457,
+   "label": "Figura de cabelo longo",
+   "text": "Hmm? O que vocês estão fazendo aqui?",
+   "candidates": []
+  },
+  {
+   "page": 457,
+   "label": "Figura de robe escuro",
+   "text": "Hahaha, Hang...",
+   "candidates": []
+  },
+  {
+   "page": 458,
+   "label": "Homem de robe cinza",
+   "text": "Não estou falando só de assuntos internos. Quero saber sobre os negócios externos...",
+   "candidates": []
+  },
+  {
+   "page": 458,
+   "label": "Homem de robe cinza",
+   "text": "...e dos clãs e seitas respeitáveis perto de nós.",
+   "candidates": []
+  },
+  {
+   "page": 459,
+   "label": "Voz de homem",
+   "text": "O quê?",
+   "candidates": []
+  },
+  {
+   "page": 459,
+   "label": "Homem de óculos",
+   "text": "Ele agora está cuidando de negócios externos.",
+   "candidates": []
+  },
+  {
+   "page": 459,
+   "label": "Homem de óculos",
+   "text": "Você vai receber a resposta naturalmente quando ele voltar em dez dias.",
+   "candidates": []
+  },
+  {
+   "page": 460,
+   "label": "Homem de robe cinza",
+   "text": "É uma pessoa de confiança que apoiou e ajudou o Grande Arquivo enquanto ele se desfazia...",
+   "candidates": []
+  },
+  {
+   "page": 462,
+   "label": "Homem de óculos",
+   "text": "Abaixe-se!",
+   "candidates": []
+  },
+  {
+   "page": 462,
+   "label": "Ele/Ela",
+   "text": "...O quê?",
+   "candidates": []
+  },
+  {
+   "page": 463,
+   "label": "homem sombrio",
+   "text": "Quem é o dono do Grande Arquivo Celestial? É você ou o administrador do clã?",
+   "candidates": []
+  },
+  {
+   "page": 463,
+   "label": "homem sombrio",
+   "text": "Acho que você esqueceu quem é, de tanto beber sem parar, hein?",
+   "candidates": []
+  },
+  {
+   "page": 463,
+   "label": "mulher de cabelo longo",
+   "text": "Patético. Anda logo.",
+   "candidates": []
+  },
+  {
+   "page": 463,
+   "label": "mulher de cabelo longo",
+   "text": "Bumong, você tem talento excepcional com formações armadilha desde criança, né?",
+   "candidates": []
+  },
+  {
+   "page": 464,
+   "label": "mulher de cabelo longo",
+   "text": "Quantas formações armadilha temos instaladas na propriedade do clã?",
+   "candidates": []
+  },
+  {
+   "page": 465,
+   "label": "Figura de cabelo preto",
+   "text": "Quantos?",
+   "candidates": []
+  },
+  {
+   "page": 465,
+   "label": "Figura de cabelo preto",
+   "text": "Contando as armadilhas, acho que são mais de 100...",
+   "candidates": []
+  },
+  {
+   "page": 465,
+   "label": "Figura de cabelo preto",
+   "text": "Bumong.",
+   "candidates": []
+  },
+  {
+   "page": 465,
+   "label": "Figura de cabelo preto",
+   "text": "S-sim...?",
+   "candidates": []
+  },
+  {
+   "page": 465,
+   "label": "Homem do bastão",
+   "text": "Abaixe-se no chão.",
+   "candidates": []
+  },
+  {
+   "page": 466,
+   "label": "mulher de cabelo longo",
+   "text": "Imagino que estava ocupado brincando com nunchaku, hein?",
+   "candidates": []
+  },
+  {
+   "page": 466,
+   "label": "mulher de cabelo longo",
+   "text": "Deite no chão agora.",
+   "candidates": []
+  },
+  {
+   "page": 467,
+   "label": "Voz de mulher",
+   "text": "Sim, você é o mais novo, mas como pode ser tão desinteressado pelo próprio clã?",
+   "candidates": []
+  },
+  {
+   "page": 467,
+   "label": "Voz de mulher",
+   "text": "Onde diabos você está usando essa mente brilhante?!",
+   "candidates": []
+  },
+  {
+   "page": 475,
+   "label": "Voz fora do quadro",
+   "text": "Você está feliz?",
+   "candidates": []
+  },
+  {
+   "page": 485,
+   "label": "Velho de cabelo branco",
+   "text": "Faz muito tempo que não sinto um fedor tão forte.",
+   "candidates": []
+  },
+  {
+   "page": 485,
+   "label": "Figura de robe vinho",
+   "text": "É tão ruim que nem dá para comparar com o bafo do Cão Divino do Mau Hálito, um dos anciãos da seita dos Mendigos, ou com o fedor do assassino da seita das Sombr",
+   "candidates": []
+  },
+  {
+   "page": 489,
+   "label": "Mulher de cabelo preto",
+   "text": "Chamou por mim, senhor...?",
+   "candidates": []
+  },
+  {
+   "page": 514,
+   "label": "Voz de homem",
+   "text": "Você não só não sabe o seu lugar, como ainda é gananciosa.",
+   "candidates": [
+    "Hang"
+   ]
+  },
+  {
+   "page": 519,
+   "label": "Homem de cabelo castanho",
+   "text": "Vadia... você é carne morta.",
+   "candidates": []
+  },
+  {
+   "page": 523,
+   "label": "Homem de tapa-olho",
+   "text": "Quem fez isso com ele?",
+   "candidates": []
+  },
+  {
+   "page": 527,
+   "label": "Homem de tapa-olho",
+   "text": "Pessoal, peguem eles!!!",
+   "candidates": []
+  },
+  {
+   "page": 544,
+   "label": "Mulher de robe rosado",
+   "text": "Você tem razão. Estou ansiosa para ver o que ele vai alcançar daqui em diante.",
+   "candidates": []
+  },
+  {
+   "page": 547,
+   "label": "Homem de robe cinza",
+   "text": "ah, Hang, você voltou. Felizmente, o fedor diminuiu um pouco.",
+   "candidates": []
+  },
+  {
+   "page": 549,
+   "label": "Homem de robe claro",
+   "text": "tragam a víbora Hexa Hexa!!!",
+   "candidates": []
+  },
+  {
+   "page": 549,
+   "label": "Homem de robe cinza",
+   "text": "H-Hang?!",
+   "candidates": []
+  },
+  {
+   "page": 563,
+   "label": "Homem de máscara",
+   "text": "Certo, Hang. Vou secar agora mesmo.",
+   "candidates": []
+  },
+  {
+   "page": 568,
+   "label": "Figura de cabelo escuro",
+   "text": "Vá agora também...",
+   "candidates": []
+  },
+  {
+   "page": 569,
+   "label": "Figura de robe claro",
+   "text": "Todos eles são tão sem coração...",
+   "candidates": []
+  },
+  {
+   "page": 573,
+   "label": "Figura de enfeite branco",
+   "text": "Eu não te disse para não comer nada?",
+   "candidates": []
+  },
+  {
+   "page": 579,
+   "label": "homem idoso de cabelo branco",
+   "text": "Você está doente?!",
+   "candidates": []
+  },
+  {
+   "page": 579,
+   "label": "mulher de coque cinza",
+   "text": "Senhor, por que está fazendo isso?!",
+   "candidates": []
+  },
+  {
+   "page": 579,
+   "label": "figura sorridente de cabelo preto",
+   "text": "Huhu, finalmente você quer lutar comigo?",
+   "candidates": []
+  },
+  {
+   "page": 586,
+   "label": "Velho de chapéu",
+   "text": "Vou me retirar agora...",
+   "candidates": []
+  },
+  {
+   "page": 587,
+   "label": "Voz de homem",
+   "text": "Trouxe roupas para você trocar.",
+   "candidates": []
+  },
+  {
+   "page": 592,
+   "label": "Homem da sacada",
+   "text": "Ele é o sucessor do nosso Arquivo, o representante do Arquivo Celestial.",
+   "candidates": []
+  },
+  {
+   "page": 592,
+   "label": "Mulher de coque",
+   "text": "É natural que ele se relacione com pessoas externas de alta reputação.",
+   "candidates": []
+  },
+  {
+   "page": 594,
+   "label": "Homem da sacada",
+   "text": "Assim, não vamos apenas proteger o primeiro jovem mestre. Temos que garantir que ninguém do Arquivo Celestial se machuque!",
+   "candidates": []
+  },
+  {
+   "page": 594,
+   "label": "Homem da sacada",
+   "text": "Essa é a razão da nossa existência!",
+   "candidates": []
+  },
+  {
+   "page": 599,
+   "label": "Criado da porta",
+   "text": "Jovem mestre principal, é o capitão da escolta.",
+   "candidates": []
+  },
+  {
+   "page": 607,
+   "label": "Homem de robe escuro",
+   "text": "O que fazer com o primeiro jovem mestre que recusa o veneno do cogumelo-sangue?",
+   "candidates": []
+  },
+  {
+   "page": 607,
+   "label": "Homem de robe escuro",
+   "text": "Talvez ele quisesse levar mais que o patriarca para o além.",
+   "candidates": []
+  },
+  {
+   "page": 609,
+   "label": "Homem de coque preto",
+   "text": "Sua expressão não parece boa. Algo está incomodando vocês?",
+   "candidates": []
+  },
+  {
+   "page": 609,
+   "label": "Homem de cabelo longo avermelhado",
+   "text": "Ouvimos do segundo jovem mestre que o primeiro jovem mestre aprendeu artes marciais.",
+   "candidates": []
+  },
+  {
+   "page": 616,
+   "label": "Homem de cabelo castanho longo",
+   "text": "Ha! Como a determinação de um homem pode ser tão fraca e murcha?",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 617,
+   "label": "Homem de cabelo castanho longo",
+   "text": "É mesmo...?",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 618,
+   "label": "Homem de cabelo castanho longo",
+   "text": "Nesse caso, preciso que você fique parado.",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 620,
+   "label": "Homem de cabelo preto solto",
+   "text": "Hang, você tem mesmo azar...",
+   "candidates": []
+  },
+  {
+   "page": 620,
+   "label": "Homem de cabelo preto solto",
+   "text": "Você não conseguiu morrer quando quis, mas agora que tenta viver, a morte chegou fácil demais...",
+   "candidates": []
+  },
+  {
+   "page": 620,
+   "label": "Homem de cabelo preto solto",
+   "text": "Como eu disse, este é o momento perfeito para você morrer.",
+   "candidates": []
+  },
+  {
+   "page": 622,
+   "label": "Homem de cabelo preto solto",
+   "text": "O patriarca vai morrer, seu tio também vai morrer.",
+   "candidates": []
+  },
+  {
+   "page": 623,
+   "label": "Homem de cabelo castanho preso",
+   "text": "E o segundo e o terceiro jovens mestres não vão conseguir continuar vivendo com a mente sã.",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 623,
+   "label": "Homem de cabelo castanho preso",
+   "text": "Vão cair no veneno do álcool e viver como gente inútil presa nos seus quartinhos.",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 623,
+   "label": "Homem de cabelo castanho preso",
+   "text": "Tudo poderia acabar assim.",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 623,
+   "label": "Homem de cabelo preto solto",
+   "text": "Você fala demais.",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 624,
+   "label": "Figura sentada de cabelo preto longo",
+   "text": "...O quê?",
+   "candidates": []
+  },
+  {
+   "page": 624,
+   "label": "Homem de robe escuro em pé",
+   "text": "Duvido que você esteja sozinho. Quem mais está envolvido nisso?",
+   "candidates": []
+  },
+  {
+   "page": 624,
+   "label": "Homem de cabelo castanho preso",
+   "text": "Que diabos há de errado com você?",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 624,
+   "label": "Homem de cabelo castanho preso",
+   "text": "Você já devia saber que nada vai mudar depois de ouvir tudo que eu disse até agora, não é?!",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 624,
+   "label": "Figura sentada de cabelo preto longo",
+   "text": "Haha, olhe para esses seus olhos.",
+   "candidates": []
+  },
+  {
+   "page": 625,
+   "label": "Homem de cabelo castanho",
+   "text": "Mudei de ideia.",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 626,
+   "label": "Homem de cabelo castanho",
+   "text": "H... como você consegue se mexer? Você não devia conseguir, já que acertei seus pontos de paralisia!!",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 626,
+   "label": "Homem de cabelo castanho",
+   "text": "Acho que você não pretende abrir o bico em silêncio, né?",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 627,
+   "label": "Homem de cabelo castanho",
+   "text": "Que surpresa! Não achei que você teria uma técnica tão peculiar!",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 630,
+   "label": "Homem de cabelo castanho",
+   "text": "Que rapidez e confiança são essas que ele tem?!",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 631,
+   "label": "Homem de cabelo castanho",
+   "text": "Desgraçado!!!",
+   "candidates": [
+    "Gyu-in"
+   ]
+  },
+  {
+   "page": 632,
+   "label": "Voz de homem",
+   "text": "Dragão? Tigre?",
+   "candidates": []
+  },
+  {
+   "page": 634,
+   "label": "Homem de cabelo castanho",
+   "text": "Hmph, você teve sorte e desviou disso...",
+   "candidates": []
+  },
+  {
+   "page": 634,
+   "label": "Homem de cabelo castanho",
+   "text": "Mas por quanto tempo você acha que vai ter sorte??",
+   "candidates": []
+  },
+  {
+   "page": 635,
+   "label": "Homem de cabelo castanho",
+   "text": "Primeiro jovem mestre, você ficou ganancioso...",
+   "candidates": []
+  },
+  {
+   "page": 636,
+   "label": "Homem de cabelo castanho",
+   "text": "Você quer viver mais 15 minutos?!",
+   "candidates": []
+  },
+  {
+   "page": 639,
+   "label": "Voz fora do quadro",
+   "text": "O que você está fazendo?",
+   "candidates": []
+  },
+  {
+   "page": 639,
+   "label": "Voz fora do quadro",
+   "text": "Não me diga que já acabou.",
+   "candidates": []
+  },
+  {
+   "page": 643,
+   "label": "Homem de cabelo castanho preso",
+   "text": "...Não entendo!!!",
+   "candidates": []
+  },
+  {
+   "page": 643,
+   "label": "Homem de cabelo castanho preso",
+   "text": "Como ele desvia de todos os meus ataques como se estivesse passeando no parque?",
+   "candidates": []
+  },
+  {
+   "page": 644,
+   "label": "Espadachim de azul-roxo",
+   "text": "Ele não saiu do meu alcance o tempo todo...!",
+   "candidates": []
+  },
+  {
+   "page": 644,
+   "label": "Espadachim de azul-roxo",
+   "text": "Por que sinto que não consigo alcançá-lo?!",
+   "candidates": []
+  },
+  {
+   "page": 645,
+   "label": "Homem de cabelo castanho preso",
+   "text": "Hora de te dar uma lição.",
+   "candidates": []
+  },
+  {
+   "page": 647,
+   "label": "Figura de robe escuro",
+   "text": "O que aconteceu?",
+   "candidates": []
+  },
+  {
+   "page": 647,
+   "label": "Figura de cabelo longo de perfil",
+   "text": "Você podia ter atingido meu ponto de morte, mas só atingiu os pontos de pressão que não importam.",
+   "candidates": []
+  },
+  {
+   "page": 647,
+   "label": "Figura de cabelo longo de perfil",
+   "text": "O que você quer de mim?",
+   "candidates": []
+  },
+  {
+   "page": 647,
+   "label": "Figura de cabelo longo de perfil",
+   "text": "Quer que eu fique do seu lado?",
+   "candidates": []
+  },
+  {
+   "page": 649,
+   "label": "Homem de cabelo castanho",
+   "text": "Caído?",
+   "candidates": []
+  },
+  {
+   "page": 650,
+   "label": "Homem de cabelo vermelho-escuro",
+   "text": "Viu? Você não devia ter sido tão arrogante.",
+   "candidates": []
+  },
+  {
+   "page": 650,
+   "label": "Homem de cabelo vermelho-escuro",
+   "text": "Devia ter percebido com quem estava lidando primeiro.",
+   "candidates": []
+  },
+  {
+   "page": 650,
+   "label": "Homem de cabelo vermelho-escuro",
+   "text": "Primeiro, seu jovem bastardo.",
+   "candidates": []
+  },
+  {
+   "page": 650,
+   "label": "Homem de cabelo vermelho-escuro",
+   "text": "Por favor, me mostre... como você se sente...!!",
+   "candidates": []
+  },
+  {
+   "page": 652,
+   "label": "Homem mascarado",
+   "text": "Com quem você está trabalhando?",
+   "candidates": []
+  },
+  {
+   "page": 655,
+   "label": "mulher de cabelo preto preso",
+   "text": "Yoon! Bumong! Corram para cá!!!",
+   "candidates": []
+  },
+  {
+   "page": 660,
+   "label": "Criatura marrom",
+   "text": "Poupe-me...",
+   "candidates": []
+  },
+  {
+   "page": 660,
+   "label": "Criatura marrom",
+   "text": "Cometi um erro... por favor... por favor...",
+   "candidates": []
+  },
+  {
+   "page": 674,
+   "label": "Homem de coque",
+   "text": "O capitão está atrasado...",
+   "candidates": []
+  },
+  {
+   "page": 674,
+   "label": "Homem de coque",
+   "text": "Provavelmente não há problemas, certo?",
+   "candidates": []
+  },
+  {
+   "page": 697,
+   "label": "Homem de coque",
+   "text": "foi suicídio ou o capitão fez isso?",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Homem barbudo de coque",
+   "text": "Primeiro jovem mestre, por que tomou essa decisão...?",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Homem barbudo de coque",
+   "text": "E as pessoas que te amaram e cuidaram de você, como devem viver? Por que escolheu o caminho pacífico só para si...?",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Homem barbudo de coque",
+   "text": "Como vou viver com essa tristeza no coração?",
+   "candidates": []
+  },
+  {
+   "page": 698,
+   "label": "Homem barbudo de coque",
+   "text": "É porque eu te negligenciei. A culpa é minha...",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem barbudo de coque",
+   "text": "Como foi minha atuação?",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem alto de robe escuro",
+   "text": "Foi tão bom que até eu senti a tristeza.",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Homem barbudo de coque",
+   "text": "Haha, né? Como o Arquivo Celestial inteiro vai cair em luto, eu também tenho que mostrar pelo menos tanto luto.",
+   "candidates": []
+  },
+  {
+   "page": 699,
+   "label": "Jovem de coque",
+   "text": "Eu também preciso mostrar pelo menos tanto luto.",
+   "candidates": []
+  },
+  {
+   "page": 700,
+   "label": "Homem severo",
+   "text": "Mas... por que é você quem me reporta um assunto tão importante?",
+   "candidates": []
+  },
+  {
+   "page": 701,
+   "label": "Homem severo",
+   "text": "Você disse que não queria sair por causa da esposa e da filha, mas está aqui fora dos arquivos no dia de um incidente tão importante. É muito suspeito.",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "Homem sentado",
+   "text": "Sinto que tenho que fazer isso sozinho para carregar meu próprio peso.",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "Homem sentado",
+   "text": "Oh, você é mais esperto do que parece. Gostei disso.",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "Voz de homem",
+   "text": "Hahaha. Parece que as coisas vão ficar agitadas, já que teremos funerais seguidos...",
+   "candidates": []
+  },
+  {
+   "page": 702,
+   "label": "Voz de homem",
+   "text": "Certo, vamos ao Arquivo Celestial Grande chorar até o coração sair! Hahaha!!",
+   "candidates": []
+  },
+  {
+   "page": 705,
+   "label": "Homem de rosto furioso",
+   "text": "Capturem o gerente do clã.",
+   "candidates": []
+  },
+  {
+   "page": 707,
+   "label": "Homem de rosto vermelho",
+   "text": "Não foi ele que disse que o primeiro jovem mestre estava morto?!",
+   "candidates": []
+  },
+  {
+   "page": 729,
+   "label": "Homem de olhar sério",
+   "text": "Espalhem o boato de que o Clã Ximen e a Seita Azure Moon formaram a Trupe Negra e querem tomar o Grande Arquivo Celestial!",
+   "candidates": []
+  },
+  {
+   "page": 731,
+   "label": "Homem sentado ao fundo",
+   "text": "Se o Clã Ximen e a Seita Azure Moon estiverem por trás disso, este boato vai fazê-los retirar as forças.",
+   "candidates": []
+  },
+  {
+   "page": 731,
+   "label": "Homem sentado ao fundo",
+   "text": "Eles também inventariam desculpas.",
+   "candidates": []
+  },
+  {
+   "page": 732,
+   "label": "Homem de robe escuro ao fundo",
+   "text": "Se o gerente do clã estivesse mentindo, seria fácil abafar isso.",
+   "candidates": []
+  },
+  {
+   "page": 732,
+   "label": "Homem de robe escuro ao fundo",
+   "text": "Mas é só um boato...",
+   "candidates": []
+  },
+  {
+   "page": 732,
+   "label": "Figura de robe amarelo",
+   "text": "Encontrou o token?",
+   "candidates": []
+  },
+  {
+   "page": 741,
+   "label": "Ancião de cabelo grisalho",
+   "text": "Olha só, nosso fofo caçula voltou. Conta logo o que viu.",
+   "candidates": []
+  },
+  {
+   "page": 745,
+   "label": "Ancião de cabelo grisalho",
+   "text": "Não façam nenhuma besteira contra o Clã Ximen nem a Seita Lua Azul.",
+   "candidates": []
+  },
+  {
+   "page": 745,
+   "label": "Ancião de cabelo grisalho",
+   "text": "Se algo acontecer ao Arquivo Celestial Grandioso, vocês serão os primeiros suspeitos!",
+   "candidates": []
+  },
+  {
+   "page": 746,
+   "label": "Homem de robe marrom",
+   "text": "Era isso que esperávamos, mas não sei se o Arquivo Celestial Grandioso vai conseguir fisgar aquele peixe enorme.",
+   "candidates": []
+  },
+  {
+   "page": 746,
+   "label": "Homem sentado de robe marrom",
+   "text": "Idiota, acha que ele pode estar falando da Seita Lua Azul?",
+   "candidates": []
+  },
+  {
+   "page": 747,
+   "label": "Homem de cabelo preto",
+   "text": "O Arquivo Celestial Grandioso vai cuidar disso sozinho, não são um clã de gênios?",
+   "candidates": []
+  },
+  {
+   "page": 747,
+   "label": "Homem de cabelo preto",
+   "text": "E o primeiro jovem mestre desse clã mudou totalmente, virou outra pessoa...",
+   "candidates": []
+  },
+  {
+   "page": 749,
+   "label": "Voz de homem",
+   "text": "Isso quer dizer que não conseguimos recuperar...",
+   "candidates": []
+  },
+  {
+   "page": 750,
+   "label": "Voz de homem",
+   "text": "Tenho quase certeza de que o Clã Ximen ou a Seita Lua Azul pegou essas coisas.",
+   "candidates": []
+  },
+  {
+   "page": 761,
+   "label": "Figura de robe claro",
+   "text": "Não tem nada aqui.",
+   "candidates": []
+  },
+  {
+   "page": 761,
+   "label": "Figura de robe amarelo-mostarda",
+   "text": "Não, esta é de fato a entrada do Grande Arquivo Celestial.",
+   "candidates": [
+    "Gwang"
+   ]
+  },
+  {
+   "page": 761,
+   "label": "Figura de robe amarelo-mostarda",
+   "text": "Isso só acontece porque instalaram uma formação de armadilha de ilusão.",
+   "candidates": [
+    "Gwang"
+   ]
+  },
+  {
+   "page": 766,
+   "label": "Voz de mulher",
+   "text": "Bem-vindo, líder da Seita Azure Moon. Entre, por favor.",
+   "candidates": [
+    "Louchen"
+   ]
+  },
+  {
+   "page": 782,
+   "label": "Homem de robe cinza",
+   "text": "Ah, você chegou!",
+   "candidates": [
+    "Gang"
+   ]
+  },
+  {
+   "page": 782,
+   "label": "Homem de robe escuro",
+   "text": "Ficamos lisonjeados! Hahaha!!",
+   "candidates": [
+    "Heon"
+   ]
+  },
+  {
+   "page": 783,
+   "label": "Homem de robe escuro",
+   "text": "Hoho, nem um pouco. Eu torci desde que ouvi os boatos!",
+   "candidates": [
+    "Heon"
+   ]
+  },
+  {
+   "page": 795,
+   "label": "Voz de homem",
+   "text": "Primeiro jovem mestre! Um dia convido você para nosso lugar.",
+   "candidates": [
+    "Ximen"
+   ]
+  },
+  {
+   "page": 814,
+   "label": "Homem de robe escuro",
+   "text": "Quando vocês planejaram isso, a seita Azure Moon ou o clã Ximen estava com vocês?",
+   "candidates": []
+  },
+  {
+   "page": 816,
+   "label": "Homem de coque furioso",
+   "text": "Nada vai acontecer.",
+   "candidates": []
+  },
+  {
+   "page": 817,
+   "label": "Voz de homem",
+   "text": "Hyung-nim, para que nos chamou?",
+   "candidates": [
+    "Bumong"
+   ]
+  },
+  {
+   "page": 820,
+   "label": "homem de cabelo longo",
+   "text": "CORRE!!!",
+   "candidates": []
+  },
+  {
+   "page": 823,
+   "label": "homem de cabelo longo",
+   "text": "Que diabos?! Você tem um sonho só e ainda ousa mandar oferta de paz ao clã Ximen?!?",
+   "candidates": []
+  },
+  {
+   "page": 823,
+   "label": "homem de cabelo longo",
+   "text": "Sofremos tanto, e você acha que podemos ficar bem só deixando as coisas como estão!!",
+   "candidates": []
+  },
+  {
+   "page": 823,
+   "label": "homem de cabelo longo",
+   "text": "Aqueles caras tentaram arruinar a nossa família!!!",
+   "candidates": []
+  },
+  {
+   "page": 824,
+   "label": "homem de cabelo longo",
+   "text": "O quê?!",
+   "candidates": []
+  },
+  {
+   "page": 830,
+   "label": "Mulher de robe rosado",
+   "text": "Fracassamos em algo que achávamos que seria fácil,",
+   "candidates": []
+  },
+  {
+   "page": 830,
+   "label": "Mulher de robe rosado",
+   "text": "e como o general foi capturado e há boatos de que estão tramando algo,",
+   "candidates": []
+  },
+  {
+   "page": 832,
+   "label": "Voz de homem",
+   "text": "Jovem mestre!!! É uma emergência!!!",
+   "candidates": []
+  },
+  {
+   "page": 832,
+   "label": "Homem de coque",
+   "text": "Ninguém fez nada! Não sabemos o que está acontecendo...!!",
+   "candidates": []
+  },
+  {
+   "page": 843,
+   "label": "Voz de homem",
+   "text": "Esperem só, clã Ximen.",
+   "candidates": []
+  },
+  {
+   "page": 845,
+   "label": "Voz de homem",
+   "text": "O que estava escrito na mensagem, meu senhor?",
+   "candidates": []
+  },
+  {
+   "page": 847,
+   "label": "Jovem de robe escuro",
+   "text": "Pai, você me chamou.",
+   "candidates": []
+  },
+  {
+   "page": 861,
+   "label": "Voz de homem",
+   "text": "Aquele lugar é famoso pela barriga de porco braseada, e o camarão à moda de Xangai de lá é ótimo.",
+   "candidates": []
+  },
+  {
+   "page": 861,
+   "label": "Voz de homem",
+   "text": "O que vocês querem comer?",
+   "candidates": []
+  },
+  {
+   "page": 866,
+   "label": "Homem castanho",
+   "text": "É coincidência. Nosso ditado de família é: mate quem diz que vai matar os outros por falar...",
+   "candidates": []
+  },
+  {
+   "page": 866,
+   "label": "Homem castanho",
+   "text": "Até logo.",
+   "candidates": []
+  },
+  {
+   "page": 866,
+   "label": "Homem grisalho",
+   "text": "Seu desgraçado!",
+   "candidates": []
+  },
+  {
+   "page": 866,
+   "label": "Homem castanho",
+   "text": "Temos milhares de ditados de família. Talvez seja melhor eu te matar primeiro.",
+   "candidates": []
+  },
+  {
+   "page": 868,
+   "label": "Homem castanho",
+   "text": "...Ei, olha.",
+   "candidates": []
+  },
+  {
+   "page": 868,
+   "label": "Homem castanho",
+   "text": "Acho que... (texto ilegível)",
+   "candidates": []
+  },
+  {
+   "page": 873,
+   "label": "Homem de robe claro",
+   "text": "Por que não conversamos um pouco?",
+   "candidates": []
+  },
+  {
+   "page": 874,
+   "label": "Homem de robe marrom",
+   "text": "Você nos encarou como se tivesse algo a dizer e depois simplesmente foi embora. Qual é o seu problema?",
+   "candidates": []
+  },
+  {
+   "page": 875,
+   "label": "Homem de robe marrom",
+   "text": "A cortesã pode ficar quieta.",
+   "candidates": []
+  },
+  {
+   "page": 876,
+   "label": "Homem de robe marrom",
+   "text": "Não me lembro de ter te dado permissão para me encarar assim.",
+   "candidates": []
+  },
+  {
+   "page": 876,
+   "label": "Homem de robe marrom",
+   "text": "E mesmo assim vocês riram de nós... Qual o motivo?",
+   "candidates": []
+  },
+  {
+   "page": 882,
+   "label": "Homem de cabelo castanho",
+   "text": "Hmmm...",
+   "candidates": []
+  },
+  {
+   "page": 883,
+   "label": "jovem de robe bege",
+   "text": "Quer correr comigo? Quero ver quem é mais rápido.",
+   "candidates": []
+  },
+  {
+   "page": 886,
+   "label": "homem de cabelo preto longo",
+   "text": "Se eu conseguir que ele ajude a influenciar a seita dos mendigos, isso ajudaria a enfrentar o clã Ximen.",
+   "candidates": []
+  },
+  {
+   "page": 886,
+   "label": "homem de cabelo preto longo",
+   "text": "Haha, se nos conhecemos ou não, não é importante. O importante é que nos conheçamos.",
+   "candidates": []
+  },
+  {
+   "page": 887,
+   "label": "homem de manga branca",
+   "text": "Talvez eu precise da sua ajuda em breve, então nos vemos logo.",
+   "candidates": []
+  },
+  {
+   "page": 887,
+   "label": "homem grisalho de robe escuro",
+   "text": "Ei~ eu meio que gosto deste garoto.",
+   "candidates": []
+  },
+  {
+   "page": 892,
+   "label": "Figura de robe cinza",
+   "text": "Não esqueçam de nada!",
+   "candidates": []
+  },
+  {
+   "page": 901,
+   "label": "Homem de robe branco",
+   "text": "Se resolvermos os acontecimentos com o clã Ximen,",
+   "candidates": []
+  },
+  {
+   "page": 901,
+   "label": "Homem de robe branco",
+   "text": "teremos boa sorte no futuro próximo!!",
+   "candidates": []
+  },
+  {
+   "page": 907,
+   "label": "Figura ondulada",
+   "text": "É a visão da sua família caindo.",
+   "candidates": []
+  },
+  {
+   "page": 910,
+   "label": "Figura ondulada",
+   "text": "Jovem mestre, os convidados chegaram.",
+   "candidates": []
+  },
+  {
+   "page": 910,
+   "label": "Figura de robe cinza",
+   "text": "Entendido, eu mesmo vou vê-los.",
+   "candidates": []
+  },
+  {
+   "page": 911,
+   "label": "Figura ondulada",
+   "text": "Louchen, esteja pronta para tocar durante o banquete que se aproxima.",
+   "candidates": []
+  },
+  {
+   "page": 911,
+   "label": "Figura ondulada",
+   "text": "Estou tão contente que ele já tenha ido na frente e se curvado para mim.",
+   "candidates": []
+  },
+  {
+   "page": 912,
+   "label": "Voz de homem",
+   "text": "Jovem mestre Beom!!",
+   "candidates": []
+  },
+  {
+   "page": 913,
+   "label": "Voz de mulher",
+   "text": "Jovem mestre Beom, como você tem passado?",
+   "candidates": []
+  },
+  {
+   "page": 915,
+   "label": "Homem de azul de costas",
+   "text": "Estas pessoas...",
+   "candidates": []
+  },
+  {
+   "page": 915,
+   "label": "Homem de azul de costas",
+   "text": "Deixe-me apresentá-las a você.",
+   "candidates": []
+  },
+  {
+   "page": 917,
+   "label": "Velho de robe vermelho",
+   "text": "Não era ali que o líder da Sociedade queria exibir uma espada?",
+   "candidates": []
+  },
+  {
+   "page": 917,
+   "label": "Velho de robe vermelho",
+   "text": "Recusei a oferta na época, pois já tinha três espadas expostas...",
+   "candidates": []
+  },
+  {
+   "page": 921,
+   "label": "Homem de robe escuro",
+   "text": "Hmph! A audácia do Heavenly Grand Archive.",
+   "candidates": []
+  },
+  {
+   "page": 921,
+   "label": "Homem de robe escuro",
+   "text": "Você não deveria pelo menos agir abatido, ou algo assim?",
+   "candidates": []
+  },
+  {
+   "page": 921,
+   "label": "Homem de cabelo preto",
+   "text": "Você fez o clã Ximen se envolver nesses rumores impossíveis.",
+   "candidates": []
+  },
+  {
+   "page": 921,
+   "label": "Homem de cabelo preto",
+   "text": "Acha que é bem-vindo numa ocasião como esta?",
+   "candidates": []
+  },
+  {
+   "page": 924,
+   "label": "Homem apontando",
+   "text": "O quê?!",
+   "candidates": []
+  },
+  {
+   "page": 924,
+   "label": "Homem apontando",
+   "text": "C-cachorro?! Você acabou de...?!",
+   "candidates": []
+  },
+  {
+   "page": 926,
+   "label": "Visitante de robe verde",
+   "text": "Parece que todos já estão aqui.",
+   "candidates": []
+  },
+  {
+   "page": 927,
+   "label": "Figura de olhos fechados",
+   "text": "Permita-me cumprimentar o jovem mestre do clã Ximen.",
+   "candidates": []
+  },
+  {
+   "page": 927,
+   "label": "Mulher de cabelo castanho",
+   "text": "Há quanto tempo não nos vemos.",
+   "candidates": []
+  },
+  {
+   "page": 927,
+   "label": "Figura de robe roxo",
+   "text": "Mal posso esperar pelo banquete.",
+   "candidates": []
+  },
+  {
+   "page": 944,
+   "label": "Homem de coque",
+   "text": "Isso é... como o céu se sente...",
+   "candidates": [
+    "Sohan"
+   ]
+  },
+  {
+   "page": 951,
+   "label": "Homem de robe cinza-claro",
+   "text": "Pare, Beom!!!! O que você está fazendo?!?!",
+   "candidates": []
+  },
+  {
+   "page": 954,
+   "label": "Homem de robe azul-escuro",
+   "text": "Me perdoe, Sohan. Como Oong é o anfitrião, só cuidei dele mais de perto...",
+   "candidates": []
+  },
+  {
+   "page": 954,
+   "label": "Homem de robe azul-escuro",
+   "text": "Se for continuar assim...",
+   "candidates": []
+  },
+  {
+   "page": 955,
+   "label": "Homem de robe roxo",
+   "text": "Hahahaha!! Então esse era o seu plano, Sohan!",
+   "candidates": []
+  },
+  {
+   "page": 955,
+   "label": "Homem de robe roxo",
+   "text": "Eu levei um susto quando você começou a gritar!",
+   "candidates": []
+  },
+  {
+   "page": 962,
+   "label": "Homem de robe bege",
+   "text": "Permita que eu lhe mande o gerente do clã.",
+   "candidates": []
+  },
+  {
+   "page": 964,
+   "label": "Homem de robe bege",
+   "text": "Acabamos empurrando o problema para você, mas nem o gerente do clã vai aguentar o clã Ximen. Eu esperava que você nos desse apoio nesta oportunidade.",
+   "candidates": []
+  },
+  {
+   "page": 966,
+   "label": "Mulher de cabelo castanho preso",
+   "text": "...deveria cooperar assim.",
+   "candidates": []
+  },
+  {
+   "page": 966,
+   "label": "Mulher de cabelo castanho preso",
+   "text": "Pedir ajuda é a única coisa que esse seu cérebro consegue pensar?",
+   "candidates": []
+  }
+ ]
+}

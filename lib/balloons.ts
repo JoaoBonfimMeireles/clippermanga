@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { projectDir } from './store';
 import type { JobCtx } from './jobs';
+import { suspendable } from './pause';
 
 const toolDir = () => process.env.MANGA_BALOES_DIR || path.resolve(process.cwd(), '..', 'teste-limpeza');
 const python = () => path.join(toolDir(), '.venv', 'Scripts', 'python.exe');
@@ -41,7 +42,8 @@ export async function cleanPages(projectId: string, files: string[], ctx: JobCtx
   try {
     await new Promise<void>((resolve, reject) => {
       const script = path.join(process.cwd(), 'scripts', 'tampar_baloes.py');
-      const child = spawn(python(), ['-u', '-W', 'ignore', script, model(), list], { signal, timeout: 60 * 60_000, env: { ...process.env, PYTHONUTF8: '1' } });
+      const child = spawn(python(), ['-u', '-W', 'ignore', script, model(), list], { signal, env: { ...process.env, PYTHONUTF8: '1' } });
+      suspendable(child, { timeoutMs: 60 * 60_000 });
       let buf = '', err = '';
       child.stdout.on('data', (d: Buffer) => {
         const lines = (buf + d.toString('utf8')).split(/\r?\n/);

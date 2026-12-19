@@ -7,11 +7,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { getEnvValue, resolvePythonBinary, runProcess } from '@clipper/shared/server';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { audioDuration } from './media';
 import { omniBaseUrl } from './omniroute';
 import { DEFAULT_VOICE, VOICE_CHAIN, VOICES, type Voice } from './voices';
 import { recordVoiceUse } from './voice-usage';
+import { pauseGate } from './pause';
 
 export const VOICE_IS_STUB = false;
 
@@ -172,6 +173,7 @@ export function cachedSpeechFile(text: string, voice: string | undefined, cacheD
 export const isSpeechCached = (text: string, voice: string | undefined, cacheDir: string) => !!cachedSpeechFile(text, voice, cacheDir);
 
 export async function synthesizeSpeech(text: string, out: string, opts: { signal?: AbortSignal; voice?: string; cacheDir?: string; onNotice?: (m: string) => void } = {}): Promise<number> {
+  await pauseGate();
   const chosen = VOICES.find((x) => x.id === opts.voice) ?? VOICES.find((x) => x.id === DEFAULT_VOICE)!;
   const chain = [chosen, ...VOICE_CHAIN.map((id) => VOICES.find((x) => x.id === id)!).filter((x) => x && x !== chosen)];
   let lastErr: unknown;
@@ -184,6 +186,7 @@ export async function synthesizeSpeech(text: string, out: string, opts: { signal
       return (await audioDuration(out)) || estimateSpeechSeconds(text);
     }
     for (let paused = false, failures = 0; ; ) {
+      await pauseGate();
       try {
         await synthesizeWith(chosen, text, out, opts.signal);
         if (paused) opts.onNotice?.('Fish Audio voltou; continuando a narração');

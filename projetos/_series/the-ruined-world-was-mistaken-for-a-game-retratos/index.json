@@ -17,15 +17,13 @@
   "name": "Haebyul",
   "file": "haebyul.jpg",
   "score": 7,
-  "from": "748234fe-fa1e-4f81-94aa-148273264b7e",
-  "v": 2
+  "from": "748234fe-fa1e-4f81-94aa-148273264b7e"
  },
  "helbi": {
   "name": "Helbi",
   "file": "helbi.jpg",
   "score": 8,
-  "from": "748234fe-fa1e-4f81-94aa-148273264b7e",
-  "v": 2
+  "from": "748234fe-fa1e-4f81-94aa-148273264b7e"
  },
  "avo": {
   "name": "Avô",
@@ -54,5 +52,11 @@
   "score": 5.7,
   "from": "748234fe-fa1e-4f81-94aa-148273264b7e",
   "v": 2
+ },
+ "bardo": {
+  "name": "Bardo",
+  "file": "bardo.jpg",
+  "score": 7,
+  "from": "748234fe-fa1e-4f81-94aa-148273264b7e"
  }
 }

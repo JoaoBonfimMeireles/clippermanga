@@ -1,0 +1,1535 @@
+{
+ "sig": "ec72df994cc40a21",
+ "at": "2026-12-18T01:52:24.231Z",
+ "vagas": 250,
+ "changed": [
+  {
+   "page": 78,
+   "from": "Figura de sobretudo",
+   "to": "Seong-un",
+   "conf": 4
+  },
+  {
+   "page": 181,
+   "from": "Voz de homem",
+   "to": "Seong-un",
+   "conf": 4
+  },
+  {
+   "page": 204,
+   "from": "Ele",
+   "to": "Seong-un",
+   "conf": 4
+  },
+  {
+   "page": 389,
+   "from": "Ele",
+   "to": "Seong-un",
+   "conf": 4
+  },
+  {
+   "page": 481,
+   "from": "Ele",
+   "to": "Jio",
+   "conf": 5
+  },
+  {
+   "page": 481,
+   "from": "Ele",
+   "to": "Jio",
+   "conf": 5
+  },
+  {
+   "page": 481,
+   "from": "Ele",
+   "to": "Jio",
+   "conf": 5
+  },
+  {
+   "page": 481,
+   "from": "Ele",
+   "to": "Jio",
+   "conf": 5
+  },
+  {
+   "page": 492,
+   "from": "Voz de fora do quadro",
+   "to": "Seong-un",
+   "conf": 4
+  },
+  {
+   "page": 495,
+   "from": "Homem de sobretudo",
+   "to": "Jio",
+   "conf": 5
+  },
+  {
+   "page": 496,
+   "from": "Homem de sobretudo",
+   "to": "Jio",
+   "conf": 5
+  },
+  {
+   "page": 542,
+   "from": "Ele",
+   "to": "Seong-un",
+   "conf": 4
+  },
+  {
+   "page": 545,
+   "from": "Ele",
+   "to": "Jio",
+   "conf": 4
+  },
+  {
+   "page": 546,
+   "from": "Ele",
+   "to": "Seong-un",
+   "conf": 4
+  },
+  {
+   "page": 547,
+   "from": "Voz de homem",
+   "to": "Jio",
+   "conf": 4
+  },
+  {
+   "page": 658,
+   "from": "Voz de homem",
+   "to": "Seong-un",
+   "conf": 4
+  }
+ ],
+ "unsure": [
+  {
+   "page": 41,
+   "label": "Ele",
+   "text": "Não há nada de errado.",
+   "candidates": [
+    "Jio"
+   ]
+  },
+  {
+   "page": 50,
+   "label": "Ele",
+   "text": "Você viu o novo aviso oficial?",
+   "candidates": []
+  },
+  {
+   "page": 58,
+   "label": "Homem de cabelo claro",
+   "text": "Prefiro não ganhar e não trabalhar.",
+   "candidates": []
+  },
+  {
+   "page": 58,
+   "label": "Figura de cabelo laranja",
+   "text": "Preciso ir para casa passear com meu cachorro, Choco.",
+   "candidates": []
+  },
+  {
+   "page": 59,
+   "label": "Ele",
+   "text": "Então ele é basicamente um humano de Schrödinger...",
+   "candidates": []
+  },
+  {
+   "page": 59,
+   "label": "Ele",
+   "text": "E como o tumulto dos fantasmas foi ligado ao retrato do subsolo 5 da galeria...",
+   "candidates": []
+  },
+  {
+   "page": 62,
+   "label": "Ela",
+   "text": "Aquele retrato era responsabilidade do Seong-un, né?",
+   "candidates": []
+  },
+  {
+   "page": 62,
+   "label": "Ela",
+   "text": "Então devemos ficar bem, né? Estou com muito medo disso...",
+   "candidates": []
+  },
+  {
+   "page": 62,
+   "label": "Pessoa de cabelo verde-azulado",
+   "text": "Temos que cuidar dele nos dias em que o Seong-un estiver ocupado demais para vir.",
+   "candidates": []
+  },
+  {
+   "page": 65,
+   "label": "Homem de cabelo prateado",
+   "text": "Você realmente contratou a equipe perfeita.",
+   "candidates": []
+  },
+  {
+   "page": 65,
+   "label": "Homem de sobretudo",
+   "text": "Fico feliz que isso tenha sido resolvido sem conflito interno.",
+   "candidates": []
+  },
+  {
+   "page": 70,
+   "label": "Ele",
+   "text": "Quando a notícia correr, a história dele vai se espalhar num instante, não é?",
+   "candidates": []
+  },
+  {
+   "page": 70,
+   "label": "Homem de cabelo prateado",
+   "text": "Na verdade, acho que isso é o melhor.",
+   "candidates": []
+  },
+  {
+   "page": 83,
+   "label": "Mulher de cabelo laranja",
+   "text": "E o progresso pelas missões desse mundo para alcançar a 'assimilação', é assim que funciona?",
+   "candidates": []
+  },
+  {
+   "page": 94,
+   "label": "Ele",
+   "text": "Para impedir que humanos sejam esmagados pela presença dele...",
+   "candidates": []
+  },
+  {
+   "page": 94,
+   "label": "Ele",
+   "text": "Ele realmente cortou a própria presença antes de aparecer?!",
+   "candidates": []
+  },
+  {
+   "page": 94,
+   "label": "Ele",
+   "text": "Isso não é diferente de cortar os próprios membros e rastejar por aí.",
+   "candidates": []
+  },
+  {
+   "page": 96,
+   "label": "Figura de cabelo vermelho",
+   "text": "Rico!?",
+   "candidates": []
+  },
+  {
+   "page": 104,
+   "label": "Voz de homem",
+   "text": "Como esperado... mesmo escondendo a presença, ele ainda chama atenção.",
+   "candidates": []
+  },
+  {
+   "page": 105,
+   "label": "Voz de homem",
+   "text": "Vamos pegar aquele trem de superfície até o restaurante.",
+   "candidates": []
+  },
+  {
+   "page": 118,
+   "label": "Ele",
+   "text": "Isso é o que chamam de comida de rua...",
+   "candidates": [
+    "Jio"
+   ]
+  },
+  {
+   "page": 118,
+   "label": "Ele",
+   "text": "Se tivermos sorte, talvez achemos um pouco andando por aí.",
+   "candidates": [
+    "Jio"
+   ]
+  },
+  {
+   "page": 147,
+   "label": "Ele",
+   "text": "Por que sinto cheiro de mar aqui?",
+   "candidates": []
+  },
+  {
+   "page": 152,
+   "label": "Ele",
+   "text": "...você,",
+   "candidates": []
+  },
+  {
+   "page": 167,
+   "label": "Figura deitada",
+   "text": "É aterrorizante...",
+   "candidates": []
+  },
+  {
+   "page": 168,
+   "label": "Figura de manto",
+   "text": "Então essa é a vista do 45º andar.",
+   "candidates": []
+  },
+  {
+   "page": 183,
+   "label": "homem de terno roxo",
+   "text": "Que tipo de resposta de 'sim ou não' é essa...?",
+   "candidates": []
+  },
+  {
+   "page": 188,
+   "label": "homem de capuz",
+   "text": "Chegamos, hóspede.",
+   "candidates": []
+  },
+  {
+   "page": 189,
+   "label": "Ele",
+   "text": "Oh... é um restaurante magnífico.",
+   "candidates": []
+  },
+  {
+   "page": 190,
+   "label": "homem de capuz",
+   "text": "Masmorra estacionária...?",
+   "candidates": []
+  },
+  {
+   "page": 207,
+   "label": "Homem encapuzado",
+   "text": "Eu mal posso esperar.",
+   "candidates": []
+  },
+  {
+   "page": 211,
+   "label": "Voz de homem",
+   "text": "Volte sempre, caçadores~",
+   "candidates": []
+  },
+  {
+   "page": 211,
+   "label": "Figura de hanbok branco",
+   "text": "Combina com você, Jio.",
+   "candidates": []
+  },
+  {
+   "page": 212,
+   "label": "Mulher de hanbok rosa",
+   "text": "Quem eram as roupas deles, afinal?",
+   "candidates": []
+  },
+  {
+   "page": 212,
+   "label": "Homem de hanbok branco",
+   "text": "Deixa pra lá...",
+   "candidates": []
+  },
+  {
+   "page": 214,
+   "label": "Homem encapuzado",
+   "text": "...... (silêncio)",
+   "candidates": []
+  },
+  {
+   "page": 216,
+   "label": "Ele",
+   "text": "Como se chama isso?",
+   "candidates": []
+  },
+  {
+   "page": 217,
+   "label": "Homem de cabelo escuro",
+   "text": "...Achei que você saberia sobre esses tipos de entidades.",
+   "candidates": []
+  },
+  {
+   "page": 218,
+   "label": "Ele",
+   "text": "São contos de fadas. 'Histórias vivas'.",
+   "candidates": []
+  },
+  {
+   "page": 218,
+   "label": "Ele",
+   "text": "É a primeira vez que você os vê num lugar assim?",
+   "candidates": []
+  },
+  {
+   "page": 218,
+   "label": "Ele",
+   "text": "Para ser justo, não costuma-se ver 'Filhos da Fonte' em pontos turísticos.",
+   "candidates": []
+  },
+  {
+   "page": 219,
+   "label": "Ele",
+   "text": "Você quer dizer os 'Filhos da Fonte'?",
+   "candidates": []
+  },
+  {
+   "page": 219,
+   "label": "Ele",
+   "text": "Sim, pode explicar um pouco mais em detalhes?",
+   "candidates": []
+  },
+  {
+   "page": 224,
+   "label": "Chibi de cabelo claro",
+   "text": "Sim. Quem consegue ver essas coisas é raro.",
+   "candidates": []
+  },
+  {
+   "page": 227,
+   "label": "Homem de chapéu escuro",
+   "text": "...Acho que o mesmo vale para mim.",
+   "candidates": []
+  },
+  {
+   "page": 228,
+   "label": "Homem de gravata borboleta",
+   "text": "Acho que sim.",
+   "candidates": []
+  },
+  {
+   "page": 228,
+   "label": "Homem de cabelo azul-claro",
+   "text": "Acho que esse cara acabou de me tratar como um monstro de novo?",
+   "candidates": []
+  },
+  {
+   "page": 231,
+   "label": "Homem de robe branco",
+   "text": "Olha só. Estão arrastando ele para longe.",
+   "candidates": []
+  },
+  {
+   "page": 232,
+   "label": "Ele",
+   "text": "Ele só parece um bom rapaz que foi perseguido, então por quê...?",
+   "candidates": [
+    "Jio"
+   ]
+  },
+  {
+   "page": 234,
+   "label": "Homem de luvas brancas",
+   "text": "É certo que alguém tão perigoso fique andando livremente?",
+   "candidates": []
+  },
+  {
+   "page": 239,
+   "label": "Figura de cabelo claro",
+   "text": "...Certo. Já está na hora de a Terra ser condenada mais uma vez.",
+   "candidates": []
+  },
+  {
+   "page": 239,
+   "label": "Ele",
+   "text": "O que eu deveria escrever no meu relatório sobre isso?",
+   "candidates": []
+  },
+  {
+   "page": 242,
+   "label": "Figura de roupa clara",
+   "text": "Já vai embora? Tudo bem, se é isso que você quer.",
+   "candidates": []
+  },
+  {
+   "page": 243,
+   "label": "Ele",
+   "text": "Antes de irmos, vou comprar mais três copos de tteokbokki!",
+   "candidates": []
+  },
+  {
+   "page": 243,
+   "label": "Ele",
+   "text": "Você realmente gosta de comer, né...",
+   "candidates": []
+  },
+  {
+   "page": 245,
+   "label": "Homem de boné",
+   "text": "Aquele maldito de antes, que diabo ele era?",
+   "candidates": []
+  },
+  {
+   "page": 247,
+   "label": "Homem de cabelo azulado",
+   "text": "Caramba, isso é definitivamente estranho. Ele é um despertado, com certeza!!",
+   "candidates": []
+  },
+  {
+   "page": 249,
+   "label": "Homem de óculos",
+   "text": "O evento do Culto do Sol está chegando logo...",
+   "candidates": []
+  },
+  {
+   "page": 249,
+   "label": "Homem de óculos",
+   "text": "É uma etapa que preparei subindo até o posto de sacerdote.",
+   "candidates": []
+  },
+  {
+   "page": 249,
+   "label": "Homem de óculos",
+   "text": "Seria um problema se aquele desgraçado percebesse algo e denunciasse ao culto.",
+   "candidates": []
+  },
+  {
+   "page": 253,
+   "label": "Homem de presas",
+   "text": "Então ele mandou isso para me espionar?",
+   "candidates": []
+  },
+  {
+   "page": 254,
+   "label": "Homem de óculos escuros",
+   "text": "Erro comum de caçadores novatos.",
+   "candidates": []
+  },
+  {
+   "page": 254,
+   "label": "Homem de óculos escuros",
+   "text": "Vou pegar isso e rastrear até ele!",
+   "candidates": []
+  },
+  {
+   "page": 272,
+   "label": "Homem de chapéu",
+   "text": "Desde que eu não as provoque, vou ficar bem.",
+   "candidates": []
+  },
+  {
+   "page": 272,
+   "label": "Homem de chapéu",
+   "text": "Só preciso continuar fingindo que não as vejo.",
+   "candidates": []
+  },
+  {
+   "page": 274,
+   "label": "Homem mascarado",
+   "text": "Então você estava aqui.",
+   "candidates": []
+  },
+  {
+   "page": 285,
+   "label": "Homem de chapéu",
+   "text": "Mesmo assim, ele emana a mesma sensação assustadora daquelas coisas...?",
+   "candidates": []
+  },
+  {
+   "page": 287,
+   "label": "Homem de chapéu",
+   "text": "Aqui está seu saco de bungeoppang.",
+   "candidates": []
+  },
+  {
+   "page": 291,
+   "label": "Homem de cabelo bagunçado",
+   "text": "Eu... eu sobrevivi...!!",
+   "candidates": []
+  },
+  {
+   "page": 301,
+   "label": "Figura chibi de cabelo claro",
+   "text": "Não te vejo por aí faz tempo, você deve ter se mudado para cá.",
+   "candidates": []
+  },
+  {
+   "page": 305,
+   "label": "Ele",
+   "text": "Encontrei ele logo.",
+   "candidates": [
+    "Eun-hyuk"
+   ]
+  },
+  {
+   "page": 305,
+   "label": "Ele",
+   "text": "Não é isso que importa...",
+   "candidates": [
+    "Eun-hyuk"
+   ]
+  },
+  {
+   "page": 305,
+   "label": "Ele",
+   "text": "Eu sabia! Ele precisa de um caçador rank 1 para ser contido, não é?!",
+   "candidates": [
+    "Eun-hyuk"
+   ]
+  },
+  {
+   "page": 307,
+   "label": "Ele",
+   "text": "Bem...! Depois que ele comprou o bungeoppang...",
+   "candidates": []
+  },
+  {
+   "page": 307,
+   "label": "Ele",
+   "text": "O 'pássaro' que ele chama de Honey de repente ficou enorme...",
+   "candidates": []
+  },
+  {
+   "page": 307,
+   "label": "Ele",
+   "text": "E mordeu minha cabeça... duas vezes.",
+   "candidates": []
+  },
+  {
+   "page": 310,
+   "label": "Garoto de cabelo prateado",
+   "text": "Filho???",
+   "candidates": []
+  },
+  {
+   "page": 311,
+   "label": "Ele",
+   "text": "Médico???",
+   "candidates": []
+  },
+  {
+   "page": 313,
+   "label": "Ele",
+   "text": "Nunca imaginei que ele fosse médico...?",
+   "candidates": []
+  },
+  {
+   "page": 321,
+   "label": "Mulher de cabelo azul",
+   "text": "Eu planejava arruinar o Festival do Sol.",
+   "candidates": []
+  },
+  {
+   "page": 322,
+   "label": "Mulher de cabelo azul",
+   "text": "'Iser', a única galáxia ao meu lado.",
+   "candidates": []
+  },
+  {
+   "page": 322,
+   "label": "Mulher de cabelo azul",
+   "text": "Parece que vou ter que contar com você.",
+   "candidates": []
+  },
+  {
+   "page": 324,
+   "label": "Criatura",
+   "text": "Não fique tão tenso.",
+   "candidates": []
+  },
+  {
+   "page": 324,
+   "label": "Criatura",
+   "text": "Estamos todos aqui para nos divertir.",
+   "candidates": []
+  },
+  {
+   "page": 328,
+   "label": "Ele",
+   "text": "Purificação.",
+   "candidates": []
+  },
+  {
+   "page": 329,
+   "label": "Figura loira",
+   "text": "Será que um dia vou descobrir a verdadeira identidade de Jio?",
+   "candidates": []
+  },
+  {
+   "page": 330,
+   "label": "Figura de capuz",
+   "text": "Nesse caso, um não-crente seria um monstro.",
+   "candidates": []
+  },
+  {
+   "page": 332,
+   "label": "Garoto",
+   "text": "Hum... você parece um fiel bem devoto,",
+   "candidates": []
+  },
+  {
+   "page": 333,
+   "label": "Figura de cabelo claro",
+   "text": "Já é hora da cerimônia de iniciação do Templo do Sol?",
+   "candidates": []
+  },
+  {
+   "page": 333,
+   "label": "Figura de capuz",
+   "text": "Sim. A maioria a realiza no meio do inverno.",
+   "candidates": []
+  },
+  {
+   "page": 338,
+   "label": "Ele",
+   "text": "...Nada aconteceu de fato ao amanhecer, certo?",
+   "candidates": []
+  },
+  {
+   "page": 339,
+   "label": "Ele",
+   "text": "Mas será que essa 'inocência', definida por um ser da fonte, corresponde à definição humana...",
+   "candidates": [
+    "Seong-un"
+   ]
+  },
+  {
+   "page": 340,
+   "label": "Figura de luva",
+   "text": "Você vai voltar ao retrato hoje?",
+   "candidates": []
+  },
+  {
+   "page": 360,
+   "label": "Figura escura",
+   "text": "Peço desculpas. Demorei um pouco para conhecer o mundo exterior.",
+   "candidates": []
+  },
+  {
+   "page": 369,
+   "label": "Voz de mulher",
+   "text": "Por favor, aproveite sua refeição, pai.",
+   "candidates": []
+  },
+  {
+   "page": 380,
+   "label": "Ele",
+   "text": "Uma entidade não identificada da fonte voltou em paz, sem grandes incidentes!",
+   "candidates": []
+  },
+  {
+   "page": 380,
+   "label": "Ele",
+   "text": "Ouvi dizer que ele até revelou uma persona completamente diferente!!",
+   "candidates": []
+  },
+  {
+   "page": 396,
+   "label": "Voz de homem",
+   "text": "Você realmente não quer me mostrar? Que fofo.",
+   "candidates": []
+  },
+  {
+   "page": 397,
+   "label": "Voz de homem",
+   "text": "Me chama quando terminar de pegá-los.",
+   "candidates": []
+  },
+  {
+   "page": 398,
+   "label": "Ele",
+   "text": "...Jio de Ji-O.",
+   "candidates": []
+  },
+  {
+   "page": 406,
+   "label": "Ele",
+   "text": "Não te disse que prender tal conceito a uma 'história viva' já é perigoso em si?",
+   "candidates": []
+  },
+  {
+   "page": 416,
+   "label": "Voz de homem",
+   "text": "Excelente. Por acaso cultivei uma pequena horta; então usamos isso na nossa próxima refeição?",
+   "candidates": []
+  },
+  {
+   "page": 416,
+   "label": "Figura de costas",
+   "text": "Você está preparando a identidade de caçador para ser emitida para Jio?",
+   "candidates": []
+  },
+  {
+   "page": 420,
+   "label": "Figura de costas",
+   "text": "Nossa... que diabos... é isso...?",
+   "candidates": []
+  },
+  {
+   "page": 447,
+   "label": "Homem de cachecol vermelho",
+   "text": "Os ônibus pararam, então vou ter que dormir na rua, e ainda está nevando pra caramba...!!",
+   "candidates": []
+  },
+  {
+   "page": 447,
+   "label": "Homem de cachecol vermelho",
+   "text": "Que droga...!!",
+   "candidates": []
+  },
+  {
+   "page": 459,
+   "label": "Figura de olhos vermelhos",
+   "text": "Aquele quadro que eu vi no outro beco antes...?",
+   "candidates": []
+  },
+  {
+   "page": 472,
+   "label": "Figura fora do quadro",
+   "text": "Não, espera um instante.",
+   "candidates": []
+  },
+  {
+   "page": 487,
+   "label": "Homem de cabelo prateado",
+   "text": "...Não há sinais de arrombamento?",
+   "candidates": []
+  },
+  {
+   "page": 487,
+   "label": "Homem de cabelo prateado",
+   "text": "A menos que alguém seja caçador classe S, a segurança daqui é tão completa que nenhum método comum consegue invadir.",
+   "candidates": []
+  },
+  {
+   "page": 501,
+   "label": "Voz de homem",
+   "text": "'Segundo as regras do retrato'?",
+   "candidates": []
+  },
+  {
+   "page": 519,
+   "label": "Ele",
+   "text": "Estamos sem uma pedra de retorno.",
+   "candidates": []
+  },
+  {
+   "page": 519,
+   "label": "Figura de jaqueta clara",
+   "text": "Desculpem por isso.",
+   "candidates": []
+  },
+  {
+   "page": 531,
+   "label": "Ele",
+   "text": "Com cuidado, com cuidado...",
+   "candidates": []
+  },
+  {
+   "page": 544,
+   "label": "Figura de roupa vermelha",
+   "text": "Por favor, aceite isto como presente de gratidão.",
+   "candidates": []
+  },
+  {
+   "page": 547,
+   "label": "Homem de cabelo azulado",
+   "text": "Esse cara é meu avô ou algo assim?",
+   "candidates": []
+  },
+  {
+   "page": 547,
+   "label": "Homem de cabelo azulado",
+   "text": "S-se você está dizendo...",
+   "candidates": []
+  },
+  {
+   "page": 548,
+   "label": "Voz de homem",
+   "text": "Vamos engordar o Seong-un aos poucos.",
+   "candidates": []
+  },
+  {
+   "page": 548,
+   "label": "Voz de homem",
+   "text": "Mas, por enquanto, vamos direto para a masmorra recomendada?",
+   "candidates": []
+  },
+  {
+   "page": 571,
+   "label": "Ele",
+   "text": "É um prazer conhecê-la, senhorita Yi-sol Ara.",
+   "candidates": []
+  },
+  {
+   "page": 571,
+   "label": "Ele",
+   "text": "Gostaria de conversar comigo?",
+   "candidates": []
+  },
+  {
+   "page": 571,
+   "label": "Ele",
+   "text": "Não vou machucar você...",
+   "candidates": []
+  },
+  {
+   "page": 576,
+   "label": "Homem de olhar cerrado",
+   "text": "Estou indo embora...",
+   "candidates": []
+  },
+  {
+   "page": 584,
+   "label": "Voz de homem",
+   "text": "Você é jovem, Ah-ra.",
+   "candidates": [
+    "Jio"
+   ]
+  },
+  {
+   "page": 584,
+   "label": "Voz de homem",
+   "text": "Este lugar é escuro e não há nada para comer.",
+   "candidates": [
+    "Jio"
+   ]
+  },
+  {
+   "page": 605,
+   "label": "Garota de camisa escura",
+   "text": "Sim...!! A caçadora Yi-sol Ah-ra está bem aqui!",
+   "candidates": []
+  },
+  {
+   "page": 606,
+   "label": "Mulher de cabelo claro",
+   "text": "Sim, senhor! Já estou indo.",
+   "candidates": []
+  },
+  {
+   "page": 613,
+   "label": "Figura de cabeça de batata",
+   "text": "Me alegra ver você aproveitando tanto.",
+   "candidates": []
+  },
+  {
+   "page": 613,
+   "label": "Figura de cabeça de batata",
+   "text": "Olha como ela come.",
+   "candidates": []
+  },
+  {
+   "page": 613,
+   "label": "Figura de cabeça de batata",
+   "text": "Espero que ela engorde uns 8 kg antes de ir embora.",
+   "candidates": []
+  },
+  {
+   "page": 613,
+   "label": "Figura de cabeça de batata",
+   "text": "O caldo de ossos misturado ao arroz que você está comendo tem efeito de curar lesões ósseas.",
+   "candidates": []
+  },
+  {
+   "page": 616,
+   "label": "Criatura de crânio",
+   "text": "Como meus ossos se recompõem só por comer algumas colheradas de arroz...?!",
+   "candidates": []
+  },
+  {
+   "page": 616,
+   "label": "Ele",
+   "text": "É surpreendente que uma poção de recuperação de alto nível venha na forma de caldo de ossos, mas usá-la para cozinhar arroz coreano...",
+   "candidates": []
+  },
+  {
+   "page": 621,
+   "label": "Figura de cabelo azulado",
+   "text": "O que diabos ele me deu? Aquele cara, Jio.",
+   "candidates": []
+  },
+  {
+   "page": 625,
+   "label": "Ele",
+   "text": "Não posso acompanhá-la porque não conheço a geografia de Seul.",
+   "candidates": []
+  },
+  {
+   "page": 628,
+   "label": "Rapaz de cabelo escuro",
+   "text": "H-hê, oi!!",
+   "candidates": []
+  },
+  {
+   "page": 636,
+   "label": "Ele",
+   "text": "Você sabe alguma coisa sobre a nossa guilda?",
+   "candidates": [
+    "Bisabeol"
+   ]
+  },
+  {
+   "page": 636,
+   "label": "Ela",
+   "text": "Ah, não... Ele acabou de explicar que ia pedir um favor a um 'amigo'...",
+   "candidates": [
+    "Ah-ra"
+   ]
+  },
+  {
+   "page": 636,
+   "label": "Ele",
+   "text": "Entendo. Acho que devo me apresentar antes da entrevista.",
+   "candidates": [
+    "Bisabeol"
+   ]
+  },
+  {
+   "page": 642,
+   "label": "Ele",
+   "text": "O que eu fiz, afinal?",
+   "candidates": []
+  },
+  {
+   "page": 642,
+   "label": "Ele",
+   "text": "As câmeras captaram uma cena muito interessante, então vim dar uma olhada~",
+   "candidates": []
+  },
+  {
+   "page": 643,
+   "label": "Ele",
+   "text": "...(desmaia)",
+   "candidates": []
+  },
+  {
+   "page": 644,
+   "label": "Ele",
+   "text": "Certo. Qual é o seu nome, caçador?",
+   "candidates": []
+  },
+  {
+   "page": 646,
+   "label": "Ele",
+   "text": "Estou simplesmente maravilhado.",
+   "candidates": []
+  },
+  {
+   "page": 649,
+   "label": "Ele",
+   "text": "Você vai cooperar, certo?",
+   "candidates": []
+  },
+  {
+   "page": 657,
+   "label": "Ele",
+   "text": "Pelo transtorno que você sofreu por causa disso, caçadora Yi-sol Ah-ra, nossa guilda vai oferecer uma compensação.",
+   "candidates": []
+  },
+  {
+   "page": 657,
+   "label": "Caçador de cabelo preto",
+   "text": "Então é só aceitar isso e calar a boca?",
+   "candidates": []
+  },
+  {
+   "page": 657,
+   "label": "Caçador de cabelo preto",
+   "text": "É um mundo onde um F-rank como eu não tem voz. É isso?",
+   "candidates": []
+  },
+  {
+   "page": 664,
+   "label": "Homem de camisa azul",
+   "text": "Ah, você voltou.",
+   "candidates": []
+  },
+  {
+   "page": 664,
+   "label": "Menino",
+   "text": "Chegou a irmã~!",
+   "candidates": []
+  },
+  {
+   "page": 667,
+   "label": "Homem de camisa verde",
+   "text": "Hã? O quê? Por quê?",
+   "candidates": []
+  },
+  {
+   "page": 668,
+   "label": "Voz de mulher",
+   "text": "Usei o dinheiro que você mandou para fazer um banquete enorme. Por que está mudando de assunto?",
+   "candidates": []
+  },
+  {
+   "page": 668,
+   "label": "Voz de homem",
+   "text": "Ah? Ele está escondendo isso?",
+   "candidates": []
+  },
+  {
+   "page": 669,
+   "label": "Ele",
+   "text": "Desculpe por ter tentado ignorar isso. Vamos sentar e conversar com calma, sem mentir.",
+   "candidates": []
+  },
+  {
+   "page": 671,
+   "label": "Figura de preto de costas",
+   "text": "Também não pretendia dizer nada até ver aquela joia.",
+   "candidates": []
+  },
+  {
+   "page": 671,
+   "label": "Figura de preto de costas",
+   "text": "Nosso caçula despertou como sacerdote, mas não sabemos quando será escolhido, e você é só um civil comum. Que tipo de risco você quer correr?",
+   "candidates": []
+  },
+  {
+   "page": 671,
+   "label": "Homem de camiseta clara",
+   "text": "A guilda dos Colecionadores também queria que mantivéssemos isso em segredo o máximo possível...",
+   "candidates": []
+  },
+  {
+   "page": 673,
+   "label": "Homem de cabelo escuro",
+   "text": "recebi também uma joia como presente de retorno do retrato de Jio.",
+   "candidates": []
+  },
+  {
+   "page": 673,
+   "label": "Voz de homem",
+   "text": "examinamos a joia com todo cuidado na Colecionador, mas ela não é diferente de uma joia comum da Terra; só é um pouco mais dura.",
+   "candidates": []
+  },
+  {
+   "page": 676,
+   "label": "Sentado de cabelo claro",
+   "text": "eu... eu não tenho uma... A joia do Jio... eu nem conversei com ele...",
+   "candidates": []
+  },
+  {
+   "page": 677,
+   "label": "Voz de homem",
+   "text": "monstros são rígidos com as regras, então quem sabe o que acontece se transferirmos sem permissão....",
+   "candidates": []
+  },
+  {
+   "page": 677,
+   "label": "Voz de homem",
+   "text": "nós, da Colecionador, ainda não sabemos muito sobre o retrato de Jio também.",
+   "candidates": []
+  },
+  {
+   "page": 678,
+   "label": "Voz de homem",
+   "text": "Já que você recebeu a boa vontade de Jio, pode voltar a encontrar o retrato dele, caçadora Yi-sol Ah-ra.",
+   "candidates": []
+  },
+  {
+   "page": 678,
+   "label": "Voz de homem",
+   "text": "Então também vou informar as precauções que compartilhamos internamente.",
+   "candidates": []
+  },
+  {
+   "page": 681,
+   "label": "Voz de homem",
+   "text": "Dizem que o líder da guilda organizou essas regras.",
+   "candidates": []
+  },
+  {
+   "page": 681,
+   "label": "Voz de homem",
+   "text": "As abaixo são sobre os presentes de retorno que o curador anotou.",
+   "candidates": []
+  },
+  {
+   "page": 682,
+   "label": "Homem de camisa branca",
+   "text": "'Presente de retorno'...",
+   "candidates": []
+  },
+  {
+   "page": 682,
+   "label": "Homem de camisa branca",
+   "text": "Se você esbarrar de novo no 'retrato de Jio', uma conversa simples deve bastar...",
+   "candidates": []
+  },
+  {
+   "page": 689,
+   "label": "Homem de roupa escura",
+   "text": "Um passo errado e seu irmão e sua irmã podem ser levados pela guilda para virar cobaias só por darem um cachecol.",
+   "candidates": []
+  },
+  {
+   "page": 690,
+   "label": "Homem de camisa branca",
+   "text": "Bom menino. Diferente da irmã que deu o cachecol que nosso caçula tricotou para uma desconhecida.",
+   "candidates": []
+  },
+  {
+   "page": 690,
+   "label": "Homem de cabelo preto bagunçado",
+   "text": "Tá de brincadeira comigo? De quem é o dinheiro que paga essa comida agora?",
+   "candidates": []
+  },
+  {
+   "page": 690,
+   "label": "Homem de cabelo preto bagunçado",
+   "text": "Então por que você não ficou de papo com eles enquanto fazia isso?",
+   "candidates": []
+  },
+  {
+   "page": 691,
+   "label": "Ele",
+   "text": "Que merda você tá falando? Quer brigar, irmão idiota?!",
+   "candidates": []
+  },
+  {
+   "page": 692,
+   "label": "Homem de cabelo castanho comprido",
+   "text": "Argh, sério!!!",
+   "candidates": []
+  },
+  {
+   "page": 692,
+   "label": "Homem de cabelo castanho comprido",
+   "text": "Vou comer todo o arroz desta casa!",
+   "candidates": []
+  },
+  {
+   "page": 694,
+   "label": "Menino de camiseta amarela",
+   "text": "É delicioso!",
+   "candidates": []
+  },
+  {
+   "page": 701,
+   "label": "Homem de boné",
+   "text": "Ah, olá...!",
+   "candidates": []
+  },
+  {
+   "page": 701,
+   "label": "Homem de boné",
+   "text": "Fui eu que os convidei, mas não esperava que nos encontrássemos assim...!",
+   "candidates": []
+  },
+  {
+   "page": 703,
+   "label": "Ele",
+   "text": "É isso mesmo?",
+   "candidates": []
+  },
+  {
+   "page": 704,
+   "label": "Ele",
+   "text": "Ah, sim. Isso mesmo.",
+   "candidates": []
+  },
+  {
+   "page": 704,
+   "label": "Homem de touca cinza",
+   "text": "Hoje faremos uma palestra para explicar as características da profissão de sacerdote e a formação envolvida.",
+   "candidates": []
+  },
+  {
+   "page": 705,
+   "label": "Voz de fora do quadro",
+   "text": "Seria difícil para crianças que ainda não sabem nada passar pela cerimônia principal.",
+   "candidates": []
+  },
+  {
+   "page": 709,
+   "label": "homem de boné cinza",
+   "text": "...Bem, se um sacerdote não é escolhido por um deus, não consegue fazer muito trabalho ativo.",
+   "candidates": []
+  },
+  {
+   "page": 709,
+   "label": "homem de boné cinza",
+   "text": "Se houver alguma grande oportunidade, é a cerimônia de entrada inicial,",
+   "candidates": []
+  },
+  {
+   "page": 709,
+   "label": "homem de boné cinza",
+   "text": "E, fora isso, as chances sobem um pouco quando se adquire uma oportunidade milagrosa numa masmorra, ou quando se prova a capacidade como sacerdote...?",
+   "candidates": []
+  },
+  {
+   "page": 710,
+   "label": "Menino",
+   "text": "Isso está delicioso~.",
+   "candidates": []
+  },
+  {
+   "page": 711,
+   "label": "Menino",
+   "text": "Obrigado! O embrulho que você fez para mim está muito bom!",
+   "candidates": []
+  },
+  {
+   "page": 712,
+   "label": "Ele",
+   "text": "O que diabos eu faço com a sociabilidade sem precedentes do mais novo...??",
+   "candidates": []
+  },
+  {
+   "page": 712,
+   "label": "Ele",
+   "text": "Você costuma gostar de crianças? Aquele monstro?!",
+   "candidates": []
+  },
+  {
+   "page": 712,
+   "label": "Ele",
+   "text": "Eu também não sei...",
+   "candidates": []
+  },
+  {
+   "page": 713,
+   "label": "Menino",
+   "text": "Que deus o irmão mais velho serve?",
+   "candidates": []
+  },
+  {
+   "page": 714,
+   "label": "Menino",
+   "text": "Um deus?",
+   "candidates": []
+  },
+  {
+   "page": 715,
+   "label": "Homem de cabelo branco",
+   "text": "Você está dizendo que consegue sentir o poder sagrado de outra pessoa?",
+   "candidates": []
+  },
+  {
+   "page": 715,
+   "label": "Homem de cabelo branco",
+   "text": "Não é isso, mas é raro um sacerdote perceber o poder sagrado de outra pessoa.",
+   "candidates": []
+  },
+  {
+   "page": 717,
+   "label": "Homem de cabelo branco",
+   "text": "É parecido. Dizem que até os deuses brigam por território.",
+   "candidates": []
+  },
+  {
+   "page": 717,
+   "label": "Homem de cabelo branco",
+   "text": "Quanto mais fiéis, maior a influência, mais fácil operar e outras coisas...",
+   "candidates": []
+  },
+  {
+   "page": 718,
+   "label": "Homem de cabelo branco",
+   "text": "Talento bom sempre é cobiçado por qualquer deus. Se as coisas correrem bem, ele pode receber a escolha de um deus nesta cerimônia de entrada.",
+   "candidates": []
+  },
+  {
+   "page": 724,
+   "label": "Ele",
+   "text": "Não é meio sacrilégio os colecionadores nos apresentarem isso como 'monstro'...?",
+   "candidates": []
+  },
+  {
+   "page": 725,
+   "label": "Menino",
+   "text": "Uau! Dá para ter poder sagrado mesmo sem servir a um deus?!",
+   "candidates": []
+  },
+  {
+   "page": 725,
+   "label": "Figura de cabelo azul",
+   "text": "Não, essa pessoa(?) é só esquisita.",
+   "candidates": []
+  },
+  {
+   "page": 726,
+   "label": "Menino",
+   "text": "Ah? Qual deus é?",
+   "candidates": []
+  },
+  {
+   "page": 729,
+   "label": "Ele",
+   "text": "Parece totalmente surreal...",
+   "candidates": []
+  },
+  {
+   "page": 730,
+   "label": "Ele",
+   "text": "Eu quero ir para casa, cara...",
+   "candidates": []
+  },
+  {
+   "page": 730,
+   "label": "Menino",
+   "text": "Quer que eu apresente você a um deus do Sol que eu conheço?",
+   "candidates": []
+  },
+  {
+   "page": 730,
+   "label": "Homem de cabelo claro",
+   "text": "Jio, ux. (trecho incompleto)",
+   "candidates": []
+  },
+  {
+   "page": 732,
+   "label": "Ele",
+   "text": "Então temos que supor que é algo que você só sente se eles mesmos mostrarem a você.",
+   "candidates": []
+  },
+  {
+   "page": 733,
+   "label": "Ele",
+   "text": "É instável demais para concluir que ele é um 'deus'...",
+   "candidates": []
+  },
+  {
+   "page": 733,
+   "label": "Ele",
+   "text": "Divindade é só uma das muitas características que Jio possui.",
+   "candidates": []
+  },
+  {
+   "page": 747,
+   "label": "homem de terno",
+   "text": "um deus é uma existência singular e única; não deveria sentir solidão.",
+   "candidates": []
+  },
+  {
+   "page": 747,
+   "label": "homem de terno",
+   "text": "Jio fez o deus sentir essa emoção ao interagir com ele...?",
+   "candidates": []
+  },
+  {
+   "page": 754,
+   "label": "Ele",
+   "text": "Estamos ferrados?",
+   "candidates": []
+  },
+  {
+   "page": 763,
+   "label": "Ele",
+   "text": "Quem diria que eu encontraria um deus disfarçado de humano, misturado à multidão num lugar assim...",
+   "candidates": []
+  },
+  {
+   "page": 764,
+   "label": "Ele",
+   "text": "Não é como se a própria deusa tivesse descido.",
+   "candidates": []
+  },
+  {
+   "page": 764,
+   "label": "Ele",
+   "text": "Então entendo por que as pessoas não perceberam, mas...",
+   "candidates": []
+  },
+  {
+   "page": 770,
+   "label": "Sacerdote de manto branco",
+   "text": "Seja o que vier e faça o que fizer, só preciso cumprir meus deveres como sacerdote, e pronto.",
+   "candidates": []
+  },
+  {
+   "page": 771,
+   "label": "Mulher de jaqueta bege",
+   "text": "Entendeu? Se for pesado demais, é só dar no pé daí.",
+   "candidates": []
+  },
+  {
+   "page": 772,
+   "label": "Homem de boné",
+   "text": "O que você está falando...? Por que já está matando o espírito da criança?!",
+   "candidates": []
+  },
+  {
+   "page": 772,
+   "label": "Homem de cabelo escuro",
+   "text": "Ah, por que não?! Em vez de se apegar a algo que não vai funcionar, você deveria descobrir no que é bom.",
+   "candidates": []
+  },
+  {
+   "page": 772,
+   "label": "Homem de cabelo escuro",
+   "text": "Isso é verdade. Se você realmente sente que não é isso, pode simplesmente sair.",
+   "candidates": []
+  },
+  {
+   "page": 773,
+   "label": "Menino",
+   "text": "Sim! Mas vou virar um sacerdote superforte e chefe da família, então tudo bem!",
+   "candidates": []
+  },
+  {
+   "page": 773,
+   "label": "Homem de boné",
+   "text": "O chefe da casa sou eu.",
+   "candidates": []
+  },
+  {
+   "page": 773,
+   "label": "Menino",
+   "text": "Então eu vou ser o pilar desta família!",
+   "candidates": []
+  },
+  {
+   "page": 774,
+   "label": "Homem de boné",
+   "text": "O pilar também sou eu.",
+   "candidates": []
+  },
+  {
+   "page": 774,
+   "label": "Menino",
+   "text": "Mano! Eu vou me sair muito bem!",
+   "candidates": []
+  },
+  {
+   "page": 774,
+   "label": "Ele",
+   "text": "Acho que sim também.",
+   "candidates": []
+  },
+  {
+   "page": 777,
+   "label": "Figura de capuz",
+   "text": "Se é isso que você deseja, posso te abraçar quanto quiser.",
+   "candidates": []
+  },
+  {
+   "page": 778,
+   "label": "Figura de capuz",
+   "text": "Faz muito tempo que não abraço uma criança tão pequena quanto o aluno Yi-sol.",
+   "candidates": []
+  },
+  {
+   "page": 779,
+   "label": "Figura de capuz",
+   "text": "O aluno Yi-sol logo vai se tornar um adulto admirável.",
+   "candidates": []
+  },
+  {
+   "page": 787,
+   "label": "Menino de cabelo azul",
+   "text": "...Igual a mim?",
+   "candidates": []
+  },
+  {
+   "page": 790,
+   "label": "Menino de cabelo azul",
+   "text": "Sim, acho que sim. Ele parece uma pessoa muito devota.",
+   "candidates": []
+  },
+  {
+   "page": 792,
+   "label": "Ele",
+   "text": "...As pessoas ao seu lado são sua família?",
+   "candidates": []
+  },
+  {
+   "page": 792,
+   "label": "Homem de boné",
+   "text": "Isso mesmo! Como você soube?",
+   "candidates": []
+  },
+  {
+   "page": 793,
+   "label": "Voz de adulto",
+   "text": "Vocês se parecem muito, dá para ver de cara que são da mesma família.",
+   "candidates": []
+  },
+  {
+   "page": 808,
+   "label": "Voz de mulher",
+   "text": "...você teve um bom sonho.",
+   "candidates": []
+  }
+ ]
+}

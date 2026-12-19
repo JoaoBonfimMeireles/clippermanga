@@ -1,0 +1,58 @@
+{
+ "jinhyuk": {
+  "name": "Jin-hyuk",
+  "file": "jinhyuk.jpg",
+  "score": 8,
+  "from": "fdf69341-152a-4f49-9cf9-b9aed1fa9937",
+  "v": 2
+ },
+ "soojeong": {
+  "name": "Soo-jeong",
+  "file": "soojeong.jpg",
+  "score": 8,
+  "from": "fdf69341-152a-4f49-9cf9-b9aed1fa9937",
+  "v": 2
+ },
+ "kwangyeon": {
+  "name": "Kwang-yeon",
+  "file": "kwangyeon.jpg",
+  "score": 8,
+  "from": "fdf69341-152a-4f49-9cf9-b9aed1fa9937",
+  "v": 2
+ },
+ "yuyoung": {
+  "name": "Yu-young",
+  "file": "yuyoung.jpg",
+  "score": 7,
+  "from": "fdf69341-152a-4f49-9cf9-b9aed1fa9937",
+  "v": 2
+ },
+ "janggoon": {
+  "name": "Janggoon",
+  "file": "janggoon.jpg",
+  "score": 5,
+  "from": "fdf69341-152a-4f49-9cf9-b9aed1fa9937",
+  "v": 2
+ },
+ "gijun": {
+  "name": "Gijun",
+  "file": "gijun.jpg",
+  "score": 8,
+  "from": "fdf69341-152a-4f49-9cf9-b9aed1fa9937",
+  "v": 2
+ },
+ "mikyung": {
+  "name": "Mikyung",
+  "file": "mikyung.jpg",
+  "score": 8,
+  "from": "fdf69341-152a-4f49-9cf9-b9aed1fa9937",
+  "v": 2
+ },
+ "yujin": {
+  "name": "Yu-jin",
+  "file": "yujin.jpg",
+  "score": 5,
+  "from": "fdf69341-152a-4f49-9cf9-b9aed1fa9937",
+  "v": 2
+ }
+}

@@ -1,0 +1,273 @@
+[
+ {
+  "name": "Son Jin-hyuk",
+  "look": "como criança: cabelo azul-escuro, olhos azuis, camiseta clara, calça escura, descalço",
+  "aliases": [
+   "Jin-hyuk",
+   "Jinhyuk",
+   "Son Jinhyuk",
+   "diretor Son",
+   "Jin-hyuk adulto",
+   "Protagonista"
+  ],
+  "short": "Jin-hyuk",
+  "protagonist": true,
+  "identities": [
+   {
+    "name": "Son Jin-hyuk",
+    "from": 1
+   }
+  ]
+ },
+ {
+  "name": "Son Kwang-yeon",
+  "short": "Kwang-yeon",
+  "look": "Pai; cabelo escuro, óculos redondos, camisa clara",
+  "aliases": [
+   "Kwang-yeon",
+   "Kwangyeon",
+   "pai de Jin-hyuk"
+  ]
+ },
+ {
+  "name": "Han Yu-young",
+  "short": "Yu-young",
+  "look": "Mãe; cabelo castanho preso, blusa clara, saia longa amarelada",
+  "aliases": [
+   "Yu-young",
+   "Yuyoung",
+   "mãe de Jin-hyuk"
+  ]
+ },
+ {
+  "name": "Hong Soo-jeong",
+  "short": "Soo-jeong",
+  "look": "Menina pequena de cabelo castanho-avermelhado; adulta, veste preto",
+  "aliases": [
+   "Soo-jeong",
+   "Soojeong",
+   "Sujeong",
+   "Hong Sujeong"
+  ]
+ },
+ {
+  "name": "Janggoon",
+  "short": "Janggoon",
+  "look": "Cachorro da família, pelo caramelo, coleira marrom",
+  "aliases": [
+   "General",
+   "Cachorro"
+  ]
+ },
+ {
+  "name": "Hong Gijun",
+  "short": "Gijun",
+  "look": "Homem de cabelo castanho, camisa vermelha, óculos escuros",
+  "aliases": [
+   "Gijun",
+   "Hong Ki-jun",
+   "Ki-jun",
+   "Presidente Hong"
+  ]
+ },
+ {
+  "name": "Choi Mikyung",
+  "short": "Mikyung",
+  "look": "Menina de cabelo castanho com franja, maria-chiquinha ou bob",
+  "aliases": [
+   "Mikyung",
+   "Mi-kyung"
+  ]
+ },
+ {
+  "name": "Son Yu-jin",
+  "short": "Yu-jin",
+  "look": "Menina pequena, cabelo castanho com coque, enfeite verde, roupa vermelha",
+  "aliases": [
+   "Yu-jin",
+   "Yujin"
+  ]
+ },
+ {
+  "name": "Yoo Sera",
+  "short": "Sera",
+  "look": "Cabelo castanho, blusa branca amarrada, saia amarela de folhas",
+  "aliases": [
+   "Sera"
+  ]
+ },
+ {
+  "name": "Lee Eungmook",
+  "short": "Eungmook",
+  "look": "Professor do 6º ano, cabelo castanho curto, camisa branca ou agasalho",
+  "aliases": [
+   "Eungmook",
+   "Professor Lee"
+  ]
+ },
+ {
+  "name": "Taeyang",
+  "short": "Taeyang",
+  "look": "Menino de cabelo escuro curto, jaqueta branca com detalhe vermelho"
+ },
+ {
+  "name": "Yuk Sung-chan",
+  "short": "Sung-chan",
+  "look": "Menino gordinho, cabelo verde-oliva curto, camiseta amarela",
+  "aliases": [
+   "Sung-chan",
+   "Sungchan",
+   "Seongchan"
+  ]
+ },
+ {
+  "name": "Kang Jinsoo",
+  "short": "Jinsoo",
+  "look": "Criança de cabelo castanho curto, blusa vermelha com gola branca",
+  "aliases": [
+   "Jinsoo",
+   "Jinsu"
+  ]
+ },
+ {
+  "name": "Jo Seulchan",
+  "short": "Seulchan",
+  "look": "Cabelo preto curto, sorriso de olhos fechados, camiseta branca",
+  "aliases": [
+   "Seulchan"
+  ]
+ },
+ {
+  "name": "Locutor",
+  "look": "voz do anúncio da competição, não aparece desenhado"
+ },
+ {
+  "name": "Kim Heenam",
+  "short": "Heenam",
+  "look": "Menino de cabelo castanho curto, camiseta clara, shorts verdes",
+  "aliases": [
+   "Heenam"
+  ]
+ },
+ {
+  "name": "Kim Youngtae",
+  "short": "Youngtae",
+  "look": "Alto, cabelo escuro, jaqueta azul-marinho com detalhe laranja",
+  "aliases": [
+   "Youngtae",
+   "Lee Youngtae"
+  ]
+ },
+ {
+  "name": "Hae-won",
+  "short": "Hae-won",
+  "look": "Menina de cabelo preto longo, laço amarelo, uniforme marinho",
+  "aliases": [
+   "Haewon"
+  ]
+ },
+ {
+  "name": "Chicken Louis",
+  "short": "Chicken Louis",
+  "look": "Galo preto de bico afiado",
+  "aliases": [
+   "Chicken",
+   "Chicken Louis Louis"
+  ]
+ },
+ {
+  "name": "Jeolheon",
+  "short": "Jeolheon",
+  "look": "Chefe da vila; boné verde, avental, sorriso largo"
+ },
+ {
+  "name": "Corredores",
+  "look": "grupo de corredores vistos de cima na pista"
+ },
+ {
+  "name": "Repórter",
+  "look": "mulher de rabo de cavalo, blusa laranja, segura microfone"
+ },
+ {
+  "name": "Park Jibeom",
+  "short": "Jibeom",
+  "look": "Atleta da escola Taeyang, colega de revezamento",
+  "aliases": [
+   "Jibeom"
+  ]
+ },
+ {
+  "name": "Yeom Byeongtaek",
+  "short": "Byeongtaek",
+  "look": "Cabelo preto curto, jaqueta vermelha e azul-marinho",
+  "aliases": [
+   "Byeongtaek",
+   "Yeom"
+  ]
+ },
+ {
+  "name": "Park Daesoon",
+  "short": "Daesoon",
+  "look": "Presidente da associação juvenil; boné verde, avental, manga laranja",
+  "aliases": [
+   "Daesoon"
+  ]
+ },
+ {
+  "name": "Baekgu",
+  "short": "Baekgu",
+  "look": "Cachorro branco e felpudo de Mikyung"
+ },
+ {
+  "name": "Su-chan",
+  "short": "Su-chan",
+  "look": "Garoto de jaqueta vermelha e azul-marinho, rosto pálido"
+ },
+ {
+  "name": "Gerente Kim",
+  "short": "Gerente Kim",
+  "look": "Motorista do carro do Presidente Hong",
+  "aliases": [
+   "Gerente Kim Kim"
+  ]
+ },
+ {
+  "name": "Park Jung-im",
+  "short": "Jung-im",
+  "look": "Adulto que chama os moradores para buscar remédio",
+  "aliases": [
+   "Jung-im"
+  ]
+ },
+ {
+  "name": "Tétis",
+  "short": "Tétis",
+  "look": "Mulher de vestido branco, longa trança castanha com fitas rosa"
+ },
+ {
+  "name": "Joogeun",
+  "short": "Joogeun",
+  "look": "Aluno ligado à escola Daeseong"
+ },
+ {
+  "name": "Espreitador",
+  "look": "olho castanho na fresta da porta, pessoa não identificada"
+ },
+ {
+  "name": "Cinegrafista",
+  "look": "homem de camiseta azul com câmera no ombro"
+ },
+ {
+  "name": "Choi Janghwan",
+  "short": "Janghwan",
+  "look": "Pai de Mikyung, apenas citado",
+  "aliases": [
+   "Janghwan"
+  ]
+ },
+ {
+  "name": "Youngguu",
+  "short": "Youngguu",
+  "look": "Apenas citado no texto"
+ }
+]

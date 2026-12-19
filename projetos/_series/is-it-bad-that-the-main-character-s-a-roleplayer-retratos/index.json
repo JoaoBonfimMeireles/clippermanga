@@ -1,0 +1,57 @@
+{
+ "raiyu": {
+  "name": "Raiyu",
+  "file": "raiyu.jpg",
+  "score": 8,
+  "from": "94871ddc-171d-4065-a0b4-96d757427554",
+  "v": 2
+ },
+ "izren": {
+  "name": "Izren",
+  "file": "izren.jpg",
+  "score": 6,
+  "from": "94871ddc-171d-4065-a0b4-96d757427554",
+  "v": 2
+ },
+ "arquimago": {
+  "name": "Arquimago",
+  "file": "arquimago.jpg",
+  "score": 8,
+  "from": "94871ddc-171d-4065-a0b4-96d757427554",
+  "v": 2
+ },
+ "arquimaga": {
+  "name": "Arquimaga",
+  "file": "arquimaga.jpg",
+  "score": 8,
+  "from": "94871ddc-171d-4065-a0b4-96d757427554"
+ },
+ "inquisidora": {
+  "name": "Inquisidora",
+  "file": "inquisidora.jpg",
+  "score": 8,
+  "from": "94871ddc-171d-4065-a0b4-96d757427554",
+  "v": 2
+ },
+ "mercenario": {
+  "name": "Mercenário",
+  "file": "mercenario.jpg",
+  "score": 8,
+  "from": "94871ddc-171d-4065-a0b4-96d757427554",
+  "v": 2
+ },
+ "mensageiro": {
+  "name": "Mensageiro",
+  "file": "mensageiro.jpg",
+  "score": 5,
+  "from": "94871ddc-171d-4065-a0b4-96d757427554",
+  "v": 2
+ },
+ "skylar": {
+  "name": "Skylar",
+  "file": "skylar.jpg",
+  "score": 5.3,
+  "from": "94871ddc-171d-4065-a0b4-96d757427554",
+  "v": 2
+ }
+}

@@ -1,0 +1,118 @@
+[
+ {
+  "name": "Ketal",
+  "look": "Homem musculoso de cabelo cinza, roupa de pele, luvas marrons",
+  "aliases": [
+   "Bárbaro Cinzento",
+   "o bárbaro",
+   "Lorde Ketal",
+   "Ketal (pensamento)"
+  ],
+  "short": "Ketal",
+  "protagonist": true,
+  "identities": []
+ },
+ {
+  "name": "Kasan",
+  "short": "Kasan",
+  "look": "cabelo castanho-escuro curto, roupa escura, ar assustado, ladino"
+ },
+ {
+  "name": "Alessandro",
+  "short": "Alessandro",
+  "look": "homem de barba castanha, armadura branca e marrom, paladino"
+ },
+ {
+  "name": "Hayes",
+  "short": "Hayes",
+  "look": "clériga de cabelo castanho-avermelhado, hábito e véu brancos",
+  "aliases": [
+   "Haze",
+   "Heize"
+  ]
+ },
+ {
+  "name": "Luke Varkan",
+  "short": "Luke",
+  "look": "barba castanha, cabelo escuro penteado, robe vermelho com detalhes dourados, luvas brancas",
+  "aliases": [
+   "Luke",
+   "Luke Barkan"
+  ]
+ },
+ {
+  "name": "Mileina Akasha",
+  "short": "Mileina",
+  "look": "jovem mercadora de cabelo azul, filha de Belliaka",
+  "aliases": [
+   "Mileina",
+   "Moça de cabelo azul",
+   "Mulher de cabelo azul",
+   "mulher de cabelo azul-claro"
+  ]
+ },
+ {
+  "name": "Marcelia Hasiane Karusia",
+  "short": "Marcelia",
+  "look": "elfa de cabelo loiro em trança, tiara dourada, armadura verde, orelhas pontudas",
+  "aliases": [
+   "Marcelia",
+   "Marcelia Karusia",
+   "rainha da Tribo da Folha",
+   "rainha do Clã da Folha"
+  ]
+ },
+ {
+  "name": "Kane",
+  "short": "Kane",
+  "look": "idoso de cabelo grisalho-prateado, barba branca, manto verde, mestre da espada",
+  "aliases": [
+   "Kain"
+  ]
+ },
+ {
+  "name": "Serpente",
+  "short": "Serpente",
+  "look": "serpente branca gigante de escamas, olhos vermelhos, fala em caixas vermelhas",
+  "aliases": [
+   "bárbaro Serpente"
+  ]
+ },
+ {
+  "name": "Piego",
+  "short": "Piego",
+  "look": "espírito-touro de fogo, chifres vermelhos, chamas laranja, olhos incandescentes",
+  "aliases": [
+   "touro de chamas"
+  ]
+ },
+ {
+  "name": "Mensageiro",
+  "look": "figura de roupa escura caminhando pelo tapete vermelho"
+ },
+ {
+  "name": "Kalosia",
+  "short": "Kalosia",
+  "look": "deusa de cabelo preto longo, vestido roxo, coroa de estrela, pele pálida",
+  "aliases": [
+   "Callosia"
+  ]
+ },
+ {
+  "name": "Kasak Akasha",
+  "short": "Kasak",
+  "look": "lorde citado nas falas, não aparece",
+  "aliases": [
+   "Kasak",
+   "Lorde Kasak"
+  ]
+ },
+ {
+  "name": "Belliaka",
+  "short": "Belliaka",
+  "look": "concubina do Lorde Kasak, citada nas falas, não aparece",
+  "aliases": [
+   "Lady Belliaka"
+  ]
+ }
+]

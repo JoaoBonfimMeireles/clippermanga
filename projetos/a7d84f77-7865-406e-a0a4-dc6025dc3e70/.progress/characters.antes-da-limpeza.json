@@ -1,0 +1,60 @@
+[
+ {
+  "name": "Ketal",
+  "look": "Homem musculoso de cabelo cinza, roupa de pele, luvas marrons",
+  "guide": "Visto só de perto e em detalhes. Rosto jovem e anguloso, cabelo cinza-esbranquiçado/prateado, desgrenhado, com franja caindo sobre o rosto. Olhos violeta-claros, olhar tenso. Aparece sem camisa ou com pouca roupa, torso à mostra, com neve ao redor. Mão com luva marrom segura lança de madeira com brilho verde. Nunca visto de costas nem de corpo inteiro. Pode ser confundido com a serpente pela cor branca; ele é humano."
+ },
+ {
+  "name": "Serpente",
+  "look": "Serpente branca gigante de escamas, olhos vermelhos, fala em caixas vermelhas",
+  "guide": "Serpente gigante de escamas brancas/prateadas em placas, cabeça alongada de réptil, olhos vermelhos brilhantes, presa clara em forma de chifre perto da boca e língua longa e pálida. Aparece em meio a neve e fundo cinza. Suas falas vêm em caixas vermelhas com letras brancas, o que a distingue de Ketal, que fala em balões brancos. Só vista de perto, nunca o corpo inteiro."
+ },
+ {
+  "name": "Kasak Akasha",
+  "look": "Lorde citado nas falas; não aparece nestas páginas"
+ },
+ {
+  "name": "Belliaka",
+  "look": "Lady citada nas falas; não aparece nestas páginas"
+ },
+ {
+  "name": "Marcelia",
+  "look": "mulher élfica de cabelo loiro em trança, tiara dourada, armadura verde, orelhas pontudas"
+ },
+ {
+  "name": "Piego",
+  "look": "espírito-touro de fogo, chifres vermelhos, chamas laranja, olhos incandescentes"
+ },
+ {
+  "name": "Alessandro",
+  "look": "homem de barba castanha, armadura branca e marrom, sentado de braços cruzados"
+ },
+ {
+  "name": "Kasan",
+  "look": "cabelo castanho-escuro curto, cabeça baixa, roupa escura, ar assustado"
+ },
+ {
+  "name": "Hayes",
+  "look": "clériga de cabelo castanho-avermelhado, hábito e véu brancos, mãos juntas no peito"
+ },
+ {
+  "name": "Heize",
+  "look": "mencionada nas falas, não aparece nestas páginas; clériga de muitas preces"
+ },
+ {
+  "name": "Luke",
+  "look": "barba castanha, cabelo escuro penteado, robe vermelho com detalhes dourados, luvas brancas; lorde no trono"
+ },
+ {
+  "name": "Mensageiro",
+  "look": "figura de roupa escura caminhando pelo tapete vermelho"
+ },
+ {
+  "name": "Callosia",
+  "look": "deusa de cabelo preto longo, vestido roxo, coroa de estrela, pele pálida"
+ },
+ {
+  "name": "Kane",
+  "look": "homem idoso de cabelo grisalho-prateado, barba branca, manto verde, mestre da espada"
+ }
+]

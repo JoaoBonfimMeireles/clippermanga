@@ -19,7 +19,7 @@ import { renderProject } from './render';
 import { shortSrt } from './subs';
 import { toVertical as toVerticalPages } from './vertical';
 const toVertical = (s: Shot, p: StudioProject, aspect: number, frame?: Rect) => toVerticalPages(s, p.pages, aspect, frame);
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { audioDuration } from './media';
 import { renderUpToDate } from './sig';
 import { shortsScope } from './join-project';

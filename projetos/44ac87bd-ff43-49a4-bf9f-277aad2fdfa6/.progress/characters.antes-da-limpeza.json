@@ -1,0 +1,44 @@
+[
+ {
+  "name": "Ha-Jun",
+  "look": "jovem de cabelo escuro, olhos cinza, capacete branco, camiseta preta, colete amarelo",
+  "guide": "Jovem de cabelo preto-azulado, curto, com franja repicada sobre a testa; olhos cinza-azulados, rosto liso, porte esguio. Roupas (podem mudar): capacete branco, camiseta preta, colete amarelo-esverdeado, mangas brancas sujas, calça escura. De longe: mangas brancas com camiseta preta. Costuma ter janelas azuis brilhantes à frente. Figurantes usam capacete e colete iguais: confira cabelo, rosto e camiseta."
+ },
+ {
+  "name": "Min-Wook",
+  "look": "mestre de obras, capacete branco, colete amarelo",
+  "guide": "Mestre de obras, homem adulto, aparenta ser mais velho que Ha-Jun; cabelo escuro curto sob capacete branco, porte robusto. Roupas (podem mudar): camisa branca de manga comprida, colete amarelo com faixas claras, calça escura. Na cena vista, está à esquerda, mãos na cintura, repreendendo os operários. Confunde-se com figurantes de uniforme igual: diferencie pela camisa branca, idade e postura de chefe."
+ },
+ {
+  "name": "Lee Bo-Jun",
+  "look": "caçador rank S citado por Min-Wook; aparência não confirmada"
+ },
+ {
+  "name": "Arthur",
+  "look": "cavaleiro de cabelo loiro longo, armadura prateada"
+ },
+ {
+  "name": "Slime Azul",
+  "look": "slime azul de olhos azuis e sorriso pequeno, corpo gelatinoso"
+ },
+ {
+  "name": "Troll",
+  "look": "troll cinza de presas brancas, capacete amarelo e colete de obra"
+ },
+ {
+  "name": "Robin",
+  "look": "cabelo vermelho longo, capacete amarelo de obra, capa azul-escura, olho verde"
+ },
+ {
+  "name": "Hwa-rang",
+  "look": "coque castanho com fita vermelha e pena branca, roupa tradicional branca e marrom, olhos fechados"
+ },
+ {
+  "name": "Kim Bong-Gil",
+  "look": "caçador rank D, cabelo loiro curto, olhos amarelos, jaqueta de couro, camisa vermelha"
+ },
+ {
+  "name": "Lani",
+  "look": "menina de cabelo rosa em duas marias-chiquinhas, orelhas pontudas, sorriso largo"
+ }
+]

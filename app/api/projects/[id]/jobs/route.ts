@@ -3,7 +3,7 @@ import { autoEdit } from '@/lib/autoedit';
 import { importFromFiles, importFromUrl } from '@/lib/importer';
 import { stripOpeningArt } from '@/lib/opening-art';
 import { runBalloonTrim } from '@/lib/balloon-trim';
-import { answerPaid, cancelJob, projectJobs, resumeJob, startJob } from '@/lib/jobs';
+import { answerPaid, cancelJob, holdJob, projectJobs, resumeJob, startJob } from '@/lib/jobs';
 import { candidates, learnTemplate } from '@/lib/patterns';
 import { renderProject } from '@/lib/render';
 import { learnInBackground } from '@/lib/learning';
@@ -247,6 +247,7 @@ export async function POST(req: Request, { params }: Ctx) {
     });
     return Response.json({ ok: true, shots: readProject(id)?.shots.length ?? 0 });
   }
+  if (body.kind === 'edit' && p.holdBeforeEdit) return new Response('Projeto travado antes de "Editar com IA" (holdBeforeEdit): libere a trava para editar.', { status: 409 });
   if (body.kind === 'edit')
     return Response.json(
       startJob('edit', id, async (ctx, signal) => {
@@ -378,7 +379,7 @@ export async function POST(req: Request, { params }: Ctx) {
   if ((body as { kind: string }).kind === 'seams') {
     if (!readProject(id)?.joinOf) return new Response('Este projeto não é um projeto de junção', { status: 400 });
     if (projectJobs(id).some((j) => (j.kind === 'render' || j.kind === 'seams') && j.status === 'running')) return new Response('Já tem um render ou revisão rodando neste projeto: espere terminar.', { status: 409 });
-    return Response.json(startJob('seams', id, (ctx) => reviewJoinSeams(id, ctx)));
+    return Response.json(startJob('seams', id, (ctx) => reviewJoinSeams(id, ctx), { chain: true }));
   }
   if ((body as { kind: string }).kind === 'condense') return Response.json(startJob('script' as const, id, (ctx) => condenseScript(id, ctx)));
   if (body.kind === 'script')
@@ -438,4 +439,11 @@ export async function POST(req: Request, { params }: Ctx) {
 export async function DELETE(req: Request) {
   const job = new URL(req.url).searchParams.get('job') ?? '';
   return cancelJob(job) ? new Response(null, { status: 204 }) : new Response('Job não está rodando', { status: 404 });
+}
+
+/** PATCH ?job=<id> { paused }: pausa ou retoma um job em andamento. */
+export async function PATCH(req: Request) {
+  const job = new URL(req.url).searchParams.get('job') ?? '';
+  const { paused } = (await req.json()) as { paused?: boolean };
+  return holdJob(job, !!paused) ? new Response(null, { status: 204 }) : new Response('Job não está rodando', { status: 404 });
 }

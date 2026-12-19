@@ -3,7 +3,7 @@
 // fatiada pelos tempos de lastRender.segments. Sem áudio, cai numa nota pelo texto. Só servidor (usa fs e ffmpeg).
 import fs from 'node:fs';
 import path from 'node:path';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { projectDir } from './store';
 import type { StudioProject } from './types';
 

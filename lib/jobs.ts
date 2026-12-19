@@ -9,6 +9,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { claudeLimits } from '@clipper/ai-providers';
 import { CHECKPOINT_TTL_MS } from './checkpoint';
+import { PauseControl, pauseContext } from './pause';
 import { peekProject, projectDir, updateProject } from './store';
 import type { JobInfo } from './types';
 
@@ -83,6 +84,26 @@ export function cancelJob(id: string): boolean {
   return true;
 }
 
+const gp = globalThis as unknown as { __mangaJobHolds?: Map<string, PauseControl> };
+const holds = (gp.__mangaJobHolds ??= new Map());
+
+/** Pausa ou retoma um job em andamento. O passo já começado (chamada de IA, parte do vídeo) termina; o próximo espera. */
+export function holdJob(id: string, paused: boolean): boolean {
+  const j = jobs.get(id);
+  const h = holds.get(id);
+  if (!j || !h || j.status !== 'running') return false;
+  if (!!j.pausedAt === paused) return true;
+  if (paused) j.pausedAt = Date.now();
+  else {
+    j.pausedMs = (j.pausedMs ?? 0) + Date.now() - j.pausedAt!;
+    delete j.pausedAt;
+  }
+  j.logs.push(`${clock()}  ${paused ? '⏸ Pausado por você (o passo em andamento termina e o resto espera)' : '▶ Retomado'}`);
+  h.set(paused);
+  persist(j.projectId, true);
+  return true;
+}
+
 const MAX_LOGS = 500;
 const clock = () => new Date().toLocaleTimeString('pt-BR', { hour12: false });
 const INTERRUPTED = 'Interrompido (o servidor reiniciou). Rode de novo: o que já foi feito é reaproveitado.';
@@ -100,7 +121,7 @@ function readDisk(projectId: string): JobInfo[] {
     if (hit?.key !== key) diskCache.set(f, (hit = { key, list: JSON.parse(fs.readFileSync(f, 'utf8')) as JobInfo[] }));
     const list = hit.list;
     const now = Date.now();
-    return list.filter((j) => now - (j.endedAt ?? j.startedAt ?? 0) < CHECKPOINT_TTL_MS);
+    return list.filter((j) => now - (j.endedAt ?? j.pausedAt ?? j.startedAt ?? 0) < CHECKPOINT_TTL_MS);
   } catch {
     return [];
   }
@@ -138,13 +159,14 @@ function persist(projectId: string, now = false) {
 }
 
 /** Passos que o modo automático emenda: download → roteiro → edição → validação → ajuste no computador → render → inglês (se marcado). */
-const AUTO_NEXT: Record<string, string | undefined> = { import: 'script', script: 'edit', edit: 'check', check: 'model', model: 'render', render: 'english' };
+const AUTO_NEXT: Record<string, string | undefined> = { import: 'script', script: 'edit', edit: 'check', check: 'model', model: 'render', render: 'english', seams: 'render' /* só existe em projeto de junção */ };
 
 /** Modo automático no servidor: o passo terminou bem e o projeto está com `auto` → pede o próximo pela própria rota (mesmas travas). */
 function chainNext(job: JobInfo, tries = 0): void {
   const p = peekProject(job.projectId);
   const next = AUTO_NEXT[job.kind];
   if (!p?.auto || !next || (job.kind === 'render' && !p.englishAudio)) return;
+  if (next === 'edit' && p.holdBeforeEdit) return void console.log(`[manga:auto] ${job.projectId}: parado antes de Editar com IA (holdBeforeEdit)`);
   // baixou capítulos: o roteiro começa quando o último download terminar (junção não tem roteiro)
   if (job.kind === 'import' && (p.joinOf || projectJobs(job.projectId).some((j) => j.kind === 'import' && j.status === 'running'))) return;
   // modo teste: não renderiza (o dono ainda vai ajustar os cortes, e o "Teste finalizado" refaz tudo)
@@ -195,6 +217,8 @@ export function startJob(kind: JobInfo['kind'], projectId: string, run: (ctx: Jo
   jobs.set(job.id, job);
   if (peekProject(projectId)?.autoPaid) job.paid = 'yes'; // check do topo: usa o Claude direto se a OmniRoute acabar
   aborts.set(job.id, ac);
+  const hold = new PauseControl(ac.signal);
+  holds.set(job.id, hold);
   // quanto do limite de 5 h do plano do Claude este processo gasta: soma das subidas do medidor (descidas = janela renovou)
   // o medidor oscila (respostas fora de ordem: 52→54→52): vale a MAIOR leitura desde o começo; só uma queda grande é janela renovada
   let qBase: number | null = null, qPeak = 0, qDone = 0;
@@ -262,8 +286,18 @@ export function startJob(kind: JobInfo['kind'], projectId: string, run: (ctx: Jo
       }),
   };
   push('Começando…');
-  run(ctx, ac.signal)
-    .finally(() => aborts.delete(job.id))
+  pauseContext
+    .run(hold, async () => {
+      const m = await run(ctx, ac.signal);
+      await hold.gate(); // pausado no último passo: só conclui (e emenda o próximo do automático) depois de retomar
+      return m;
+    })
+    .finally(() => {
+      aborts.delete(job.id);
+      holds.delete(job.id);
+      if (job.pausedAt) job.pausedMs = (job.pausedMs ?? 0) + Date.now() - job.pausedAt;
+      delete job.pausedAt;
+    })
     .then((m) => {
       sampleQuota();
       // desmarca ANTES de dar o render por pronto: a tela recarrega o projeto nessa hora
@@ -294,6 +328,6 @@ export function projectJobs(projectId: string): JobInfo[] {
   const ids = new Set(mem.map((j) => j.id));
   const old = readDisk(projectId)
     .filter((j) => !ids.has(j.id))
-    .map((j) => (j.status === 'running' ? { ...j, status: 'error' as const, message: INTERRUPTED } : j));
+    .map((j) => (j.status === 'running' ? { ...j, pausedAt: undefined, status: 'error' as const, message: INTERRUPTED } : j));
   return [...old, ...mem].sort((a, b) => (a.startedAt ?? 0) - (b.startedAt ?? 0));
 }

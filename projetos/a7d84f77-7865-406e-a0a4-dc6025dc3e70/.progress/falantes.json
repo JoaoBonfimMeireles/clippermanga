@@ -1,0 +1,1166 @@
+{
+ "sig": "a955e7de5d9bf0f6",
+ "at": "2026-12-19T01:08:31.042Z",
+ "vagas": 187,
+ "changed": [],
+ "unsure": [
+  {
+   "page": 2,
+   "label": "Ele",
+   "text": "Black Slime...?!",
+   "candidates": []
+  },
+  {
+   "page": 17,
+   "label": "Homem loiro",
+   "text": "Slimes negros só se movem em linha reta!",
+   "candidates": []
+  },
+  {
+   "page": 17,
+   "label": "Homem loiro",
+   "text": "Dispersar e coordenar!",
+   "candidates": []
+  },
+  {
+   "page": 29,
+   "label": "Guerreiro de capa verde",
+   "text": "Nós vencemos!",
+   "candidates": []
+  },
+  {
+   "page": 30,
+   "label": "Guerreiro de capa verde",
+   "text": "Conseguimos...!",
+   "candidates": []
+  },
+  {
+   "page": 31,
+   "label": "Homem de capa verde",
+   "text": "Parem! É um monstro!",
+   "candidates": []
+  },
+  {
+   "page": 37,
+   "label": "Guerreiro de capa verde",
+   "text": "Mesmo assim...",
+   "candidates": []
+  },
+  {
+   "page": 37,
+   "label": "Guerreiro de capa verde",
+   "text": "Aquele bárbaro é mesmo forte?",
+   "candidates": []
+  },
+  {
+   "page": 37,
+   "label": "Guerreiro de capa verde",
+   "text": "Monstro ou não, são só lendas do imperador, né?",
+   "candidates": []
+  },
+  {
+   "page": 38,
+   "label": "Ele",
+   "text": "No fundo da cadeia alimentar dos Campos de Neve Brancos...",
+   "candidates": []
+  },
+  {
+   "page": 38,
+   "label": "Ele",
+   "text": "Estou começando a achar que ele só vive de carona em nós.",
+   "candidates": []
+  },
+  {
+   "page": 38,
+   "label": "Homem loiro",
+   "text": "No mínimo... não deveríamos testar as habilidades dele?",
+   "candidates": []
+  },
+  {
+   "page": 41,
+   "label": "Ele",
+   "text": "Tenho algo a dizer para a senhorita.",
+   "candidates": []
+  },
+  {
+   "page": 41,
+   "label": "Mercenário de capa verde",
+   "text": "Estamos arriscando a vida para cumprir esta missão.",
+   "candidates": []
+  },
+  {
+   "page": 41,
+   "label": "Mercenário de capuz de pele",
+   "text": "Como mercenários, temos um contrato com você. É natural.",
+   "candidates": []
+  },
+  {
+   "page": 45,
+   "label": "Homem loiro",
+   "text": "Tentei impedi-los, mas eles não quiseram ouvir.",
+   "candidates": []
+  },
+  {
+   "page": 46,
+   "label": "Ele",
+   "text": "O quê?",
+   "candidates": []
+  },
+  {
+   "page": 47,
+   "label": "Ele",
+   "text": "Que absurdo é esse...",
+   "candidates": []
+  },
+  {
+   "page": 53,
+   "label": "Ele",
+   "text": "Chega.",
+   "candidates": [
+    "Ketal"
+   ]
+  },
+  {
+   "page": 63,
+   "label": "Homem de uniforme",
+   "text": "Minha senhora!!",
+   "candidates": []
+  },
+  {
+   "page": 72,
+   "label": "Ele",
+   "text": "Cometi um pecado digno de morte! Por favor, poupe minha vida!",
+   "candidates": []
+  },
+  {
+   "page": 85,
+   "label": "Homem de terno",
+   "text": "Obrigado, Lorde Ketal.",
+   "candidates": []
+  },
+  {
+   "page": 85,
+   "label": "Homem de terno",
+   "text": "Como vai fazer a viagem de volta?",
+   "candidates": []
+  },
+  {
+   "page": 87,
+   "label": "Homem de terno",
+   "text": "Eu quis dizer exatamente o que disse.",
+   "candidates": []
+  },
+  {
+   "page": 87,
+   "label": "Homem de terno",
+   "text": "Você é inteligente e, ao mesmo tempo, muito ambiciosa.",
+   "candidates": []
+  },
+  {
+   "page": 89,
+   "label": "Homem de chapéu",
+   "text": "Bem, a filha de uma concubina arriscando um desafio perigoso para reverter o nome da família...",
+   "candidates": []
+  },
+  {
+   "page": 89,
+   "label": "Homem de chapéu",
+   "text": "É uma história antiga como o tempo.",
+   "candidates": []
+  },
+  {
+   "page": 94,
+   "label": "Homem de casaco escuro",
+   "text": "Muito obrigado, Senhor Ketal.",
+   "candidates": []
+  },
+  {
+   "page": 106,
+   "label": "homem de orelha pontuda",
+   "text": "Há um lugar onde os milagres se reúnem...",
+   "candidates": []
+  },
+  {
+   "page": 130,
+   "label": "mulher élfica de vestido azul",
+   "text": "Não...! Minha criança...!!",
+   "candidates": []
+  },
+  {
+   "page": 130,
+   "label": "mulher élfica de vestido azul",
+   "text": "...Isso não é o que eu esperava:",
+   "candidates": []
+  },
+  {
+   "page": 141,
+   "label": "Ele",
+   "text": "Fogo!!",
+   "candidates": []
+  },
+  {
+   "page": 144,
+   "label": "Homem loiro de olhos vermelhos",
+   "text": "Hmm? O quê? Você acabou de dizer isso?",
+   "candidates": []
+  },
+  {
+   "page": 148,
+   "label": "Ele",
+   "text": "...envolto em? Tem que ter um limite! Continuem atacando!",
+   "candidates": []
+  },
+  {
+   "page": 154,
+   "label": "Velho de barba branca",
+   "text": "Q-... O que é isso.",
+   "candidates": []
+  },
+  {
+   "page": 163,
+   "label": "Velho de barba branca",
+   "text": "Como ele pode sair ileso depois de levar um acerto direto de Sua Majestade...?",
+   "candidates": []
+  },
+  {
+   "page": 176,
+   "label": "Homem de manto azul",
+   "text": "Eu entendi pelo choque de antes.",
+   "candidates": []
+  },
+  {
+   "page": 176,
+   "label": "Homem de manto azul",
+   "text": "Por que alguém tão forte estaria aqui...?",
+   "candidates": []
+  },
+  {
+   "page": 177,
+   "label": "Mulher de azul",
+   "text": "Vossa Majestade...!",
+   "candidates": []
+  },
+  {
+   "page": 177,
+   "label": "Elfo de cabelo laranja",
+   "text": "Agora!",
+   "candidates": []
+  },
+  {
+   "page": 188,
+   "label": "Ela",
+   "text": "...Isso é mesmo humano?",
+   "candidates": [
+    "Marcelia"
+   ]
+  },
+  {
+   "page": 190,
+   "label": "Ele",
+   "text": "Mas claramente estamos nos comunicando na língua do jogo.",
+   "candidates": []
+  },
+  {
+   "page": 195,
+   "label": "Voz de mulher",
+   "text": "Um humano. Eles invadiram nossas terras.",
+   "candidates": []
+  },
+  {
+   "page": 227,
+   "label": "Figura de manto verde",
+   "text": "Normalmente, não.",
+   "candidates": []
+  },
+  {
+   "page": 227,
+   "label": "Figura de manto verde",
+   "text": "Vou te dizer onde fica, mas você precisa guardar segredo.",
+   "candidates": []
+  },
+  {
+   "page": 231,
+   "label": "Figura de chifres",
+   "text": "Claro, mesmo que você chegue perto.",
+   "candidates": []
+  },
+  {
+   "page": 231,
+   "label": "Figura de chifres",
+   "text": "Nosso deus ainda pode te testar...",
+   "candidates": []
+  },
+  {
+   "page": 242,
+   "label": "Fala fora do quadro",
+   "text": "V-você é...!",
+   "candidates": []
+  },
+  {
+   "page": 247,
+   "label": "Homem de casaco de pele",
+   "text": "...o bárbaro cinzento?",
+   "candidates": []
+  },
+  {
+   "page": 248,
+   "label": "Cavaleiro figurante",
+   "text": "Parem...!",
+   "candidates": []
+  },
+  {
+   "page": 248,
+   "label": "Cavaleiro figurante",
+   "text": "Cheguem mais perto e atacamos!",
+   "candidates": []
+  },
+  {
+   "page": 249,
+   "label": "Cavaleiro de cabelo vermelho",
+   "text": "...O que vocês querem de nós?",
+   "candidates": []
+  },
+  {
+   "page": 251,
+   "label": "Cavaleiro de cabelo vermelho",
+   "text": "O muro...?",
+   "candidates": []
+  },
+  {
+   "page": 254,
+   "label": "Voz de homem",
+   "text": "Você quer visitar o território, então seu objetivo é só passar por ele?",
+   "candidates": []
+  },
+  {
+   "page": 255,
+   "label": "Cavaleiro de crista vermelha",
+   "text": "Então, uma estadia, hein?",
+   "candidates": []
+  },
+  {
+   "page": 255,
+   "label": "Cavaleiro de crista vermelha",
+   "text": "Qual é o seu nome?",
+   "candidates": []
+  },
+  {
+   "page": 255,
+   "label": "Cavaleiro de crista vermelha",
+   "text": "Então, você tem alguém que possa confirmar sua identidade ou algum documento?",
+   "candidates": []
+  },
+  {
+   "page": 256,
+   "label": "mulher de cabelo prateado",
+   "text": "Se por acaso você passar pela Casa Kasak mais tarde, mostre esta peça a eles.",
+   "candidates": []
+  },
+  {
+   "page": 257,
+   "label": "cavaleiro de penacho vermelho",
+   "text": "Isso não basta para confirmar a identidade?",
+   "candidates": []
+  },
+  {
+   "page": 257,
+   "label": "cavaleiro de penacho vermelho",
+   "text": "O que é isso?",
+   "candidates": []
+  },
+  {
+   "page": 258,
+   "label": "cavaleiro de penacho vermelho",
+   "text": "Se é a família Kasak, então devem ser a família de mercadores do Reino Denian.",
+   "candidates": []
+  },
+  {
+   "page": 259,
+   "label": "cavaleiro de penacho vermelho",
+   "text": "Aquela que veio às Terras Brancas há alguns anos.",
+   "candidates": []
+  },
+  {
+   "page": 259,
+   "label": "cavaleiro de penacho vermelho",
+   "text": "É uma casa que vem ganhando destaque ultimamente.",
+   "candidates": []
+  },
+  {
+   "page": 259,
+   "label": "cavaleiro de penacho vermelho",
+   "text": "O poder deles cresceu rápido desde que um novo chefe assumiu há alguns anos.",
+   "candidates": []
+  },
+  {
+   "page": 260,
+   "label": "Ele",
+   "text": "Não é deste reino?",
+   "candidates": []
+  },
+  {
+   "page": 265,
+   "label": "Ele",
+   "text": "Você deve relatar tudo o que aconteceu lá dentro.",
+   "candidates": []
+  },
+  {
+   "page": 265,
+   "label": "Ele",
+   "text": "Entendo. Pessoas de status incerto são colocadas para observar umas às outras.",
+   "candidates": []
+  },
+  {
+   "page": 265,
+   "label": "Ele",
+   "text": "E, no processo, identificam os suspeitos...",
+   "candidates": []
+  },
+  {
+   "page": 266,
+   "label": "Cavaleiro de elmo vermelho",
+   "text": "Bem... não é bem assim...",
+   "candidates": []
+  },
+  {
+   "page": 266,
+   "label": "Ele",
+   "text": "...Você é mesmo um bárbaro?",
+   "candidates": []
+  },
+  {
+   "page": 267,
+   "label": "Cavaleiro de elmo vermelho",
+   "text": "Bárbaros... eu achava que eram só uma raça brutal...",
+   "candidates": []
+  },
+  {
+   "page": 268,
+   "label": "Cavaleiro de elmo vermelho",
+   "text": "Você é o primeiro bárbaro como você que eu encontro.",
+   "candidates": []
+  },
+  {
+   "page": 269,
+   "label": "Homem de barba",
+   "text": "Mesmo sendo a lei... entrar numa masmorra com ratos que vão atrás da bolsa das pessoas?",
+   "candidates": []
+  },
+  {
+   "page": 272,
+   "label": "Homem de cabelo cinza",
+   "text": "Paladino? Que nada.",
+   "candidates": []
+  },
+  {
+   "page": 272,
+   "label": "Homem de cabelo cinza",
+   "text": "É assim que os paladinos se vestem hoje em dia?",
+   "candidates": []
+  },
+  {
+   "page": 274,
+   "label": "Homem de cabelo castanho",
+   "text": "Você...!!",
+   "candidates": []
+  },
+  {
+   "page": 276,
+   "label": "Voz de mulher",
+   "text": "Podem parar, por favor?",
+   "candidates": [
+    "Hayes"
+   ]
+  },
+  {
+   "page": 278,
+   "label": "Ele",
+   "text": "A propósito, o número mínimo para uma masmorra é quatro.",
+   "candidates": []
+  },
+  {
+   "page": 278,
+   "label": "Ele",
+   "text": "Falta mais uma pessoa, deve estar chegando...",
+   "candidates": []
+  },
+  {
+   "page": 280,
+   "label": "cavaleiro de cabelo vermelho",
+   "text": "A última pessoa chegou.",
+   "candidates": []
+  },
+  {
+   "page": 280,
+   "label": "homem de cabelo escuro",
+   "text": "Oh... espero que esta seja, pelo menos, sã.",
+   "candidates": []
+  },
+  {
+   "page": 280,
+   "label": "homem de cabelo escuro",
+   "text": "Veja com seus próprios olhos.",
+   "candidates": []
+  },
+  {
+   "page": 282,
+   "label": "freira de cabelo castanho",
+   "text": "Ele é humano, né?...",
+   "candidates": []
+  },
+  {
+   "page": 283,
+   "label": "homem de cabelo azul",
+   "text": "Ugh... essa pressão...",
+   "candidates": []
+  },
+  {
+   "page": 291,
+   "label": "Cavaleiro de cabelo vermelho",
+   "text": "Se todos estiverem prontos, vamos sair.",
+   "candidates": []
+  },
+  {
+   "page": 295,
+   "label": "Voz de homem",
+   "text": "A entrada da masmorra.",
+   "candidates": []
+  },
+  {
+   "page": 308,
+   "label": "Homem mascarado",
+   "text": "Como eu imaginava, aquele maldito capitão da guarda já sabia de tudo desde o começo...",
+   "candidates": []
+  },
+  {
+   "page": 308,
+   "label": "Homem mascarado",
+   "text": "Esta masmorra não serve só para verificar nossas identidades...",
+   "candidates": []
+  },
+  {
+   "page": 308,
+   "label": "Homem mascarado",
+   "text": "Desde o início, era só uma ferramenta para a família se livrar de forasteiros incômodos...",
+   "candidates": []
+  },
+  {
+   "page": 309,
+   "label": "Homem mascarado",
+   "text": "Esqueletos são monstros bem fortes.",
+   "candidates": []
+  },
+  {
+   "page": 309,
+   "label": "Homem mascarado",
+   "text": "Eles continuam se mexendo mesmo feridos ou com os membros cortados.",
+   "candidates": []
+  },
+  {
+   "page": 310,
+   "label": "Voz de homem",
+   "text": "Como são feitos de osso, a defesa deles é considerável.",
+   "candidates": []
+  },
+  {
+   "page": 310,
+   "label": "Voz de homem",
+   "text": "Esta masmorra é mais difícil do que eu imaginava.",
+   "candidates": []
+  },
+  {
+   "page": 312,
+   "label": "Homem mascarado",
+   "text": "Vou mirar numa abertura durante a luta.",
+   "candidates": []
+  },
+  {
+   "page": 312,
+   "label": "Homem mascarado",
+   "text": "O corpo do esqueleto continua se mexendo mesmo danificado, então é preciso mirar no pescoço, que é o ponto fraco.",
+   "candidates": []
+  },
+  {
+   "page": 312,
+   "label": "Homem mascarado",
+   "text": "Além disso, eles são bem resistentes, então você vai ter que acertá-los várias vezes.",
+   "candidates": []
+  },
+  {
+   "page": 320,
+   "label": "homem de cabelo castanho",
+   "text": "(gritos de espanto e pânico)",
+   "candidates": []
+  },
+  {
+   "page": 325,
+   "label": "Voz de homem",
+   "text": "...Ele é mesmo humano?",
+   "candidates": [
+    "Alessandro"
+   ]
+  },
+  {
+   "page": 330,
+   "label": "Ele",
+   "text": "Ketal...?",
+   "candidates": [
+    "Kasan"
+   ]
+  },
+  {
+   "page": 339,
+   "label": "Figura de olhos roxos",
+   "text": "E aí, o que você vai fazer sobre isso?",
+   "candidates": []
+  },
+  {
+   "page": 343,
+   "label": "Figura de olhos roxos",
+   "text": "E que tal isso?",
+   "candidates": []
+  },
+  {
+   "page": 359,
+   "label": "Figura de olhos roxos",
+   "text": "Divertido.",
+   "candidates": []
+  },
+  {
+   "page": 360,
+   "label": "Figura encapuzada de azul",
+   "text": "De jeito nenhum, senhor! Tome todo o tempo que precisar!",
+   "candidates": []
+  },
+  {
+   "page": 363,
+   "label": "Kasan, Hayes e figurante",
+   "text": "Sim, senhor...!!",
+   "candidates": [
+    "Kasan"
+   ]
+  },
+  {
+   "page": 369,
+   "label": "figura cômica de cabelo escuro",
+   "text": "Obrigado!!",
+   "candidates": []
+  },
+  {
+   "page": 373,
+   "label": "Mulher de franja roxa",
+   "text": "Sobre o que você tanto quer saber?",
+   "candidates": []
+  },
+  {
+   "page": 374,
+   "label": "Mulher de blusa azul",
+   "text": "Esta masmorra fica bem perto do território.",
+   "candidates": []
+  },
+  {
+   "page": 376,
+   "label": "Homem de coque e lenço azul",
+   "text": "Masmorras são um fenômeno natural.",
+   "candidates": []
+  },
+  {
+   "page": 377,
+   "label": "Homem de coque e lenço azul",
+   "text": "Às vezes elas aparecem como cavernas, e outras vezes como torres.",
+   "candidates": []
+  },
+  {
+   "page": 377,
+   "label": "Homem de coque e lenço azul",
+   "text": "A maioria das masmorras surge perto de áreas muito povoadas.",
+   "candidates": []
+  },
+  {
+   "page": 381,
+   "label": "Cavaleiro-esqueleto",
+   "text": "Correto? Geralmente há um chefe no último andar.",
+   "candidates": []
+  },
+  {
+   "page": 381,
+   "label": "Cavaleiro-esqueleto",
+   "text": "Você recebe várias recompensas por derrotá-lo. Para uma masmorra deste tipo",
+   "candidates": []
+  },
+  {
+   "page": 389,
+   "label": "Ele",
+   "text": "Isso é verdade.",
+   "candidates": []
+  },
+  {
+   "page": 389,
+   "label": "Ele",
+   "text": "Mas se tudo o que eu sei estiver correto...",
+   "candidates": []
+  },
+  {
+   "page": 389,
+   "label": "Voz de mulher",
+   "text": "Este homem... é realmente um bárbaro típico?",
+   "candidates": []
+  },
+  {
+   "page": 402,
+   "label": "Homem de capa de pele",
+   "text": "Você se chama de ladino e nem consegue fazer isso?",
+   "candidates": []
+  },
+  {
+   "page": 402,
+   "label": "Homem de capa de pele",
+   "text": "Você é inútil.",
+   "candidates": []
+  },
+  {
+   "page": 406,
+   "label": "Voz de homem",
+   "text": "Lembra...! Vamos, lembra...!",
+   "candidates": []
+  },
+  {
+   "page": 406,
+   "label": "Voz de homem",
+   "text": "Lembre das habilidades que viu enquanto carregava para eles como porteiro...!",
+   "candidates": []
+  },
+  {
+   "page": 408,
+   "label": "Ele",
+   "text": "Tenho que arriscar minha vida...!",
+   "candidates": [
+    "Kasan"
+   ]
+  },
+  {
+   "page": 412,
+   "label": "Ele",
+   "text": "Ah, sim...",
+   "candidates": []
+  },
+  {
+   "page": 412,
+   "label": "Ele",
+   "text": "Parecia impossível... como isso aconteceu?",
+   "candidates": []
+  },
+  {
+   "page": 412,
+   "label": "Ele",
+   "text": "Conseguiu por pura estimativa. Será que é mesmo possível?",
+   "candidates": []
+  },
+  {
+   "page": 414,
+   "label": "Ele",
+   "text": "Kasan.",
+   "candidates": [
+    "Ketal"
+   ]
+  },
+  {
+   "page": 414,
+   "label": "Ele",
+   "text": "Cuide das recompensas, por favor.",
+   "candidates": [
+    "Ketal"
+   ]
+  },
+  {
+   "page": 419,
+   "label": "Voz de homem",
+   "text": "Espera, para, são esqueletos.",
+   "candidates": [
+    "Alessandro"
+   ]
+  },
+  {
+   "page": 420,
+   "label": "Ele",
+   "text": "Pelo visto, são quatro esqueletos...",
+   "candidates": [
+    "Alessandro"
+   ]
+  },
+  {
+   "page": 425,
+   "label": "Ele",
+   "text": "Todos-",
+   "candidates": [
+    "Ketal"
+   ]
+  },
+  {
+   "page": 449,
+   "label": "homem de cabelo claro",
+   "text": "Não há dúvida...",
+   "candidates": []
+  },
+  {
+   "page": 454,
+   "label": "Voz de homem",
+   "text": "Sim. É forte. Bem forte.",
+   "candidates": [
+    "Alessandro"
+   ]
+  },
+  {
+   "page": 454,
+   "label": "Voz de homem",
+   "text": "Cavaleiro esqueleto.",
+   "candidates": [
+    "Alessandro"
+   ]
+  },
+  {
+   "page": 455,
+   "label": "Voz de homem",
+   "text": "Um esqueleto que empunha espada longa e escudo com liberdade...",
+   "candidates": [
+    "Alessandro"
+   ]
+  },
+  {
+   "page": 455,
+   "label": "Voz de homem",
+   "text": "A menos que seja um lutador de nível cavaleiro, não temos chance de vencer.",
+   "candidates": [
+    "Alessandro"
+   ]
+  },
+  {
+   "page": 463,
+   "label": "Ele",
+   "text": "Cuidado!!",
+   "candidates": [
+    "Alessandro"
+   ]
+  },
+  {
+   "page": 465,
+   "label": "Figura caída de cabelo roxo",
+   "text": "Aargh!!",
+   "candidates": []
+  },
+  {
+   "page": 467,
+   "label": "Ele",
+   "text": "Ele é forte demais...!",
+   "candidates": [
+    "Alessandro"
+   ]
+  },
+  {
+   "page": 485,
+   "label": "Cavaleiro de elmo vermelho",
+   "text": "O quê?! Tão rápido...?",
+   "candidates": []
+  },
+  {
+   "page": 487,
+   "label": "Guarda de armadura vermelha",
+   "text": "Vou prosseguir com o procedimento de entrada.",
+   "candidates": []
+  },
+  {
+   "page": 487,
+   "label": "Guarda de armadura vermelha",
+   "text": "Sigam-me, um por um.",
+   "candidates": []
+  },
+  {
+   "page": 492,
+   "label": "Ele",
+   "text": "É mesmo?",
+   "candidates": []
+  },
+  {
+   "page": 493,
+   "label": "Voz de homem",
+   "text": "Muito bem, vou permitir sua entrada.",
+   "candidates": []
+  },
+  {
+   "page": 495,
+   "label": "Ele",
+   "text": "O quê?!",
+   "candidates": []
+  },
+  {
+   "page": 501,
+   "label": "Cavaleiro de elmo vermelho",
+   "text": "Vou ver o senhor. Deixo vocês de vigia.",
+   "candidates": []
+  },
+  {
+   "page": 503,
+   "label": "Homem de cabelo escuro",
+   "text": "Entre.",
+   "candidates": []
+  },
+  {
+   "page": 505,
+   "label": "Capitão da guarda",
+   "text": "Primeiro capitão da guarda de Luke, reportando ao lorde.",
+   "candidates": []
+  },
+  {
+   "page": 505,
+   "label": "Capitão da guarda",
+   "text": "Um bárbaro apareceu no domínio.",
+   "candidates": []
+  },
+  {
+   "page": 507,
+   "label": "Garoto de gravata borboleta",
+   "text": "Não vou perguntar se você tem que ir de novo.",
+   "candidates": []
+  },
+  {
+   "page": 507,
+   "label": "Garoto de gravata borboleta",
+   "text": "Só volte sempre.",
+   "candidates": []
+  },
+  {
+   "page": 509,
+   "label": "Voz de homem",
+   "text": "Você deu permissão a ele?",
+   "candidates": []
+  },
+  {
+   "page": 511,
+   "label": "Homem barbudo no trono",
+   "text": "...Quão forte?",
+   "candidates": []
+  },
+  {
+   "page": 514,
+   "label": "Homem de casaco vermelho",
+   "text": "Você está dizendo que ele é de primeira linha?",
+   "candidates": []
+  },
+  {
+   "page": 514,
+   "label": "Cavaleiro de cabelo prateado",
+   "text": "Há uma grande probabilidade.",
+   "candidates": []
+  },
+  {
+   "page": 514,
+   "label": "Homem de casaco vermelho",
+   "text": "E a possibilidade de ele ser ainda mais forte?",
+   "candidates": []
+  },
+  {
+   "page": 515,
+   "label": "Homem de casaco vermelho",
+   "text": "Um guerreiro desse calibre sendo bárbaro. Isso vai dar dor de cabeça, principalmente porque acreditam que a força faz o direito.",
+   "candidates": []
+  },
+  {
+   "page": 515,
+   "label": "Homem de casaco vermelho",
+   "text": "Convoquem-no por ora.",
+   "candidates": []
+  },
+  {
+   "page": 516,
+   "label": "Homem de casaco vermelho",
+   "text": "[trecho cortado] quero ficar tranquilo e ver com meus próprios olhos.",
+   "candidates": []
+  },
+  {
+   "page": 517,
+   "label": "Homem de casaco vermelho",
+   "text": "Tenho meu cavaleiro comigo.",
+   "candidates": []
+  },
+  {
+   "page": 519,
+   "label": "Homem de olhos azuis",
+   "text": "Antes da minha esgrima, ensinada diretamente pelo grande Mestre da Espada,",
+   "candidates": []
+  },
+  {
+   "page": 531,
+   "label": "Figura encapuzada",
+   "text": "Para encarar um desses, é preciso ser no mínimo de segunda categoria.",
+   "candidates": []
+  },
+  {
+   "page": 531,
+   "label": "Mulher de faixa",
+   "text": "C-com licença...",
+   "candidates": []
+  },
+  {
+   "page": 533,
+   "label": "Ele",
+   "text": "Todo mundo tem planos ou uma agenda?",
+   "candidates": []
+  },
+  {
+   "page": 535,
+   "label": "Mulher de coroa",
+   "text": "Nunca mais nos vemos!",
+   "candidates": []
+  },
+  {
+   "page": 545,
+   "label": "Homem barbudo de roupa escura",
+   "text": "O lorde do território. O dono da terra.",
+   "candidates": []
+  },
+  {
+   "page": 545,
+   "label": "Homem barbudo de roupa escura",
+   "text": "E uma pessoa assim quer me encontrar...",
+   "candidates": []
+  },
+  {
+   "page": 548,
+   "label": "Homem de armadura e cabelo vermelho",
+   "text": "O que ele está fazendo...",
+   "candidates": []
+  },
+  {
+   "page": 549,
+   "label": "Homem de elmo cinza",
+   "text": "Não resta muito tempo. Devo bloquear a linha de oito o máximo que puder...",
+   "candidates": []
+  },
+  {
+   "page": 560,
+   "label": "Homem de armadura vermelha",
+   "text": "Intenção assassina...!!",
+   "candidates": []
+  },
+  {
+   "page": 560,
+   "label": "Homem de armadura vermelha",
+   "text": "Isso é inconfundível, intenção assassina...!",
+   "candidates": []
+  },
+  {
+   "page": 560,
+   "label": "Cavaleiro de armadura",
+   "text": "Revelar tamanha sede de sangue na presença do lorde...",
+   "candidates": []
+  },
+  {
+   "page": 561,
+   "label": "Cavaleiro de armadura",
+   "text": "Miserável insensato...",
+   "candidates": []
+  },
+  {
+   "page": 561,
+   "label": "Cavaleiro de armadura",
+   "text": "Você não sai daqui vivo...",
+   "candidates": []
+  },
+  {
+   "page": 564,
+   "label": "Homem de cabelo loiro",
+   "text": "O Campo de Neve Branca.",
+   "candidates": []
+  },
+  {
+   "page": 565,
+   "label": "Homem de cabelo loiro",
+   "text": "Ele é realmente o bárbaro das lendas...",
+   "candidates": []
+  },
+  {
+   "page": 565,
+   "label": "Homem de cabelo loiro",
+   "text": "Esse tipo de ser está parado diante de mim agora...",
+   "candidates": []
+  },
+  {
+   "page": 567,
+   "label": "Figura de sombra",
+   "text": "O que importa é...",
+   "candidates": []
+  },
+  {
+   "page": 567,
+   "label": "Figura de sombra",
+   "text": "quão perigoso é o poder dele.",
+   "candidates": []
+  },
+  {
+   "page": 580,
+   "label": "Voz de homem",
+   "text": "O que você vai fazer, bárbaro...?",
+   "candidates": []
+  },
+  {
+   "page": 585,
+   "label": "Voz de homem",
+   "text": "Uma ilusão?",
+   "candidates": []
+  },
+  {
+   "page": 592,
+   "label": "Homem de barba castanha",
+   "text": "Q-quê...?!",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Cavaleiro de armadura branca",
+   "text": "Nesse caso, devo reportar isso a 'ele'...",
+   "candidates": []
+  },
+  {
+   "page": 598,
+   "label": "Cavaleiro de armadura branca",
+   "text": "Um dos poucos neste vasto mundo que tem o título de Mestre da Espada.",
+   "candidates": []
+  },
+  {
+   "page": 606,
+   "label": "Voz de homem",
+   "text": "Mestre!",
+   "candidates": []
+  },
+  {
+   "page": 608,
+   "label": "Voz de homem",
+   "text": "Vi a armadura despedaçada.",
+   "candidates": []
+  },
+  {
+   "page": 608,
+   "label": "Voz de homem",
+   "text": "Pelo estado dela, não me surpreenderia se ele estivesse morto...",
+   "candidates": []
+  },
+  {
+   "page": 608,
+   "label": "Voz de homem",
+   "text": "Mas, além das roupas rasgadas, o corpo dele está totalmente intacto.",
+   "candidates": []
+  },
+  {
+   "page": 608,
+   "label": "Voz de homem",
+   "text": "Será que o bárbaro estava poupando ele?",
+   "candidates": []
+  },
+  {
+   "page": 609,
+   "label": "Homem de cabelo castanho-claro",
+   "text": "É mesmo?",
+   "candidates": []
+  }
+ ]
+}

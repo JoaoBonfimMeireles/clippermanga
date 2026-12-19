@@ -1,0 +1,93 @@
+{
+ "sig": "4097fb0e153d55e5",
+ "at": "2026-12-17T05:31:31.590Z",
+ "protagonist": {
+  "name": "Yun Ha-Jun",
+  "short": "Ha-Jun",
+  "aliases": [
+   "Hajun",
+   "Yun Hajun",
+   "Yoon Ha-Jun",
+   "Sr. Kim",
+   "Diretor Yoon",
+   "Ha-Jun (pensamento)",
+   "Ha-Jun (pensando)",
+   "Ha-Jun (pensa)"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "Homem de olhos amarelos",
+   "to": "Bong-Gil",
+   "de": 696,
+   "ate": 699
+  },
+  {
+   "from": "Mulher de cabelo vermelho",
+   "to": "Robin",
+   "de": 232,
+   "ate": 235
+  },
+  {
+   "from": "Goblin de capacete amarelo",
+   "to": "Robin",
+   "de": 789,
+   "ate": 790
+  },
+  {
+   "from": "Seo Joo-heon",
+   "to": "Ha-Jun"
+  },
+  {
+   "from": "Joo-heon",
+   "to": "Ha-Jun"
+  },
+  {
+   "from": "Jooheon",
+   "to": "Ha-Jun"
+  },
+  {
+   "from": "Yun Hajun",
+   "to": "Ha-Jun"
+  },
+  {
+   "from": "Yoon Ha-Jun",
+   "to": "Ha-Jun"
+  },
+  {
+   "from": "Sr. Kim",
+   "to": "Ha-Jun"
+  },
+  {
+   "from": "Diretor Yoon",
+   "to": "Ha-Jun"
+  },
+  {
+   "from": "Rania",
+   "to": "Lani"
+  },
+  {
+   "from": "Urso",
+   "to": "Todd"
+  },
+  {
+   "from": "Mestre Min-Wook",
+   "to": "Min-Wook"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": "Ha-Jun"
+  },
+  {
+   "name": "Joo-heon",
+   "to": "Ha-Jun"
+  },
+  {
+   "name": "Jooheon",
+   "to": "Ha-Jun"
+  }
+ ]
+}

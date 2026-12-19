@@ -1,0 +1,116 @@
+[
+ {
+  "name": "Raiyu",
+  "look": "protagonista (nome no jogo): cabelo branco com mechas pretas, sobretudo escuro, colete vermelho, braço de armadura",
+  "aliases": [
+   "Cavaleiro Demoníaco",
+   "Cavaleiro Demônio",
+   "Cavaleiro demônio",
+   "Protagonista",
+   "Raiyu (pensamento)",
+   "Raiyu (pensa)",
+   "Pensamento de Raiyu"
+  ],
+  "short": "Raiyu",
+  "protagonist": true,
+  "identities": []
+ },
+ {
+  "name": "Inquisidora",
+  "short": "Inquisidora",
+  "look": "Mulher ruiva, olhos verdes, gola clerical, às vezes de armadura",
+  "aliases": [
+   "Inquisidor",
+   "Herói",
+   "Inquisidora de cabelo ruivo"
+  ]
+ },
+ {
+  "name": "Arquimago",
+  "short": "Arquimago",
+  "look": "Cabelo branco longo, traços animalescos, robe azul e dourado, colar de pérolas",
+  "aliases": [
+   "Arquimaga",
+   "Sábio"
+  ]
+ },
+ {
+  "name": "Mercenário",
+  "short": "Mercenário",
+  "look": "Homem-gato, cabelo verde curto, pele morena, manto bege com capuz",
+  "aliases": [
+   "Homem de cabelo verde",
+   "Homem-gato de cabelo verde"
+  ]
+ },
+ {
+  "name": "Izren",
+  "short": "Izren",
+  "look": "Cabelo castanho longo em rabo de cavalo, camisa branca; atendente da guilda"
+ },
+ {
+  "name": "Mensageiro",
+  "look": "homem gritando, cabelo castanho-esverdeado, camisa bege"
+ },
+ {
+  "name": "Skylar",
+  "short": "Skylar",
+  "look": "Cabelo loiro-prateado preso, óculos de armação fina, blusa clara"
+ },
+ {
+  "name": "Knocker",
+  "look": "serpente de cabeça alongada, amarela e avermelhada, marca vermelha no corpo"
+ },
+ {
+  "name": "Irina",
+  "short": "Irina",
+  "look": "Menina de longos cabelos brancos e vestido branco"
+ },
+ {
+  "name": "Medusa",
+  "look": "demônio de centenas de cobras, cobra vermelha no centro, olhos amarelos"
+ },
+ {
+  "name": "Draugr",
+  "look": "criatura espectral com olhos vermelhos brilhantes, surge da pedra e da escuridão"
+ },
+ {
+  "name": "Corvos",
+  "look": "dois corvos pretos de bicos grandes, pousados sobre sangue"
+ },
+ {
+  "name": "Gretchen",
+  "short": "Gretchen",
+  "look": "Acusado de traição; aparência não identificada"
+ },
+ {
+  "name": "Yeosugirizeti",
+  "short": "Yeosugirizeti",
+  "look": "Curandeiro de manto branco, cabelo longo, cajado com orbe vermelho"
+ },
+ {
+  "name": "Buddhaoutwatstrat",
+  "short": "Buddhaoutwatstrat",
+  "look": "Xamã cercado de fogo"
+ },
+ {
+  "name": "Ovo",
+  "look": "ovo pequeno sobre o chão, abaixo da montanha"
+ },
+ {
+  "name": "Lechen",
+  "short": "Lechen",
+  "look": "Citado como lorde; aparência não identificada",
+  "aliases": [
+   "Lorde Lechen"
+  ]
+ },
+ {
+  "name": "Satanás",
+  "short": "Satanás",
+  "look": "Apenas citado nos diálogos",
+  "aliases": [
+   "Rei dos Demônios"
+  ]
+ }
+]

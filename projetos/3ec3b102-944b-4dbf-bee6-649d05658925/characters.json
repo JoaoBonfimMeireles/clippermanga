@@ -1,0 +1,158 @@
+[
+ {
+  "name": "Seo Hyun-yul",
+  "look": "Cabelo preto longo preso em rabo, terno escuro, gravata preta, expressão apática",
+  "aliases": [
+   "Hyun-yul",
+   "Seo Hyeon-yul",
+   "Hyeonyul",
+   "Sr. Hyun-yul",
+   "Hyun-yul (pensamento)",
+   "Hyun-yul (pensa)",
+   "Hyun-yul (ferido)",
+   "Candidato",
+   "Hyun-yul (ambíguo)"
+  ],
+  "short": "Hyun-yul",
+  "protagonist": true,
+  "identities": []
+ },
+ {
+  "name": "Oh Ha-yeon",
+  "short": "Ha-yeon",
+  "look": "Mulher de cabelo loiro longo ondulado, terno escuro com cinto; líder da Equipe 3",
+  "aliases": [
+   "Ha-yeon",
+   "Hae-ryeon",
+   "líder de equipe Hae-ryeon",
+   "Hae-ryeon (pensamento)"
+  ]
+ },
+ {
+  "name": "Baek Sinwoo",
+  "short": "Sinwoo",
+  "look": "Cabelo castanho-claro, terno preto, segura celular; Equipe 3",
+  "aliases": [
+   "Sinwoo"
+  ]
+ },
+ {
+  "name": "Chu Na-yun",
+  "short": "Na-yun",
+  "look": "Garota de cabelo laranja/ruivo, da Equipe 3",
+  "aliases": [
+   "Na-yun",
+   "Choo Naydoon",
+   "Choo"
+  ]
+ },
+ {
+  "name": "Ya Ju-won",
+  "short": "Ju-won",
+  "look": "Mulher de cabelo roxo ondulado em rabo, terno escuro, corrente na cintura; líder da Equipe 7",
+  "aliases": [
+   "Ju-won",
+   "Ya Juan",
+   "Ju-hyeon"
+  ]
+ },
+ {
+  "name": "Yang Do-jin",
+  "short": "Do-jin",
+  "look": "Homem grande, barba castanha, cabelo grisalho para trás, terno escuro; líder da Equipe 2",
+  "aliases": [
+   "Do-jin"
+  ]
+ },
+ {
+  "name": "Instrutor",
+  "short": "Instrutor",
+  "look": "Homem de terno marrom; de óculos, cabelo loiro e terno escuro em outra cena"
+ },
+ {
+  "name": "Lee Jeongmin",
+  "short": "Jeongmin",
+  "look": "Médico de óculos, cabelo castanho, jaleco branco, estetoscópio",
+  "aliases": [
+   "Jeongmin",
+   "Médico de óculos"
+  ]
+ },
+ {
+  "name": "Ye Ji-hwan",
+  "short": "Ji-hwan",
+  "look": "Cabelo branco cacheado, terno escuro com gola, gravata preta; Equipe 3",
+  "aliases": [
+   "Ji-hwan",
+   "Loiro de cabelo cacheado"
+  ]
+ },
+ {
+  "name": "Ahsan",
+  "short": "Ahsan",
+  "look": "Cabelo vermelho longo ondulado, vestido preto de renda, broche vermelho",
+  "aliases": [
+   "Mulher de cabelo vermelho"
+  ]
+ },
+ {
+  "name": "Shin Dae-ho",
+  "short": "Dae-ho",
+  "look": "Cabelo curto escuro, terno vinho, gravata preta, gerente",
+  "aliases": [
+   "Dae-ho"
+  ]
+ },
+ {
+  "name": "Kim Namhun",
+  "short": "Namhun",
+  "look": "Uniforme escuro, cabelo curto; líder da Equipe 5",
+  "aliases": [
+   "Namhun"
+  ]
+ },
+ {
+  "name": "Lady Witch",
+  "short": "Witch",
+  "look": "Cabelo vermelho preso por toalha, roupão rosa, unhas vermelhas",
+  "aliases": [
+   "Witch",
+   "Bruxa Vermelha"
+  ]
+ },
+ {
+  "name": "Subordinado",
+  "look": "figura de costas à esquerda, cabeça baixa, cabelo escuro, uniforme escuro"
+ },
+ {
+  "name": "Rei Veneno",
+  "short": "Veneno",
+  "look": "Chefe vilão do veneno; aparência pouco mostrada",
+  "aliases": [
+   "Veneno"
+  ]
+ },
+ {
+  "name": "Dongu",
+  "short": "Dongu",
+  "look": "Cabelo castanho, óculos, uniforme escuro com gola branca; líder da Equipe 1"
+ },
+ {
+  "name": "Hyeonho",
+  "short": "Hyeonho",
+  "look": "Cabelo azul-acinzentado preso em rabo, terno escuro; líder da Equipe 4"
+ },
+ {
+  "name": "Colaborador",
+  "look": "boneco chibi com placa 'Colaborador' no diagrama"
+ },
+ {
+  "name": "Night Rat",
+  "short": "Night Rat",
+  "look": "Codinome revelado; aparência não mostrada"
+ },
+ {
+  "name": "Líderes",
+  "look": "(aparência ainda não vista) Namhun (Equipe 5), Dongu (Equipe 1), Hyeonho (Equipe 4)."
+ }
+]

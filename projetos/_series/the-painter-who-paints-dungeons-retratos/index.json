@@ -1,0 +1,57 @@
+{
+ "jio": {
+  "name": "Jio",
+  "file": "jio.jpg",
+  "score": 8,
+  "from": "50440d11-dcb1-41d0-b76e-bcdba225805d",
+  "v": 2
+ },
+ "seongun": {
+  "name": "Seong-un",
+  "file": "seongun.jpg",
+  "score": 8,
+  "from": "50440d11-dcb1-41d0-b76e-bcdba225805d",
+  "v": 2
+ },
+ "gola": {
+  "name": "Gola",
+  "file": "gola.jpg",
+  "score": 8,
+  "from": "50440d11-dcb1-41d0-b76e-bcdba225805d"
+ },
+ "giovanni": {
+  "name": "Giovanni",
+  "file": "giovanni.jpg",
+  "score": 8,
+  "from": "50440d11-dcb1-41d0-b76e-bcdba225805d",
+  "v": 2
+ },
+ "bisabeol": {
+  "name": "Bisabeol",
+  "file": "bisabeol.jpg",
+  "score": 5.4,
+  "from": "50440d11-dcb1-41d0-b76e-bcdba225805d",
+  "v": 2
+ },
+ "honey": {
+  "name": "Honey",
+  "file": "honey.jpg",
+  "score": 5,
+  "from": "50440d11-dcb1-41d0-b76e-bcdba225805d",
+  "v": 2
+ },
+ "bubble": {
+  "name": "Bubble",
+  "file": "bubble.jpg",
+  "score": 5.5,
+  "from": "50440d11-dcb1-41d0-b76e-bcdba225805d",
+  "v": 2
+ },
+ "yisol": {
+  "name": "Yi-sol",
+  "file": "yisol.jpg",
+  "score": 5,
+  "from": "50440d11-dcb1-41d0-b76e-bcdba225805d",
+  "v": 2
+ }
+}

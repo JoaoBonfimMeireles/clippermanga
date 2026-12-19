@@ -14,7 +14,7 @@ import { randomUUID } from 'node:crypto';
 import { claudeLimits, imageFromFile, type LLMImage, type LLMProvider } from '@clipper/ai-providers';
 import { CLAUDE_STOP_5H, claudeAccountFree } from './claude-accounts';
 import { extractJson } from '@clipper/editing-planner';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { isClaude } from './ai-meter';
 import { getAiMode } from './ai-mode';
 import { isAntigravityVisionPrimary, isModelUnavailableError } from './llm';
@@ -110,6 +110,15 @@ REGRAS EXTRAS (valem sobre as anteriores):
 - BALÕES EMENDADOS (encostados ou ligados) são de UMA pessoa só: a que a única ponta indica. Balão comum sem ponta continua o falante do balão anterior; caixa retangular ou colorida é narração; balão-nuvem ou trilha de bolinhas é pensamento.`;
 const notesV2 = () => (process.env.MANGA_NOTES_V1 ? '' : NOTES_V2);
 
+// ---- leitura híbrida: Sonnet nas primeiras páginas, guia de personagens, Haiku no resto ----
+/** MANGA_READ_SONNET_PAGES: quantas páginas iniciais da obra o Sonnet lê (padrão 75; 0 = Sonnet em tudo). */
+const sonnetPages = () => {
+  const n = Number(process.env.MANGA_READ_SONNET_PAGES ?? 75);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : Infinity;
+};
+const GUIDE_USE = `COMO USAR OS GUIAS: reconheça pelo que NÃO muda (cabelo, rosto, olhos, porte, marcas), porque a roupa muda de uma cena para outra. De costas ou de longe, só dê o nome se o guia e a sequência da cena confirmarem. Se não bater com nenhum guia, descreva em poucas palavras ou use "figurante": nunca force um nome. O guia não é cena: não escreva nada dele em "events" ou "dialogue".
+`;
+
 // ---- ficha de personagens (nome + aparência), cresce durante a leitura e vai em cada pedido ----
 export interface CharacterEntry {
   name: string;
@@ -122,6 +131,8 @@ export interface CharacterEntry {
   protagonist?: boolean;
   /** Troca de corpo/identidade do protagonista (regressão, reencarnação): nome e página em que passa a valer. */
   identities?: { name: string; from: number }[];
+  /** Guia de reconhecimento (frente, costas, roupas, marcas fixas), escrito pelo Sonnet depois das primeiras páginas, para o Haiku. */
+  guide?: string;
 }
 const castFile = (projectId: string) => path.join(projectDir(projectId), 'characters.json');
 export function readCast(projectId: string): CharacterEntry[] {
@@ -191,7 +202,8 @@ function mergeCast(cast: CharacterEntry[], add: unknown): number {
     if (!name || !isRealName(name)) continue;
     const old = cast.find((x) => x.name.toLowerCase() === name.toLowerCase()) ?? cast.find((x) => [x.name, ...(x.aliases ?? [])].some((a) => sameName(a, name)));
     if (old) {
-      if (look) old.look = look;
+      // com guia do Sonnet, uma leitura posterior do Haiku não troca a aparência
+      if (look && !old.guide) old.look = look;
     } else {
       cast.push({ name, look });
       n++;
@@ -262,16 +274,17 @@ function shortMap(cast: CharacterEntry[]): Map<string, string> {
 }
 const shortIn = (cast: CharacterEntry[], name: string) => shortMap(cast).get(name) ?? shortName(name);
 /** Ficha no pedido; `recent` = nomes que já apareceram neste capítulo (vão primeiro, marcados). */
-const castText = (cast: CharacterEntry[], recent: Set<string> = new Set()) => {
+const castText = (cast: CharacterEntry[], recent: Set<string> = new Set(), withGuide = false) => {
   if (!cast.length) return 'Ficha de personagens: vazia por enquanto.\n';
   const line = (c: CharacterEntry) =>
     `- ${shortIn(cast, c.name)} (${c.name}${c.aliases?.length ? `; também chamado: ${c.aliases.slice(0, 4).join(', ')}` : ''})${c.protagonist ? ' [PROTAGONISTA: em falas dele é "eu"]' : ''}: ${c.look}${c.identities?.length ? ` [identidades: ${c.identities.map((x) => `${x.name} a partir da página ${x.from}`).join('; ')}]` : ''}`;
+  const full = (c: CharacterEntry) => line(c) + (withGuide && c.guide ? `\n    GUIA: ${c.guide}` : '');
   const hot = cast.filter((c) => recent.has(shortIn(cast, c.name)) || recent.has(c.name) || (c.aliases ?? []).some((a) => recent.has(a)));
   // as descrições que viraram "nome" enchem a ficha: sem elas, os primeiros (protagonista e elenco principal) e os mais novos
   const named = cast.filter((c) => !hot.includes(c) && isRealName(c.name)).sort((a, b) => Number(!!b.protagonist) - Number(!!a.protagonist));
   const room = Math.max(40, 100 - hot.length);
   const rest = named.length <= room ? named : [...named.slice(0, 25), ...named.slice(-(room - 25))];
-  return `Ficha de personagens (use o NOME CURTO, antes do parêntese; nome completo e aparência só para reconhecer):\n${hot.length ? `Deste capítulo:\n${hot.map(line).join('\n')}\nOutros:\n` : ''}${rest.map(line).join('\n')}\n`;
+  return `Ficha de personagens (use o NOME CURTO, antes do parêntese; nome completo e aparência só para reconhecer):\n${hot.length ? `Deste capítulo:\n${hot.map(full).join('\n')}\nOutros:\n` : ''}${rest.map(full).join('\n')}\n${withGuide && cast.some((c) => c.guide) ? GUIDE_USE : ''}`;
 };
 /** Ficha para quem escreve a narração: elenco principal e quem aparece nas páginas do trecho. */
 export const castFor = (projectId: string, names: Iterable<string>) => castText(readCast(projectId), new Set(names));
@@ -557,6 +570,72 @@ async function pageParts(p: StudioProject, pg: StudioPage, n: number, tmp: strin
   return out;
 }
 
+const GUIDE_SYSTEM = `Você prepara o guia de reconhecimento dos personagens de um manhwa para um leitor mais fraco, que verá as páginas seguintes e não pode errar quem é quem. Você recebe a ficha, o que já foi lido e imagens de páginas (cada uma com a lista de quem aparece nela, que pode ter erro: confira no desenho).
+Para cada personagem da lista pedida, escreva em "guide" (até 70 palavras, português), SOMENTE o que está visível nas imagens:
+- o que NÃO muda: cor e corte do cabelo, olhos, rosto, idade aparente, porte, cicatriz/acessório fixo;
+- de costas ou de longe: o que entrega quem é;
+- roupas já vistas (avise que podem mudar);
+- com quem costuma aparecer e com quem pode ser confundido, e como diferenciar.
+Não invente; o que você não viu (ex.: nunca apareceu de costas), não descreva. Sem spoiler do enredo.
+Responda SÓ JSON: {"characters":[{"name":"...","guide":"..."}]}`;
+
+/** Depois do trecho do Sonnet: uma chamada escreve o guia detalhado dos personagens que mais aparecem, com as imagens deles. */
+async function buildCastGuide(p: StudioProject, notes: Record<string, PageNote>, cast: CharacterEntry[], llm: LLMProvider, tmp: string, ctx: JobCtx): Promise<void> {
+  if (cast.some((c) => c.guide)) return;
+  const read = p.pages.slice(0, sonnetPages()).flatMap((pg) => (notes[pg.id] && !notes[pg.id].empty ? [{ pg, n: notes[pg.id] }] : []));
+  const namesOf = (c: CharacterEntry) => new Set([c.name, shortIn(cast, c.name), ...(c.aliases ?? [])].map((x) => x.toLowerCase()));
+  const main = cast
+    .map((c) => {
+      const names = namesOf(c);
+      return { c, pages: read.filter((r) => r.n.characters.some((x) => names.has(x.toLowerCase()))) };
+    })
+    .filter((x) => x.pages.length >= 2)
+    .sort((a, b) => Number(!!b.c.protagonist) - Number(!!a.c.protagonist) || b.pages.length - a.pages.length)
+    .slice(0, 12);
+  if (!main.length) return;
+  // imagens: para cada personagem, as páginas em que ele está com menos gente, espalhadas no trecho (até 16 no total)
+  const picked: { pg: StudioPage; n: PageNote }[] = [];
+  for (let round = 0; round < 3 && picked.length < 16; round++)
+    for (const m of main) {
+      const next = [...m.pages].sort((a, b) => a.n.characters.length - b.n.characters.length).find((r) => !picked.includes(r));
+      if (next && picked.length < 16) picked.push(next);
+    }
+  try {
+    const images: LLMImage[] = [];
+    const legend: string[] = [];
+    for (const [k, r] of picked.entries()) {
+      const parts = await pageParts(p, r.pg, k + 1, tmp);
+      images.push(parts[0].image);
+      legend.push(`Imagem ${k + 1}: aparecem ${r.n.characters.join(', ')}. ${r.n.events.slice(0, 160)}`);
+    }
+    const raw = await llm.complete({
+      system: GUIDE_SYSTEM,
+      prompt: `${castText(cast, new Set(main.map((m) => m.c.name)))}\nEscreva o guia de: ${main.map((m) => shortIn(cast, m.c.name)).join(', ')}\n\n${legend.join('\n')}`,
+      images,
+      ...({ readModel: 'sonnet' } as object),
+      maxTokens: 4000,
+      temperature: 0.1,
+      signal: ctx.signal,
+    });
+    const out = extractJson(raw) as { characters?: { name?: unknown; guide?: unknown }[] };
+    let n = 0;
+    for (const g of out.characters ?? []) {
+      const who = String(g.name ?? '').trim().toLowerCase();
+      const m = main.find((x) => namesOf(x.c).has(who));
+      const text = String(g.guide ?? '').replace(/\s+/g, ' ').trim().slice(0, 500);
+      if (m && text) {
+        m.c.guide = text;
+        n++;
+      }
+    }
+    writeCast(p.id, cast);
+    ctx.log(`Guia de personagens para o Haiku: ${n} (Sonnet, ${images.length} imagens)`);
+  } catch (e) {
+    if (ctx.signal?.aborted) throw e;
+    ctx.log(`Guia de personagens não saiu (${(e as Error).message.slice(0, 140)}); o Haiku segue só com a ficha`);
+  }
+}
+
 // ---- mosaico (Antigravity) ----
 const CELL_W = 400;
 const HEADER_H = 26;
@@ -781,6 +860,7 @@ REGRAS RÍGIDAS DESTA LEITURA (cada página é conferida por um programa):
 5. O dono da fala é quem o rabicho do balão aponta. Na dúvida, "Ele: texto" ou "Ela: texto" (nunca "Alguém").
 6. "box" segue as bordas dos desenhos. NUNCA divida a página em fatias iguais; sem divisão clara, devolva um quadro só.
 7. Página com desenho de história nunca é "divulgação", mesmo com título, créditos ou marca da scan junto.
+8. Releia o que escreveu: frases completas, em português natural e com sentido, sem repetir fala ou frase.
 Formato de cada item de "pages": {"page":1,"textos":["..."],"events":"...","falantes":["1. Nome — ponta aponta para ..."],"dialogue":"...","characters":["..."],"panels":[...]}`;
 
 const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -796,6 +876,24 @@ function isEvenGrid(panels: PanelNote[], y0: number, y1: number): boolean {
     (y1 - sorted[sorted.length - 1].box.y1) / (y1 - y0) <= 0.06
   );
 }
+/**
+ * Travas de texto (só código, sem gastar IA): resumo ou fala repetida, fala sem traduzir, letras de outro alfabeto,
+ * palavra em laço e resumo vazio. Não julgam fluidez nem sentido além disso.
+ */
+export function textDoubts(n: PageNote): string[] {
+  if (isPromoPage(n.events)) return [];
+  const out: string[] = [];
+  const lines = n.dialogue.split('\n').map((l) => l.replace(/^[^:]*:/, '').trim()).filter(Boolean);
+  const long = lines.map(plain).filter((t) => t.length >= 25);
+  if (new Set(long).size < long.length) out.push('fala repetida na mesma página');
+  const sentences = n.events.split(/[.!?…]+/).map(plain).filter((t) => t.length >= 25);
+  if (new Set(sentences).size < sentences.length) out.push('frase repetida no resumo');
+  if (/(?<!\p{L})(\p{L}+)(?:[^\p{L}]+\1(?!\p{L})){3,}/iu.test(n.events)) out.push('palavra repetida em laço');
+  if (plain(n.events).length < 12) out.push('sem resumo');
+  if (lines.some((l) => (l.match(/\b(the|you|and|is|are|what|this|that|with|have|don't|i'm)\b/gi)?.length ?? 0) >= 3)) out.push('fala sem traduzir');
+  if (/[\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\uFFFD]/u.test(`${n.events} ${n.dialogue}`)) out.push('letras estranhas no texto');
+  return out;
+}
 /** Confere a resposta de um lote: para cada trecho, os motivos de desconfiança (lista vazia = passou). */
 export function checkMosaic(units: MosaicUnit[], raws: any[], notes: (PageNote | null)[]): string[][] {
   const doubts: string[][] = units.map(() => []);
@@ -806,6 +904,7 @@ export function checkMosaic(units: MosaicUnit[], raws: any[], notes: (PageNote |
     if (!n) return void doubts[k].push('sem resposta');
     const texts: string[] = (Array.isArray(raws[k]?.textos) ? raws[k].textos : []).map((t: unknown) => plain(String(t))).filter(Boolean);
     const promo = isPromoPage(n.events);
+    doubts[k].push(...textDoubts(n));
     if (!Array.isArray(raws[k]?.textos)) doubts[k].push('sem transcrição');
     // resumo que terminou no meio da frase (resposta cortada pelo limite de saída)
     const rawEvents = String(raws[k]?.events ?? '').trim();
@@ -1041,7 +1140,8 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
   let imgs = 0;
   for (const pg of todo) {
     const n = sliceCount(pg);
-    if (cur.length && (cur.length >= maxPages || imgs + n > maxImgs)) {
+    const crosses = !useMosaic && cur.length && p.pages.indexOf(cur[0]) < sonnetPages() && p.pages.indexOf(pg) >= sonnetPages();
+    if (cur.length && (crosses || cur.length >= maxPages || imgs + n > maxImgs)) {
       batches.push(cur);
       cur = [];
       imgs = 0;
@@ -1229,14 +1329,16 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
       }
       // Claude (Haiku/Sonnet), sem mosaico: as mesmas travas do mosaico — transcrever antes, conferir, reler só o que falhou.
       // MANGA_READ_GUARD=0 volta ao jeito antigo. MANGA_READ_FIRST / MANGA_READ_REDO = haiku|sonnet: modelo da 1ª leitura e da releitura
-      // (padrão: Sonnet nas duas, medido 15/12: nota 8,8 contra 7,5 sem as travas; MANGA_READ_FIRST=haiku + MANGA_READ_REDO=sonnet = "escalada", mais barato e pior).
+      // (padrão: o mesmo modelo nas duas, Sonnet nas primeiras páginas e Haiku no resto; escolha do dono em 16/12).
       const guard = process.env.MANGA_READ_GUARD !== '0';
       const stampOn = guard && process.env.MANGA_READ_STAMP !== '0';
       const tierOf = (v?: string): 'small' | undefined => (v === 'haiku' ? 'small' : undefined);
-      const firstTier = tierOf(process.env.MANGA_READ_FIRST ?? 'sonnet');
-      const redoTier = process.env.MANGA_READ_REDO ? tierOf(process.env.MANGA_READ_REDO) : firstTier;
+      const early = p.pages.indexOf(batch[0]) < sonnetPages();
+      const firstTier = tierOf(process.env.MANGA_READ_FIRST ?? (early ? 'sonnet' : 'haiku'));
+      // o que as travas reprovam é relido pelo modelo do próprio trecho: depois das primeiras páginas, o Sonnet não entra
+      const redoTier = tierOf(process.env.MANGA_READ_REDO ?? (early ? 'sonnet' : 'haiku'));
       type Plain = { got: any[]; parts: Part[] };
-      const askPlain = async (list: StudioPage[], tier: 'small' | undefined, attempts: number, final: boolean): Promise<Plain | null> => {
+      const askPlain = async (list: StudioPage[], tier: 'small' | undefined, attempts: number, final: boolean, why: string[] = []): Promise<Plain | null> => {
         const parts: Part[] = [];
         for (const [k, pg] of list.entries()) parts.push(...(await pageParts(p, pg, k + 1, tmp, stampOn)));
         const refs = await portraitSheet(p, notes, cast, tmp);
@@ -1246,13 +1348,13 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
             const total = parts.filter((y) => y.page === x.page);
             return `Imagem ${k + 1} = página ${x.page}${total.length > 1 ? ` (fatia ${total.indexOf(x) + 1} de ${total.length}, de cima para baixo)` : ''}`;
           })
-          .join('\n');
+          .join('\n') + (why.length ? `\nA leitura anterior destas páginas foi reprovada por: ${why.join('; ')}. Leia de novo com atenção e não repita esses erros.` : '');
         for (let attempt = 1; attempt <= attempts; attempt++) {
           if (fatalError) return null;
           try {
             const raw = await llm.complete({
               system: NOTES_SYSTEM + notesV2() + skillsPrompt('leitor') + framingPrompt() + (guard ? PLAIN_RULES : ''),
-              prompt: `${p.context ? `Obra: ${obraTexto(p, 8000)}\n` : ''}${castText(cast, chapterNames(list[0]))}${prevContext(list[0])}${legend}${refs ? portraitLegend(parts.length + 1, refs.names) : ''}`,
+              prompt: `${p.context ? `Obra: ${obraTexto(p, 8000)}\n` : ''}${castText(cast, chapterNames(list[0]), tier === 'small')}${prevContext(list[0])}${legend}${refs ? portraitLegend(parts.length + 1, refs.names) : ''}`,
               images: batchImages,
               tier,
               ...(tier ? {} : { readModel: 'sonnet' }),
@@ -1316,6 +1418,9 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
             if (k < 2) for (const x of earlier(list[0]).slice(-2)) for (const t of dlines(notes[x.id])) nb.add(t);
             if (mine.some((t) => nb.has(t))) doubts[k].push('fala igual à da página vizinha');
           }
+          const sum = plain(r.note.events);
+          const around = [res[k - 1]?.note, res[k + 1]?.note, k === 0 ? notes[earlier(list[0]).at(-1)?.id ?? ''] : null];
+          if (sum.length >= 60 && !isPromoPage(r.note.events) && around.some((o) => o && plain(o.events) === sum)) doubts[k].push('resumo igual ao da página vizinha');
           const swapped = guardNames(r.note, r.raw?.textos, cast, chapterNames(list[k]), (label) => Object.values(notes).filter((o) => o.dialogue.includes(`${label}:`) || o.characters.includes(label)).length);
           if (swapped.length) ctx.log(`Página ${p.pages.indexOf(list[k]) + 1}: nome sem base trocado por "figurante" (${swapped.join(', ')})`);
         });
@@ -1330,7 +1435,7 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
         for (let i = 0; i < bad.length; i += 4) {
           const idx = bad.slice(i, i + 4);
           const grp = idx.map((k) => batch[k]);
-          const again = await askPlain(grp, redoTier, 1, false);
+          const again = await askPlain(grp, redoTier, 1, false, [...new Set(idx.flatMap((k) => doubts[k]))]);
           if (!again) continue;
           const res2 = toNotes(grp, again);
           const d2 = judge(grp, res2);
@@ -1363,17 +1468,24 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
       }
     }
     // espera TODOS os lotes antes de limpar a pasta: um erro cedo apagava a pasta em uso (ENOTEMPTY) e escondia a causa
-    const ends = await Promise.allSettled(
-      Array.from({ length: Math.min(CONCURRENCY, batches.length) }, async () => {
-        while (next < batches.length) {
-          if (ctx.signal?.aborted) throw new Error('Cancelado');
-          if (fatalError) return;
-          await readBatch(batches[next++]);
-        }
-      }),
-    );
-    const bad = ends.find((e) => e.status === 'rejected');
-    if (bad) throw (bad as PromiseRejectedResult).reason;
+    const late = (b: StudioPage[]) => !useMosaic && p.pages.indexOf(b[0]) >= sonnetPages();
+    const left = batches.slice(next); // o aquecimento acima já leu os primeiros
+    for (const phase of [left.filter((b) => !late(b)), left.filter(late)]) {
+      if (!phase.length || fatalError) continue;
+      if (late(phase[0]) && !process.env.MANGA_READ_FIRST && process.env.MANGA_READ_GUIDE !== '0') await buildCastGuide(p, notes, cast, llm, tmp, ctx);
+      let at = 0;
+      const ends = await Promise.allSettled(
+        Array.from({ length: Math.min(CONCURRENCY, phase.length) }, async () => {
+          while (at < phase.length) {
+            if (ctx.signal?.aborted) throw new Error('Cancelado');
+            if (fatalError) return;
+            await readBatch(phase[at++]);
+          }
+        }),
+      );
+      const bad = ends.find((e) => e.status === 'rejected');
+      if (bad) throw (bad as PromiseRejectedResult).reason;
+    }
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
   }

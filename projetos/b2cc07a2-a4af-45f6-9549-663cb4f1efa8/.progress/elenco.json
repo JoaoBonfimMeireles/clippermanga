@@ -1,6 +1,6 @@
 {
- "sig": "526694b2b9b7d7ef",
- "at": "2026-12-15T22:05:25.772Z",
+ "sig": "c4d4e92d936903d7",
+ "at": "2026-12-16T04:38:00.251Z",
  "protagonist": {
   "name": "Ryu Kang-min",
   "short": "Kang-min",
@@ -8,22 +8,9 @@
    "Kangmin",
    "Ryu Kangmin",
    "Spade A"
-  ],
-  "identities": []
+  ]
  },
  "rules": [
-  {
-   "from": "homem de terno marrom",
-   "to": "Franklin",
-   "de": 22,
-   "ate": 26
-  },
-  {
-   "from": "jogador de terno marrom",
-   "to": "Franklin",
-   "de": 14,
-   "ate": 26
-  },
   {
    "from": "Ryu Kangmin",
    "to": "Kang-min"
@@ -37,5 +24,18 @@
    "to": "Manuel"
   }
  ],
- "wrong": []
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Joo-heon",
+   "to": ""
+  },
+  {
+   "name": "Jooheon",
+   "to": ""
+  }
+ ]
 }

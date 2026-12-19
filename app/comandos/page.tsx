@@ -2,10 +2,9 @@
 // Painel dos comandos: o que cada atalho faz e a troca da tecla.
 import { useEffect, useState } from 'react';
 import { CropStep } from '@/components/focus-editor';
-import { COMMANDS, RESERVED, codeOf, keyName, readKeys, saveKeys, type CommandId } from '@/lib/hotkeys';
+import { COMMANDS, RESERVED, codeOf, comboOf, keyName, readKeys, saveKeys, type CommandId } from '@/lib/hotkeys';
 
 const FIXED: [string, string][] = [
-  ['Ctrl + Z', 'Desfazer'],
   ['Ctrl + Y ou Ctrl + Shift + Z', 'Refazer'],
   ['Ctrl + rolagem', 'Zoom na página, na prévia ou nas imagens das dúvidas'],
   ['Shift + rolagem (na prévia)', 'Recorte mais alto ou mais baixo'],
@@ -27,11 +26,17 @@ export default function Comandos() {
       e.preventDefault();
       e.stopPropagation();
       if (e.code === 'Escape') return setWaiting(null);
-      const code = codeOf(e);
-      if (RESERVED.test(e.code) || !code || e.ctrlKey || e.metaKey) return setMsg('Essa tecla não pode ser usada. Escolha outra (Esc cancela).');
+      // só o desfazer aceita Ctrl + tecla: o Ctrl sozinho é o começo da combinação, espera a segunda tecla
+      const combos = waiting === 'undo';
+      if (combos && /^(Control|Meta)/.test(e.code)) return;
+      const code = combos ? comboOf(e) : codeOf(e);
+      if (combos && /^Ctrl\+(KeyY|Shift)$/.test(code)) return setMsg('Essa combinação já é do Refazer. Escolha outra (Esc cancela).');
+      if (RESERVED.test(e.code) || !codeOf(e) || (!combos && (e.ctrlKey || e.metaKey))) return setMsg('Essa tecla não pode ser usada. Escolha outra (Esc cancela).');
       const next = { ...keys, [waiting]: code };
       // tecla já em uso: os dois comandos trocam de tecla, para nenhum ficar sem atalho
       const other = COMMANDS.find((c) => c.id !== waiting && keys[c.id] === code);
+      // Ctrl + tecla só serve ao desfazer: não dá para passar a combinação ao outro comando
+      if (other && keys[waiting].startsWith('Ctrl+')) return setMsg(`${keyName(code)} já é de "${other.label}". Escolha outra tecla ou troque a desse comando antes.`);
       if (other) next[other.id] = keys[waiting];
       saveKeys(next);
       setKeys(next);

@@ -1,6 +1,7 @@
 // Atalhos do teclado que o usuário pode trocar na tela /comandos. Guardados neste navegador (localStorage) e lidos a cada
 // tecla apertada: a troca vale na hora, em todos os editores. Roda no navegador; nada aqui depende do servidor.
 export const COMMANDS = [
+  { id: 'undo', group: 'Edição', key: 'Ctrl+KeyZ', label: 'Desfazer ajuste', help: 'Desfaz o último ajuste. Pode ser uma tecla sozinha (ex.: T ou Q) ou Ctrl + tecla.' },
   { id: 'neighbourPrev', group: 'Imagem', key: 'ArrowLeft', label: 'Usar a imagem anterior', help: 'Troca a imagem que está passando pela de antes. Apertar de novo desvincula.' },
   { id: 'neighbourNext', group: 'Imagem', key: 'ArrowRight', label: 'Usar a imagem posterior', help: 'Troca a imagem que está passando pela de depois. Apertar de novo desvincula.' },
   { id: 'scroll', group: 'Imagem', key: 'KeyS', label: 'Ligar/desligar o scroll', help: 'Efeito de rolagem na imagem atual e nas partes seguidas ligadas a ela. Só você liga: a IA e o editor nunca ligam sozinhos.' },
@@ -48,12 +49,16 @@ export function saveKeys(keys: Record<CommandId, string> | null): void {
   }
 }
 
+/** A tecla apertada como é guardada: com "Ctrl+" na frente quando o Ctrl (ou ⌘) está junto. */
+export const comboOf = (e: { code: string; ctrlKey?: boolean; metaKey?: boolean }) => (e.ctrlKey || e.metaKey ? `Ctrl+${codeOf(e)}` : codeOf(e));
+
 /** Comando ligado à tecla apertada, se houver. */
-export function commandOf(e: { code: string }): CommandId | undefined {
-  const code = codeOf(e), keys = readKeys();
+export function commandOf(e: { code: string; ctrlKey?: boolean; metaKey?: boolean }): CommandId | undefined {
+  const code = comboOf(e), keys = readKeys();
   return COMMANDS.find((c) => keys[c.id] === code)?.id;
 }
 
 const NAMES: Record<string, string> = { ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', Space: 'Espaço', CapsLock: 'Caps Lock', Delete: 'Delete', NumpadAdd: 'Num +', NumpadSubtract: 'Num −', NumpadMultiply: 'Num *', NumpadDivide: 'Num /', NumpadDecimal: 'Num ,' };
-export const keyName = (code: string) => NAMES[code] ?? code.replace(/^Key|^Digit/, '').replace(/^Numpad/, 'Num ');
+export const keyName = (code: string): string =>
+  code.startsWith('Ctrl+') ? `Ctrl + ${keyName(code.slice(5))}` : NAMES[code] ?? code.replace(/^Key|^Digit/, '').replace(/^Numpad/, 'Num ');
 export const keyOf = (id: CommandId) => keyName(readKeys()[id]);

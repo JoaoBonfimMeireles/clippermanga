@@ -7,7 +7,9 @@ import { dedupeImports, hasDuplicateImports, healTest } from '@/lib/cut-profiles
 import { logDoubtAnswers, logEdits } from '@/lib/learning';
 import { mergeShots } from '@/lib/shots-merge';
 import { forgetRemovedHooks, syncHookShots } from '@/lib/parts';
+import { noteGaps } from '@/lib/gap-fill';
 import { applyChapterLimit } from '@/lib/chapter-limit';
+import { bgmVolumeFor } from '@/lib/bgm-default';
 
 export const dynamic = 'force-dynamic';
 type Ctx = { params: Promise<{ id: string }> };
@@ -26,10 +28,16 @@ export async function GET(req: Request, { params }: Ctx) {
     updateProject(pid, (cur) => { healTest(cur); if (!importing) dedupeImports(cur); });
     r = readProjectRaw(pid) ?? r;
   }
-  const etag = `"${createHash('sha1').update(r.version).digest('hex').slice(0, 16)}"`;
+  // volume da música: o padrão global pode ter mudado depois que esta obra foi gravada
+  const saved = peekProject(pid)?.bgm;
+  const volume = saved && bgmVolumeFor({ bgm: saved });
+  const stale = !!saved && volume !== saved.volume;
+  const etag = `"${createHash('sha1').update(r.version + (stale ? `:${volume}` : '')).digest('hex').slice(0, 16)}"`;
   const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-cache', etag };
   if (req.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers });
-  return new Response(r.raw, { headers });
+  if (!stale) return new Response(r.raw, { headers });
+  const p = JSON.parse(r.raw) as StudioProject;
+  return new Response(JSON.stringify({ ...p, bgm: { ...p.bgm, volume } }), { headers });
 }
 
 /** Salva o que o editor muda (título, contexto, formato, narração, linha do tempo). Páginas e render ficam com o servidor. */
@@ -70,7 +78,7 @@ export async function PUT(req: Request, { params }: Ctx) {
         if (cur.part) syncHookShots(cur);
         else cur.shots = cur.shots.filter((s) => !s.hook);
       }
-      for (const k of ['title', 'context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'chapterContexts', 'shots', 'cutWords', 'bgm', 'targetMinutes', 'minMinutes', 'englishAudio', 'autoPaid', 'series', 'fullVideoUrl', 'doubts', 'lockedPages', 'lastImportUrl', 'ytTitle', 'publishedAt', 'partLabel', 'auto', 'publishAfterRender'] as const) {
+      for (const k of ['title', 'context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'chapterContexts', 'shots', 'cutWords', 'bgm', 'targetMinutes', 'minMinutes', 'englishAudio', 'autoPaid', 'series', 'fullVideoUrl', 'doubts', 'lockedPages', 'lastImportUrl', 'ytTitle', 'publishedAt', 'partLabel', 'auto', 'holdBeforeEdit', 'publishAfterRender'] as const) {
         if (body[k] === undefined) continue;
         // guarda a data anterior para poder voltar (trocar de lugar com a atual = desfazer/refazer)
         if (k === 'publishedAt' && (body[k] || undefined) !== cur.publishedAt) cur.prevPublishedAt = cur.publishedAt;
@@ -79,6 +87,8 @@ export async function PUT(req: Request, { params }: Ctx) {
       }
       // gancho apagado na tela: o texto guardado sai junto (o render não pode recriar)
       if (body.shots) forgetRemovedHooks(cur, shotsBefore);
+      // parte com fala apagada: a IA costura o roteiro em volta no próximo render
+      if (body.shots) noteGaps(cur, shotsBefore, cur.shots);
     });
     return Response.json(p);
   } catch (e) {

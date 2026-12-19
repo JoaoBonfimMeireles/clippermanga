@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { imageFromFile } from '@clipper/ai-providers';
 import { extractJson } from '@clipper/editing-planner';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { jobLLM } from './ai-meter';
 import { cleanRect, cropPx, rotateFilter } from './camera';
 import { readNotes } from './page-notes';

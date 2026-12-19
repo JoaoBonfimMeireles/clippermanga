@@ -6,6 +6,7 @@ import { createAntigravityVisionProvider } from './llm';
 import { ensurePageNotes, readNotes } from './page-notes';
 import { supervise } from './review';
 import { readProject } from './store';
+import { pauseGate } from './pause';
 
 export async function readPagesOnly(projectId: string, ctx: JobCtx): Promise<string> {
   const p = readProject(projectId);
@@ -24,6 +25,7 @@ export async function readPagesOnly(projectId: string, ctx: JobCtx): Promise<str
       // a revisão de nomes (só texto) fica para o passo do roteiro, que usa o Claude
       if (!req.images?.length) throw new Error('esta etapa só lê imagens');
       const before = { input: vision.usage.inputTokens, output: vision.usage.outputTokens };
+      await pauseGate();
       const out = await vision.complete(req);
       ctx.log(`${vision.model}: ${vision.usage.inputTokens - before.input} tokens de entrada, ${vision.usage.outputTokens - before.output} de saída`);
       antigravityUsage(); // grava o consumo no medidor

@@ -15,7 +15,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { extractJson } from '@clipper/editing-planner';
 import { MANGA_SIZES } from '@clipper/shared';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { isClaude, jobLLM } from './ai-meter';
 import { autoFill, BG_BAND, cleanRect, cropPx, effSize } from './camera';
 import { clearCheckpoint, loadCheckpoint, saveCheckpoint } from './checkpoint';

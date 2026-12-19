@@ -11,7 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { extractJson } from '@clipper/editing-planner';
 import type { LLMImage } from '@clipper/ai-providers';
-import { runFfmpeg } from '@clipper/video-processing';
+import { runFfmpeg } from './ffmpeg';
 import { managerProvider } from './llm';
 import { exemplosPrompt } from './exemplos';
 import { noteReview } from './review';

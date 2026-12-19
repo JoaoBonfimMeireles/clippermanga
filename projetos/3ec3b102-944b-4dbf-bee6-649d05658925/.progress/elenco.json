@@ -1,0 +1,114 @@
+{
+ "sig": "4d882eddcfcc908f",
+ "at": "2026-12-19T06:18:23.699Z",
+ "protagonist": {
+  "name": "Seo Hyun-yul",
+  "short": "Hyun-yul",
+  "aliases": [
+   "Hyun-yul",
+   "Seo Hyeon-yul",
+   "Hyeonyul",
+   "Sr. Hyun-yul",
+   "Hyun-yul (pensamento)",
+   "Hyun-yul (pensa)",
+   "Hyun-yul (ferido)",
+   "Candidato",
+   "Hyun-yul (ambíguo)"
+  ],
+  "identities": []
+ },
+ "rules": [
+  {
+   "from": "Loiro de cabelo cacheado",
+   "to": "Ji-hwan",
+   "de": 620,
+   "ate": 624
+  },
+  {
+   "from": "Mulher de cabelo vermelho",
+   "to": "Ahsan",
+   "de": 205,
+   "ate": 213
+  },
+  {
+   "from": "mulher de cabelo vermelho",
+   "to": "Ahsan",
+   "de": 210,
+   "ate": 213
+  },
+  {
+   "from": "Homem de terno marrom",
+   "to": "Instrutor",
+   "de": 417,
+   "ate": 418
+  },
+  {
+   "from": "Candidato",
+   "to": "Hyun-yul",
+   "de": 36,
+   "ate": 40
+  },
+  {
+   "from": "Seo Joo-heon",
+   "to": "Hyun-yul"
+  },
+  {
+   "from": "Joo-heon",
+   "to": "Hyun-yul"
+  },
+  {
+   "from": "Jooheon",
+   "to": "Hyun-yul"
+  },
+  {
+   "from": "Seo Hyeon-yul",
+   "to": "Hyun-yul"
+  },
+  {
+   "from": "Hyeonyul",
+   "to": "Hyun-yul"
+  },
+  {
+   "from": "Sr. Hyun-yul",
+   "to": "Hyun-yul"
+  },
+  {
+   "from": "Candidato",
+   "to": "Hyun-yul"
+  },
+  {
+   "from": "Hae-ryeon",
+   "to": "Ha-yeon"
+  },
+  {
+   "from": "Choo Naydoon",
+   "to": "Na-yun"
+  },
+  {
+   "from": "Choo",
+   "to": "Na-yun"
+  },
+  {
+   "from": "Ya Juan",
+   "to": "Ju-won"
+  },
+  {
+   "from": "Ju-hyeon",
+   "to": "Ju-won"
+  }
+ ],
+ "wrong": [
+  {
+   "name": "Seo Joo-heon",
+   "to": "Hyun-yul"
+  },
+  {
+   "name": "Joo-heon",
+   "to": "Hyun-yul"
+  },
+  {
+   "name": "Jooheon",
+   "to": "Hyun-yul"
+  }
+ ]
+}

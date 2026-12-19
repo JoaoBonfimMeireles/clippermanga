@@ -1,0 +1,1951 @@
+{
+ "sig": "77dba643e2230fdb",
+ "at": "2026-12-16T19:38:56.885Z",
+ "vagas": 316,
+ "changed": [
+  {
+   "page": 19,
+   "from": "Ele",
+   "to": "Raiyu",
+   "conf": 4
+  },
+  {
+   "page": 37,
+   "from": "homem de camisa branca",
+   "to": "Izren",
+   "conf": 4
+  },
+  {
+   "page": 38,
+   "from": "homem de rabo de cavalo",
+   "to": "Izren",
+   "conf": 4
+  },
+  {
+   "page": 40,
+   "from": "homem de rabo de cavalo",
+   "to": "Izren",
+   "conf": 4
+  },
+  {
+   "page": 201,
+   "from": "Ele",
+   "to": "Mensageiro",
+   "conf": 4
+  },
+  {
+   "page": 757,
+   "from": "Atendente de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 757,
+   "from": "Atendente de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 757,
+   "from": "Atendente de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 758,
+   "from": "Homem de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 759,
+   "from": "Homem de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 759,
+   "from": "Homem de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 761,
+   "from": "Homem de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 763,
+   "from": "Homem de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 764,
+   "from": "Homem de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 764,
+   "from": "Homem de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 765,
+   "from": "Homem de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 765,
+   "from": "Homem de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 766,
+   "from": "Homem de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 769,
+   "from": "Homem de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 770,
+   "from": "Homem de óculos",
+   "to": "Skylar",
+   "conf": 4
+  },
+  {
+   "page": 845,
+   "from": "Ele",
+   "to": "Mercenário",
+   "conf": 4
+  },
+  {
+   "page": 846,
+   "from": "Ele",
+   "to": "Mercenário",
+   "conf": 4
+  },
+  {
+   "page": 846,
+   "from": "Ele",
+   "to": "Mercenário",
+   "conf": 4
+  },
+  {
+   "page": 894,
+   "from": "Ele",
+   "to": "Raiyu",
+   "conf": 4
+  },
+  {
+   "page": 1089,
+   "from": "Ele",
+   "to": "Raiyu",
+   "conf": 4
+  }
+ ],
+ "unsure": [
+  {
+   "page": 6,
+   "label": "Ele",
+   "text": "Agora, morra!",
+   "candidates": [
+    "Raiyu"
+   ]
+  },
+  {
+   "page": 11,
+   "label": "Demônio de caveira",
+   "text": "Ha! Olhe para você, mal ficando de pé com esse corpo patético!",
+   "candidates": []
+  },
+  {
+   "page": 11,
+   "label": "Demônio de caveira",
+   "text": "Morra de uma vez. O que alguém como você poderia fazer?",
+   "candidates": []
+  },
+  {
+   "page": 12,
+   "label": "Ele",
+   "text": "Não é? Você quer morrer, não quer?",
+   "candidates": []
+  },
+  {
+   "page": 21,
+   "label": "irmã mais velha",
+   "text": "Seu desgraçado!",
+   "candidates": []
+  },
+  {
+   "page": 56,
+   "label": "garoto",
+   "text": "Hum... o senhor é o aventureiro, o Cavaleiro Demoníaco?",
+   "candidates": []
+  },
+  {
+   "page": 57,
+   "label": "garoto",
+   "text": "Ah, o senhor não é...?",
+   "candidates": []
+  },
+  {
+   "page": 58,
+   "label": "garoto",
+   "text": "S-sim, senhor!",
+   "candidates": []
+  },
+  {
+   "page": 59,
+   "label": "menino guia",
+   "text": "O senhor vai para a Guilda dos Aventureiros, certo?",
+   "candidates": []
+  },
+  {
+   "page": 59,
+   "label": "menino guia",
+   "text": "Por favor, me siga...!",
+   "candidates": []
+  },
+  {
+   "page": 62,
+   "label": "menino guia",
+   "text": "Chegamos!",
+   "candidates": []
+  },
+  {
+   "page": 63,
+   "label": "menino guia",
+   "text": "Atendente da guilda! Trouxe o aventureiro!",
+   "candidates": []
+  },
+  {
+   "page": 70,
+   "label": "Mestre da Guilda",
+   "text": "Ele parece ainda mais deplorável do que me disseram.",
+   "candidates": []
+  },
+  {
+   "page": 71,
+   "label": "Mestre da Guilda",
+   "text": "Não existem dois desgraçados com uma cara tão sinistra, então pelo menos é fácil te achar.",
+   "candidates": []
+  },
+  {
+   "page": 71,
+   "label": "Mestre da Guilda",
+   "text": "Aceitou o pedido sem nem saber os detalhes? É bravata ou vontade de morrer?",
+   "candidates": []
+  },
+  {
+   "page": 73,
+   "label": "Mestre da Guilda",
+   "text": "Ficou surdo? Por que não responde?",
+   "candidates": []
+  },
+  {
+   "page": 79,
+   "label": "Velho de barba",
+   "text": "Vamos ver se você ainda fala grosso depois de ouvir os detalhes. Siga-me.",
+   "candidates": []
+  },
+  {
+   "page": 83,
+   "label": "Velho de barba branca",
+   "text": "Chega. Vamos começar a missão.",
+   "candidates": []
+  },
+  {
+   "page": 83,
+   "label": "Velho de barba branca",
+   "text": "Se não tiverem objeções, ficaremos muito felizes em tê-los.",
+   "candidates": []
+  },
+  {
+   "page": 83,
+   "label": "Rapaz de cabelo preto",
+   "text": "Mandamos vários trabalhadores aos esgotos para resolver um problema, mas nenhum voltou.",
+   "candidates": []
+  },
+  {
+   "page": 83,
+   "label": "Rapaz de cabelo preto",
+   "text": "A equipe de busca que enviamos atrás deles relatou...",
+   "candidates": []
+  },
+  {
+   "page": 86,
+   "label": "Velho de barba branca",
+   "text": "Os caçadores de demônios que mandamos antes foram todos massacrados.",
+   "candidates": []
+  },
+  {
+   "page": 86,
+   "label": "Velho de barba branca",
+   "text": "E o templo está demorando demais para responder.",
+   "candidates": []
+  },
+  {
+   "page": 86,
+   "label": "Velho de barba branca",
+   "text": "Eu te convoquei pela sua reputação...",
+   "candidates": []
+  },
+  {
+   "page": 86,
+   "label": "Velho de barba branca",
+   "text": "Mas você consegue sequer empunhar uma espada com esse corpo franzino?",
+   "candidates": []
+  },
+  {
+   "page": 88,
+   "label": "homem de camisa branca",
+   "text": "Tanta arrogância...",
+   "candidates": []
+  },
+  {
+   "page": 88,
+   "label": "homem de camisa branca",
+   "text": "Senhor...!",
+   "candidates": []
+  },
+  {
+   "page": 95,
+   "label": "Homem de cabelo preto",
+   "text": "reservei uma pousada em nome da nossa guilda. Alguém da guilda vai levá-lo até lá.",
+   "candidates": []
+  },
+  {
+   "page": 96,
+   "label": "Homem de cabelo preto",
+   "text": "este é um mapa dos esgotos, pode ficar com ele.",
+   "candidates": []
+  },
+  {
+   "page": 96,
+   "label": "Homem de cabelo preto",
+   "text": "então... deixo isso com você.",
+   "candidates": []
+  },
+  {
+   "page": 101,
+   "label": "homem de colete marrom",
+   "text": "Conto com você. Esses demônios têm sido uma enorme dor de cabeça.",
+   "candidates": []
+  },
+  {
+   "page": 101,
+   "label": "Ele",
+   "text": "Tá, tá. Já entendi.",
+   "candidates": []
+  },
+  {
+   "page": 107,
+   "label": "homem de capa marrom",
+   "text": "Ufa. Ele é mesmo tão assustador quanto dizem.",
+   "candidates": []
+  },
+  {
+   "page": 107,
+   "label": "homem de capa marrom",
+   "text": "Está em outro nível comparado a qualquer caçador de demônios que já vi.",
+   "candidates": []
+  },
+  {
+   "page": 107,
+   "label": "homem de capa marrom",
+   "text": "Só espero que a habilidade dele também esteja nesse nível...",
+   "candidates": []
+  },
+  {
+   "page": 123,
+   "label": "Menino resgatado",
+   "text": "Você é um cavaleiro?",
+   "candidates": []
+  },
+  {
+   "page": 124,
+   "label": "garoto",
+   "text": "Minha mãe... foi limpar os esgotos e nunca voltou...",
+   "candidates": []
+  },
+  {
+   "page": 124,
+   "label": "garoto",
+   "text": "...então vim procurá-la. Desculpe...",
+   "candidates": []
+  },
+  {
+   "page": 126,
+   "label": "menino de cabelo castanho",
+   "text": "Desculpa...",
+   "candidates": []
+  },
+  {
+   "page": 126,
+   "label": "Voz de mulher",
+   "text": "Ah, querido! Você não tem nada para pedir desculpas!",
+   "candidates": []
+  },
+  {
+   "page": 126,
+   "label": "Voz de mulher",
+   "text": "Passou por tudo isso só para encontrar sua mãe... você vai me fazer chorar!",
+   "candidates": []
+  },
+  {
+   "page": 135,
+   "label": "Ele",
+   "text": "É uma emergência...!!",
+   "candidates": [
+    "Raiyu"
+   ]
+  },
+  {
+   "page": 147,
+   "label": "Ele",
+   "text": "Onde está o pescoço?",
+   "candidates": []
+  },
+  {
+   "page": 147,
+   "label": "Ele",
+   "text": "Lá-lá-lá, estou indo embora~",
+   "candidates": []
+  },
+  {
+   "page": 152,
+   "label": "homem de cabelo castanho bagunçado",
+   "text": "Só para ter certeza… você eliminou todos os demônios dos esgotos?",
+   "candidates": []
+  },
+  {
+   "page": 157,
+   "label": "Homem de camisa branca",
+   "text": "Vamos cobrir a taxa de corretagem.",
+   "candidates": []
+  },
+  {
+   "page": 157,
+   "label": "Homem de camisa branca",
+   "text": "Também pagaremos um bom preço por qualquer saque que você tiver obtido dos demônios.",
+   "candidates": []
+  },
+  {
+   "page": 163,
+   "label": "Mestre da Guilda",
+   "text": "Tá com o rabo pegando fogo? Por que entra correndo aqui feito cavalo selvagem?!",
+   "candidates": []
+  },
+  {
+   "page": 166,
+   "label": "Mestre da Guilda",
+   "text": "Aqueles desgraçados levam todo o nosso dinheiro e ainda não fazem...",
+   "candidates": []
+  },
+  {
+   "page": 166,
+   "label": "Mestre da Guilda",
+   "text": "Mandem nossos homens imediatamente!",
+   "candidates": []
+  },
+  {
+   "page": 166,
+   "label": "Mestre da Guilda",
+   "text": "Você! Você vai também!",
+   "candidates": []
+  },
+  {
+   "page": 168,
+   "label": "Mestre da Guilda",
+   "text": "É uma questão de lealdade, seu moleque!",
+   "candidates": []
+  },
+  {
+   "page": 168,
+   "label": "Mestre da Guilda",
+   "text": "Vou te pagar muito bem, então vai logo!",
+   "candidates": []
+  },
+  {
+   "page": 168,
+   "label": "Ele",
+   "text": "S-sim, senhor!",
+   "candidates": [
+    "Mensageiro"
+   ]
+  },
+  {
+   "page": 171,
+   "label": "velho de barba branca",
+   "text": "Deixe-o ir! Ele limpou os esgotos sozinho, não vai morrer fácil!",
+   "candidates": []
+  },
+  {
+   "page": 179,
+   "label": "Voz de figurante",
+   "text": "Salvem-nos!",
+   "candidates": []
+  },
+  {
+   "page": 180,
+   "label": "Homem loiro",
+   "text": "Não, droga! Afasta de mim!",
+   "candidates": []
+  },
+  {
+   "page": 180,
+   "label": "Homem loiro",
+   "text": "…reforços chegaram… não posso morrer assim–",
+   "candidates": []
+  },
+  {
+   "page": 183,
+   "label": "Homem loiro",
+   "text": "Sozinho...?",
+   "candidates": []
+  },
+  {
+   "page": 188,
+   "label": "Homem de óculos",
+   "text": "W-quem é esse...?",
+   "candidates": []
+  },
+  {
+   "page": 188,
+   "label": "Ele",
+   "text": "Ele é um monstro?",
+   "candidates": []
+  },
+  {
+   "page": 190,
+   "label": "Maga de cabelo loiro ondulado",
+   "text": "Por quê?",
+   "candidates": []
+  },
+  {
+   "page": 193,
+   "label": "eliminar os atacantes. Bônus",
+   "text": "sobreviventes 30/52.",
+   "candidates": []
+  },
+  {
+   "page": 194,
+   "label": "Homem loiro",
+   "text": "Não sei quem você é, mas obrigado.",
+   "candidates": []
+  },
+  {
+   "page": 194,
+   "label": "Homem loiro",
+   "text": "Graças a você, nós...",
+   "candidates": []
+  },
+  {
+   "page": 194,
+   "label": "Homem loiro",
+   "text": "Corrupção demoníaca!",
+   "candidates": []
+  },
+  {
+   "page": 196,
+   "label": "Homem loiro",
+   "text": "Não há remédio?!",
+   "candidates": []
+  },
+  {
+   "page": 201,
+   "label": "Ele",
+   "text": "Ei! Ele nos deu remédio e bandagens!",
+   "candidates": []
+  },
+  {
+   "page": 207,
+   "label": "Ele",
+   "text": "Ah, o que...",
+   "candidates": []
+  },
+  {
+   "page": 207,
+   "label": "Homem de cabelo escuro, esquerda",
+   "text": "Ugh, só porque ele fez todo o trabalho, tem que agir tão convencido...",
+   "candidates": []
+  },
+  {
+   "page": 207,
+   "label": "Homem de cabelo escuro, direita",
+   "text": "Olha pra ele, só parado aí de braços cruzados.",
+   "candidates": []
+  },
+  {
+   "page": 213,
+   "label": "Velho de óculos",
+   "text": "...Bom trabalho.",
+   "candidates": []
+  },
+  {
+   "page": 220,
+   "label": "Homem de cabelo curto",
+   "text": "Então presumo que vai aceitar a missão?",
+   "candidates": []
+  },
+  {
+   "page": 221,
+   "label": "Homem de cabelo curto",
+   "text": "É tarde, então vou mandar levá-lo a uma pousada.",
+   "candidates": []
+  },
+  {
+   "page": 221,
+   "label": "Homem de cabelo curto",
+   "text": "Podemos falar dos detalhes no caminho.",
+   "candidates": []
+  },
+  {
+   "page": 235,
+   "label": "Homem loiro",
+   "text": "Hm... milorde, você é aventureiro, certo?",
+   "candidates": []
+  },
+  {
+   "page": 236,
+   "label": "Menino loiro",
+   "text": "Entendi...",
+   "candidates": []
+  },
+  {
+   "page": 237,
+   "label": "Menino loiro",
+   "text": "Você já viu o oceano?",
+   "candidates": []
+  },
+  {
+   "page": 238,
+   "label": "Menino loiro",
+   "text": "Como é o oceano?",
+   "candidates": []
+  },
+  {
+   "page": 238,
+   "label": "Menino loiro",
+   "text": "Meus olhos parecem o oceano?",
+   "candidates": []
+  },
+  {
+   "page": 240,
+   "label": "Ele",
+   "text": "Pensar que você se tornou humano e ousou trair Deus!",
+   "candidates": []
+  },
+  {
+   "page": 250,
+   "label": "Figura da lâmina",
+   "text": "Pensar que você trairia Deus no momento em que virou humano!",
+   "candidates": []
+  },
+  {
+   "page": 251,
+   "label": "Figura de armadura",
+   "text": "Em nome de Deus!!!",
+   "candidates": []
+  },
+  {
+   "page": 260,
+   "label": "Homem de cabelo branco",
+   "text": "Ah, é verdade.",
+   "candidates": []
+  },
+  {
+   "page": 260,
+   "label": "Homem de cabelo branco",
+   "text": "...Espera um minuto.",
+   "candidates": []
+  },
+  {
+   "page": 276,
+   "label": "Ele",
+   "text": "Mas de que adianta se o escudo bloqueia 100% disso!?",
+   "candidates": []
+  },
+  {
+   "page": 286,
+   "label": "Ele",
+   "text": "Habilidade de classe mago?! Aqui?!",
+   "candidates": []
+  },
+  {
+   "page": 292,
+   "label": "Ela",
+   "text": "...Você está falando sério com isso?",
+   "candidates": [
+    "Inquisidora"
+   ]
+  },
+  {
+   "page": 299,
+   "label": "Ele",
+   "text": "Pensar que você andaria ameaçando transeuntes com uma criança imprudente.",
+   "candidates": []
+  },
+  {
+   "page": 300,
+   "label": "Ele",
+   "text": "O arquimago está apenas cumprindo seu dever!",
+   "candidates": []
+  },
+  {
+   "page": 305,
+   "label": "Ele",
+   "text": "A luz sagrada deve ter cegado você.",
+   "candidates": []
+  },
+  {
+   "page": 305,
+   "label": "Ele",
+   "text": "Quando eu despedaçar esse demônio, vou rasgar essa sua boca idiota.",
+   "candidates": []
+  },
+  {
+   "page": 309,
+   "label": "Homem de cabelo ruivo",
+   "text": "Não pense que pode fingir o contrário e se unir ao seu aliado—",
+   "candidates": []
+  },
+  {
+   "page": 317,
+   "label": "Voz de homem",
+   "text": "Esse movimento foi limpo. Cobra vermelha derrotada.",
+   "candidates": []
+  },
+  {
+   "page": 321,
+   "label": "Voz de mulher",
+   "text": "Vejo que até um fanático maldito ainda tem algum juízo.",
+   "candidates": []
+  },
+  {
+   "page": 327,
+   "label": "Ele",
+   "text": "Eu deveria deixá-lo terminar.",
+   "candidates": []
+  },
+  {
+   "page": 330,
+   "label": "Mulher de armadura prateada",
+   "text": "Se não, como chamar o jovem que está diante de nós?",
+   "candidates": []
+  },
+  {
+   "page": 333,
+   "label": "homem de dentes cerrados",
+   "text": "Você diz que vai fazer o seu melhor para cumprir?",
+   "candidates": []
+  },
+  {
+   "page": 333,
+   "label": "figura de cabelo branco longo",
+   "text": "Isso é...",
+   "candidates": []
+  },
+  {
+   "page": 337,
+   "label": "Voz de homem",
+   "text": "Espera.",
+   "candidates": []
+  },
+  {
+   "page": 352,
+   "label": "sacerdotisa",
+   "text": "Nem um pouco. Purificar também é um dever que cumpro como serva de Deus.",
+   "candidates": []
+  },
+  {
+   "page": 354,
+   "label": "sacerdotisa",
+   "text": "Ai, minhas desculpas se ofendemos vocês; não foi nossa intenção.",
+   "candidates": []
+  },
+  {
+   "page": 354,
+   "label": "sacerdotisa",
+   "text": "Estávamos só seguindo nossa magia de rastreio; parece que temos o mesmo destino.",
+   "candidates": []
+  },
+  {
+   "page": 366,
+   "label": "Figura de chapéu",
+   "text": "...Confirme.",
+   "candidates": []
+  },
+  {
+   "page": 376,
+   "label": "Rapaz de suspensório",
+   "text": "Não tinha acabado de sair da guilda ontem?",
+   "candidates": []
+  },
+  {
+   "page": 377,
+   "label": "Garoto",
+   "text": "Que tipo de demônio você enfrentou dessa vez? Foi mesmo forte?",
+   "candidates": []
+  },
+  {
+   "page": 378,
+   "label": "rapaz de suspensório",
+   "text": "Ah... me desculpe.",
+   "candidates": []
+  },
+  {
+   "page": 387,
+   "label": "Homem de cabelo castanho-avermelhado",
+   "text": "Droga...!",
+   "candidates": []
+  },
+  {
+   "page": 387,
+   "label": "Homem de cabelo castanho-avermelhado",
+   "text": "Eu é que deveria dizer isso, seu maluco desgraçado!!!",
+   "candidates": []
+  },
+  {
+   "page": 390,
+   "label": "ladrão",
+   "text": "Me poupe! Eu só estava de olho na sua bolsa de moedas...",
+   "candidates": []
+  },
+  {
+   "page": 391,
+   "label": "ladrão",
+   "text": "Eu-eu larguei, então por favor... só poupe minha vida...",
+   "candidates": []
+  },
+  {
+   "page": 392,
+   "label": "ladrão",
+   "text": "Exato!! É assim que costuma acontecer!!!",
+   "candidates": []
+  },
+  {
+   "page": 399,
+   "label": "Voz de mulher",
+   "text": "Assassinato!!!",
+   "candidates": []
+  },
+  {
+   "page": 399,
+   "label": "Ela",
+   "text": "Seus olhos são só enfeite? Como consegue olhar pra ele e gritar que está morto?",
+   "candidates": []
+  },
+  {
+   "page": 400,
+   "label": "Ela",
+   "text": "Você cometeu assassinato naquele breve momento?!",
+   "candidates": []
+  },
+  {
+   "page": 400,
+   "label": "Ela",
+   "text": "Eu sabia que um zumbi com mente própria não era confiável---!!!",
+   "candidates": []
+  },
+  {
+   "page": 404,
+   "label": "Voz de mulher",
+   "text": "Seguiu-me...!",
+   "candidates": []
+  },
+  {
+   "page": 411,
+   "label": "Homem de cabelo azul",
+   "text": "Isso é uma habilidade de controle (CC) de classe mago. Ou seja...!",
+   "candidates": []
+  },
+  {
+   "page": 412,
+   "label": "Ele",
+   "text": "Cala a boca! Desta vez vou cortar seu queixo e arrancar sua língua!",
+   "candidates": []
+  },
+  {
+   "page": 416,
+   "label": "Garoto de cabelo castanho",
+   "text": "Hiiiik...!!",
+   "candidates": []
+  },
+  {
+   "page": 420,
+   "label": "leão de juba longa",
+   "text": "Ahem! Vamos nos acalmar primeiro. Parece que houve outro mal-entendido.",
+   "candidates": []
+  },
+  {
+   "page": 422,
+   "label": "Garoto assustado",
+   "text": "Mo-monstro...!",
+   "candidates": []
+  },
+  {
+   "page": 425,
+   "label": "Ele",
+   "text": "Quando todo mundo se reuniu assim?!",
+   "candidates": []
+  },
+  {
+   "page": 426,
+   "label": "Ele",
+   "text": "Confesse com a própria boca e pare de me mostrar as costas.",
+   "candidates": []
+  },
+  {
+   "page": 428,
+   "label": "Homem de camisa branca",
+   "text": "Mal-entendido totalmente esclarecido! Ufa, que saco!",
+   "candidates": []
+  },
+  {
+   "page": 431,
+   "label": "Ele",
+   "text": "Espera! Você aí!",
+   "candidates": []
+  },
+  {
+   "page": 437,
+   "label": "Ela",
+   "text": "Se quer conversar, pense com calma no que dizer e em como podem reagir...",
+   "candidates": []
+  },
+  {
+   "page": 438,
+   "label": "Ela",
+   "text": "Se quer conversar, pense com calma no que dizer e em como podem reagir...",
+   "candidates": []
+  },
+  {
+   "page": 447,
+   "label": "Ele",
+   "text": "Por que o raciocínio desse cara é tão extremo?!",
+   "candidates": []
+  },
+  {
+   "page": 448,
+   "label": "Ele",
+   "text": "Quem ensinou isso pra ele?! Foi o templo?! Ou foi você, Arquimago?!",
+   "candidates": []
+  },
+  {
+   "page": 449,
+   "label": "Ele",
+   "text": "Vamos, você devia estar impedindo ele!",
+   "candidates": []
+  },
+  {
+   "page": 456,
+   "label": "Ele",
+   "text": "Mesmo assim, foram vocês que escolheram a punição.",
+   "candidates": []
+  },
+  {
+   "page": 464,
+   "label": "Mulher ruiva",
+   "text": "Ele está mesmo deixando as coisas assim...?",
+   "candidates": []
+  },
+  {
+   "page": 467,
+   "label": "Mulher ruiva",
+   "text": "Você... inquisidor.",
+   "candidates": []
+  },
+  {
+   "page": 469,
+   "label": "Mulher ruiva",
+   "text": "...Mestre Arquimago,",
+   "candidates": []
+  },
+  {
+   "page": 473,
+   "label": "Mulher ruiva",
+   "text": "...força de vontade, é isso?",
+   "candidates": []
+  },
+  {
+   "page": 474,
+   "label": "Mulher ruiva",
+   "text": "ainda tenho muito o que aprender.",
+   "candidates": []
+  },
+  {
+   "page": 475,
+   "label": "Mulher ruiva",
+   "text": "e eu percebi uma coisa!!!",
+   "candidates": []
+  },
+  {
+   "page": 476,
+   "label": "Mulher ruiva",
+   "text": "Precisamos absolutamente dessa pessoa na nossa jornada!!!!!",
+   "candidates": []
+  },
+  {
+   "page": 478,
+   "label": "Mulher ruiva",
+   "text": "Oh, céus...",
+   "candidates": []
+  },
+  {
+   "page": 502,
+   "label": "Ele",
+   "text": "O que você quer dizer com isso?",
+   "candidates": []
+  },
+  {
+   "page": 519,
+   "label": "Figura de olho azul",
+   "text": "Se matarmos Satanás, todos os demônios desta terra serão derrotados.",
+   "candidates": []
+  },
+  {
+   "page": 521,
+   "label": "Voz feminina fora do quadro",
+   "text": "Todo templo vai provar que ela é de fato a heroína.",
+   "candidates": [
+    "Inquisidora"
+   ]
+  },
+  {
+   "page": 561,
+   "label": "Ele",
+   "text": "Não é ele como quem prega ensinamentos em nome de Deus...",
+   "candidates": []
+  },
+  {
+   "page": 577,
+   "label": "Ele",
+   "text": "É um demônio!!!",
+   "candidates": [
+    "Mensageiro"
+   ]
+  },
+  {
+   "page": 580,
+   "label": "homem de cabelo avermelhado",
+   "text": "Aquela marca na mão dele... é a prova do herói...?",
+   "candidates": []
+  },
+  {
+   "page": 587,
+   "label": "Voz de homem",
+   "text": "Deixem-nos entrar.",
+   "candidates": []
+  },
+  {
+   "page": 591,
+   "label": "Homem de robe branco em pé",
+   "text": "Acho que já ouvimos o bastante sobre o caso por enquanto.",
+   "candidates": []
+  },
+  {
+   "page": 602,
+   "label": "Homem de cabelo lilás",
+   "text": "Desculpa! Se eu for junto com vocês, vai levar uma eternidade!",
+   "candidates": []
+  },
+  {
+   "page": 602,
+   "label": "Ele",
+   "text": "Vou pular a missão~!",
+   "candidates": [
+    "Mensageiro"
+   ]
+  },
+  {
+   "page": 605,
+   "label": "Loiro de manto dourado",
+   "text": "Sir Herói? Sir Arquimago...?",
+   "candidates": []
+  },
+  {
+   "page": 606,
+   "label": "Loiro de manto dourado",
+   "text": "Mas nosso amigo não descansa quando um demônio está bem na frente dele.",
+   "candidates": []
+  },
+  {
+   "page": 606,
+   "label": "Loiro de manto dourado",
+   "text": "Como isso...!",
+   "candidates": []
+  },
+  {
+   "page": 607,
+   "label": "Loiro de manto dourado",
+   "text": "Por favor, espere!",
+   "candidates": []
+  },
+  {
+   "page": 617,
+   "label": "figura chibi",
+   "text": "O inquisidor está bem informado.",
+   "candidates": []
+  },
+  {
+   "page": 617,
+   "label": "figura chibi",
+   "text": "Não posso me comparar a você, sábio, nem ao cavaleiro demônio.",
+   "candidates": []
+  },
+  {
+   "page": 621,
+   "label": "Ele",
+   "text": "...está dentro do distrito interno.",
+   "candidates": []
+  },
+  {
+   "page": 642,
+   "label": "Mulher de armadura prateada",
+   "text": "Nossa, parece que o draugr atravessou aquela parede.",
+   "candidates": []
+  },
+  {
+   "page": 657,
+   "label": "Voz de homem",
+   "text": "Você usou um truque barato, como o verme que é?",
+   "candidates": []
+  },
+  {
+   "page": 667,
+   "label": "Figura de botas",
+   "text": "Eu sabia que era você, Gretchen.",
+   "candidates": []
+  },
+  {
+   "page": 685,
+   "label": "Homem de cabelo azul",
+   "text": "(grito de pavor)",
+   "candidates": []
+  },
+  {
+   "page": 686,
+   "label": "Homem de cabelo azul",
+   "text": "Perdão, Lorde Greychen! Fui ousado demais e falei com presunção!",
+   "candidates": []
+  },
+  {
+   "page": 686,
+   "label": "Homem de cabelo azul",
+   "text": "Por favor, tenha misericórdia!",
+   "candidates": []
+  },
+  {
+   "page": 688,
+   "label": "homem de cabelo cinza",
+   "text": "D-Draugr!!!",
+   "candidates": []
+  },
+  {
+   "page": 706,
+   "label": "Homem de cabelo azul",
+   "text": "Eu nunca quis interferir na guilda mercante Mabel!",
+   "candidates": []
+  },
+  {
+   "page": 706,
+   "label": "Homem de cabelo azul",
+   "text": "Se eu soubesse que o senhor tinha olho neles, Lorde Gretchen, nunca teria feito isso!",
+   "candidates": []
+  },
+  {
+   "page": 707,
+   "label": "Homem de cabelo azul",
+   "text": "M-mas, Lorde Gretchen!",
+   "candidates": []
+  },
+  {
+   "page": 708,
+   "label": "Homem de terno",
+   "text": "Se levarem a cabeça dele ao rei,",
+   "candidates": []
+  },
+  {
+   "page": 708,
+   "label": "Homem de terno",
+   "text": "ele ficará muito satisfeito—",
+   "candidates": []
+  },
+  {
+   "page": 710,
+   "label": "Homem de tapa-olho",
+   "text": "Você é lento demais.",
+   "candidates": []
+  },
+  {
+   "page": 712,
+   "label": "Homem de manto marrom",
+   "text": "Droga, é mesmo você...? Por quê?!",
+   "candidates": []
+  },
+  {
+   "page": 712,
+   "label": "Homem de manto marrom",
+   "text": "Por que você está nos traindo, Gretchen?!",
+   "candidates": []
+  },
+  {
+   "page": 717,
+   "label": "Ele",
+   "text": "Expie com a sua morte!",
+   "candidates": []
+  },
+  {
+   "page": 761,
+   "label": "Voz de homem",
+   "text": "Ah, então vocês dois estão com ele.",
+   "candidates": [
+    "Mensageiro"
+   ]
+  },
+  {
+   "page": 762,
+   "label": "Ele",
+   "text": "Espera, um inquisidor e...",
+   "candidates": [
+    "Skylar"
+   ]
+  },
+  {
+   "page": 762,
+   "label": "Ele",
+   "text": "O Arquimago da Torre Mágica...",
+   "candidates": [
+    "Skylar"
+   ]
+  },
+  {
+   "page": 766,
+   "label": "Homem de óculos",
+   "text": "Como ousam!!!",
+   "candidates": [
+    "Skylar"
+   ]
+  },
+  {
+   "page": 789,
+   "label": "Mulher de cabelo prateado",
+   "text": "O ambiente está bem estranho...",
+   "candidates": []
+  },
+  {
+   "page": 801,
+   "label": "Monge de tapa-olho",
+   "text": "Não disse que queria aprender a misericórdia dele?",
+   "candidates": []
+  },
+  {
+   "page": 804,
+   "label": "Homem de cabelo escuro",
+   "text": "Até quando vai me segurar?! Diz logo o que quer!",
+   "candidates": []
+  },
+  {
+   "page": 805,
+   "label": "Cabelo-roxo",
+   "text": "Levem-nos até quem comanda os batedores de carteira desta área.",
+   "candidates": []
+  },
+  {
+   "page": 807,
+   "label": "Voz de homem",
+   "text": "Tem certeza de que o templo os levou?!",
+   "candidates": []
+  },
+  {
+   "page": 807,
+   "label": "Homem de camisa escura",
+   "text": "S-sim... eu juro.",
+   "candidates": []
+  },
+  {
+   "page": 808,
+   "label": "figura de costas",
+   "text": "Não entendo por que você está me perguntando isso...",
+   "candidates": []
+  },
+  {
+   "page": 808,
+   "label": "homem careca",
+   "text": "Vocês não eram os inquisidores que os levaram para a 'reforma'?",
+   "candidates": []
+  },
+  {
+   "page": 818,
+   "label": "Figura de perfil",
+   "text": "Será que é...",
+   "candidates": []
+  },
+  {
+   "page": 823,
+   "label": "Ele",
+   "text": "Para onde eles foram levados?",
+   "candidates": []
+  },
+  {
+   "page": 824,
+   "label": "Homem careca",
+   "text": "Bem... só recebo relatórios das crianças daqui...",
+   "candidates": []
+  },
+  {
+   "page": 824,
+   "label": "Homem careca",
+   "text": "...não sei muita coisa.",
+   "candidates": []
+  },
+  {
+   "page": 825,
+   "label": "Garota de cabelo preto",
+   "text": "Se envolve demônios, deve ser importante, né?",
+   "candidates": []
+  },
+  {
+   "page": 827,
+   "label": "Garota de cabelo preto",
+   "text": "O quê?",
+   "candidates": []
+  },
+  {
+   "page": 829,
+   "label": "Garota de cabelo preto",
+   "text": "Guie o caminho.",
+   "candidates": []
+  },
+  {
+   "page": 833,
+   "label": "Mulher de cabelo preto",
+   "text": "Então... se quiserem alguma resposta, não saquem as armas.",
+   "candidates": []
+  },
+  {
+   "page": 833,
+   "label": "Mulher de cabelo preto",
+   "text": "As pessoas do distrito interno estão extremamente tensas.",
+   "candidates": []
+  },
+  {
+   "page": 834,
+   "label": "Ele",
+   "text": "Principalmente você, Inquisidora! Eles desprezam completamente qualquer um do templo.",
+   "candidates": [
+    "Arquimago"
+   ]
+  },
+  {
+   "page": 835,
+   "label": "Mulher de cabelo preto",
+   "text": "Só estou dizendo, não faça nenhuma besteira e me arraste junto!",
+   "candidates": []
+  },
+  {
+   "page": 835,
+   "label": "Mulher de cabelo preto",
+   "text": "Só estou ajudando porque isso parece importante para todos!",
+   "candidates": []
+  },
+  {
+   "page": 836,
+   "label": "Mulher felina",
+   "text": "Não é que eu esteja preocupada com você nem nada!",
+   "candidates": []
+  },
+  {
+   "page": 841,
+   "label": "Mulher de cabelo preto",
+   "text": "Ei, o que você está fazendo?! Eu disse para não sacar a espada!",
+   "candidates": []
+  },
+  {
+   "page": 850,
+   "label": "Ele",
+   "text": "Ah, então essa é a armação.",
+   "candidates": [
+    "Mercenário"
+   ]
+  },
+  {
+   "page": 852,
+   "label": "Mulher de franja preta",
+   "text": "N-não, não é isso! Disseram que vieram investigar os sequestros!",
+   "candidates": []
+  },
+  {
+   "page": 853,
+   "label": "Homem de curativo",
+   "text": "Eu só estava pensando que aqueles dois pareciam gatos...",
+   "candidates": []
+  },
+  {
+   "page": 853,
+   "label": "Homem de curativo",
+   "text": "Mas agora apareceu um homem-gato, e estou só confuso...",
+   "candidates": []
+  },
+  {
+   "page": 854,
+   "label": "Mulher de franja preta",
+   "text": "Disseram que pode ter ligação com demônios!",
+   "candidates": []
+  },
+  {
+   "page": 857,
+   "label": "Homem de capuz",
+   "text": "Por favor, coopere conosco. Precisamos impedir mais vítimas.",
+   "candidates": []
+  },
+  {
+   "page": 860,
+   "label": "Homem de cabelo escuro",
+   "text": "Você mesmo vai?",
+   "candidates": []
+  },
+  {
+   "page": 860,
+   "label": "Homem de capuz",
+   "text": "Sim. Aconteça o que acontecer, eu cuido de mim.",
+   "candidates": []
+  },
+  {
+   "page": 860,
+   "label": "Homem de capuz",
+   "text": "Entendido.",
+   "candidates": []
+  },
+  {
+   "page": 862,
+   "label": "Voz fora do quadro",
+   "text": "Parece familiar, mas está escuro demais para lembrar.",
+   "candidates": []
+  },
+  {
+   "page": 862,
+   "label": "Voz fora do quadro",
+   "text": "Ei, vocês não vão esperar por nós?",
+   "candidates": []
+  },
+  {
+   "page": 871,
+   "label": "Mulher de cabelo branco em coques",
+   "text": "Sinto uma barreira. Parece obra de alguém muito habilidoso.",
+   "candidates": []
+  },
+  {
+   "page": 882,
+   "label": "Voz fora do quadro",
+   "text": "Ainda ontem prendemos um contratante demoníaco no templo.",
+   "candidates": []
+  },
+  {
+   "page": 894,
+   "label": "Ele",
+   "text": "Tch, tolos. Eu estava esperando... ♥",
+   "candidates": []
+  },
+  {
+   "page": 895,
+   "label": "Ele",
+   "text": "Não, espera.",
+   "candidates": []
+  },
+  {
+   "page": 896,
+   "label": "Homem de venda vermelha",
+   "text": "O que é isso?",
+   "candidates": []
+  },
+  {
+   "page": 896,
+   "label": "Homem de venda vermelha",
+   "text": "Sinto uma sensação estranha... um formigamento.",
+   "candidates": []
+  },
+  {
+   "page": 896,
+   "label": "Ele",
+   "text": "Será que é...?",
+   "candidates": []
+  },
+  {
+   "page": 905,
+   "label": "Encapuzado de óculos",
+   "text": "NÃO! A invocação ainda não terminou!",
+   "candidates": []
+  },
+  {
+   "page": 908,
+   "label": "Homem de cabelo vermelho",
+   "text": "Isso mesmo! Seu carrasco chegou!",
+   "candidates": []
+  },
+  {
+   "page": 909,
+   "label": "Ele",
+   "text": "Tch, ganhem tempo! Só precisamos aguentar mais um pouco!",
+   "candidates": []
+  },
+  {
+   "page": 919,
+   "label": "homem de cabelo vermelho",
+   "text": "Eu posso não ser suficiente, mas eu também...!!!",
+   "candidates": []
+  },
+  {
+   "page": 920,
+   "label": "homem de cabelo vermelho",
+   "text": "Sou um homem treinado para segurar o escudo e proteger a vanguarda!",
+   "candidates": []
+  },
+  {
+   "page": 924,
+   "label": "homem de capuz roxo",
+   "text": "Urgh, Gretchen...! Você vai pagar pela sua traição...!!!",
+   "candidates": []
+  },
+  {
+   "page": 924,
+   "label": "homem de capuz roxo",
+   "text": "Façam dele o primeiro sacrifício das trevas!!",
+   "candidates": []
+  },
+  {
+   "page": 926,
+   "label": "Mulher de cabelo branco",
+   "text": "Oh não!",
+   "candidates": []
+  },
+  {
+   "page": 926,
+   "label": "Homem de capuz",
+   "text": "Senhor Cavaleiro...!",
+   "candidates": []
+  },
+  {
+   "page": 928,
+   "label": "Voz fora do quadro",
+   "text": "Cavaleiro Demoníaco!!!",
+   "candidates": []
+  },
+  {
+   "page": 933,
+   "label": "Ele",
+   "text": "Chão...",
+   "candidates": []
+  },
+  {
+   "page": 954,
+   "label": "figura de capuz",
+   "text": "Mestre mago, quanto tempo mais preciso dar cobertura?!",
+   "candidates": []
+  },
+  {
+   "page": 955,
+   "label": "figura de cabelo branco preso",
+   "text": "Eu estava prestes a fazer a minha parte.",
+   "candidates": []
+  },
+  {
+   "page": 958,
+   "label": "Homem de robe azul",
+   "text": "Argh! Está queimando!",
+   "candidates": []
+  },
+  {
+   "page": 958,
+   "label": "Homem de robe azul",
+   "text": "Está quente demais! Me salvem! Argh!!!",
+   "candidates": []
+  },
+  {
+   "page": 960,
+   "label": "Figura de cajado",
+   "text": "Olha só quem resolveu nos honrar com a presença...",
+   "candidates": []
+  },
+  {
+   "page": 960,
+   "label": "Homem de capuz branco",
+   "text": "Isso é o fim deles?",
+   "candidates": []
+  },
+  {
+   "page": 961,
+   "label": "Mulher de cabelo branco",
+   "text": "Seria ideal se conseguíssemos capturar vivo um ou dois...",
+   "candidates": []
+  },
+  {
+   "page": 963,
+   "label": "Homem de cabelo rosado",
+   "text": "Você vai se arrepender disso.",
+   "candidates": []
+  },
+  {
+   "page": 963,
+   "label": "Homem de cabelo rosado",
+   "text": "...Lorde Lechen...",
+   "candidates": []
+  },
+  {
+   "page": 964,
+   "label": "Figura de costas",
+   "text": "Cale a boca, verme.",
+   "candidates": []
+  },
+  {
+   "page": 968,
+   "label": "Voz de homem",
+   "text": "Nosso rei ainda...",
+   "candidates": []
+  },
+  {
+   "page": 968,
+   "label": "Voz de homem",
+   "text": "...procura por você...",
+   "candidates": []
+  },
+  {
+   "page": 977,
+   "label": "Homem de capuz",
+   "text": "Haha... isso é insano...",
+   "candidates": []
+  },
+  {
+   "page": 989,
+   "label": "Homem de capuz",
+   "text": "Segurar a linha aqui é mesmo a jogada certa?!",
+   "candidates": []
+  },
+  {
+   "page": 990,
+   "label": "Homem de capuz",
+   "text": "Mestre Mago, você sabe algo sobre essa coisa?!",
+   "candidates": []
+  },
+  {
+   "page": 990,
+   "label": "Homem de capuz",
+   "text": "Um ponto fraco que eu possa atacar enquanto a seguro...?",
+   "candidates": []
+  },
+  {
+   "page": 990,
+   "label": "Figura de cabelo claro e roxo",
+   "text": "Enfim, já que ele se deu ao trabalho de aguentar tão lindamente,",
+   "candidates": []
+  },
+  {
+   "page": 991,
+   "label": "Figura de lâmina",
+   "text": "Como Dealer, eu também devo fazer meu trabalho, né?",
+   "candidates": []
+  },
+  {
+   "page": 1001,
+   "label": "Homem de cabelo grisalho",
+   "text": "W-o quê?! Como ele fez isso com um golpe só...?!",
+   "candidates": []
+  },
+  {
+   "page": 1001,
+   "label": "Mulher de cabelo preto",
+   "text": "As escamas do Knocker deveriam ser duras como aço! Como ele...?!",
+   "candidates": []
+  },
+  {
+   "page": 1008,
+   "label": "Mulher de cabelo verde",
+   "text": "Você precisa vigiar seu ponto cego!",
+   "candidates": []
+  },
+  {
+   "page": 1018,
+   "label": "Inimigo de roxo",
+   "text": "Você se agarra à vida em vão.",
+   "candidates": []
+  },
+  {
+   "page": 1019,
+   "label": "Inimigo de roxo",
+   "text": "Sua luta termina aqui.",
+   "candidates": []
+  },
+  {
+   "page": 1045,
+   "label": "Voz de homem",
+   "text": "Se aquele demônio desgraçado escapar, sua cabeça vai rolar junto com a dele.",
+   "candidates": [
+    "Lechen"
+   ]
+  },
+  {
+   "page": 1047,
+   "label": "Figura deitada na cama",
+   "text": "Enfim, meu corpo está tão dolorido, mesmo com a configuração de dor reduzida.",
+   "candidates": []
+  },
+  {
+   "page": 1066,
+   "label": "Figura de botas escuras",
+   "text": "Não se preocupe. Eu os mato antes do amanhecer.",
+   "candidates": []
+  },
+  {
+   "page": 1072,
+   "label": "Garota de cabelo verde",
+   "text": "E nós também nunca esquecemos um favor.",
+   "candidates": []
+  },
+  {
+   "page": 1073,
+   "label": "Garota de cabelo verde",
+   "text": "Eu vou pagar essa dívida, com certeza.",
+   "candidates": []
+  },
+  {
+   "page": 1073,
+   "label": "Garota de cabelo verde",
+   "text": "Mesmo que você não precise, ainda vou te pagar.",
+   "candidates": []
+  },
+  {
+   "page": 1076,
+   "label": "Garota de cabelo verde",
+   "text": "Se você me odeia tanto, vou embora por enquanto, senhor.",
+   "candidates": []
+  },
+  {
+   "page": 1110,
+   "label": "Voz de homem",
+   "text": "Estou perguntando se existe alguma chance de você se tornar esse mesmo demônio, Cavaleiro Demoníaco.",
+   "candidates": [
+    "Arquimago"
+   ]
+  },
+  {
+   "page": 1124,
+   "label": "Voz de homem",
+   "text": "Tem certeza disso, inquisidora?",
+   "candidates": [
+    "Mercenário"
+   ]
+  },
+  {
+   "page": 1129,
+   "label": "Figura de sobretudo escuro",
+   "text": "Eu nem tenho eloquência para oferecer palavras de encorajamento a ele.",
+   "candidates": []
+  },
+  {
+   "page": 1132,
+   "label": "Ele",
+   "text": "Estou em dívida com você!!",
+   "candidates": []
+  },
+  {
+   "page": 1137,
+   "label": "Ele",
+   "text": "Silêncio.",
+   "candidates": []
+  },
+  {
+   "page": 1140,
+   "label": "Ele",
+   "text": "Muito bem.",
+   "candidates": []
+  },
+  {
+   "page": 1147,
+   "label": "Ele",
+   "text": "Só canalizando o poder divino...",
+   "candidates": []
+  },
+  {
+   "page": 1150,
+   "label": "homem de cabelo castanho ensanguentado",
+   "text": "Ah. Ah.",
+   "candidates": []
+  },
+  {
+   "page": 1152,
+   "label": "Ele",
+   "text": "Droga! Nosso plano vazou!",
+   "candidates": []
+  },
+  {
+   "page": 1152,
+   "label": "Ele",
+   "text": "Só há um mercenário na saída!!!",
+   "candidates": []
+  },
+  {
+   "page": 1157,
+   "label": "Ele",
+   "text": "Como...?!",
+   "candidates": []
+  },
+  {
+   "page": 1157,
+   "label": "Ele",
+   "text": "Esquiva!",
+   "candidates": [
+    "Raiyu"
+   ]
+  },
+  {
+   "page": 1178,
+   "label": "Figura branca deitada",
+   "text": "DESLIGADO",
+   "candidates": []
+  },
+  {
+   "page": 1202,
+   "label": "Voz de mulher",
+   "text": "Já ouvi dizer que há um infiltrado no templo, e parece que você estava voltando para caçar os ratos.",
+   "candidates": [
+    "Inquisidora"
+   ]
+  },
+  {
+   "page": 1209,
+   "label": "Mulher de cabelo preto",
+   "text": "Você chamou, Deathbringer?",
+   "candidates": []
+  },
+  {
+   "page": 1210,
+   "label": "Mulher de cabelo preto",
+   "text": "Trago imediatamente.",
+   "candidates": []
+  },
+  {
+   "page": 1225,
+   "label": "Ela",
+   "text": "Viva pela verdade que aprendeu e pelo caminho que escolheu, Arquimago.",
+   "candidates": [
+    "Inquisidora"
+   ]
+  },
+  {
+   "page": 1228,
+   "label": "Ele",
+   "text": "Bem, olha só.",
+   "candidates": []
+  },
+  {
+   "page": 1230,
+   "label": "Ele",
+   "text": "Mas antes, deixe-me perguntar uma coisa.",
+   "candidates": []
+  },
+  {
+   "page": 1235,
+   "label": "Voz de homem",
+   "text": "Mostre esse token e você compra qualquer informação que quiser.",
+   "candidates": []
+  },
+  {
+   "page": 1237,
+   "label": "Voz de homem",
+   "text": "Já fui pago. Continue fazendo o que está fazendo.",
+   "candidates": []
+  },
+  {
+   "page": 1243,
+   "label": "Ele",
+   "text": "Mas sobre essa falha... por acaso,",
+   "candidates": []
+  },
+  {
+   "page": 1243,
+   "label": "Ele",
+   "text": "Será que...",
+   "candidates": []
+  },
+  {
+   "page": 1246,
+   "label": "Ela",
+   "text": "Se for mesmo... hum...",
+   "candidates": [
+    "Inquisidora"
+   ]
+  },
+  {
+   "page": 1246,
+   "label": "Ela",
+   "text": "O cavaleiro demoníaco pode usar este quarto.",
+   "candidates": [
+    "Inquisidora"
+   ]
+  },
+  {
+   "page": 1246,
+   "label": "Ela",
+   "text": "Vamos ficar no dormitório feminino!",
+   "candidates": [
+    "Inquisidora"
+   ]
+  },
+  {
+   "page": 1248,
+   "label": "Ela",
+   "text": "Inquisidora, parece que...",
+   "candidates": []
+  },
+  {
+   "page": 1252,
+   "label": "Pessoa de olho azul",
+   "text": "Nos últimos dias vimos o que existe por baixo da força dele...",
+   "candidates": []
+  },
+  {
+   "page": 1253,
+   "label": "Pessoa de olho azul",
+   "text": "É um desespero profundo, exaustão e medo.",
+   "candidates": []
+  },
+  {
+   "page": 1263,
+   "label": "Mulher loira",
+   "text": "Se tivéssemos vindo a Somon sem encontrar o Cavaleiro Demoníaco, teríamos passado sem ver a escuridão deste lugar.",
+   "candidates": []
+  },
+  {
+   "page": 1266,
+   "label": "Mulher de cabelo castanho",
+   "text": "Então deve ser a orientação de Deus...",
+   "candidates": []
+  },
+  {
+   "page": 1280,
+   "label": "Ela",
+   "text": "Você ainda é uma criança mesmo.",
+   "candidates": [
+    "Skylar"
+   ]
+  },
+  {
+   "page": 1287,
+   "label": "figura de terno preto",
+   "text": "Mamãe e papai ficariam arrasados.",
+   "candidates": []
+  }
+ ]
+}
