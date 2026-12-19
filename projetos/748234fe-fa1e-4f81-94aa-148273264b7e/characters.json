@@ -146,11 +146,6 @@
   "look": "monstro musculoso de pele escura, dentes afiados, olhos brancos brilhantes"
  },
  {
-  "name": "Hans",
-  "short": "Hans",
-  "look": "capitão da guarda da Vila Gron"
- },
- {
   "name": "Kim Hansu",
   "short": "Hansu",
   "look": "homem robusto de terno marrom, gravata vermelha, sorridente",
@@ -158,6 +153,11 @@
    "Hansu",
    "secretário Hansu"
   ]
+ },
+ {
+  "name": "Hans",
+  "short": "Hans",
+  "look": "capitão da guarda da Vila Gron"
  },
  {
   "name": "Urubear",
@@ -168,6 +168,11 @@
   "name": "Raposa",
   "short": "Raposa",
   "look": "figura com orelhas de raposa e cabelo claro"
+ },
+ {
+  "name": "Lich",
+  "short": "Lich",
+  "look": "esqueleto de capuz escuro, crânio com barba de ossos, magia verde"
  },
  {
   "name": "Dark Priest",
@@ -188,11 +193,6 @@
   "name": "Papa",
   "short": "Papa",
   "look": "cabelo loiro claro, túnica branca de sacerdote, gola clerical"
- },
- {
-  "name": "Lich",
-  "short": "Lich",
-  "look": "esqueleto de capuz escuro, crânio com barba de ossos, magia verde"
  },
  {
   "name": "Ryan Belfit",

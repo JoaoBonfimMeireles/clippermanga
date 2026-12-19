@@ -9212,6 +9212,19 @@
       "bgBand": "bottom"
     },
     {
+      "id": "oaf1ms05",
+      "pageId": "abbc99e7",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "25d4fb76",
       "pageId": "e00b8f70",
       "focus": {
@@ -11147,6 +11160,19 @@
       "duration": 4.3,
       "text": "Na mesma hora, os quatro atores se alinharam no salão e posaram, prontos para o ensaio.",
       "bgBand": "bottom"
+    },
+    {
+      "id": "n1qe7toi",
+      "pageId": "6d281177",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "1ac8f682",
@@ -14014,6 +14040,19 @@
       "bgBand": "top"
     },
     {
+      "id": "gr3mv3ok",
+      "pageId": "680c888b",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "7b094c01",
       "pageId": "afa56969",
       "focus": {
@@ -15066,6 +15105,19 @@
           "bgBand": "bottom"
         }
       ]
+    },
+    {
+      "id": "ylz7ib8p",
+      "pageId": "2f7dd387",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "a4c065c5",
@@ -16619,6 +16671,19 @@
       "bgBand": "top"
     },
     {
+      "id": "1ctrh7pz",
+      "pageId": "54c0b060",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "2488fc4c",
       "pageId": "a6762e6d",
       "focus": {
@@ -18089,6 +18154,19 @@
       "duration": 7.8,
       "text": "Sorri e ofereci levá-la até lá, já que ela não conhecia o caminho, e ela corou na hora. Aproveitei para me apresentar e disse que meu nome era Leon.",
       "bgBand": "top"
+    },
+    {
+      "id": "zi3ifn2a",
+      "pageId": "7f5c7d67",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "920ed56e",
@@ -22514,6 +22592,19 @@
       "bgBand": "top"
     },
     {
+      "id": "qc0st8v2",
+      "pageId": "1b2aa3a6",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "8af99a05",
       "pageId": "b0e2429c",
       "focus": {
@@ -23631,6 +23722,19 @@
       "bgBand": "top"
     },
     {
+      "id": "0cqbnwly",
+      "pageId": "7d937f90",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "60a8ae17",
       "pageId": "dc4db38b",
       "focus": {
@@ -24343,6 +24447,19 @@
       "duration": 3.4,
       "text": "Com olhar decidido, ele avisou que era hora de ir.",
       "bgBand": "top"
+    },
+    {
+      "id": "rqu0pymh",
+      "pageId": "44b8e04f",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "689d833f",
@@ -26264,6 +26381,19 @@
       "duration": 7.6,
       "text": "Eu seguia na frente, ao lado de Heina e de um dos jogadores. Os três olhávamos para o caminho adiante, e a caçada aos goblins começava de verdade.",
       "bgBand": "top"
+    },
+    {
+      "id": "qyftev4k",
+      "pageId": "f41079e2",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "21165f34",
@@ -31532,6 +31662,19 @@
       "duration": 13,
       "text": "Era o Lich, um esqueleto encapuzado de olhos vermelhos, que nos chamou de insolentes e avisou que agora a gente ia lidar com ele. Eu entendi, na hora, que a comemoração tinha sido cedo demais, porque o Lich avançava e a batalha começava a ficar perigosa de verdade.",
       "bgBand": "bottom"
+    },
+    {
+      "id": "5rxvthmk",
+      "pageId": "4f2fd8c7",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "a9a6c8f2",
@@ -37835,6 +37978,19 @@
       "bgBand": "top"
     },
     {
+      "id": "n4hkief4",
+      "pageId": "c5d5480a",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "ef5f2e6b",
       "pageId": "4d64efcd",
       "focus": {
@@ -39573,6 +39729,19 @@
       "duration": 11.1,
       "text": "Uma janela do sistema avisou que eu tinha adquirido o Gerador de Missões de nível SSS. Com o Arch-dragão acertado, eu já tinha outra ideia na cabeça: o jogo estava parado na Terra, e eu pretendia aparecer por lá de surpresa.",
       "bgBand": "top"
+    },
+    {
+      "id": "e960w4zm",
+      "pageId": "5bdc5dd9",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "a78b3e7b",
@@ -41423,6 +41592,32 @@
       "bgBand": "bottom"
     },
     {
+      "id": "s9ndbznu",
+      "pageId": "f4681151",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
+      "id": "vjcc7zzh",
+      "pageId": "2c12efb8",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "949f1173",
       "pageId": "4e638e73",
       "focus": {
@@ -42711,6 +42906,19 @@
       "bgBand": "bottom"
     },
     {
+      "id": "17sy20pb",
+      "pageId": "53f5a330",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "6b4ea6bd",
       "pageId": "88af411b",
       "focus": {
@@ -43269,6 +43477,19 @@
       "duration": 5.2,
       "text": "E com aquele golpe se espalhando, os heróis ainda nem imaginavam o que vinha pela frente.",
       "bgBand": "top"
+    },
+    {
+      "id": "07veaewr",
+      "pageId": "31bda694",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "78d30223",
@@ -45227,7 +45448,7 @@
   ],
   "lastRender": null,
   "createdAt": "2026-11-20T04:55:14.097Z",
-  "updatedAt": "2026-12-19T17:02:01.148Z",
+  "updatedAt": "2026-12-19T18:58:00.458Z",
   "subtitles": false,
   "targetMinutes": 0,
   "englishAudio": false,

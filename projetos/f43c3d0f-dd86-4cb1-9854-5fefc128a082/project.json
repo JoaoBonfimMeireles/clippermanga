@@ -10442,6 +10442,19 @@
       "bgBand": "top"
     },
     {
+      "id": "blm7skut",
+      "pageId": "5bafee58",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "193ea4a1",
       "pageId": "d32e4ac2",
       "focus": {
@@ -13739,6 +13752,19 @@
       "bgBand": "bottom"
     },
     {
+      "id": "u90oekia",
+      "pageId": "e24cc4e4",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "12596b8a",
       "pageId": "a308c9ea",
       "focus": {
@@ -15439,6 +15465,19 @@
       "bgBand": "top"
     },
     {
+      "id": "y8i7hbap",
+      "pageId": "e695657c",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "81e79be1",
       "pageId": "04c8b233",
       "focus": {
@@ -15537,6 +15576,19 @@
       "duration": 3,
       "text": "",
       "bgBand": "top"
+    },
+    {
+      "id": "kux46fh9",
+      "pageId": "6584f07c",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "fe03cb3d",
@@ -19479,6 +19531,19 @@
       "bgBand": "bottom"
     },
     {
+      "id": "e8kw1zb6",
+      "pageId": "c1957e60",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "c5477d18",
       "pageId": "b8bca7c4",
       "focus": {
@@ -20599,6 +20664,19 @@
       "bgBand": "bottom"
     },
     {
+      "id": "67r3fs53",
+      "pageId": "d615c124",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "c7505e5e",
       "pageId": "7d78f8e1",
       "focus": {
@@ -20697,6 +20775,19 @@
       "duration": 10.3,
       "text": "Logo depois, um deles garantiu que deviam me ajudar um pouco, enquanto eu seguia focado no meu próprio caminho. Eu estava meditando sentado no quarto ensolarado, mas logo um dos presentes começou a reclamar de um fedor insuportável.",
       "bgBand": "bottom"
+    },
+    {
+      "id": "bu2mfbqw",
+      "pageId": "aeb4dd1b",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "f2c31c0f",
@@ -22099,6 +22190,19 @@
       "bgBand": "bottom"
     },
     {
+      "id": "rrri4q8y",
+      "pageId": "8313f207",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "ed4ea00c",
       "pageId": "234756e7",
       "focus": {
@@ -23014,6 +23118,19 @@
       "duration": 7.8,
       "text": "Jogar fora? Eu me enfureci na hora, porque como eu jogaria algo tão precioso? Aí o Yoon sugeriu que eu perguntasse à Songhwa, e eu fiquei sem entender nada.",
       "bgBand": "bottom"
+    },
+    {
+      "id": "wkg7hvl7",
+      "pageId": "73366a86",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "790918b2",
@@ -24194,6 +24311,32 @@
       "duration": 5.3,
       "text": "Jang Ye perguntou, com aquele sorriso, se eu não precisava morrer, e eu fiquei paralisado de susto.",
       "bgBand": "top"
+    },
+    {
+      "id": "rs4s3pvy",
+      "pageId": "cf0a89ab",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
+      "id": "s83zv0n8",
+      "pageId": "d5da6c69",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "bce3c2a7",
@@ -27516,6 +27659,19 @@
       "bgBand": "bottom"
     },
     {
+      "id": "2mitlafc",
+      "pageId": "1f06ceb7",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "45ec56a6",
       "pageId": "b30fa791",
       "focus": {
@@ -27934,6 +28090,19 @@
       "duration": 4.6,
       "text": "Eu fiquei sozinho, ao pôr do sol, de braços cruzados, com o plano já pronto na cabeça.",
       "bgBand": "bottom"
+    },
+    {
+      "id": "4owfvtiz",
+      "pageId": "cee9e762",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "1b146a05",
@@ -29074,6 +29243,19 @@
       "duration": 11.7,
       "text": "Eu não aguentei e fiquei ali sem saber o que fazer, enquanto o Cheon escondia o rosto com a mão e chorava de desespero ao meu lado, com o Gwang rindo sem parar do lado dele.",
       "bgBand": "bottom"
+    },
+    {
+      "id": "755oan2s",
+      "pageId": "4d23fc71",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "d32cb48f",
@@ -33384,6 +33566,19 @@
       "bgBand": "top"
     },
     {
+      "id": "5bww6241",
+      "pageId": "b0f71d45",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
+    },
+    {
       "id": "828a017a",
       "pageId": "7b55f848",
       "focus": {
@@ -33899,6 +34094,19 @@
       "duration": 12.2,
       "text": "De repente, ele arregalou os olhos, em alerta, como quem sente que algo está errado. Mas já era tarde. O Oong começou a gemer, com o rosto vermelho, enquanto eu o segurava por trás. Foi quando percebi que alguma coisa naquilo tudo não estava normal.",
       "bgBand": "bottom"
+    },
+    {
+      "id": "tlfh4frt",
+      "pageId": "cfb12cd3",
+      "duration": 5,
+      "focus": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1
+      },
+      "motion": "zoom-in",
+      "text": ""
     },
     {
       "id": "e38b81b0",
@@ -35217,7 +35425,7 @@
   ],
   "lastRender": null,
   "createdAt": "2026-11-25T10:46:22.857Z",
-  "updatedAt": "2026-12-19T16:56:54.805Z",
+  "updatedAt": "2026-12-19T18:57:55.821Z",
   "subtitles": false,
   "minMinutes": 65,
   "englishAudio": false,

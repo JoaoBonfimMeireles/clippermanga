@@ -143,6 +143,14 @@
   "look": "voz feminina fora do quadro, perto da xícara de chá"
  },
  {
+  "name": "Muyeon",
+  "short": "Muyeon",
+  "look": "espadachim de roupa escura",
+  "aliases": [
+   "Espadachim Muyeon"
+  ]
+ },
+ {
   "name": "Louchen",
   "short": "Louchen",
   "look": "mulher de robe cinza-escuro, coque, mãos juntas"
@@ -153,6 +161,14 @@
   "look": "cabelo castanho cacheado bagunçado, roupa cinza-clara, sorriso",
   "aliases": [
    "Xingye"
+  ]
+ },
+ {
+  "name": "Cheon Gyu-in",
+  "short": "Gyu-in",
+  "look": "capitão da escolta, transformado em massa de carne deformada",
+  "aliases": [
+   "Gyu-in"
   ]
  },
  {
@@ -174,14 +190,6 @@
   "look": "cabelo castanho bagunçado, robe marrom, mãos em V",
   "aliases": [
    "Angye"
-  ]
- },
- {
-  "name": "Cheon Gyu-in",
-  "short": "Gyu-in",
-  "look": "capitão da escolta, transformado em massa de carne deformada",
-  "aliases": [
-   "Gyu-in"
   ]
  },
  {
@@ -275,14 +283,6 @@
   "look": "velho de barba e cabelo brancos, seita dos mendigos",
   "aliases": [
    "Velho de barba branca"
-  ]
- },
- {
-  "name": "Muyeon",
-  "short": "Muyeon",
-  "look": "espadachim de roupa escura",
-  "aliases": [
-   "Espadachim Muyeon"
   ]
  }
 ]

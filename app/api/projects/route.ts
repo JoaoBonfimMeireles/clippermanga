@@ -12,9 +12,9 @@ import path from 'node:path';
 export const dynamic = 'force-dynamic';
 
 /** A lista da tela inicial só precisa do nome e das contagens (o projeto inteiro tem roteiro, partes, legendas...). */
-export type ProjectSummary = { id: string; title: string; updatedAt: string; pages: number; shots: number; ytTitle: string; ytTitles: string[]; ytTitleIsCustom: boolean; seriesKey: string; seriesName: string; part: number; partLabel: string; publishedAt: string | null; steps: number; prevPublishedAt: string | null; joined: { url: string; duration: number; labels: string[]; at: string } | null; job: { kind: string; progress: number; message: string; startedAt?: number } | null; isNew: boolean; doubts: number; covers: string[] };
+export type ProjectSummary = { id: string; title: string; updatedAt: string; pages: number; shots: number; ytTitle: string; ytTitles: string[]; ytTitleIsCustom: boolean; seriesKey: string; seriesName: string; part: number; partLabel: string; publishedAt: string | null; steps: number; prevPublishedAt: string | null; joined: { url: string; duration: number; labels: string[]; at: string } | null; job: { kind: string; progress: number; message: string; startedAt?: number } | null; isNew: boolean; paused: boolean; doubts: number; covers: string[] };
 
-const summarize = (p: StudioProject): Omit<ProjectSummary, 'job' | 'steps' | 'isNew' | 'doubts' | 'covers'> => ({
+const summarize = (p: StudioProject): Omit<ProjectSummary, 'job' | 'steps' | 'isNew' | 'paused' | 'doubts' | 'covers'> => ({
   id: p.id,
   title: p.title,
   updatedAt: p.updatedAt,
@@ -47,6 +47,7 @@ export function GET() {
     listSummaries(summarize).map((s): ProjectSummary => ({
       ...s,
       isNew: novos.has(s.id),
+      paused: projectJobs(s.id).some((x) => x.status === 'running' && !!x.pausedAt),
       covers: listCovers(s.id),
       doubts: peekProject(s.id)?.doubts?.length ?? 0,
       steps: projectSteps(peekProject(s.id), projectJobs(s.id)),

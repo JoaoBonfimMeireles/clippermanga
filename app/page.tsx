@@ -74,7 +74,7 @@ export default function Home() {
   const [filter, setFilter] = useState('all');
   useEffect(() => { try { setFilter(localStorage.getItem('home-filter') || 'all'); } catch {} }, []);
   const pickFilter = (f: string) => { setFilter(f); try { localStorage.setItem('home-filter', f); } catch {} };
-  const passes = (p: ProjectSummary) => filter === 'all' || (filter === 'unpublished' ? !p.publishedAt : filter === 'published' ? !!p.publishedAt : filter === 'new' ? p.isNew : !p.publishedAt && (filter === 'done' ? p.steps >= 5 : filter.startsWith('ring-') ? pendingOf(p) === filter.slice(5) : p.steps < 5 && p.steps + 1 === Number(filter)));
+  const passes = (p: ProjectSummary) => filter === 'all' || (filter === 'unpublished' ? !p.publishedAt : filter === 'published' ? !!p.publishedAt : filter === 'new' ? p.isNew : filter === 'paused' ? p.paused : !p.publishedAt && (filter === 'done' ? p.steps >= 5 : filter.startsWith('ring-') ? pendingOf(p) === filter.slice(5) : p.steps < 5 && p.steps + 1 === Number(filter)));
   // filtro por data da última edição: qualquer | hoje | ontem | 7 dias | 30 dias
   const [when_, setWhen] = useState('any');
   useEffect(() => { try { setWhen(localStorage.getItem('home-when') || 'any'); } catch {} }, []);
@@ -227,7 +227,7 @@ Criar mesmo assim?`);
       )}
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-muted-foreground">Mostrar:</span>
-        {([['all', 'Todos'], ['unpublished', 'Todos menos os já publicados'], ['1', 'Etapa 1'], ['2', 'Etapa 2'], ['3', 'Etapa 3'], ['4', 'Etapa 4'], ['5', 'Etapa 5'], ['ring-render', 'Falta renderizar'], ['done', '✓ Finalizados'], ['published', '★ Concluídos'], ['new', 'Só os novos']] as const).map(([k, label]) => (
+        {([['all', 'Todos'], ['unpublished', 'Todos menos os já publicados'], ['1', 'Etapa 1'], ['2', 'Etapa 2'], ['3', 'Etapa 3'], ['4', 'Etapa 4'], ['5', 'Etapa 5'], ['ring-render', 'Falta renderizar'], ['done', '✓ Finalizados'], ['published', '★ Concluídos'], ['new', 'Só os novos'], ['paused', '⏸ Pausados']] as const).map(([k, label]) => (
           <button key={k} className={`${filter === k ? 'btn-primary px-2 py-0.5' : 'btn px-2 py-0.5'} flex items-center gap-1.5`} onClick={() => pickFilter(k)}>
             {k.startsWith('ring-') && <span className={`mx-1 size-2.5 rounded-full bg-blue-600 ${RING[k.slice(5) as keyof typeof RING]}`} />}
             {label}
