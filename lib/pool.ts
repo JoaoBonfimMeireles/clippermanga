@@ -35,10 +35,10 @@ export function serial() {
 }
 
 /** Partes renderizadas ao mesmo tempo. MANGA_RENDER_JOBS muda; o padrão deixa folga para o próprio x264 usar vários núcleos. */
-export function renderConcurrency(nvenc: boolean): number {
+export function renderConcurrency(): number {
   const env = Number(process.env.MANGA_RENDER_JOBS);
   if (Number.isFinite(env) && env >= 1) return Math.floor(env);
-  return Math.max(1, Math.min(nvenc ? 3 : 4, Math.floor(os.cpus().length / 2)));
+  return Math.max(1, Math.min(4, Math.floor(os.cpus().length / 2)));
 }
 
 export const PROBE_CONCURRENCY = 8;

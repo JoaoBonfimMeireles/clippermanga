@@ -134,7 +134,7 @@ export function Studio({ id }: { id: string }) {
   const partKey = useRef<string | null>(null);
   const save = useCallback(async (cur: StudioProject) => {
     dirty.current = false;
-    const r = await fetch(`/api/projects/${id}`, { method: 'PUT', body: JSON.stringify({ title: cur.title, context: cur.context, format: cur.format, narration: cur.narration, voice: cur.voice, subtitles: !!cur.subtitles, chapterContexts: cur.chapterContexts, shots: cur.shots, ...shotsDelta(base.current, cur.shots), cutWords: cur.cutWords, targetMinutes: cur.targetMinutes, minMinutes: cur.minMinutes ?? 0, englishAudio: !!cur.englishAudio, autoPaid: !!cur.autoPaid, series: cur.series ?? '', auto: !!cur.auto, part: cur.part?.number ? { number: cur.part.number, recapUrl: cur.part.recapUrl ?? '' } : null }) });
+    const r = await fetch(`/api/projects/${id}`, { method: 'PUT', body: JSON.stringify({ title: cur.title, context: cur.context, format: cur.format, narration: cur.narration, voice: cur.voice, subtitles: !!cur.subtitles, chapterContexts: cur.chapterContexts, shots: cur.shots, ...shotsDelta(base.current, cur.shots), cutWords: cur.cutWords, targetMinutes: cur.targetMinutes, minMinutes: cur.minMinutes ?? 0, englishAudio: !!cur.englishAudio, autoPaid: !!cur.autoPaid, aiLevel: cur.aiLevel ?? '', series: cur.series ?? '', auto: !!cur.auto, part: cur.part?.number ? { number: cur.part.number, recapUrl: cur.part.recapUrl ?? '' } : null }) });
     if (r.ok) {
       base.current = baseOf(cur.shots);
       setServerAuto(!!cur.auto);
@@ -375,7 +375,7 @@ export function Studio({ id }: { id: string }) {
           <input type="checkbox" checked={!!p.subtitles} onChange={(e) => edit((d) => (d.subtitles = e.target.checked))} />
           Legenda no vídeo
         </label>
-        <label className="flex items-center gap-2 text-sm" title="Projetos com a mesma série compartilham a memória da IA: o vídeo dos capítulos 7-12 continua de onde o dos 1-6 parou, com os mesmos nomes e jeito de contar. Vazio = usa o título sem os números.">
+        <label className="flex items-center gap-2 text-sm" title="Só liga PARTES da mesma obra: com o número da Parte preenchido, a parte 2 continua de onde a 1 parou, com os mesmos nomes. Sem número de parte, o projeto é independente e não lê nada de outro. Vazio = usa o título sem os números.">
           Série
           <input className="field w-40" placeholder={p.title.replace(/\d+(\s*-\s*\d+)?/g, '').trim() || 'mesmo do título'} value={p.series ?? ''} onChange={(e) => edit((d) => (d.series = e.target.value))} />
         </label>
@@ -438,6 +438,10 @@ export function Studio({ id }: { id: string }) {
           <label className="flex cursor-pointer items-center gap-1 text-sm" title="Se a OmniRoute acabar, usa o Claude direto, sem perguntar na tela (gasta o seu plano). Desligado: pergunta Sim/Não em cada processo.">
             <input type="checkbox" checked={!!p?.autoPaid} onChange={(e) => edit((d) => (d.autoPaid = e.target.checked))} />
             Usar o Claude se a OmniRoute acabar
+          </label>
+          <label className="flex cursor-pointer items-center gap-1 text-sm" title="A leitura das páginas e o roteiro deste projeto usam sempre o Claude Sonnet, mesmo com os modelos grátis disponíveis (gasta o seu plano).">
+            <input type="checkbox" checked={p.aiLevel === 'sonnet'} onChange={(e) => edit((d) => (d.aiLevel = e.target.checked ? 'sonnet' : undefined))} />
+            Leitura e roteiro no Sonnet
           </label>
           {!p.joinOf && (
             <>

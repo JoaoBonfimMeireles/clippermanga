@@ -3,7 +3,7 @@
 //  2) funde partes consecutivas da mesma cena, realoca ping-pongs (A -> B -> A) para quadros livres e encurta narrações de >2 partes;
 //  3) remove recaps repetidos na virada de capítulos, falas duplicadas e recontagens distantes.
 // Faz cópia de segurança completa em .progress/ antes de alterar.
-// Uso: CLIPPER_ROOT=../videos node ../videos/node_modules/tsx/dist/cli.mjs scripts/dedupe-project.ts <projectId> [--apply] [--no-llm]
+// Uso: npx tsx scripts/dedupe-project.ts <projectId> [--apply] [--no-llm]
 import fs from 'node:fs';
 import path from 'node:path';
 import { jobLLM } from '../lib/ai-meter';

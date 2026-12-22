@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { runFfmpeg } from './ffmpeg';
-import { audioDuration } from './media';
+import { audioDuration, fileHash } from './media';
 import { mapPool, PROBE_CONCURRENCY } from './pool';
 
 /** Volume único da narração (LUFS integrado) e quanto a fala pode fugir dele (LU) antes de ser corrigida. */
@@ -33,13 +33,36 @@ export async function measureLufs(file: string, work: string, tag: string, signa
   }
 }
 
+function readLufs(file: string): Record<string, number> {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, number>;
+  } catch {
+    return {};
+  }
+}
+
 /**
  * Ganho (dB) a aplicar em cada fala para chegar ao volume único; só entra quem foge por mais que a tolerância.
- * `items`: id → arquivo da fala.
+ * `items`: id → arquivo da fala. `cacheFile`: medições já feitas, pelo conteúdo do áudio (render repetido não mede de novo).
  */
-export async function planSpeechGains(items: Map<string, string>, work: string, signal?: AbortSignal): Promise<Map<string, number>> {
+export async function planSpeechGains(items: Map<string, string>, work: string, signal?: AbortSignal, cacheFile?: string): Promise<Map<string, number>> {
   const entries = [...items.entries()];
-  const lufs = await mapPool(entries, PROBE_CONCURRENCY, async ([id, file], k) => [id, await measureLufs(file, work, `m${k}`, signal)] as const);
+  const known = cacheFile ? readLufs(cacheFile) : {};
+  const used: Record<string, number> = {};
+  const lufs = await mapPool(entries, PROBE_CONCURRENCY, async ([id, file], k) => {
+    const key = cacheFile ? fileHash(file) : '';
+    const l = known[key] ?? (await measureLufs(file, work, `m${k}`, signal));
+    if (l !== null) used[key] = l;
+    return [id, l] as const;
+  });
+  if (cacheFile && Object.keys(used).some((k) => !(k in known))) {
+    try {
+      fs.mkdirSync(path.dirname(cacheFile), { recursive: true });
+      fs.writeFileSync(cacheFile, JSON.stringify({ ...known, ...used }));
+    } catch {
+      /* cache é só otimização */
+    }
+  }
   const valid = lufs.filter((x): x is readonly [string, number] => x[1] !== null);
   const gains = new Map<string, number>();
   const ref = TARGET_LUFS;

@@ -29,41 +29,31 @@ Repositório do app: `https://github.com/JoaoBonfimMeireles/clippermanga` (branc
 
 Consequência: na máquina nova os projetos aparecem na lista com roteiro e notas, mas **sem imagens**. Para editar ou renderizar um projeto, é preciso copiar a pasta dele (ou reimportar o mangá).
 
-## Repositórios e pastas irmãs (precisam estar ao lado)
+## Pastas
 
-O app **não tem `npm install` próprio**: usa `node_modules` do monorepo `../videos`. Estrutura esperada:
+O app é independente: os pacotes internos (`@clipper/*`) ficam em `packages/`, o banco em `data/` e as dependências em
+`node_modules/` (`npm install` aqui mesmo). O antigo monorepo `videos` não é mais usado.
 
-```
-<raiz>/
-  clippermanga/     <- este repo  (nome da pasta pode ser outro, o código usa ../videos relativo)
-  videos/           <- https://github.com/JoaoBonfimMeireles/Local-AI-Video-Clipper.git   (npm install aqui)
-  modelo-recorte/   <- modelo local de recorte (NÃO está no Git)
-  teste-limpeza/    <- ferramenta de balões (NÃO está no Git; só usada se for limpar balões)
-```
+Opcionais, ao lado do app e fora do Git: `modelo-recorte/` (modelo local de recorte) e `teste-limpeza/` (balões).
 
-Variáveis para apontar outros caminhos: `VIDEOS_DIR`, `CROP_MODEL_DIR`, `MANGA_BALOES_DIR`/`BALLOON_DIR`, `MANGA_PROJECTS_DIR`, `CLIPPER_ROOT`.
+Variáveis para apontar outros caminhos: `CROP_MODEL_DIR`, `MANGA_BALOES_DIR`/`BALLOON_DIR`, `MANGA_PROJECTS_DIR`, `CLIPPER_ROOT`.
 
-### ATENÇÃO: o repo `videos` tem mudanças não commitadas
-
-Na máquina antiga, `J:\proprio\videos` está com alterações **que o app de mangá usa** e que **não foram para o GitHub**:
-- modificados: `packages/ai-providers/src/llm.ts`, `packages/shared/src/index.ts`, `packages/shared/src/types.ts`, `package-lock.json`
-- novos (untracked): `packages/ai-providers/src/antigravity-acp.ts`, `packages/shared/src/manga.ts`
-
-Sem isso o app **não compila** na máquina nova. **Faça commit e push do `videos` na máquina antiga antes de clonar** (ou copie esses arquivos à mão). Também no `videos` ficam ignorados `data/` (banco `database.db` com as configurações) e `tools/` (binários).
+`packages/shared/src/manga.ts` e `packages/ai-providers/src/antigravity-acp.ts` foram **reescritos** em 12/2026, porque os
+originais só existiam na máquina antiga. Se ela voltar a ligar, vale comparar com os de `J:\proprio\videos`.
 
 ## Passo a passo na máquina nova
 
-Pré-requisitos: Node 20+ (confirme a versão que o `videos` pede), Git, **FFmpeg** no PATH, **yt-dlp** (músicas; caminho em `YT_DLP_PATH`), Python só se quiser parallax/limpeza de balões (`opencv`, `numpy`, `pillow`, `rembg`). Se o disco novo for NTFS (não exFAT), `npm install` normal funciona.
+Pré-requisitos: Node 20+, Git, **FFmpeg** no PATH, **yt-dlp** (músicas; caminho em `YT_DLP_PATH`), Python só se quiser parallax/limpeza de balões (`opencv`, `numpy`, `pillow`, `rembg`). Se o disco novo for NTFS (não exFAT), `npm install` normal funciona.
 
 ```powershell
-git clone https://github.com/JoaoBonfimMeireles/Local-AI-Video-Clipper.git videos
-cd videos; npm install; cd ..
 git clone https://github.com/JoaoBonfimMeireles/clippermanga.git clippermanga
 cd clippermanga
+npm install
+npm run setup:python       # vozes da Microsoft e Whisper (com NVIDIA: npm run setup:cuda)
 copy .env.example .env     # preencher chaves (ver abaixo)
-npm run settings           # grava config/app-settings.json em ../videos/data/database.db
+npm run settings           # grava config/app-settings.json em data/database.db
 npm run typecheck
-npm run app                # build (pode passar de 10 min) + http://localhost:3100
+npm run app                # build (cerca de 1 min) + http://localhost:3100
 ```
 
 Para desenvolver: `npm run dev` (porta 3100). Feche o servidor antes de `build` (porta 3100 ocupada trava o build).
@@ -87,7 +77,7 @@ Marque o que precisar; nada disso está no GitHub:
 | Ferramenta de balões | `J:\proprio\teste-limpeza\` | limpeza/corte de balões |
 | Músicas e arquivos soltos | `projetos\_musicas\`, `_exemplos\`, `_preferencias.json`, `_novos.json`, `_youtube.json` | músicas de fundo, preferências, login YouTube |
 | `.env` | `clippermanga\.env` | chaves (copie por canal seguro; **nunca** para o Git) |
-| Banco do `videos` | `videos\data\database.db` | ou apenas rode `npm run settings` |
+| Banco | `videos\data\database.db` | ou apenas rode `npm run settings` |
 
 Dica: dá para usar `robocopy` com `/E` só nas pastas dos projetos que importam. Os vídeos já renderizados (`projetos\<uuid>\videos\`) só precisam ir se quiser reaproveitá-los.
 
@@ -114,6 +104,6 @@ Observações:
 ## Checagem final
 
 1. `npm run typecheck` passa.
-2. `node ../videos/node_modules/tsx/dist/cli.mjs scripts/selftest.ts` passa (testes locais, sem IA).
+2. `npm test` passa (testes locais, sem IA).
 3. http://localhost:3100 abre e lista os 57 projetos.
 4. Abra um projeto cuja pasta foi copiada e confira que as páginas aparecem.

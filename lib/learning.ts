@@ -9,7 +9,8 @@ import { extractJson } from '@clipper/editing-planner';
 import { jobLLM } from './ai-meter';
 import { avoidPrompt } from './exemplos';
 import { beforeAfterSheets, type BeforeAfter } from './visual-review';
-import { projectDir, readProject, studioDir } from './store';
+import { listProjects, projectDir, readProject, studioDir } from './store';
+import { canRead, type LinkRef } from './work-link';
 import type { JobCtx } from './jobs';
 import type { Doubt, Rect, Shot } from './types';
 import { readJsonRetry, writeJsonAtomic } from './json-file';
@@ -338,9 +339,11 @@ export function framingPrompt(max = 8000): string {
 }
 
 /** Bloco para o prompt da edição com IA: regras aprendidas + explicações do usuário. */
-export function learningPrompt(max = MAX_PROMPT): string {
+export function learningPrompt(p: LinkRef, max = MAX_PROMPT): string {
   const l = readLearning();
-  const qa = l.questions.filter((q) => q.answer).slice(-60).map((q) => `- ${q.question} → ${q.answer}`);
+  const all = listProjects();
+  // as regras são o gosto do dono para IMAGEM (sem história); as respostas citam cenas, então só valem no projeto delas e nas partes seguintes
+  const qa = l.questions.filter((q) => q.answer && canRead(p, q.projectId, all)).slice(-60).map((q) => `- ${q.question} → ${q.answer}`);
   const avoid = avoidPrompt(3000);
   if (!l.rules.length && !qa.length) return avoid;
   return `PREFERÊNCIAS DO USUÁRIO (aprendidas das correções dele; siga sempre):\n${l.rules.map((r) => `- ${r}`).join('\n')}${qa.length ? `\nExplicações dele:\n${qa.join('\n')}` : ''}\n`.slice(0, max);

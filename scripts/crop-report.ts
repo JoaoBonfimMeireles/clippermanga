@@ -1,5 +1,5 @@
 // Relatório de qualidade dos recortes de um projeto. Só lê o project.json: não grava nada e não usa IA.
-// Uso: node ../videos/node_modules/tsx/dist/cli.mjs scripts/crop-report.ts <pasta-do-projeto> [largura altura]
+// Uso: npx tsx scripts/crop-report.ts <pasta-do-projeto> [largura altura]
 // Falta medir balão DENTRO do recorte: nas bordas o app já apara (medido: 0% no Mansion), então essa medida não diz nada.
 import fs from 'node:fs';
 import path from 'node:path';

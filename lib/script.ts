@@ -4,6 +4,9 @@ import { OBRA_MAX, obraBloco, temSinopse } from './obra';
 //     (com cache em disco). Daqui para frente nada mais manda imagem.
 //  1) Contexto por capítulo: UMA chamada de texto (modelo pequeno) com as descrições das páginas → resumo de ~35 palavras
 //     (guardado em project.chapterContexts; capítulos que já têm resumo não gastam de novo).
+//  1b) Cenas completas (lib/scenes.ts): as notas viram cenas com começo, meio e fim, inclusive as que atravessam capítulos;
+//     o redator recebe a cena de antes, a de agora e a de depois, e o que ainda não pode contar.
+//  1c) Mapa da obra (lib/story-map.ts): quem é quem na obra inteira, com página de prova, e o fio da história.
 //  2) Texto de cada parte: a descrição do que a câmera mostra (quadros dentro do foco), o resumo do capítulo e as últimas
 //     frases narradas. Lotes maiores quando a IA atual é o Claude (o prompt fixo é diluído em mais partes).
 import { lockedSet } from './lock';
@@ -15,11 +18,16 @@ import { clearCheckpoint, loadCheckpoint, saveCheckpoint } from './checkpoint';
 import { dropSilentShots } from './speech-only';
 import { minBudget } from './autoedit';
 import { pageWeight, SCENE_EXTENDED_SEC, SCENE_MAX_SEC, SCENE_TARGET_SEC, sceneMaxWords, SPEECH_WPS, stitchRatio, totalWeight } from './page-weight';
-import { NARRATOR_STYLE, NO_MIDDLE_FAREWELL, OPENING_FIRST, OPENING_PACE } from './narrator';
+import { NARRATOR_STYLE, NO_MIDDLE_FAREWELL, OPENING_FIRST, OPENING_PACE, STORY_RULES } from './narrator';
+import { buildStoryMap, earlyName, mapBrief, mapText, settleNames } from './story-map';
+import { checkNames } from './name-check';
 import { cleanSpeechText } from './speech-text';
 import { makeCoach } from './coach';
 import { noteReview } from './review';
-import { castFor, ensurePageNotes, pageText, panelsIn, type PageNote } from './page-notes';
+import { castFor, castShort, ensurePageNotes, pageText, panelsIn, readNotes, type PageNote } from './page-notes';
+import { buildScenes, sceneBrief, sceneCut, type Scene } from './scenes';
+import { sceneText } from './scene-notes';
+import { workKey } from './work-link';
 import { readSeries, seriesPrompt, updateSeriesMemory } from './series';
 import { generateHooks, isHook, partNumber } from './parts';
 import { findRepeats } from './repeats';
@@ -39,8 +47,8 @@ const BATCH_CLAUDE = 14;
 const CONTEXT_CHARS = 5000;
 
 const SYSTEM_CONTEXT = `Você é o PROTAGONISTA desta história de mangá/quadrinho e resume o capítulo contando a sua própria história. Recebe a descrição das páginas do capítulo, em ordem.
-Escreva em PRIMEIRA PESSOA ("eu"), como quem viveu aquilo: um resumo CURTO e corrido (no máximo 35 palavras), em português do Brasil, com o que aconteceu comigo e ao meu redor e o gancho do final.
-Os outros personagens pelo nome, se der para ler. Corte detalhes secundários. Animado, com um toque de humor. Sem emojis.
+Escreva em PRIMEIRA PESSOA ("eu"), como quem viveu aquilo: um resumo CURTO e corrido (no máximo 35 palavras), em português do Brasil, com o que aconteceu comigo e ao meu redor e como terminou.
+Os outros personagens pelo nome, se der para ler. Só os fatos, na ordem, ligados por causa e consequência: este resumo serve para ENTENDER a história, não para divertir. Sem piada, comentário, pergunta nem frase de efeito no fim. Sem emojis.
 Além do resumo, avalie a RELEVÂNCIA do capítulo para a história (campo "relevance"):
 - "alta": apresenta o protagonista, a origem/passado, o poder ou o sistema e como funcionam, a história de uma arma, de um coadjuvante ou do mundo, uma explicação que enriquece a trama, uma virada, uma luta importante ou um clímax. Esse capítulo é destrinchado por inteiro.
 - "media": avança a trama com cenas úteis, mas sem grandes novidades; resumido, sem detalhe por detalhe.
@@ -53,14 +61,15 @@ export { NARRATOR_STYLE } from './narrator';
 const SYSTEM_SCRIPT = `Você é o protagonista desta história e narra o vídeo em primeira pessoa. Cada parte do vídeo vem com a descrição do que a câmera mostra (os quadros da página dentro do recorte), na ordem em que aparecem; cada página vem antes com o que acontece nela e as falas já traduzidas.
 Escreva UM texto por parte contando o que acontece ali, sem descrever o desenho. As partes deste pedido são só um trecho de uma narração maior e contínua:
 - "Narração até aqui" são as últimas frases já faladas: o primeiro texto continua direto delas, sem repetir nada nem as palavras marcantes delas.
-- "Vem depois" é o que aparece em seguida: o último texto deve deixar o gancho pronto para isso, sem contar antes da hora.
+- "Vem depois" é o que aparece em seguida: serve para o último texto emendar bem; não conte nada dele.
 - Leia os textos deste trecho em sequência antes de responder: precisam soar como um único parágrafo corrido, dividido em pedaços.
 ${NARRATOR_STYLE}
 Tamanho por parte: {LIMIT}.
 - EU: nas descrições, "eu (Nome)" é VOCÊ, o narrador; conte em primeira pessoa ("eu ativo", nunca "o Nome ativa"). Diga o seu nome na abertura do vídeo e quando passar a uma identidade nova (troca de corpo, regressão).
-- NOMES: chame cada personagem pelo NOME CURTO da ficha (protagonista, aliados e vilões). Só descreva ("um homem") quem a ficha e as páginas realmente não nomeiam; nunca identifique alguém pelo cabelo, roupa ou corpo se o nome é conhecido. Não invente nomes.
+- NOMES: "QUEM É QUEM" manda; depois, o NOME CURTO da ficha.
+- ENTENDA TUDO ANTES DE ESCREVER: "QUEM É QUEM" e "O QUE JÁ ACONTECEU" vêm da obra inteira; "CENAS INTEIRAS" diz o que acontece do começo ao fim, o que veio antes e o que vem depois. Use para acertar quem faz o quê, o motivo e o tom de cada frase. Se a nota de uma página contradiz a cena, vale a cena. O que está marcado "NÃO CONTE" serve só para você não errar: nem conte, nem insinue.
+- FLASHBACK OU SONHO: avise ao entrar e também ao voltar para o presente.
 - NARRE O QUE ACONTECE NAS IMAGENS (personagem, ação, cenário, o que o personagem faz ou mostra), não leia balões: a fala de um balão vira narração do que a cena mostra. Cada frase deve poder ser ilustrada por um desenho da própria página.
-- FIDELIDADE: use SÓ o que está nas páginas do capítulo em questão; nunca invente nem adiante o que vem nos próximos capítulos.
 - RELEVÂNCIA do capítulo (vem no pedido): "alta" = destrinche tudo o que o capítulo traz (quem é, de onde vem, como o poder funciona, o que muda), com todos os detalhes importantes; "media" = resuma a trama sem detalhe por detalhe; "baixa" = capítulo resumido menor, sem destaque, em poucas frases que mostram o que há nele (as partes seguem com fala curta, nunca vazia). NUNCA pule um capítulo nem uma página: todos entram no vídeo.
 - ${NO_MIDDLE_FAREWELL}
 Responda SOMENTE JSON: {"texts":["...","..."]} com exatamente um texto por parte, na mesma ordem.`;
@@ -69,7 +78,7 @@ Responda SOMENTE JSON: {"texts":["...","..."]} com exatamente um texto por parte
 function chapterText(p: StudioProject, ch: string, notes: Record<string, PageNote>): string {
   const lines = p.pages
     .filter((x) => x.chapter === ch && notes[x.id])
-    .map((x, k) => `p${k + 1}: ${notes[x.id].events}${notes[x.id].dialogue ? ` (${notes[x.id].dialogue.slice(0, 160)})` : ''}`);
+    .map((x, k) => `p${k + 1}: ${notes[x.id].events}${notes[x.id].dialogue ? ` (${notes[x.id].dialogue.slice(0, 160)})` : ''}${notes[x.id].scene?.result ? ` [resultado: ${notes[x.id].scene!.result}]` : ''}`);
   let out = lines.join('\n');
   for (let cut = 200; out.length > CONTEXT_CHARS && cut > 40; cut -= 40) out = lines.map((l) => l.slice(0, cut)).join('\n');
   return out.slice(0, CONTEXT_CHARS);
@@ -108,7 +117,7 @@ export async function generateChapterContexts(projectId: string, ctx: JobCtx, op
     try {
       const raw = await llm.complete({
         system: SYSTEM_CONTEXT,
-        prompt: `${memory}${obraBloco(p)}${prev ? `Capítulo anterior: ${prev}\n` : ''}Capítulo: ${ch}\nPáginas:\n${pagesText}`,
+        prompt: `${memory}${prev ? `Capítulo anterior: ${prev}\n` : ''}Capítulo: ${ch}\nPáginas:\n${pagesText}`,
         maxTokens: 400,
         temperature: 0.3, // sem tier: o resumo do capítulo alimenta o redator, vai no Sonnet
         signal: ctx.signal,
@@ -206,14 +215,16 @@ async function trimOldOutro(projectId: string, llm: LLMProvider, ctx: JobCtx): P
 }
 
 const CHECK_SYSTEM = `Você é o GESTOR (Opus) de uma empresa de edição de vídeos de resumo de mangá/manhwa para YouTube (canal brasileiro). Um redator de IA escreveu a narração em primeira pessoa e você confere o que já está pronto, só pelo texto.
-Procure e corrija SÓ problemas claros: pessoa identificada por roupa, cabelo ou corpo (troque pelo nome ou por um papel simples como "o menino" ou "a caçadora"; toda parte marcada com ⚠ ROUPA precisa ser reescrita); o próprio narrador citado pelo nome como se fosse outra pessoa (parte marcada com ⚠ EU EM 3ª PESSOA: confira e, se for o protagonista, passe para "eu"); o próprio narrador contado como se fosse outra pessoa ("vi um garoto caído" quando quem caiu fui eu);nome de personagem trocado por apelido/descrição ("o de terno", "alguém", "um homem") quando o nome está na ficha ou no resumo; grafia diferente do mesmo nome; a mesma pessoa chamada por dois nomes diferentes, ou dois parentes de nome parecido trocados (quando vir, corrija em TODAS as partes do trecho); fato que contradiz o resumo, a ficha ou outra parte; frase que só descreve quadro sem contar a história; texto cortado, repetido ou sem sentido; português ruim; quebra de continuidade com o texto vizinho; despedida/encerramento fora do fim.
-Avisos automáticos também pedem correção: ⚠ RÓTULO DE LEITURA e ⚠ NOME DE OUTRA OBRA (troque pelo nome certo da ficha ou por um papel simples); ⚠ ABERTURA REPETIDA (comece a frase de outro jeito); ⚠ QUASE IGUAL (tire a informação repetida e conte o que é novo na parte); ⚠ NOME REPETIDO (troque algumas menções por "ele/ela" ou pelo papel); ⚠ DENSO DEMAIS (encurte o texto). Partes sem aviso são amostra: corrija só se houver erro claro.
+Procure e corrija SÓ problemas claros: pessoa identificada por roupa, cabelo ou corpo (troque pelo nome ou por um papel simples como "o menino" ou "a caçadora"; toda parte marcada com ⚠ ROUPA precisa ser reescrita); o próprio narrador citado pelo nome como se fosse outra pessoa (parte marcada com ⚠ EU EM 3ª PESSOA: confira e, se for o protagonista, passe para "eu"); o próprio narrador contado como se fosse outra pessoa ("vi um garoto caído" quando quem caiu fui eu);nome de personagem trocado por apelido/descrição ("o de terno", "alguém", "um homem") quando o nome está na ficha ou no resumo; grafia diferente do mesmo nome; a mesma pessoa chamada por dois nomes diferentes, ou dois parentes de nome parecido trocados (quando vir, corrija em TODAS as partes do trecho); fato que contradiz o resumo, a ficha ou outra parte; morte, vencedor ou autor de um golpe afirmado quando a página diz INCERTO; frase que só descreve quadro sem contar a história; texto cortado, repetido ou sem sentido; português ruim; quebra de continuidade com o texto vizinho; despedida/encerramento fora do fim.
+Avisos automáticos também pedem correção: ⚠ RÓTULO DE LEITURA e ⚠ NOME DE OUTRA OBRA (troque pelo nome certo da ficha ou por um papel simples); ⚠ NOME ANTES DA HORA (use o nome indicado no aviso); ⚠ ADIANTA A HISTÓRIA (tire o anúncio do que ainda vai acontecer e termine no que esta parte mostra); ⚠ ABERTURA REPETIDA (comece a frase de outro jeito); ⚠ QUASE IGUAL (tire a informação repetida e conte o que é novo na parte); ⚠ NOME REPETIDO (troque algumas menções por "ele/ela" ou pelo papel); ⚠ DENSO DEMAIS (encurte o texto). Partes sem aviso são amostra: corrija só se houver erro claro.
+${STORY_RULES}
+Confira as partes recebidas contra o que a página mostra ("mostra") e contra QUEM É QUEM: afirmação que a página não sustenta (causa, autor, sentimento ou resultado deduzido) sai ou vira só o que se vê; eu contado como "uma criatura" ou "alguém" vira "eu"; "ele" sem dono ganha dono. Violência contada de forma direta está certa: não suavize.
 Regras da correção: mantenha primeira pessoa, o tom e o tamanho (mesmo número de palavras, no máximo 30% a mais); mude o mínimo necessário; não invente acontecimento que o resumo e a descrição não sustentem; parte com texto vazio fica vazia. Não corrija gosto de estilo.
-Para cada correção diga o TIPO do erro em "kind": "nome_generico" (apelido/descrição no lugar do nome), "grafia_nome", "contradicao", "so_descreve" (só descreve o quadro), "cortado" (texto cortado/repetido/sem sentido), "continuidade", "portugues" ou "outro". Em "lessons" escreva até 2 regras curtas para o redator não repetir esses erros nas partes que ainda faltam, no formato {"rule":"texto","global":true|false}: global=true quando a regra serve para QUALQUER obra (jeito de escrever, formato, tipo de erro); global=false quando é só desta obra (nome de personagem, enredo).
-Responda SOMENTE JSON: {"summary":"parecer em 1 frase","fixes":[{"n":número da parte,"kind":"tipo","text":"texto corrigido completo"}],"lessons":[{"rule":"regra curta","global":true}]}. Sem problemas: "fixes": [], "lessons": [].`;
+Para cada correção diga o TIPO do erro em "kind": "nome_generico" (apelido/descrição no lugar do nome), "grafia_nome", "contradicao", "so_descreve" (só descreve o quadro), "cortado" (texto cortado/repetido/sem sentido), "continuidade", "portugues" ou "outro". Em "lessons" escreva até 2 regras curtas para o redator não repetir esses erros nas partes que ainda faltam, no formato {"rule":"texto"}: só o tipo de erro, sem enredo.
+Responda SOMENTE JSON: {"summary":"parecer em 1 frase","fixes":[{"n":número da parte,"kind":"tipo","text":"texto corrigido completo"}],"lessons":[{"rule":"regra curta"}]}. Sem problemas: "fixes": [], "lessons": [].`;
 
 const SCRIPT_RULES: Record<string, string> = {
-  nome_generico: 'use SEMPRE o nome do personagem (da ficha/resumo), nunca apelido, descrição ("o de terno", "alguém", "um homem") ou "o rapaz".',
+  nome_generico: 'quem tem nome na ficha ou em QUEM É QUEM é chamado por ele, não por descrição ("o de terno", "alguém"); quem não tem fica com um papel simples, sem nome inventado.',
   grafia_nome: 'escreva cada nome sempre do mesmo jeito, igual à ficha e ao resumo do capítulo.',
   contradicao: 'não contradiga o resumo do capítulo, a ficha nem o que você já narrou; na dúvida, narre de forma mais geral.',
   so_descreve: 'conte o que ACONTECE na história (ação, motivo, consequência), não descreva o desenho do quadro.',
@@ -256,6 +267,23 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
   const castNow = readCast(projectId);
   for (const w of nameReport(p, notes, castNow)) ctx.log(`Nomes: ${w}`);
   await generateChapterContexts(projectId, sub(0.4, 0.45), { llm });
+  // 1b) as cenas completas: o redator entende a cena inteira (e a que vem depois) antes de escrever a primeira frase dela.
+  // Continuação: entra também o último capítulo já pronto, porque a cena pode ter começado nele.
+  const lastDone = chaptersInOrder(p.pages.filter((pg) => locked.has(pg.id))).at(-1);
+  const sceneIds = new Set([...used, ...p.pages.filter((pg) => lastDone && locked.has(pg.id) && pg.chapter === lastDone)].map((pg) => pg.id));
+  const story: Scene[] = await buildScenes(p, { ...readNotes(projectId), ...notes }, sceneIds, obraBloco(p, 8000) + castFor(projectId, []), llm, sub(0.45, 0.48));
+  const allNotes = { ...readNotes(projectId), ...notes };
+  const chapters = chaptersInOrder(p.pages).length;
+  if (chapters < 10) ctx.log(`Entendimento da obra: só ${chapters} capítulo(s) importado(s). Com 10 ou mais a IA erra menos quem é quem`);
+  const map = await buildStoryMap(p, allNotes, story, castNow, obraBloco(p, 8000) + castFor(projectId, []), llm, sub(0.48, 0.5));
+  // com o mapa pronto, redator e gestor não recebem a sinopse: ela conta o futuro e traz nomes que nenhuma página disse
+  const meShort = castNow.find((c) => c.protagonist);
+  const meName = meShort && castShort(meShort);
+  // o redator e o gestor leem as notas já com os nomes do mapa (as notas em disco não mudam)
+  // e com a conferência de nomes: falantes de novo, casos duvidosos vistos na imagem e o placar no log (lib/name-check.ts)
+  const settled = settleNames(map, p, allNotes);
+  const checked = await checkNames(p, notes, castNow, settled, meName, llm, ctx);
+  const noteOf = (pageId: string): PageNote | undefined => checked[pageId];
   p = readProject(projectId) as StudioProject;
   const contexts = p.chapterContexts ?? {};
   // continuação: o que já foi contado neste mesmo vídeo (capítulos prontos), para manter nomes e história
@@ -341,7 +369,7 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
   const MARKS = [0.1, 0.25, 0.5, 1];
   let nextMark = 0;
   let reviewedTo = 0;
-  const coach = makeCoach(SCRIPT_RULES, { stage: 'roteiro', work: p!.series ?? p!.title });
+  const coach = makeCoach(SCRIPT_RULES, { stage: 'roteiro', work: workKey(p!) });
   const opusCheck = async (upTo: number, label: string) => {
     // conferência automática em TODAS as partes desde o último marco: o Opus recebe as marcadas (com a anterior, para costura)
     // e uma amostra curta das últimas, que calibra as lições. Antes ele só via as 40 últimas de cada marco (~10% do vídeo).
@@ -353,6 +381,10 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
       if (k > 0) pick.add(k - 1);
     }
     for (let k = Math.max(0, span.length - 12); k < span.length; k++) pick.add(k);
+    span.forEach((r, k) => {
+      const early = earlyName(map, r.t, numOf(r.sh));
+      if (early) (lint.set(k, [...(lint.get(k) ?? []), early]), pick.add(k));
+    });
     const sorted = [...pick].sort((a, b) => a - b);
     // teto por chamada: marcadas primeiro (as de aviso mais grave antes), depois a amostra
     const cap = 70;
@@ -364,13 +396,19 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
     reviewedTo = upTo;
     if (lint.size) ctx.log(`Conferência automática do roteiro (${label}): ${lint.size} de ${span.length} parte(s) com aviso${lint.size > chosen.length ? ` (${chosen.length} vão ao gestor)` : ''}`);
     if (!rows.length) return;
-    ctx.progress(0.45 + (upTo / shots.length) * 0.55, `Gestor (Opus): conferindo o roteiro em ${label}`);
+    ctx.progress(0.5 + (upTo / shots.length) * 0.5, `Gestor (Opus): conferindo o roteiro em ${label}`);
     const before = from > 0 ? shots.slice(Math.max(0, from - 3), from).map((sh) => texts.get(sh.id)).filter(Boolean).join(' ') : '';
-    const list = rows.map((r) => `[${r.n}] (${chOf(r.sh)}) mostra: ${shotDesc(r.sh, notes[r.sh.pageId]).slice(0, 160)}\n    texto: ${r.t}${r.flags.length ? `  ${r.flags.join('  ')}` : ''}`).join('\n');
+    const shows = (r: { sh: Shot; flags: string[] }) => {
+      const note = noteOf(r.sh.pageId);
+      return `${shotDesc(r.sh, note).slice(0, 160)}${r.flags.length && note?.scene ? ` · ${sceneText(note.scene).slice(0, 300)}` : ''}`;
+    };
+    const nos = rows.map((r) => numOf(r.sh));
+    const who = map.entities.length ? mapBrief(map, p!, notes, Math.min(...nos), Math.max(...nos)) : '';
+    const list = rows.map((r) => `[${r.n}] (${chOf(r.sh)}) mostra: ${shows(r)}\n    texto: ${r.t}${r.flags.length ? `  ${r.flags.join('  ')}` : ''}`).join('\n');
     try {
       const raw = await llm.complete({
         system: CHECK_SYSTEM,
-        prompt: `${memory.slice(0, 2500)}${obraBloco(p!, 6000)}${castFor(projectId, rows.flatMap((r) => notes[r.sh.pageId]?.characters ?? []))}${before ? `Texto logo antes deste trecho: "${before.slice(-400)}"\n` : ''}\nPARTES JÁ ESCRITAS (${label}):\n${list}`.slice(0, 28000),
+        prompt: `${memory.slice(0, 2500)}${who || obraBloco(p!, 6000)}${castFor(projectId, rows.flatMap((r) => notes[r.sh.pageId]?.characters ?? []))}${before ? `Texto logo antes deste trecho: "${before.slice(-400)}"\n` : ''}\nPARTES JÁ ESCRITAS (${label}):\n${list}`.slice(0, 28_000),
         maxTokens: 2500,
         temperature: 0.2,
         tier: 'manager',
@@ -427,12 +465,26 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
       asked += expect(shots[i]);
       batch.push(shots[i++]);
     }
+    // o lote termina junto com uma cena quando dá: uma luta não fica partida entre dois pedidos
+    if (story.length && batch.length > 3 && i < shots.length && chOf(shots[i]) === ch) {
+      const keep = sceneCut(batch.map(numOf), numOf(shots[i]), story);
+      if (keep < batch.length) {
+        i -= batch.length - keep;
+        batch.length = keep;
+        asked = batch.reduce((n, s) => n + expect(s), 0);
+      }
+    }
+    // cenas em 1ª pessoa, como as notas das páginas
+    const p0 = Math.min(...batch.map(numOf)), p1 = Math.max(...batch.map(numOf));
+    const asMe = (t: string) => firstPersonNote({ v: '', file: '', events: mapText(t, settled, p0, p1, meName), dialogue: '', characters: [], panels: [] }, castNow, numOf(batch[0])).events;
+    const brief = mapBrief(map, p, notes, p0, p1, asMe) + sceneBrief(story, p0, p1, asMe);
     // descrição: cada página uma vez (acontecimentos e falas), depois o que cada parte mostra
     const seen = new Set<string>();
     const desc = batch
       .map((s, k) => {
         // protagonista já como "eu (Nome)" na descrição: o redator não precisa converter 3ª pessoa em 1ª
-        const note = notes[s.pageId] && firstPersonNote(notes[s.pageId], castNow, numOf(s));
+        const mapped = noteOf(s.pageId);
+        const note = mapped && firstPersonNote(mapped, castNow, numOf(s));
         const head = !seen.has(s.pageId) && note ? `Página ${numOf(s)}: ${pageText(note)}\n` : '';
         seen.add(s.pageId);
         return `${head}Parte ${k + 1} (página ${numOf(s)}, ${draft && voiced ? `${scenes(s)} cena(s) na página: escreva ~${scenes(s) * targetWords} palavras, uma ou duas frases por cena; menos só se as cenas forem de ligação` : `${weightPart(s).toFixed(1)} imagem(ns) original(is)`}): mostra ${shotDesc(s, note)}${s.text ? ` · rascunho "${s.text.slice(0, 120)}"` : ''}`;
@@ -445,9 +497,10 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
     const ahead = !next.length && part
       ? `FIM DA PARTE ${part}: o último texto fecha o último acontecimento com tensão, SEM despedida e SEM falar com o público nem anunciar a próxima parte (o encerramento é escrito à parte)`
       : !next.length
-      ? 'FIM DO VÍDEO: o ÚLTIMO texto fecha com uma despedida empolgada, falando com o público: anuncie que este capítulo termina aqui, deixe um gancho forte e curioso para os próximos capítulos (o que pode vir, a tensão no ar) e convide para não perder a continuação (ex.: algo no tom de "e isso é só o começo... nos vemos nos próximos capítulos!", mas com palavras suas, criativas e diferentes a cada vídeo, sem soar robótico nem clichê)'
+      ? 'FIM DO VÍDEO: o ÚLTIMO texto fecha com uma despedida empolgada, falando com o público: anuncie que este capítulo termina aqui, e convide para a continuação, sem contar nem insinuar o que vem depois, com palavras suas'
       : nextCh !== ch
-        ? `próximo capítulo (${nextCh})${contexts[nextCh!] ? `: ${contexts[nextCh!].slice(0, 200)}` : ''}`
+        ? // com as cenas, a prévia é a primeira página do capítulo seguinte: o resumo dele contava o final antes da hora
+          `próximo capítulo (${nextCh})${story.length ? `: ${notes[next[0].pageId]?.events.slice(0, 200) ?? ''}` : contexts[nextCh!] ? `: ${contexts[nextCh!].slice(0, 200)}` : ''}`
         : nextDraft || '';
     // primeiro lote do vídeo (não é continuação): regras de abertura
     const opening = !recent.length && !prevVideo && part <= 1 ? `${part ? '' : `${OPENING_FIRST}\n`}${OPENING_PACE}\n` : '';
@@ -463,7 +516,7 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
           system,
           // parte fixa do job primeiro (memória da série, obra, duração), o que muda por lote depois: ajuda o cache de prompt
           prompt:
-            `${memory}${coach.prompt()}${obraBloco(p)}${castFor(projectId, batch.flatMap((s) => notes[s.pageId]?.characters ?? []))}${ownBible()}${focusNote(ch, avg)}${contexts[ch] ? `Resumo de ${ch}: ${contexts[ch]}\n` : ''}` +
+            `${memory}${coach.prompt()}${map.entities.length ? '' : obraBloco(p)}${castFor(projectId, batch.flatMap((s) => notes[s.pageId]?.characters ?? []))}${ownBible()}${focusNote(ch, avg)}${brief || (contexts[ch] ? `Resumo de ${ch}: ${contexts[ch]}\n` : '')}` +
             `${recent.length ? `Narração até aqui: "${recent.join(' ')}"\n` : part ? `Início da PARTE ${part}: a abertura (quem sou eu, o que houve antes e o aviso da parte) já é dita por um gancho à parte; comece direto no primeiro acontecimento destes capítulos, sem apresentação nem recapitular.\n` : prevVideo ? `Início do vídeo, CONTINUAÇÃO do anterior, que terminou assim: "${prevVideo.slice(-300)}". Abra retomando em uma ou duas frases onde a história parou (para quem não viu o anterior entender) e siga.\n` : 'Início do vídeo: abra a história me apresentando e situando quem assiste.\n'}` +
             opening +
             `${ahead ? `Vem depois: ${ahead}\n` : ''}\n${desc}` +
@@ -505,7 +558,7 @@ export async function generateScript(projectId: string, ctx: JobCtx): Promise<st
       });
       remember(got);
     }
-    ctx.progress(0.45 + (i / shots.length) * 0.55, `Escrevendo (${i}/${shots.length} partes)`);
+    ctx.progress(0.5 + (i / shots.length) * 0.5, `Escrevendo (${i}/${shots.length} partes)`);
     // marcos: 10%, 25%, 50% (o de 100% roda depois do laço, com o final do roteiro)
     const frac = i / shots.length;
     if (nextMark < MARKS.length - 1 && frac >= MARKS[nextMark]) {

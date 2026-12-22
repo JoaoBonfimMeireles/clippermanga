@@ -131,6 +131,8 @@ export interface StudioProject {
   englishAudio?: boolean;
   /** Se a OmniRoute acabar, usa o Claude direto (sem perguntar na tela). */
   autoPaid?: boolean;
+  /** Leitura das páginas e roteiro SEMPRE neste modelo do Claude, mesmo com OmniRoute ou Google disponíveis. Vazio = divisão normal (lib/llm.ts). */
+  aiLevel?: 'sonnet';
   /** Narração traduzida para inglês por parte (id da parte → texto), para baixar roteiro e legenda. */
   englishTexts?: Record<string, string>;
   /** Versão em inglês já gerada: arquivo (relativo à pasta do projeto), texto traduzido por parte (id da parte) e de qual render veio. */

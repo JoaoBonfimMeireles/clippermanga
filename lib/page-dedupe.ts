@@ -10,7 +10,7 @@ const sharp = process
   .getBuiltinModule('node:module')
   .createRequire(
     path.join(
-      process.env.VIDEOS_DIR ? path.resolve(process.env.VIDEOS_DIR) : path.resolve(process.cwd(), '../videos'),
+      process.cwd(),
       'node_modules',
       'x.js',
     ),

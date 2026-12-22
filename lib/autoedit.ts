@@ -24,6 +24,7 @@ import { avoidAds, findPromo, type AdRange } from './promo';
 import { snapPanelEdges } from './snap-panels';
 import { reviewEditWindow } from './edit-review';
 import { makeCoach } from './coach';
+import { workKey } from './work-link';
 import { noteReview } from './review';
 import { NARRATOR_STYLE, NO_MIDDLE_FAREWELL, OPENING_FIRST, OPENING_PACE } from './narrator';
 import { partNumber } from './part-hooks';
@@ -89,7 +90,7 @@ ROTEIRO (quando a página vier com "ROTEIRO NARRADO"): mostre na tela o que a na
 - O que o roteiro não menciona tem impacto baixo ou fica fora.
 - NUNCA corte uma frase no meio para repartir entre recortes ("E no meio" | "protagonista aqui,"): a voz fala cada "text" separado e o corte vira uma pausa sem sentido. Reparta só em fim de frase ou de oração inteira. Frase que não dá para dividir fica INTEIRA num recorte, e os recortes seguintes dela vêm com "text": "".
 
-CONTINUIDADE: os "text" de todas as páginas formam UMA narração corrida, como filme. O primeiro "text" continua direto do fim da "História até aqui" (sem repetir nem recomeçar), cada página continua a anterior e o último deixa um gancho para a página seguinte.
+CONTINUIDADE: os "text" de todas as páginas formam UMA narração corrida, como filme. O primeiro "text" continua direto do fim da "História até aqui" (sem repetir nem recomeçar), cada página continua a anterior.
 
 TEXTO ("text"): SEMPRE em português do Brasil, qualquer que seja o idioma da obra.
 ${NARRATOR_STYLE}
@@ -708,7 +709,7 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
   }
   if (adPages) ctx.log(`Propaganda da scan achada em ${adPages} página(s): ficou fora dos recortes`);
 
-  const memory = seriesPrompt(p, 800) + learningPrompt() + cutsPrompt(p) + skillsPrompt('cortador') + skillsPrompt('montador');
+  const memory = seriesPrompt(p, 800) + learningPrompt(p) + cutsPrompt(p) + skillsPrompt('cortador') + skillsPrompt('montador');
   const budget = videoBudget(p, pages);
   // o tempo é dividido por IMAGEM ORIGINAL, não por página do app (uma tira emendada vale as imagens que contém): lib/page-weight.ts
   const secPerUnit = budget / totalWeight(pages);
@@ -743,7 +744,7 @@ export async function autoEdit(projectId: string, ctx: JobCtx): Promise<string> 
   const coach = makeCoach({
     cortado: 'NÃO escolha quadro cujo recorte parte cabeça, cabelo, corpo ou arma na borda (balão cortado não é problema); prefira o quadro vizinho que mostra a cena inteira ou o quadro maior que a contém.',
     vazio: 'NÃO escolha quadro vazio (só branco, preto, sarjeta ou fundo sem desenho com informação).',
-  }, { stage: 'edicao', work: p.series ?? p.title });
+  }, { stage: 'edicao', work: workKey(p) });
   let nextMark = 0;
   let reviewedTo = 0;
   const opusEdit = async (upTo: number, label: string, max: number) => {

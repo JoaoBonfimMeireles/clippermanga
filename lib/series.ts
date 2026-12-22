@@ -1,7 +1,7 @@
 // Memória da série: o que a IA já criou nos vídeos anteriores da mesma obra (resumos dos capítulos, como chama o
 // protagonista e os personagens, termos, tom e onde a história parou). Fica em projetos/_series/<chave>.json e é
 // usada pelo próximo projeto da mesma série: o vídeo dos capítulos 7-12 já começa sabendo tudo dos 1-6.
-// A série é o campo "Série" do projeto ou, vazio, o título sem números de capítulo ("Solo Swordmaster 7-12" → "solo swordmaster").
+// Só PARTES numeradas da mesma obra dividem a memória; projeto avulso nunca lê nada de outro (lib/work-link.ts).
 import fs from 'node:fs';
 import path from 'node:path';
 import type { LLMProvider } from '@clipper/ai-providers';
@@ -10,6 +10,7 @@ import { projectJobs } from './jobs';
 import { readCast } from './page-notes';
 import { listProjects, peekProject, studioDir, updateProject } from './store';
 import type { StudioProject } from './types';
+import { canRead, linkedProjects, nameKey, workKey, type LinkRef } from './work-link';
 
 export interface SeriesMemory {
   key: string;
@@ -29,36 +30,53 @@ export interface SeriesMemory {
   updatedAt: string;
 }
 
-export function seriesKey(p: Pick<StudioProject, 'title' | 'series'>): string {
-  return (p.series?.trim() || p.title)
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/\(c[oó]pia\)/g, '')
-    .replace(/\b(cap(itulo)?s?|chapters?|ch|parte|part|ep(isodio)?|vol(ume)?)\b\.?/g, ' ')
-    .replace(/\d+(\.\d+)?(\s*(-|a|ao|até|to)\s*\d+(\.\d+)?)?/g, ' ')
-    .replace(/[^a-z]+/g, ' ')
-    .trim()
-    .replace(/\s+/g, '-')
-    .slice(0, 80) || 'sem-nome';
-}
+/** Chave da memória: dividida só entre partes da mesma obra; projeto avulso tem a sua (lib/work-link.ts). */
+export const seriesKey = workKey;
 
 const fileOf = (key: string) => path.join(studioDir(), '_series', `${key}.json`);
 
-export function readSeries(p: Pick<StudioProject, 'title' | 'series'> & { id?: string }): SeriesMemory | null {
+const readFile = (key: string): SeriesMemory | null => {
   try {
-    return JSON.parse(fs.readFileSync(fileOf(seriesKey(p)), 'utf8')) as SeriesMemory;
+    return JSON.parse(fs.readFileSync(fileOf(key), 'utf8')) as SeriesMemory;
   } catch {
-    return seedFromProjects(p);
+    return null;
   }
+};
+
+/** Memória guardada desta obra. Arquivo antigo (chave só pelo nome) serve se TUDO nele é deste projeto ou das partes ligadas. */
+function rawSeries(p: LinkRef): SeriesMemory | null {
+  const key = workKey(p);
+  const m = readFile(key);
+  if (m) return m;
+  const all = listProjects();
+  for (const k of [nameKey(p), ...(p.id ? [`${nameKey(p).slice(0, 60)}--${p.id}`] : [])]) {
+    const old = k === key ? null : readFile(k);
+    if (old && old.projects?.length && old.projects.every((id) => canRead(p, id, all))) return { ...old, key };
+  }
+  return null;
 }
 
-/** Série sem memória gravada ainda: monta uma a partir dos projetos antigos da mesma série (feitos antes da memória existir). */
-function seedFromProjects(p: Pick<StudioProject, 'title' | 'series'> & { id?: string }): SeriesMemory | null {
-  const key = seriesKey(p);
-  const others = listProjects()
-    .filter((o) => o.id !== p.id && seriesKey(o) === key && Object.keys(o.chapterContexts ?? {}).length)
-    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+/** O que ESTE projeto pode ler: só dele e das partes anteriores da mesma obra. Nada de outro projeto passa daqui. */
+export function readSeries(p: LinkRef): SeriesMemory | null {
+  const m = rawSeries(p) ?? seedFromProjects(p);
+  if (!m) return null;
+  const all = listProjects();
+  const ok = (id: string) => canRead(p, id, all);
+  const projects = (m.projects ?? []).filter(ok);
+  if (!projects.length) return null;
+  if (projects.length === m.projects.length && (m.stages ?? []).every((s) => ok(s.projectId))) return m;
+  // parte 2 lendo um arquivo que já tem a parte 3: sai tudo o que não é das anteriores (o resumo de capítulo não diz de quem é)
+  const stages = (m.stages ?? []).filter((s) => ok(s.projectId));
+  const chapters: Record<string, string> = {};
+  for (const o of all) if (o.id && projects.includes(o.id)) Object.assign(chapters, (o as StudioProject).chapterContexts ?? {});
+  return { ...m, projects, stages, chapters, order: m.order.filter((c) => c in chapters), bible: stages.at(-1)?.bible ?? '', lastNarration: lastWords(all.filter((o) => o.id !== p.id && projects.includes(o.id)).at(-1)) };
+}
+const lastWords = (o?: StudioProject) => (o ? (o.shots.length ? o.shots.map((s) => s.text) : Object.values(o.pageScript ?? {})).filter(Boolean).join(' ').slice(-600) : '');
+
+/** Obra em partes sem memória gravada ainda: monta uma com as partes anteriores. */
+function seedFromProjects(p: LinkRef): SeriesMemory | null {
+  const key = workKey(p);
+  const others = linkedProjects(p as StudioProject).filter((o) => Object.keys(o.chapterContexts ?? {}).length);
   if (!others.length) return null;
   const m: SeriesMemory = { key, title: p.series?.trim() || p.title, bible: '', chapters: {}, order: [], lastNarration: '', projects: [], updatedAt: '' };
   for (const o of others) {
@@ -67,8 +85,7 @@ function seedFromProjects(p: Pick<StudioProject, 'title' | 'series'> & { id?: st
       if (!m.order.includes(ch)) m.order.push(ch);
     }
     m.projects.push(o.id);
-    const text = (o.shots.length ? o.shots.map((s) => s.text) : Object.values(o.pageScript ?? {})).filter(Boolean).join(' ');
-    if (text) m.lastNarration = text.slice(-600);
+    m.lastNarration = lastWords(o) || m.lastNarration;
   }
   // sem a bíblia da IA: usa os resumos dos capítulos como memória (a bíblia é escrita no próximo roteiro)
   m.bible = `História até aqui, capítulo a capítulo: ${m.order.slice(-15).map((c) => `${c}: ${m.chapters[c]}`).join(' | ')}`;
@@ -120,7 +137,7 @@ Recebe também a memória das etapas anteriores. Escreva SÓ a memória desta et
 - Personagens: nome, apelido usado na narração e papel/relação (os principais).
 - Termos, poderes, lugares e grupos importantes, com o nome que a narração usa.
 - Tom e piadas recorrentes do narrador.
-- História desta etapa: arcos, lutas e viradas em ordem, cada um com começo, meio e fim, terminando em onde parou (o gancho).
+- História desta etapa: arcos, lutas e viradas em ordem, cada um com começo, meio e fim, terminando em onde parou.
 Personagens que já estão nas etapas anteriores: só cite de novo se mudou algo (novo apelido, nova relação, morte).
 Não invente nada.
 Responda SOMENTE JSON: {"bible":"..."}`;
@@ -128,7 +145,7 @@ Responda SOMENTE JSON: {"bible":"..."}`;
 /** Grava na memória da série o que este projeto criou (resumos, fim da narração e a bíblia atualizada pela IA). */
 export async function updateSeriesMemory(p: StudioProject, llm: LLMProvider, log: (m: string) => void): Promise<void> {
   const key = seriesKey(p);
-  const m: SeriesMemory = readSeries(p) ?? { key, title: p.series?.trim() || p.title, bible: '', chapters: {}, order: [], lastNarration: '', projects: [], updatedAt: '' };
+  const m: SeriesMemory = rawSeries(p) ?? seedFromProjects(p) ?? { key, title: p.series?.trim() || p.title, bible: '', chapters: {}, order: [], lastNarration: '', projects: [], updatedAt: '' };
   const newChapters: string[] = [];
   for (const [ch, sum] of Object.entries(p.chapterContexts ?? {})) {
     if (m.chapters[ch] !== sum) newChapters.push(ch);
@@ -151,7 +168,8 @@ export async function updateSeriesMemory(p: StudioProject, llm: LLMProvider, log
   }
   try {
     // contexto: tudo o que as etapas ANTERIORES já registraram (a nova etapa só escreve o que é dela)
-    const before = stages.filter((s) => s.projectId !== stageId).map((s, i) => `Etapa ${i + 1}: ${s.bible}`).join('\n\n');
+    const all = listProjects();
+    const before = stages.filter((s) => s.projectId !== stageId && canRead(p, s.projectId, all)).map((s, i) => `Etapa ${i + 1}: ${s.bible}`).join('\n\n');
     // ficha conferida na obra inteira: sem ela, quem só aparece no meio do vídeo ficava fora da memória (e a parte seguinte o perdia)
     const cast = readCast(p.id)
       .slice(0, 40)
@@ -200,7 +218,7 @@ export function renameProject(id: string, newTitle: string): { project: StudioPr
 
   const series = p.series?.trim() ? title : p.series;
   const oldKey = seriesKey(p);
-  const newKey = seriesKey({ title, series });
+  const newKey = seriesKey({ id, part: p.part, joinOf: p.joinOf, title, series });
   const oldFile = fileOf(oldKey);
   const hasMemory = fs.existsSync(oldFile);
   let note: string | undefined;

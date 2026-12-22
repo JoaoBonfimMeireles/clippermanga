@@ -1,5 +1,5 @@
 // Corrige width/height das páginas dos projetos para o tamanho REAL do arquivo (a emenda antiga gravava 1-4 px a mais e o recorte
-// "crop=900:1596" estourava). Uso: node ../videos/node_modules/tsx/dist/cli.mjs scripts/fix-dims.ts [idDoProjeto ...]  (sem id = todos)
+// "crop=900:1596" estourava). Uso: npx tsx scripts/fix-dims.ts [idDoProjeto ...]  (sem id = todos)
 import path from 'node:path';
 import { probe } from '@clipper/video-processing';
 import { listProjects, projectDir, readProject, writeProject } from '../lib/store';

@@ -12,6 +12,8 @@ import { videoBudget } from './autoedit';
 import { loadCheckpoint, saveCheckpoint } from './checkpoint';
 import { readProject, updateProject, projectDir } from './store';
 import { readNotes } from './page-notes';
+import { STORY_RULES } from './narrator';
+import { storyContext } from './story-map';
 import { dropSilentShots } from './speech-only';
 import { lockedSet } from './lock';
 import type { JobCtx } from './jobs';
@@ -33,7 +35,7 @@ Reescreva para caber no teto, pensando no contexto da história toda:
 - CONTINUIDADE: texto corrido e natural, como um narrador contando a história; cada fala liga com a anterior. Nada de frases soltas ou desconexas.
 - Mantenha quem faz o quê, os nomes como estão e o tom empolgado de narrador. Não invente nada.
 Corte: repetições, detalhes secundários, descrições longas, falas reproduzidas palavra por palavra (resuma). Partes de impacto baixo podem ficar vazias (""), desde que a seguinte costure o que aconteceu.
-Mantenha os nomes como estão. Não invente nada.
+${STORY_RULES}
 Responda SOMENTE JSON: {"texts":["...","..."]} com exatamente um texto por parte, na mesma ordem.`;
 
 const words = (t: string) => (t.trim() ? t.trim().split(/\s+/).length : 0);
@@ -98,7 +100,7 @@ export async function condenseScript(projectId: string, ctx: JobCtx): Promise<st
       try {
         const raw = await llm.complete({
           system: SYSTEM,
-          prompt: `${obraBloco(p)}${p.chapterContexts?.[chapterOf.get(chunk[0].pageId) ?? ''] ? `Resumo do capítulo: ${p.chapterContexts[chapterOf.get(chunk[0].pageId)!].slice(0, 400)}
+          prompt: `${obraBloco(p)}${storyContext(p, notes, spoken.map((s) => s.pageId))}${p.chapterContexts?.[chapterOf.get(chunk[0].pageId) ?? ''] ? `Resumo do capítulo: ${p.chapterContexts[chapterOf.get(chunk[0].pageId)!].slice(0, 400)}
 ` : ''}${prevTail ? `Narração logo antes deste trecho (contexto, não reescreva): "${prevTail.slice(-300)}"\n` : ''}TETO OBRIGATÓRIO: ${cap} palavras no total (hoje são ${have}, corte para ~${Math.round(ratio * 100)}%). Respeite o "máx" de cada parte.${feedback} ${spoken.length} partes:\n${list}`,
           maxTokens: 400 + cap * 3,
           temperature: 0.3,

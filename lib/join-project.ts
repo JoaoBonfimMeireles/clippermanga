@@ -17,7 +17,7 @@ import { extractJson } from '@clipper/editing-planner';
 import { jobLLM } from './ai-meter';
 import type { JobCtx } from './jobs';
 import { isHook, partNumber } from './part-hooks';
-import { seriesKey } from './series';
+import { nameKey } from './work-link';
 import { createProject, listProjects, projectDir, readProject, updateProject } from './store';
 import { cleanSpeechText } from './speech-text';
 import type { Shot, StudioPage, StudioProject } from './types';
@@ -98,8 +98,8 @@ export async function createJoinProject(ids: string[], ctx: JobCtx, opts: { revi
   });
   // ordem da história: pelo número da parte (o painel da tela pode mandar fora de ordem); sem números, a ordem dada
   if (parts.every((o) => partNumber(o))) parts.sort((a, b) => partNumber(a) - partNumber(b));
-  const key = seriesKey(parts[0]);
-  if (parts.some((o) => seriesKey(o) !== key)) throw new Error('As partes escolhidas são de obras diferentes: escolha só partes da mesma obra');
+  const key = nameKey(parts[0]);
+  if (parts.some((o) => nameKey(o) !== key)) throw new Error('As partes escolhidas são de obras diferentes: escolha só partes da mesma obra');
   if (new Set(parts.map((o) => o.format)).size > 1) throw new Error('As partes têm formatos diferentes (horizontal/vertical): não dá para juntar');
   const semRoteiro = parts.find((o) => !o.shots.some((s) => !isHook(s)));
   if (semRoteiro) throw new Error(`"${semRoteiro.title}" ainda não tem imagens: gere o roteiro antes de juntar`);

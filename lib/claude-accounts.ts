@@ -1,43 +1,96 @@
-// Duas (ou mais) contas do Claude, cada uma numa pasta de login própria (CLAUDE_CONFIG_DIR): quando a conta ativa bate o
-// limite de 5 h, o app passa para a próxima e refaz a chamada. Sem 2+ pastas, nada muda (usa o login padrão ~/.claude).
-//
-// Pastas: as ~/.claude-* que tenham .credentials.json (ex.: ~/.claude-manhwacapy, ~/.claude-joao), ou a lista em
-// MANGA_CLAUDE_CONFIG_DIRS (separada por ";"). Criar uma: $env:CLAUDE_CONFIG_DIR='C:\Users\<eu>\.claude-nome'; claude auth login
+// Duas contas do Claude (A e B), cada uma com sua própria sessão (CLAUDE_CONFIG_DIR):
+// - Conta A: usa o login padrão do computador (~/.claude), sem sobrescrever CLAUDE_CONFIG_DIR.
+// - Conta B: usa uma pasta isolada (~/.claude-b) via CLAUDE_CONFIG_DIR.
+// Quando a conta ativa bate o limite de 5 h (ou falha por limite/login), o app troca automaticamente para a outra
+// conta disponível e refaz a chamada. MANGA_CLAUDE_CONFIG_DIRS (separada por ";") ainda pode sobrescrever as pastas.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { claudeLimits, type LLMProvider, type LLMRequest } from '@clipper/ai-providers';
+import {
+  claudeLimits,
+  claudeLimitsFor,
+  setClaudeAuthErrorListener,
+  type LLMProvider,
+  type LLMRequest,
+} from '@clipper/ai-providers';
+
+export type ClaudeSlot = 'a' | 'b';
+export const CLAUDE_SLOTS: readonly ClaudeSlot[] = ['a', 'b'] as const;
 
 const FILE = path.join(process.cwd(), 'projetos', '.claude-accounts.json');
 /** Quanto tempo uma conta que bateu o limite fica de fora antes de ser testada de novo. */
 const OUT_TTL_MS = 20 * 60_000;
 
-interface State { active?: string; out: Record<string, number> }
+interface State {
+  active: ClaudeSlot;
+  out: Partial<Record<ClaudeSlot, number>>;
+  authDown: Partial<Record<ClaudeSlot, number>>;
+}
 
-function listDirs(): string[] {
-  const env = process.env.MANGA_CLAUDE_CONFIG_DIRS?.split(';').map((s) => s.trim()).filter(Boolean);
-  if (env?.length) return env;
-  try {
-    const home = os.homedir();
-    return fs
-      .readdirSync(home)
-      .filter((n) => /^\.claude-/.test(n) && fs.existsSync(path.join(home, n, '.credentials.json')))
-      .sort()
-      .map((n) => path.join(home, n));
-  } catch {
-    return [];
+const gAccounts = globalThis as unknown as {
+  __claudeAuthFailedHook?: ((slot: ClaudeSlot) => void) | null;
+};
+
+export function registerClaudeAuthFailedHook(fn: ((slot: ClaudeSlot) => void) | null): void {
+  gAccounts.__claudeAuthFailedHook = fn;
+}
+
+export function claudeSlotLabel(slot: ClaudeSlot): string {
+  return slot === 'a' ? 'Claude A' : 'Claude B';
+}
+
+/**
+ * Pasta CLAUDE_CONFIG_DIR para o slot:
+ * - null significa usar o login padrão do sistema (~/.claude), removendo CLAUDE_CONFIG_DIR do ambiente.
+ * - string significa passar CLAUDE_CONFIG_DIR=<pasta> para isolar a sessão.
+ */
+export function claudeSlotConfigDir(slot: ClaudeSlot): string | null {
+  const custom = process.env.MANGA_CLAUDE_CONFIG_DIRS?.split(';').map((s) => s.trim()).filter(Boolean);
+  if (custom?.length) {
+    if (slot === 'a') return custom[0] ?? null;
+    return custom[1] ?? path.join(os.homedir(), '.claude-b');
   }
+  return slot === 'a' ? null : path.join(os.homedir(), '.claude-b');
+}
+
+/** Indica se o slot já tem alguma configuração/pasta criada neste computador. */
+export function hasClaudeSlotConfig(slot: ClaudeSlot): boolean {
+  const dir = claudeSlotConfigDir(slot);
+  if (dir === null) return true; // conta A (padrão do sistema)
+  try {
+    return fs.existsSync(dir);
+  } catch {
+    return false;
+  }
+}
+
+function normalizeSlot(v: unknown): ClaudeSlot {
+  return v === 'b' ? 'b' : 'a';
 }
 
 function load(): State {
   try {
     const j = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-    return { active: typeof j.active === 'string' ? j.active : undefined, out: j.out && typeof j.out === 'object' ? j.out : {} };
+    const active = normalizeSlot(j.active);
+    const out: Partial<Record<ClaudeSlot, number>> = {};
+    const authDown: Partial<Record<ClaudeSlot, number>> = {};
+    if (j.out && typeof j.out === 'object') {
+      for (const s of CLAUDE_SLOTS) {
+        if (typeof j.out[s] === 'number') out[s] = j.out[s];
+      }
+    }
+    if (j.authDown && typeof j.authDown === 'object') {
+      for (const s of CLAUDE_SLOTS) {
+        if (typeof j.authDown[s] === 'number') authDown[s] = j.authDown[s];
+      }
+    }
+    return { active, out, authDown };
   } catch {
-    return { out: {} };
+    return { active: 'a', out: {}, authDown: {} };
   }
 }
-function save(s: State) {
+
+function save(s: State): void {
   try {
     fs.mkdirSync(path.dirname(FILE), { recursive: true });
     fs.writeFileSync(FILE, JSON.stringify(s));
@@ -46,52 +99,113 @@ function save(s: State) {
   }
 }
 
-/** Escolhe a conta ativa (a salva, se ainda serve; senão a primeira que não está de fora) e a põe em CLAUDE_CONFIG_DIR. */
-export function applyClaudeAccount(): string | null {
-  const dirs = listDirs();
-  if (dirs.length < 2) return null; // uma conta só: o login padrão
+function applyEnvForSlot(slot: ClaudeSlot): void {
+  const dir = claudeSlotConfigDir(slot);
+  if (dir === null) delete process.env.CLAUDE_CONFIG_DIR;
+  else process.env.CLAUDE_CONFIG_DIR = dir;
+}
+
+export function getActiveClaudeSlot(): ClaudeSlot {
+  return load().active;
+}
+
+export function setActiveClaudeSlot(slot: ClaudeSlot): void {
+  const s = load();
+  s.active = slot;
+  save(s);
+  applyEnvForSlot(slot);
+}
+
+export function getClaudeAccountExhaustedUntil(slot: ClaudeSlot): number | null {
+  const until = load().out[slot];
+  return typeof until === 'number' && until > Date.now() ? until : null;
+}
+
+export function clearClaudeAccountExhausted(slot: ClaudeSlot): void {
+  const s = load();
+  if (s.out[slot] == null) return;
+  delete s.out[slot];
+  save(s);
+}
+
+export function isClaudeSlotAuthFailed(slot: ClaudeSlot): boolean {
+  return load().authDown[slot] != null;
+}
+
+export function markClaudeSlotAuthFailed(slot: ClaudeSlot): void {
+  const s = load();
+  s.authDown[slot] = Date.now();
+  save(s);
+  try {
+    gAccounts.__claudeAuthFailedHook?.(slot);
+  } catch {
+    /* não propaga */
+  }
+}
+
+export function clearClaudeSlotAuthFailed(slot: ClaudeSlot): void {
+  const s = load();
+  if (s.authDown[slot] == null) return;
+  delete s.authDown[slot];
+  save(s);
+}
+
+function isSlotUsable(s: State, slot: ClaudeSlot, now: number): boolean {
+  return hasClaudeSlotConfig(slot) && s.authDown[slot] == null && (s.out[slot] ?? 0) <= now;
+}
+
+/** Escolhe a conta ativa (a salva, se ainda serve; senão a outra se disponível) e ajusta CLAUDE_CONFIG_DIR. */
+export function applyClaudeAccount(): ClaudeSlot {
   const s = load();
   const now = Date.now();
-  const free = (d: string) => (s.out[d] ?? 0) <= now;
-  const pick = s.active && dirs.includes(s.active) && free(s.active) ? s.active : (dirs.find(free) ?? s.active ?? dirs[0]);
+  const other: ClaudeSlot = s.active === 'a' ? 'b' : 'a';
+  const pick: ClaudeSlot = isSlotUsable(s, s.active, now) ? s.active : isSlotUsable(s, other, now) ? other : s.active;
   if (pick !== s.active) save({ ...s, active: pick });
-  process.env.CLAUDE_CONFIG_DIR = pick;
+  applyEnvForSlot(pick);
   return pick;
 }
 
 /**
- * A conta que fez a chamada (`failed`) bateu o limite: fica de fora até `until` e passa para uma livre. Com chamadas em
- * paralelo, a 2ª falha da mesma conta não derruba a conta nova: se outra chamada já trocou, segue na atual.
- * null = não há outra conta livre.
+ * A conta `failed` bateu o limite: fica de fora até `until` e passa para a outra se estiver livre.
+ * Retorna null se não houver outra conta disponível.
  */
-export function rotateClaudeAccount(failed?: string | null, until = Date.now() + OUT_TTL_MS): { from: string; to: string } | null {
-  const dirs = listDirs();
-  if (dirs.length < 2) return null;
+export function rotateClaudeAccount(failed?: ClaudeSlot | null, until = Date.now() + OUT_TTL_MS): { from: ClaudeSlot; to: ClaudeSlot } | null {
   const s = load();
-  const env = process.env.CLAUDE_CONFIG_DIR;
-  const from = failed && dirs.includes(failed) ? failed : env && dirs.includes(env) ? env : (s.active ?? dirs[0]);
+  const from: ClaudeSlot = failed ?? s.active;
+  const to: ClaudeSlot = from === 'a' ? 'b' : 'a';
   const now = Date.now();
-  const free = (d: string) => d !== from && (s.out[d] ?? 0) <= now;
   s.out[from] = Math.max(s.out[from] ?? 0, until);
-  const to = s.active && dirs.includes(s.active) && free(s.active) ? s.active : dirs.find(free);
-  if (!to) {
+  if (!isSlotUsable(s, to, now)) {
     save(s);
     return null;
   }
   save({ ...s, active: to });
-  process.env.CLAUDE_CONFIG_DIR = to;
-  return { from: path.basename(from), to: path.basename(to) };
+  applyEnvForSlot(to);
+  return { from, to };
 }
 
-/** Há outra conta para continuar agora (a ativa não está de fora)? Usado para trocar em vez de pausar. */
+/** Troca para a outra conta quando a atual falhou por falta de login. */
+function rotateOnAuthError(failed: ClaudeSlot): { from: ClaudeSlot; to: ClaudeSlot } | null {
+  markClaudeSlotAuthFailed(failed);
+  const s = load();
+  const to: ClaudeSlot = failed === 'a' ? 'b' : 'a';
+  if (!isSlotUsable(s, to, Date.now())) return null;
+  save({ ...s, active: to });
+  applyEnvForSlot(to);
+  return { from: failed, to };
+}
+
+/** Há alguma conta livre para continuar agora? Usado para trocar em vez de pausar. */
 export function claudeAccountFree(): boolean {
-  const pick = applyClaudeAccount();
-  return !!pick && (load().out[pick] ?? 0) <= Date.now();
+  const s = load();
+  const now = Date.now();
+  return CLAUDE_SLOTS.some((slot) => isSlotUsable(s, slot, now));
 }
 
 export const CLAUDE_LIMIT_RE = /Limite do seu plano do Claude atingido/;
+export const CLAUDE_AUTH_RE = /Claude Code não está logado|not logged in|please run \/login|authentication_error|oauth.*expired|token.*expired|login required/i;
 /** Fração da janela de 5 h em que a conta é considerada cheia: troca para a outra (ou pausa, se não houver). */
-export const CLAUDE_STOP_5H = () => Number(process.env.MANGA_CLAUDE_STOP_5H) || 0.95;
+export const CLAUDE_STOP_5H = () => Number(process.env.MANGA_CLAUDE_STOP_5H) || 1;
 /** O processo do Claude Code não abriu ou morreu (não é resposta do modelo nem limite do plano). */
 const CLI_CRASH_RE = /spawn (UNKNOWN|EAGAIN|EBUSY|ENOMEM)|Claude Code falhou \(código (3|134|139|3221225477|3221225495|3221226505)\)/;
 const CLI_CRASH_WAITS = [10_000, 30_000, 60_000];
@@ -103,11 +217,16 @@ const sleep = (ms: number, signal?: AbortSignal) =>
     signal?.addEventListener('abort', () => (clearTimeout(t), fail(new Error('Cancelado'))), { once: true });
   });
 
+// Liga o listener global do CLI: qualquer falha de login marca a conta como vermelha na hora
+setClaudeAuthErrorListener((slot) => {
+  markClaudeSlotAuthFailed(slot === 'b' ? 'b' : getActiveClaudeSlot());
+});
+
 const wrapped = new WeakSet<LLMProvider>();
 
 /**
- * Toda chamada ao Claude do app passa por aqui: usa a conta livre, troca quando ela enche (95% da janela de 5 h) ou bate
- * o limite, e repete quando o claude.exe cai. Outros provedores voltam como vieram.
+ * Toda chamada ao Claude do app passa por aqui: usa a conta livre (A ou B), troca quando ela enche (100% da janela de 5 h),
+ * bate o limite ou perde o login, e repete quando o claude.exe cai. Outros provedores voltam como vieram.
  */
 export function withClaudeAccounts<T extends LLMProvider>(p: T): T {
   if (p.name !== 'claude-code' || wrapped.has(p)) return p;
@@ -116,15 +235,24 @@ export function withClaudeAccounts<T extends LLMProvider>(p: T): T {
   p.complete = async (req: LLMRequest) => {
     let crashes = 0;
     for (let switches = 0; ; ) {
-      const dir = applyClaudeAccount();
+      const slot = applyClaudeAccount();
       const started = Date.now();
       try {
-        const out = await complete(req);
-        // o medidor lido logo após a resposta é o desta chamada, ou seja, da conta `dir`
-        const l = claudeLimits();
-        if (dir && l && l.at >= started && l.fiveHour != null && l.fiveHour >= CLAUDE_STOP_5H()) {
-          const sw = rotateClaudeAccount(dir, l.fiveHourResetsAt && l.fiveHourResetsAt > Date.now() ? l.fiveHourResetsAt : undefined);
-          if (sw && sw.from === path.basename(dir)) p.onNotice?.(`Conta ${sw.from} em ${Math.round(l.fiveHour * 100)}% do limite de 5 h; as próximas chamadas vão na ${sw.to}`);
+        const out = await complete({
+          ...req,
+          claudeSlot: slot,
+          claudeConfigDir: claudeSlotConfigDir(slot),
+        });
+        clearClaudeSlotAuthFailed(slot);
+        clearClaudeAccountExhausted(slot);
+        // o medidor lido logo após a resposta é o desta chamada, ou seja, da conta `slot`
+        const l = claudeLimitsFor(slot) ?? claudeLimits();
+        if (l && l.at >= started && l.fiveHour != null && l.fiveHour >= CLAUDE_STOP_5H()) {
+          const until = l.fiveHourResetsAt && l.fiveHourResetsAt > Date.now() ? l.fiveHourResetsAt : undefined;
+          const sw = rotateClaudeAccount(slot, until);
+          if (sw && sw.from === slot) {
+            p.onNotice?.(`${claudeSlotLabel(sw.from)} em ${Math.round(l.fiveHour * 100)}% do limite de 5 h; as próximas chamadas vão na ${claudeSlotLabel(sw.to)}`);
+          }
         }
         return out;
       } catch (e) {
@@ -137,10 +265,23 @@ export function withClaudeAccounts<T extends LLMProvider>(p: T): T {
           await sleep(wait, req.signal);
           continue;
         }
+        // falha por falta de login: marca a conta vermelha na hora e tenta a outra se disponível
+        if (CLAUDE_AUTH_RE.test(msg)) {
+          if (switches++ >= 1) {
+            markClaudeSlotAuthFailed(slot);
+            throw e;
+          }
+          const sw = rotateOnAuthError(slot);
+          if (!sw) throw e;
+          p.onNotice?.(`${claudeSlotLabel(sw.from)} sem login; passando para ${claudeSlotLabel(sw.to)} e repetindo a chamada`);
+          continue;
+        }
         if (switches++ >= 3 || !CLAUDE_LIMIT_RE.test(msg)) throw e;
-        const sw = rotateClaudeAccount(dir);
+        const l = claudeLimitsFor(slot);
+        const until = l?.fiveHourResetsAt && l.fiveHourResetsAt > Date.now() ? l.fiveHourResetsAt : undefined;
+        const sw = rotateClaudeAccount(slot, until);
         if (!sw) throw e;
-        p.onNotice?.(`Conta do Claude esgotada (${sw.from}); passando para ${sw.to} e repetindo a chamada`);
+        p.onNotice?.(`${claudeSlotLabel(sw.from)} esgotada; passando para ${claudeSlotLabel(sw.to)} e repetindo a chamada`);
       }
     }
   };

@@ -6,6 +6,9 @@
  * Desfazer (Ctrl+Z) antes do render cancela a costura.
  */
 import type { LLMProvider } from '@clipper/ai-providers';
+import { STORY_RULES } from './narrator';
+import { readNotes } from './page-notes';
+import { storyContext } from './story-map';
 import { readProject, updateProject } from './store';
 import type { JobCtx } from './jobs';
 import type { ScriptGap, Shot, StudioProject } from './types';
@@ -59,6 +62,7 @@ Ajuste as falas para a história continuar fluida, como se o trecho apagado nunc
 - NUNCA traga de volta o conteúdo apagado, não invente fatos, nomes nem falas, e não repita o que outra fala já diz.
 - não mude a ordem, o ponto de vista, o tom nem o tamanho (no máximo +20%).
 - se já está fluido, não mude nada: {"r":[]}.
+${STORY_RULES}
 Responda SOMENTE JSON: {"r":[{"id":"...","text":"fala nova completa"}]} só com as partes que mudaram, usando os ids da lista AJUSTÁVEIS.`;
 
 /** Antes do render: ajusta as falas em volta de cada buraco anotado. Devolve quantas mudaram. */
@@ -82,6 +86,7 @@ export async function smoothGaps(projectId: string, llm: LLMProvider, ctx: Pick<
 
   const done = new Set<ScriptGap>(p.gaps.filter((g) => seamOf(p.shots, g) === null));
   const changed = new Map<string, { old: string; text: string }>();
+  const notes = readNotes(projectId);
   for (const w of windows) {
     const editable = p.shots.slice(w.from, w.to).filter((s) => !s.hook && s.text.trim());
     const ok = new Set(editable.map((s) => s.id));
@@ -92,7 +97,7 @@ export async function smoothGaps(projectId: string, llm: LLMProvider, ctx: Pick<
       const s = i < w.to ? p.shots[i] : undefined;
       if (s?.text.trim()) lines.push(ok.has(s.id) ? `[${s.id}] ${s.text}` : `(fixa) ${s.text}`);
     }
-    const prompt = `ANTES (só contexto):\n${around(w.from - 3, w.from)}\n\nAJUSTÁVEIS:\n${lines.join('\n')}\n\nDEPOIS (só contexto):\n${around(w.to, w.to + 3)}`;
+    const prompt = `${storyContext(p, notes, editable.map((s) => s.pageId))}ANTES (só contexto):\n${around(w.from - 3, w.from)}\n\nAJUSTÁVEIS:\n${lines.join('\n')}\n\nDEPOIS (só contexto):\n${around(w.to, w.to + 3)}`;
     try {
       const raw = await llm.complete({ system: SYSTEM, prompt, maxTokens: 600 + editable.reduce((a, s) => a + s.text.length / 2, 0), temperature: 0.2, tier: 'small', signal: ctx.signal });
       const m = raw.match(/\{[\s\S]*\}/);

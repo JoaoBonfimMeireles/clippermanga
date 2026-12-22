@@ -1,5 +1,5 @@
 import { obraTexto } from './obra';
-import { cleanProjectCast, consolidateCast, isRealName, portraitLegend, portraitSheet, sameName, TITLE_WORD } from './cast-sheet';
+import { cleanProjectCast, consolidateCast, isRealName, portraitLegend, portraitSheet, sameName, TITLE_WORD, isRoleLabel, roleOf } from './cast-sheet';
 // "Ver uma vez, escrever muitas": a IA de visão olha cada página UMA vez e devolve uma descrição compacta em texto
 // (acontecimentos, falas traduzidas e resumidas, personagens e os quadros com a caixa de cada um, tipo, impacto e giro).
 // Fica em disco (<projeto>/page-notes.json, com cache por página): resumo do capítulo, roteiro, edição e memória da
@@ -10,6 +10,7 @@ import { cleanProjectCast, consolidateCast, isRealName, portraitLegend, portrait
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { boldFontArg } from './font';
 import { randomUUID } from 'node:crypto';
 import { claudeLimits, imageFromFile, type LLMImage, type LLMProvider } from '@clipper/ai-providers';
 import { CLAUDE_STOP_5H, claudeAccountFree } from './claude-accounts';
@@ -21,9 +22,11 @@ import { isAntigravityVisionPrimary, isModelUnavailableError } from './llm';
 import { cleanRect } from './camera';
 import { lockedSet } from './lock';
 import { findDuplicatePages, stripDuplicatePages } from './page-dedupe';
-import { listProjects, projectDir, updateProject } from './store';
-import { readSeries, seriesKey } from './series';
+import { projectDir, updateProject } from './store';
+import { readSeries } from './series';
+import { linkedProjects } from './work-link';
 import { skillsPrompt } from './skills';
+import { mapScene, mergeScenes, parseScene, SCENE_RULES, sceneText, type SceneNote } from './scene-notes';
 import { resolveSpeakers } from './speaker-pass';
 import { framingPrompt } from './learning';
 import type { JobCtx } from './jobs';
@@ -48,6 +51,8 @@ export interface PageNote {
   /** Arquivo da página quando a nota foi feita (trocou a imagem → refaz). */
   file: string;
   events: string;
+  /** Tipo de cena, quem faz o quê com quem, resultado e dúvidas (só nas leituras a partir de 22/12/2026). */
+  scene?: SceneNote;
   dialogue: string;
   characters: string[];
   panels: PanelNote[];
@@ -61,11 +66,12 @@ export interface PageNote {
 
 const NOTES_SYSTEM = `Você lê páginas de mangá/manhwa/webtoon para um canal brasileiro de resumos narrados. Você só DESCREVE; outra etapa escreve a narração e monta o vídeo usando apenas o que você escrever (ela não vê as imagens). Seja fiel e compacto.
 
-NOMES: use sempre o NOME CURTO do personagem, só o nome próprio sem sobrenome (ex.: na ficha "Sobrenome Fulano" → "Fulano"; veja a ficha de personagens no pedido) em vez de "um homem", "uma mulher", "o rapaz". Reconheça pela aparência descrita na ficha. Para o protagonista, "o protagonista" também vale. Só use descrição genérica se o personagem for realmente desconhecido. Quem já está na ficha NUNCA vira "rapaz de cabelo claro", "mulher loira", "alguém" ou "fala não identificada": compare a aparência com a ficha e use o nome. Os personagens marcados como "deste capítulo" são os mais prováveis.
+NOMES: use sempre o NOME CURTO do personagem, só o nome próprio sem sobrenome (ex.: na ficha "Sobrenome Fulano" → "Fulano"; veja a ficha de personagens no pedido) em vez de "um homem", "uma mulher", "o rapaz". Reconheça pela aparência descrita na ficha. Para o protagonista, "o protagonista" também vale. Só use descrição genérica se o personagem for realmente desconhecido. Quem já está na ficha, quando a aparência confirma, NUNCA vira "rapaz de cabelo claro", "mulher loira", "alguém" ou "fala não identificada": compare a aparência com a ficha e use o nome. Os personagens marcados como "deste capítulo" são os mais prováveis.
 
 PROTAGONISTA: a roupa dele muda de uma fase para outra e ele aparece de costas, de longe, caído ou só em parte. Compare com os quadros e páginas vizinhas: mesma roupa e mesma ação em sequência = é ele, escreva "o protagonista" (ou o nome), nunca "um garoto" ou "um homem". Quem os outros chamam de "moço"/"senhor" olhando para ele também é ele.
 
-QUEM FALA: cada balão pertence a quem o rabicho (ponta) do balão aponta; balão sem rabicho ou caixa retangular = narração/pensamento de quem está em foco. Não dê a fala a quem está de boca fechada, de costas ou fora do quadro sem motivo. Numa conversa, as falas costumam alternar entre os dois lados: confira se faz sentido quem responde a quem. Uma relíquia/criatura que fala não é o seu dono. Use o "contexto anterior" do pedido para saber quem estava na cena.
+BALÃO: não tem prioridade na imagem (o app apaga ou corta); a caixa do quadro é a da arte e pode cortar balão. Dele só interessa o sentido da fala.
+QUEM FALA: quem a ponta do balão indica; caixa retangular = narração; não deu para saber = "Ele" ou "Ela". Não dê a fala a quem está de boca fechada, de costas ou fora do quadro sem motivo. Numa conversa, as falas costumam alternar entre os dois lados: confira se faz sentido quem responde a quem. Uma relíquia/criatura que fala não é o seu dono. Use o "contexto anterior" do pedido para saber quem estava na cena.
 
 FIDELIDADE: descreva só o que está desenhado. Não invente golpe, batida, explosão ou ferimento que não aparece; contato próximo de rostos é beijo/abraço, não ataque. Se a cena for ambígua, diga que é ambígua em vez de adivinhar.
 
@@ -112,7 +118,8 @@ const notesV2 = () => (process.env.MANGA_NOTES_V1 ? '' : NOTES_V2);
 
 // ---- leitura híbrida: Sonnet nas primeiras páginas, guia de personagens, Haiku no resto ----
 /** MANGA_READ_SONNET_PAGES: quantas páginas iniciais da obra o Sonnet lê (padrão 75; 0 = Sonnet em tudo). */
-const sonnetPages = () => {
+const sonnetPages = (level?: string) => {
+  if (level === 'sonnet') return Infinity; // projeto fixado no Sonnet: nada de Haiku no resto
   const n = Number(process.env.MANGA_READ_SONNET_PAGES ?? 75);
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : Infinity;
 };
@@ -156,13 +163,12 @@ const ROLE_WORD = /^(figura|criatura|personagem|guerreiros?|drag[aã]o|lutador|c
  * O que a parte já tem na própria ficha vale mais. Devolve quantos entraram.
  */
 export function inheritCast(p: StudioProject): number {
-  const key = seriesKey(p);
   const own = readCast(p.id);
   const has = (n: string) => own.some((x) => x.name.toLowerCase() === n.toLowerCase() || shortName(x.name).toLowerCase() === shortName(n).toLowerCase());
   const seriesMem = readSeries(p);
   const bibleText = (seriesMem?.stages ?? []).map((st) => st.bible).join('\n') + '\n' + (seriesMem?.bible ?? '');
   let added = 0;
-  const sibs = listProjects().filter((o) => o.id !== p.id && seriesKey(o) === key).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  const sibs = linkedProjects(p);
   for (const o of sibs) {
     // ficha que já passou pela conferência da obra inteira (.progress/elenco.json) é confiável: herda sem exigir a memória
     const checked = fs.existsSync(path.join(projectDir(o.id), '.progress', 'elenco.json'));
@@ -303,6 +309,7 @@ function shortenNote(n: PageNote, cast: CharacterEntry[]): boolean {
   n.dialogue = shortenNames(n.dialogue, cast);
   n.characters = [...new Set(n.characters.map((c) => shortenNames(c, cast)))];
   for (const q of n.panels) q.what = shortenNames(q.what, cast);
+  mapScene(n, (t) => shortenNames(t, cast));
   if (!process.env.MANGA_NOTES_V1) nameHints(n, cast);
   protagonistLabel(n, cast);
   return JSON.stringify(n) !== before;
@@ -322,8 +329,11 @@ function protagonistLabel(n: PageNote, cast: CharacterEntry[]): void {
     .join('\n');
   n.characters = [...new Set(n.characters.map((c) => (/^(?:o\s+)?protagonista$/i.test(c.trim()) ? name : c)))];
 }
-/** Pedaço do nome que a ficha descarta ("Zu" e "Zuan" de "Zu An") só vale como apelido se pertence a UM personagem da ficha. */
-function aliasMap(cast: CharacterEntry[]): Map<string, string> {
+/**
+ * Nome completo escrito junto ("Zuan", "Zu-An" de "Zu An") → nome curto. O pedaço descartado sozinho ("Zu") NÃO vale: é sobrenome, e a
+ * família divide (o "An" de "An Bokdeok" transformava o filho "An Gijeong" em "Bokdeok Gijeong", o vilão com o nome do avô morto).
+ */
+export function aliasMap(cast: CharacterEntry[]): Map<string, string> {
   const owners = new Map<string, Set<string>>();
   const add = (w: string, who: string) => {
     const k = w.toLowerCase();
@@ -335,8 +345,6 @@ function aliasMap(cast: CharacterEntry[]): Map<string, string> {
     const short = shortIn(cast, c.name);
     const t = c.name.trim().split(/\s+/);
     if (short === c.name.trim() || t.length < 2) continue;
-    const shortWords = new Set(short.toLowerCase().split(/\s+/));
-    for (const w of t) if (!shortWords.has(w.toLowerCase()) && w.length >= 2) add(w, short);
     add(t.join(''), short);
     add(t.join('-'), short);
   }
@@ -356,7 +364,7 @@ function aliasMap(cast: CharacterEntry[]): Map<string, string> {
 const INTRO_RE = /(?:meu nome (?:é|,)\s*|me chamo\s+|eu sou\s+(?:o\s+|a\s+)?|\bsou\s+(?:o\s+|a\s+)?)([A-ZÀ-Ú][\p{L}'’-]+(?:\s[A-ZÀ-Ú][\p{L}'’-]+)?)/u;
 /**
  * Duas correções seguras, sem IA:
- *  1) apelido do personagem da ficha ("Zu", "Zuan" → "An" quando a ficha tem "Zu An"), só se o pedaço é só dele;
+ *  1) nome completo escrito junto ("Zuan" → "An" quando a ficha tem "Zu An"), só se é de um personagem só;
  *  2) falante que NÃO está na ficha e se apresenta na própria fala ("meu nome é Wei Suo") ganha o nome que disse.
  * Nada de ligar "cunhado"/"moça" a ninguém por código: relação e papel ficam como a IA leu.
  */
@@ -369,6 +377,7 @@ function nameHints(n: PageNote, cast: CharacterEntry[]) {
     n.dialogue = n.dialogue.replace(re, to);
     n.characters = [...new Set(n.characters.map((c) => c.replace(re, to)))];
     for (const q of n.panels) q.what = q.what.replace(re, to);
+    mapScene(n, (t) => t.replace(re, to));
   };
   for (const [alias, to] of aliasMap(cast)) swap(alias, to);
   for (const line of n.dialogue.split('\n')) {
@@ -403,6 +412,9 @@ function claudeUsageTag(): string {
 const MAX_SIDE = 512; // lado maior otimizado (alinhado a tiles 256x256 do Gemini)
 const SLICE_W = 480; // largura de fatias de tira alta
 const SLICE_H = 512; // altura máxima de fatias
+/** Leitura no Sonnet: tira com o dobro da largura (400 px). Com 200-270 px o desenho de uma luta virava borrão e só o texto era legível. */
+const FINE_W = 400;
+const FINE_H = 1000;
 const TALL = 2.6; // fatiamento só em tiras bem altas (>2.6x largura), preservando páginas intactas sem cortes no meio
 
 /** Propaganda/créditos da scan: nunca vira recorte (rodapé e início de capítulo). */
@@ -551,18 +563,18 @@ interface Part {
 }
 
 /** Imagens reduzidas de uma página: uma só, ou fatias de cima para baixo se for uma tira alta. */
-async function pageParts(p: StudioProject, pg: StudioPage, n: number, tmp: string, stamp = false): Promise<Part[]> {
+export async function pageParts(p: StudioProject, pg: StudioPage, n: number, tmp: string, stamp = false, fine = false): Promise<Part[]> {
   const file = path.join(projectDir(p.id), pg.file);
   const rows: [number, number][] = pg.height / pg.width > TALL ? await sliceRows(file, pg) : [[0, pg.height]];
   const out: Part[] = [];
   for (const [k, [y0, y1]] of rows.entries()) {
     const h = y1 - y0;
     const tall = rows.length > 1;
-    const s = Math.min(1, tall ? Math.min(SLICE_W / pg.width, SLICE_H / h) : MAX_SIDE / Math.max(pg.width, h));
+    const s = fine ? Math.min(1, FINE_W / pg.width, FINE_H / h) : Math.min(1, tall ? Math.min(SLICE_W / pg.width, SLICE_H / h) : MAX_SIDE / Math.max(pg.width, h));
     const w2 = Math.max(16, Math.round((pg.width * s) / 2) * 2), h2 = Math.max(16, Math.round((h * s) / 2) * 2);
     const f = path.join(tmp, `${pg.id}_${k}.jpg`);
     // selo "PAG n" no canto (não desloca as coordenadas): cada imagem diz de que página é, contra fala puxada da vizinha
-    const font = process.platform === 'win32' && fs.existsSync('C:/Windows/Fonts/arialbd.ttf') ? "fontfile='C\\:/Windows/Fonts/arialbd.ttf':" : '';
+    const font = boldFontArg();
     const seal = stamp ? `,drawbox=x=0:y=0:w=84:h=22:color=black@0.85:t=fill,drawtext=${font}text='PAG ${n}':fontcolor=white:fontsize=16:x=6:y=3` : '';
     await runFfmpeg(['-y', '-i', file, '-vf', `crop=${pg.width}:${h}:0:${y0},scale=${w2}:${h2}${seal}`, '-q:v', '5', '-frames:v', '1', f]);
     out.push({ page: n, y0, y1, w: w2, h: h2, image: imageFromFile(f) });
@@ -582,7 +594,7 @@ Responda SÓ JSON: {"characters":[{"name":"...","guide":"..."}]}`;
 /** Depois do trecho do Sonnet: uma chamada escreve o guia detalhado dos personagens que mais aparecem, com as imagens deles. */
 async function buildCastGuide(p: StudioProject, notes: Record<string, PageNote>, cast: CharacterEntry[], llm: LLMProvider, tmp: string, ctx: JobCtx): Promise<void> {
   if (cast.some((c) => c.guide)) return;
-  const read = p.pages.slice(0, sonnetPages()).flatMap((pg) => (notes[pg.id] && !notes[pg.id].empty ? [{ pg, n: notes[pg.id] }] : []));
+  const read = p.pages.slice(0, sonnetPages(ctx.aiLevel)).flatMap((pg) => (notes[pg.id] && !notes[pg.id].empty ? [{ pg, n: notes[pg.id] }] : []));
   const namesOf = (c: CharacterEntry) => new Set([c.name, shortIn(cast, c.name), ...(c.aliases ?? [])].map((x) => x.toLowerCase()));
   const main = cast
     .map((c) => {
@@ -690,7 +702,7 @@ function packUnits(pages: MosaicUnit[][], maxUnits: number): MosaicUnit[][] {
 async function buildBatchMosaic(p: StudioProject, batch: MosaicUnit[], tmp: string): Promise<{ image: LLMImage; parts: Part[] }> {
   const cells: { file: string; totalH: number; part: Part }[] = [];
   const batchId = randomUUID().slice(0, 8);
-  const fontArg = process.platform === 'win32' && fs.existsSync('C:/Windows/Fonts/arialbd.ttf') ? "fontfile='C\\:/Windows/Fonts/arialbd.ttf':" : '';
+  const fontArg = boldFontArg();
 
   for (let i = 0; i < batch.length; i++) {
     const u = batch[i];
@@ -823,10 +835,12 @@ function parsePage(raw: any, parts: Part[], pageNo: number, pg: StudioPage): Pag
   if (panels.length > 8) panels.splice(0, panels.length, ...[...panels].sort((a, b) => b.impact - a.impact).slice(0, 8));
   // fatias: ordem de leitura = de cima para baixo
   panels.sort((a, b) => a.box.y0 - b.box.y0 || a.box.x0 - b.box.x0);
+  const scene = parseScene(raw?.scene);
   return stripPromo({
     v: NOTES_VERSION,
     file: pg.file,
     events: clipText(String(raw?.events ?? '').trim(), 600, /[.!?…](?=\s|$)/g),
+    ...(scene ? { scene } : {}),
     dialogue: clipText(normDialogue(raw?.dialogue), 900, /\n/g),
     characters: (Array.isArray(raw?.characters) ? raw.characters : []).map((c: unknown) => String(c).trim()).filter(Boolean).slice(0, 8),
     panels,
@@ -845,7 +859,7 @@ REGRAS RÍGIDAS DESTE MOSAICO (cada página é conferida):
 5. O dono da fala é quem o rabicho do balão aponta; ameaça e resposta costumam ser de pessoas diferentes. Na dúvida sobre quem fala, "Ele: texto" ou "Ela: texto" (nunca "Alguém"); siga também as REGRAS EXTRAS do sistema.
 6. "box" segue as bordas dos desenhos. NUNCA divida a página em fatias iguais; sem divisão clara, devolva um quadro só.
 7. Página com desenho de história nunca é "divulgação", mesmo que tenha título, créditos ou marca da scan junto.
-Formato de cada item de "pages": {"page":1,"textos":["..."],"events":"...","falantes":["1. Nome — ponta aponta para ..."],"dialogue":"...","characters":["..."],"panels":[...]}`;
+Formato de cada item de "pages": {"page":1,"textos":["..."],"events":"...","scene":{...},"falantes":["1. Nome — ponta aponta para ..."],"dialogue":"...","characters":["..."],"panels":[...]}`;
 
 /**
  * Travas da leitura SEM mosaico (Claude: Haiku/Sonnet), as mesmas do mosaico: transcrever o texto original antes de resumir,
@@ -861,7 +875,7 @@ REGRAS RÍGIDAS DESTA LEITURA (cada página é conferida por um programa):
 6. "box" segue as bordas dos desenhos. NUNCA divida a página em fatias iguais; sem divisão clara, devolva um quadro só.
 7. Página com desenho de história nunca é "divulgação", mesmo com título, créditos ou marca da scan junto.
 8. Releia o que escreveu: frases completas, em português natural e com sentido, sem repetir fala ou frase.
-Formato de cada item de "pages": {"page":1,"textos":["..."],"events":"...","falantes":["1. Nome — ponta aponta para ..."],"dialogue":"...","characters":["..."],"panels":[...]}`;
+Formato de cada item de "pages": {"page":1,"textos":["..."],"events":"...","scene":{...},"falantes":["1. Nome — ponta aponta para ..."],"dialogue":"...","characters":["..."],"panels":[...]}`;
 
 const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 /** Recortes de largura total e alturas iguais cobrindo a página: grade automática, não quadros desenhados. */
@@ -960,15 +974,18 @@ function renameInNote(n: PageNote, from: string, to: string) {
   n.dialogue = n.dialogue.replace(re, to);
   n.characters = [...new Set(n.characters.map((c) => c.replace(re, to)))];
   for (const q of n.panels) q.what = q.what.replace(re, to);
+  mapScene(n, (t) => t.replace(re, to));
 }
 /**
  * Nome sem base: um nome próprio NOVO (fora da ficha, em poucas páginas) que não aparece no texto original da página é
- * invenção do modelo (ex.: balão sem rabicho ganhando "Chou"/"Wang"). Vira "figurante". Devolve quantos foram trocados.
+ * invenção do modelo (ex.: balão sem rabicho ganhando "Chou"/"Wang"). Vira o título que tinha na frente ou "figurante". PAPEL não é
+ * nome ("Diretor", "Líder da equipe", "Filhote"): fica, porque sem ele o roteiro não sabe quem é quem. Devolve os trocados.
  */
 export function guardNames(n: PageNote, textos: unknown, cast: CharacterEntry[], recent: Set<string>, usedPages: (label: string) => number): string[] {
   const hay = new Set(plain((Array.isArray(textos) ? textos : []).join(' ')).split(' ').filter(Boolean));
   const known = new Set([...cast.flatMap((c) => c.name.split(/\s+/)), ...recent].flatMap((x) => plain(x).split(' ')).filter(Boolean));
   const swapped: string[] = [];
+  const prose = [n.events, ...n.panels.map((q) => q.what), n.dialogue.replace(/^[^:\n]{1,40}:/gm, '')].join('\n');
   const labels = new Set(
     n.dialogue.split('\n').filter((l) => l.includes(':')).map((l) => l.slice(0, l.indexOf(':')).trim()),
   );
@@ -976,8 +993,9 @@ export function guardNames(n: PageNote, textos: unknown, cast: CharacterEntry[],
     if (!label || label.length > 40 || /\(/.test(label) || !isProperName(label) || /^(narra|sistema|legenda|fora do|fala|voz|ele$|ela$|figurante)/i.test(label)) continue;
     const toks = plain(label).split(' ').filter((t) => t.length >= 2);
     if (!toks.length || toks.some((t) => known.has(t) || (t.length >= 3 && hay.has(t)))) continue;
+    if (isRoleLabel(label, prose)) continue;
     if (usedPages(label) >= 3) continue; // recorrente: nome ou papel que a leitura já usa em outras páginas
-    renameInNote(n, label, 'figurante');
+    renameInNote(n, label, roleOf(label));
     swapped.push(label);
   }
   return swapped;
@@ -991,12 +1009,14 @@ function mergeNotes(list: PageNote[]): PageNote {
   if (panels.length > 8) panels = [...panels].sort((a, b) => b.impact - a.impact).slice(0, 8);
   panels.sort((a, b) => a.box.y0 - b.box.y0 || a.box.x0 - b.box.x0);
   const doubts = [...new Set(use.flatMap((n) => n.doubts ?? []))];
+  const scene = mergeScenes(use.map((n) => n.scene));
   return {
     ...use[0],
     events: use.map((n) => n.events).filter(Boolean).join(' ').slice(0, 900),
     dialogue: use.map((n) => n.dialogue).filter(Boolean).join('\n').slice(0, 1800),
     characters: [...new Set(use.flatMap((n) => n.characters))].slice(0, 8),
     panels,
+    ...(scene ? { scene } : {}),
     ...(doubts.length ? { doubts } : {}),
   };
 }
@@ -1130,7 +1150,7 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
   let fatalError: Error | null = null;
   // No Antigravity CLI (Hydrogen), usamos 1 único mosaico por lote de até 14 trechos: 1 chamada de view_file em vez de 12+,
   // derrubando o consumo de ~193k tokens/8 págs para ~19k tokens/28 págs (~96% de economia de cota!).
-  const useMosaic = getAiMode() !== 'claude-only' && (isAntigravityVisionPrimary() || /antigravity/i.test(llm.name));
+  const useMosaic = !ctx.aiLevel && getAiMode() !== 'claude-only' && (isAntigravityVisionPrimary() || /antigravity/i.test(llm.name));
   const mosaicMaxPages = Math.max(4, Math.min(36, Number(process.env.MANGA_MOSAIC_PAGES) || 14));
   const [maxPages, maxImgs] = useMosaic ? [mosaicMaxPages, mosaicMaxPages] : [8, 12];
   const cast = readCast(p.id);
@@ -1140,7 +1160,7 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
   let imgs = 0;
   for (const pg of todo) {
     const n = sliceCount(pg);
-    const crosses = !useMosaic && cur.length && p.pages.indexOf(cur[0]) < sonnetPages() && p.pages.indexOf(pg) >= sonnetPages();
+    const crosses = !useMosaic && cur.length && p.pages.indexOf(cur[0]) < sonnetPages(ctx.aiLevel) && p.pages.indexOf(pg) >= sonnetPages(ctx.aiLevel);
     if (cur.length && (crosses || cur.length >= maxPages || imgs + n > maxImgs)) {
       batches.push(cur);
       cur = [];
@@ -1155,7 +1175,7 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
     for (const pg of todo) unitsOf.set(pg, await mosaicUnits(p, pg));
     batches = packUnits(todo.map((pg) => unitsOf.get(pg)!), mosaicMaxPages).map((b) => [...new Set(b.map((u) => u.pg))]);
   }
-  const CONCURRENCY = useMosaic ? Math.max(1, Math.min(4, Number(process.env.AGY_CONCURRENCY) || 1)) : Math.max(1, Number(process.env.NOTES_CONCURRENCY) || 4); // 4 e não 8: com 8 claude.exe juntos faltava memória e eles caíam
+  const CONCURRENCY = useMosaic ? Math.max(1, Math.min(4, Number(process.env.AGY_CONCURRENCY) || 1)) : Math.max(1, Math.min(ctx.aiLevel ? 4 : 99, Number(process.env.NOTES_CONCURRENCY) || 4)); // 4 e não 8: com 8 claude.exe juntos faltava memória e eles caíam
   ctx.log(`Leitura em paralelo: ${batches.length} lote(s)${useMosaic ? ` em mosaico único de até ${maxPages} trechos` : ''}, ${CONCURRENCY} ao mesmo tempo`);
   let next = 0;
   let done = 0;
@@ -1195,8 +1215,8 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
     const refs = await portraitSheet(p, notes, cast, tmp);
     const legend = `UM ÚNICO MOSAICO contendo ${units.length} página(s) numeradas no topo de PAGINA 1 até PAGINA ${units.length} (organizadas em colunas de cima para baixo, da esquerda para a direita).\nIMPORTANTE: devolva TODAS as ${units.length} entradas em "pages" ("page": 1 até ${units.length}). Em cada página, liste CADA quadro real de história separadamente em "panels" (todos têm "img": 1) com "box": [x0,y0,x1,y1] em frações 0..1 APENAS da área interna da própria página (descontando a tarja preta PAGINA N; os tracinhos na borda esquerda de cada página marcam 25%, 50% e 75% da altura útil dela). NUNCA resuma uma página com vários quadros num único box [0,0,1,1].\nCada página termina na tarja preta "FIM DA PAGINA N", seguida de um espaço com uma faixa cinza. Só pertence à página N o que está ENTRE a tarja "PAGINA N" e a tarja "FIM DA PAGINA N": um balão logo abaixo de uma tarja de início é da página dessa tarja, nunca da anterior.${MOSAIC_RULES}`;
     const raw = await llm.complete({
-      system: NOTES_SYSTEM + notesV2() + skillsPrompt('leitor') + framingPrompt(),
-      prompt: `${p.context ? `Obra: ${obraTexto(p, 8000)}\n` : ''}${castText(cast, chapterNames(units[0].pg))}${prevContext(units[0].pg)}${legend}${refs ? portraitLegend(2, refs.names) : ''}`,
+      system: NOTES_SYSTEM + SCENE_RULES + notesV2() + skillsPrompt('leitor') + framingPrompt(),
+      prompt: `${p.context ? `Obra (só para reconhecer nomes e termos; ela conta fatos de outros capítulos, descreva apenas o que está nas imagens): ${obraTexto(p, 8000)}\n` : ''}${castText(cast, chapterNames(units[0].pg))}${prevContext(units[0].pg)}${legend}${refs ? portraitLegend(2, refs.names) : ''}`,
       images: refs ? [built.image, refs.image] : [built.image],
       tier: 'small',
       maxTokens: 700 + units.length * 900,
@@ -1307,7 +1327,7 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
           ctx.log(`Página ${p.pages.indexOf(pg) + 1}: grade falsa trocada por um quadro só`);
         }
         const bad = guardNames(n, raws[k]?.textos, cast, chapterNames(pg), (label) => Object.values(notes).filter((o) => o.dialogue.includes(`${label}:`) || o.characters.includes(label)).length);
-        if (bad.length) ctx.log(`Página ${p.pages.indexOf(pg) + 1}: nome sem base trocado por "figurante" (${bad.join(', ')})`);
+        if (bad.length) ctx.log(`Página ${p.pages.indexOf(pg) + 1}: nome sem base retirado (${bad.join(', ')})`);
       }
       notes[pg.id] = mergeNotes(ks.map((k) => (doubts[k].length ? { ...read[k]!, doubts: doubts[k] } : read[k]!)));
       shortenNote(notes[pg.id], cast);
@@ -1333,14 +1353,14 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
       const guard = process.env.MANGA_READ_GUARD !== '0';
       const stampOn = guard && process.env.MANGA_READ_STAMP !== '0';
       const tierOf = (v?: string): 'small' | undefined => (v === 'haiku' ? 'small' : undefined);
-      const early = p.pages.indexOf(batch[0]) < sonnetPages();
+      const early = p.pages.indexOf(batch[0]) < sonnetPages(ctx.aiLevel);
       const firstTier = tierOf(process.env.MANGA_READ_FIRST ?? (early ? 'sonnet' : 'haiku'));
       // o que as travas reprovam é relido pelo modelo do próprio trecho: depois das primeiras páginas, o Sonnet não entra
       const redoTier = tierOf(process.env.MANGA_READ_REDO ?? (early ? 'sonnet' : 'haiku'));
       type Plain = { got: any[]; parts: Part[] };
       const askPlain = async (list: StudioPage[], tier: 'small' | undefined, attempts: number, final: boolean, why: string[] = []): Promise<Plain | null> => {
         const parts: Part[] = [];
-        for (const [k, pg] of list.entries()) parts.push(...(await pageParts(p, pg, k + 1, tmp, stampOn)));
+        for (const [k, pg] of list.entries()) parts.push(...(await pageParts(p, pg, k + 1, tmp, stampOn, tier !== 'small')));
         const refs = await portraitSheet(p, notes, cast, tmp);
         const batchImages = refs ? [...parts.map((x) => x.image), refs.image] : parts.map((x) => x.image);
         const legend = (stampOn ? 'Cada imagem traz um selo preto "PAG n" no canto superior esquerdo: só pertence à página n o que está DENTRO da imagem com esse selo; não ponha nela nada das outras.\n' : '') + `${list.length} página(s), ${parts.length} imagem(ns):\n` + parts
@@ -1353,8 +1373,8 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
           if (fatalError) return null;
           try {
             const raw = await llm.complete({
-              system: NOTES_SYSTEM + notesV2() + skillsPrompt('leitor') + framingPrompt() + (guard ? PLAIN_RULES : ''),
-              prompt: `${p.context ? `Obra: ${obraTexto(p, 8000)}\n` : ''}${castText(cast, chapterNames(list[0]), tier === 'small')}${prevContext(list[0])}${legend}${refs ? portraitLegend(parts.length + 1, refs.names) : ''}`,
+              system: NOTES_SYSTEM + SCENE_RULES + notesV2() + skillsPrompt('leitor') + framingPrompt() + (guard ? PLAIN_RULES : ''),
+              prompt: `${p.context ? `Obra (só para reconhecer nomes e termos; ela conta fatos de outros capítulos, descreva apenas o que está nas imagens): ${obraTexto(p, 8000)}\n` : ''}${castText(cast, chapterNames(list[0]), tier === 'small')}${prevContext(list[0])}${legend}${refs ? portraitLegend(parts.length + 1, refs.names) : ''}`,
               images: batchImages,
               tier,
               ...(tier ? {} : { readModel: 'sonnet' }),
@@ -1422,7 +1442,7 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
           const around = [res[k - 1]?.note, res[k + 1]?.note, k === 0 ? notes[earlier(list[0]).at(-1)?.id ?? ''] : null];
           if (sum.length >= 60 && !isPromoPage(r.note.events) && around.some((o) => o && plain(o.events) === sum)) doubts[k].push('resumo igual ao da página vizinha');
           const swapped = guardNames(r.note, r.raw?.textos, cast, chapterNames(list[k]), (label) => Object.values(notes).filter((o) => o.dialogue.includes(`${label}:`) || o.characters.includes(label)).length);
-          if (swapped.length) ctx.log(`Página ${p.pages.indexOf(list[k]) + 1}: nome sem base trocado por "figurante" (${swapped.join(', ')})`);
+          if (swapped.length) ctx.log(`Página ${p.pages.indexOf(list[k]) + 1}: nome sem base retirado (${swapped.join(', ')})`);
         });
         return doubts;
       };
@@ -1468,7 +1488,7 @@ export async function ensurePageNotes(p: StudioProject, pages: StudioPage[], llm
       }
     }
     // espera TODOS os lotes antes de limpar a pasta: um erro cedo apagava a pasta em uso (ENOTEMPTY) e escondia a causa
-    const late = (b: StudioPage[]) => !useMosaic && p.pages.indexOf(b[0]) >= sonnetPages();
+    const late = (b: StudioPage[]) => !useMosaic && p.pages.indexOf(b[0]) >= sonnetPages(ctx.aiLevel);
     const left = batches.slice(next); // o aquecimento acima já leu os primeiros
     for (const phase of [left.filter((b) => !late(b)), left.filter(late)]) {
       if (!phase.length || fatalError) continue;
@@ -1574,6 +1594,7 @@ export async function fixNamesInNotes(p: StudioProject, llm: LLMProvider, ctx: J
           n.dialogue = n.dialogue.replace(re, to);
           n.characters = [...new Set(n.characters.map((c) => c.replace(re, to)))];
           for (const q of n.panels) q.what = q.what.replace(re, to);
+          mapScene(n, (t) => t.replace(re, to));
           shortenNote(n, cast);
           if (textOf(n) !== before) fixed++;
         }
@@ -1596,10 +1617,11 @@ const inter = (a: Rect, b: Rect) => area({ x0: Math.max(a.x0, b.x0), y0: Math.ma
 /** Quadros da nota que aparecem num recorte (40%+ do quadro dentro do foco). */
 export const panelsIn = (note: PageNote, focus: Rect) => note.panels.filter((q) => inter(q.box, focus) >= area(q.box) * 0.4);
 
-/** Texto compacto da página para os prompts (sem imagem). */
+/** Texto compacto da página para os prompts (sem imagem). Nota antiga, sem `scene`, sai como sempre saiu. */
 export function pageText(note: PageNote): string {
   return [
     note.events && `acontece: ${note.events}`,
+    sceneText(note.scene),
     note.dialogue && `falas: ${note.dialogue}`,
     note.characters.length ? `personagens: ${note.characters.join(', ')}` : '',
   ]

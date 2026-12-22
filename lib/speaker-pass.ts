@@ -43,17 +43,40 @@ interface Line {
 }
 
 /** Quem fala em cada fala vaga, só com texto. Devolve quantas falas ganharam nome. */
-export async function resolveSpeakers(p: StudioProject, llm: LLMProvider, ctx: JobCtx): Promise<number> {
+interface Change { page: number; noteId: string; idx: number; from: string; to: string; conf: number }
+/** Troca o dono das falas escolhidas (e põe a pessoa na lista da página). */
+function applySpeakers(notes: Record<string, PageNote>, list: Change[]): void {
+  for (const c of list) {
+    const n = notes[c.noteId];
+    const dl = n?.dialogue.split('\n') ?? [];
+    const k = dl[c.idx]?.indexOf(':') ?? -1;
+    if (k <= 0) continue;
+    const paren = dl[c.idx].slice(0, k).match(/\s*\(.*?\)\s*/)?.[0] ?? '';
+    dl[c.idx] = `${c.to}${paren ? ` ${paren.trim()}` : ''}:${dl[c.idx].slice(k + 1)}`;
+    n.dialogue = dl.join('\n');
+    if (!n.characters.some((x) => keyOf(x) === keyOf(c.to))) n.characters.push(c.to);
+  }
+}
+
+/**
+ * `over`: segunda rodada, depois do mapa da obra. Trabalha nas CÓPIAS recebidas (não grava page-notes.json) e só pergunta pelas
+ * páginas de `only`, onde o mapa revelou alguém: nas outras a resposta seria a mesma. Guarda em falantes-mapa.json.
+ */
+export async function resolveSpeakers(p: StudioProject, llm: LLMProvider, ctx: JobCtx, over?: { notes: Record<string, PageNote>; only: ReadonlySet<string> }): Promise<number> {
   if (process.env.MANGA_FALANTES === '0') return 0;
-  const notes = readNotes(p.id);
-  const sig = sigOf(notes);
-  let prev: { sig?: string } = {};
+  const notes = over?.notes ?? readNotes(p.id);
+  const sig = sigOf(notes) + (over ? crypto.createHash('sha1').update([...over.only].sort().join()).digest('hex').slice(0, 8) : '');
+  const outFile = over ? fileOf(p.id).replace('falantes.json', 'falantes-mapa.json') : fileOf(p.id);
+  let prev: { sig?: string; changed?: Change[] } = {};
   try {
-    prev = JSON.parse(fs.readFileSync(fileOf(p.id), 'utf8'));
+    prev = JSON.parse(fs.readFileSync(outFile, 'utf8'));
   } catch {
     /* primeira vez */
   }
-  if (prev.sig === sig) return 0;
+  if (prev.sig === sig) {
+    if (over) applySpeakers(notes, prev.changed ?? []);
+    return over ? prev.changed?.length ?? 0 : 0;
+  }
   const cast = readCast(p.id).filter((c) => c.name).slice(0, 25);
   if (cast.length < 2) return 0;
   const letters = 'abcdefghijklmnopqrstuvwxy';
@@ -66,7 +89,7 @@ export async function resolveSpeakers(p: StudioProject, llm: LLMProvider, ctx: J
   const castNear = p.pages.map((pg) => (notes[pg.id]?.characters ?? []).some((c) => known(c)));
   p.pages.forEach((pg, i) => {
     const n = notes[pg.id];
-    if (!n || n.empty) return;
+    if (!n || n.empty || (over && !over.only.has(pg.id))) return;
     pageOf.set(pg.id, i + 1);
     const near = castNear[i] || castNear[i - 1] || castNear[i + 1];
     n.dialogue.split('\n').forEach((l, idx) => {
@@ -83,8 +106,8 @@ export async function resolveSpeakers(p: StudioProject, llm: LLMProvider, ctx: J
     });
   });
   if (!lines.length) {
-    fs.mkdirSync(path.dirname(fileOf(p.id)), { recursive: true });
-    fs.writeFileSync(fileOf(p.id), JSON.stringify({ sig, at: new Date().toISOString(), changed: [] }, null, 1));
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    fs.writeFileSync(outFile, JSON.stringify({ sig, at: new Date().toISOString(), changed: [] }, null, 1));
     return 0;
   }
   const work = lines.slice(0, MAX_LINES);
@@ -139,7 +162,7 @@ export async function resolveSpeakers(p: StudioProject, llm: LLMProvider, ctx: J
       for (const row of Array.isArray(out.r) ? out.r : []) {
         if (!Array.isArray(row)) continue;
         const [id, letter, conf] = row as [unknown, unknown, unknown];
-        const l = chunk.find((x) => x.id === Number(String(id).replace(/D/g, "")));
+        const l = chunk.find((x) => x.id === Number(String(id).replace(/\D/g, "")));
         if (l && typeof letter === 'string') pick.set(l.id, { letter: letter.trim().toLowerCase(), conf: Number(conf) || 0 });
       }
     } catch (e) {
@@ -151,28 +174,16 @@ export async function resolveSpeakers(p: StudioProject, llm: LLMProvider, ctx: J
   // poucas chamadas ao mesmo tempo
   for (let i = 0; i < chunks.length; i += 3) await Promise.all(chunks.slice(i, i + 3).map(run));
   // aplica só o que tem confiança alta e aponta para alguém da lista
-  const changed: { page: number; from: string; to: string; conf: number }[] = [];
-  const byNote = new Map<string, Line[]>();
+  const changed: Change[] = [];
   for (const l of work) {
     const r = pick.get(l.id);
     if (!r || r.conf < 4 || r.letter === 'z') continue;
     const c: CharacterEntry | undefined = cast[letters.indexOf(r.letter)];
     if (!c) continue;
-    byNote.set(l.noteId, [...(byNote.get(l.noteId) ?? []), { ...l, label: shortOf.get(c)! }]);
-    changed.push({ page: l.page, from: l.label, to: shortOf.get(c)!, conf: r.conf });
+    changed.push({ page: l.page, noteId: l.noteId, idx: l.idx, from: l.label, to: shortOf.get(c)!, conf: r.conf });
   }
-  for (const [noteId, ls] of byNote) {
-    const n = notes[noteId];
-    const dl = n.dialogue.split('\n');
-    for (const l of ls) {
-      const k = dl[l.idx].indexOf(':');
-      const paren = dl[l.idx].slice(0, k).match(/\s*\(.*?\)\s*/)?.[0] ?? '';
-      dl[l.idx] = `${l.label}${paren ? ` ${paren.trim()}` : ''}:${dl[l.idx].slice(k + 1)}`;
-    }
-    n.dialogue = dl.join('\n');
-    for (const l of ls) if (!n.characters.some((x) => keyOf(x) === keyOf(l.label))) n.characters.push(l.label);
-  }
-  if (changed.length) writeNotes(p.id, notes);
+  applySpeakers(notes, changed);
+  if (changed.length && !over) writeNotes(p.id, notes);
   // falas em que o modelo ficou em dúvida (confiança < 4 ou "z"): nunca viram nome por palpite; vão para o painel de nomes do editor
   const unsure: { page: number; label: string; text: string; candidates: string[] }[] = [];
   for (const l of work) {
@@ -181,8 +192,8 @@ export async function resolveSpeakers(p: StudioProject, llm: LLMProvider, ctx: J
     const c = r && r.letter !== 'z' ? cast[letters.indexOf(r.letter)] : undefined;
     unsure.push({ page: l.page, label: l.label, text: l.text.slice(0, 160), candidates: c ? [shortOf.get(c)!] : [] });
   }
-  fs.mkdirSync(path.dirname(fileOf(p.id)), { recursive: true });
-  fs.writeFileSync(fileOf(p.id), JSON.stringify({ sig: failed ? '' : sigOf(notes), at: new Date().toISOString(), vagas: lines.length, changed, unsure }, null, 1));
-  ctx.log(`Falantes sem nome: ${changed.length} de ${work.length} fala(s) ganharam nome (confiança 4-5); o resto ficou como estava`);
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  fs.writeFileSync(outFile, JSON.stringify({ sig: failed ? '' : over ? sig : sigOf(notes), at: new Date().toISOString(), vagas: lines.length, changed, unsure }, null, 1));
+  ctx.log(`Falantes sem nome${over ? ' (depois do mapa)' : ''}: ${changed.length} de ${work.length} fala(s) ganharam nome (confiança 4-5); o resto ficou como estava`);
   return changed.length;
 }

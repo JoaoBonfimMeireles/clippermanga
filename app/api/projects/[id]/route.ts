@@ -78,12 +78,12 @@ export async function PUT(req: Request, { params }: Ctx) {
         if (cur.part) syncHookShots(cur);
         else cur.shots = cur.shots.filter((s) => !s.hook);
       }
-      for (const k of ['title', 'context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'chapterContexts', 'shots', 'cutWords', 'bgm', 'targetMinutes', 'minMinutes', 'englishAudio', 'autoPaid', 'series', 'fullVideoUrl', 'doubts', 'lockedPages', 'lastImportUrl', 'ytTitle', 'publishedAt', 'partLabel', 'auto', 'holdBeforeEdit', 'publishAfterRender'] as const) {
+      for (const k of ['title', 'context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'chapterContexts', 'shots', 'cutWords', 'bgm', 'targetMinutes', 'minMinutes', 'englishAudio', 'autoPaid', 'aiLevel', 'series', 'fullVideoUrl', 'doubts', 'lockedPages', 'lastImportUrl', 'ytTitle', 'publishedAt', 'partLabel', 'auto', 'holdBeforeEdit', 'publishAfterRender'] as const) {
         if (body[k] === undefined) continue;
         // guarda a data anterior para poder voltar (trocar de lugar com a atual = desfazer/refazer)
         if (k === 'publishedAt' && (body[k] || undefined) !== cur.publishedAt) cur.prevPublishedAt = cur.publishedAt;
         // string vazia = limpar o campo
-        (cur as unknown as Record<string, unknown>)[k] = (k === 'ytTitle' || k === 'publishedAt' || k === 'partLabel') && !body[k] ? undefined : body[k];
+        (cur as unknown as Record<string, unknown>)[k] = (k === 'ytTitle' || k === 'publishedAt' || k === 'partLabel' || k === 'aiLevel') && !body[k] ? undefined : body[k];
       }
       // gancho apagado na tela: o texto guardado sai junto (o render não pode recriar)
       if (body.shots) forgetRemovedHooks(cur, shotsBefore);

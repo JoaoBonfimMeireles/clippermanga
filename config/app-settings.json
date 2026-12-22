@@ -8,7 +8,7 @@
   "geminiFlashModel": "gemini-3-flash-preview",
   "geminiPlan": "free",
   "geminiProModel": "gemini-3.1-pro-preview",
-  "hwAccel": "none",
+  "hwAccel": "nvenc",
   "ollamaModel": "llama3",
   "ollamaUrl": "http://127.0.0.1:11434",
   "postLanguage": "pt",

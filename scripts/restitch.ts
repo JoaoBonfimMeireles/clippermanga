@@ -1,5 +1,5 @@
 // Emenda de novo as páginas de um projeto já importado (imagens fatiadas pelo site → tira única cortada só em faixa lisa),
-// zera as partes/leituras antigas e guarda uma cópia do project.json. Uso: node ../videos/node_modules/tsx/dist/cli.mjs scripts/restitch.ts <idDoProjeto>
+// zera as partes/leituras antigas e guarda uma cópia do project.json. Uso: npx tsx scripts/restitch.ts <idDoProjeto>
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';

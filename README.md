@@ -3,14 +3,14 @@
 Transforma capítulos de mangá/manhwa em vídeo narrado para o YouTube: importa as páginas, a IA lê, escreve o roteiro,
 escolhe e recorta os quadros, você ajusta no editor, e o app renderiza o MP4, os shorts e o material de publicação.
 
-Depende do monorepo `../videos` (pacotes `@clipper/*` e `node_modules`): rode `npm install` lá. Não há `npm install`
-aqui (o disco D: é exFAT, sem symlinks).
+É independente: os pacotes internos (`@clipper/*`) ficam em `packages/`, e o banco, em `data/`. Não precisa mais da pasta
+`../videos`.
 
 ## Rodar em produção
 
 No PowerShell:
 
-    cd J:\proprio\clippermanga
+    cd <pasta do app>
     npm run app        # compila (build) e sobe o servidor em http://localhost:3100
 
 Deixe a janela do terminal aberta: fechar a janela (ou Ctrl+C) derruba o app.
@@ -20,15 +20,15 @@ interrompe os renders e outros trabalhos em andamento.
 
 Em separado:
     npm run app        # FAZ OS DOIS
-    npm run build      # só compila (pode levar mais de 10 minutos)
+    npm run build      # só compila 
     npm run start      # só sobe o último build
 
 ## Desenvolvimento
 
     npm run dev        # http://localhost:3100
     npm run typecheck
-    node ../videos/node_modules/tsx/dist/cli.mjs scripts/selftest.ts                 # testes locais, sem IA
-    node ../videos/node_modules/tsx/dist/cli.mjs scripts/crop-report.ts projetos/<id> # qualidade dos recortes
+    npm test           # testes locais, sem IA e sem rede
+    npx tsx scripts/crop-report.ts projetos/<id> # qualidade dos recortes
 
 Configuração: copie `.env.example` para `.env`. A IA usa primeiro os modelos grátis da OmniRoute e cai no Claude
 (reserva paga, automática com `autoPaid`) quando eles esgotam.
@@ -53,9 +53,11 @@ em `lib/crop-enforce.ts`, no fim de cada passo que mexe neles.
 
 ## Máquina nova
 
-1. Clone `clippermanga` em `.../manga` e `Local-AI-Video-Clipper` em `.../videos` (ao lado); `npm install` em `videos`.
+1. Clone este repositório e rode `npm install`. Para as vozes da Microsoft e o Whisper: `npm run setup:python`
+   (com placa NVIDIA: `npm run setup:cuda`). `npm run check-env` confere tudo.
 2. Copie `.env.example` para `.env` e preencha (chaves do OmniRoute, caminho do yt-dlp).
-3. `npm run settings` aplica `config/app-settings.json` (provedor de IA, modelos, render) no banco `../videos/data/database.db`.
+3. `npm run settings` aplica `config/app-settings.json` (provedor de IA, modelos, render) no banco `data/database.db`.
+   O render usa a placa NVIDIA (`hwAccel: nvenc`); sem ela, troque para `none`.
 4. Copie a pasta `projetos/<id>/` dos webtoons (não vão para o git). As vozes (`amostras-voz/`, `voice-samples/`,
    `projetos/_voices/`), as regras (`_aprendizado.json`, `_coach.json`, `_perfis/`, `_skills/`) e a memória das séries
    (`projetos/_series/`) já vêm no git.

@@ -12,13 +12,16 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { boldFontArg } from './font';
 import { imageFromFile, type LLMImage, type LLMProvider } from '@clipper/ai-providers';
 import { extractJson } from '@clipper/editing-planner';
 import { runFfmpeg } from './ffmpeg';
 import { obraTexto } from './obra';
+import { mapScene } from './scene-notes';
 import { castShort, isProperName, readCast, readNotes, shortName, writeCast, writeNotes, type CharacterEntry, type PageNote } from './page-notes';
 import { readSeries, seriesKey } from './series';
-import { projectDir, studioDir } from './store';
+import { canRead } from './work-link';
+import { listProjects, projectDir, studioDir } from './store';
 import type { JobCtx } from './jobs';
 import type { StudioProject } from './types';
 
@@ -37,7 +40,7 @@ export function leakedNames(p: Pick<StudioProject, 'title' | 'series' | 'context
 /** Rótulo de descrição com hífen ("Figura-do-cabelo-claro", "Voz-oculta"), não nome ("Joo-heon", "Chan-seok"). */
 const HYPHEN_DESC = /^\p{Lu}\p{Ll}+(?:-\p{Ll}+){2,}$|^\p{Lu}\p{Ll}+-(?:d[oae]s?|com|da|de)-|^(?:Voz|Figura|Falante|Cabe[cç]a|Corpo|Criatura|Silhueta|Sombra|Moça|Rosto|Olhar|Homem|Mulher)-/u;
 /** Palavra comum que, sozinha, é descrição ou papel ("Encapuzado", "Cão", "Prisioneiras"), não nome. */
-const COMMON_WORD = /^(encapuzad|sorridente|c[aã]es?$|orcs?$|plateia|multid|idos[oa]|loir[oa]|barbud|moletom|prisioneir|careca|moren[oa]|ruiv[oa]|gord[oa]|magr[oa]|velh[oa]|jovem|guerreir|mag[oa]s?$|bruxa|anci[aã]|sacerdot|soldad|cavaleir|espectador|morador|alun[oa]|colega|professor[a]?$|chefe|l[ií]der$|guarda|serv[oa]|criad[oa]|monstr|dem[oô]ni|elf[oa]|an[aã]o|goblin|lob[oa]|tigre|drag[aã]o|fera|besta|rat[oa]$|gat[oa]$|p[aá]ssaro|esqueleto|zumbi|fantasma$|esp[ií]rito|sistema|voz|m[aã]e$|pai$|irm[aã]|ti[oa]$|av[oó]$|filh[oa]|beb[eê]|crian|menin|garot|mo[cç][oa]|senhor|dama$|rei$|rainha$|pr[ií]ncipe$|princesa$|duque|condes?a?$|bar[aã]o|lorde?$|mestre$|capit[aã]o$|general$|comandante$|oficial$|m[eé]dic[oa]$|don[oa]$|bra[cç]o|m[aã]os?$|rosto|olhos?$|vil[aã]o|her[oó]i|inimig|assassin|bandid|ladr[aã]o|mercador|vendedor|cliente|atendente|recepcionista|caçador|ca[cç]adora|policial|detetive|enfermeir|cientista|diretor|secret[aá]ri|empregad|motorista|segurança|lutador|espadachim|arqueir|lanceir|escudeir|ferreir|cozinheir|estudante|veterano|novato|rival|aliad|desconhecid|misterios|mascarad|ferid|caíd|morto|morta|sombr|silhueta|figura|vulto|corpo|cabe[cç]a|nobre|assistente|interlocutor|herdeir|gatinh|filhot|valent|examinador|cobrador|s[eê]nior|grupo|alunos|colegas|guardas|homens|mulheres|pessoas|capa$|manto|casaco|jaqueta|terno|armadura|m[aá]scara|chap[eé]u|capuz|cachecol|uniforme|gorro|tanque$|kendo)/i;
+const COMMON_WORD = /^(encapuzad|sorridente|c[aã]es?$|orcs?$|plateia|multid|idos[oa]|loir[oa]|barbud|moletom|prisioneir|careca|moren[oa]|ruiv[oa]|gord[oa]|magr[oa]|velh[oa]|jovem|guerreir|mag[oa]s?$|bruxa|anci[aã]|sacerdot|soldad|cavaleir|espectador|morador|alun[oa]|colega|professor[a]?$|chefe|l[ií]der$|guarda|serv[oa]|criad[oa]|monstr|dem[oô]ni|elf[oa]|an[aã]o|goblin|lob[oa]|tigre|drag[aã]o|fera|besta|rat[oa]$|gat[oa]$|p[aá]ssaro|esqueleto|zumbi|fantasma$|esp[ií]rito|sistema|voz|m[aã]e$|pai$|irm[aã]|ti[oa]$|av[oó]$|filh[oa]|beb[eê]|crian|menin|garot|mo[cç][oa]|senhor|dama$|rei$|rainha$|pr[ií]ncipe$|princesa$|duque|condes?a?$|bar[aã]o|lorde?$|mestre$|capit[aã]o$|general$|comandante$|oficial$|m[eé]dic[oa]$|don[oa]$|bra[cç]o|m[aã]os?$|rosto|olhos?$|vil[aã]o|her[oó]i|inimig|assassin|bandid|ladr[aã]o|mercador|vendedor|cliente|atendente|recepcionista|caçador|ca[cç]adora|policial|detetive|enfermeir|cientista|diretor|secret[aá]ri|empregad|motorista|segurança|lutador|espadachim|arqueir|lanceir|escudeir|ferreir|cozinheir|estudante|veterano|novato|rival|aliad|desconhecid|misterios|mascarad|ferid|caíd|morto|morta|sombr|silhueta|figura|vulto|corpo|cabe[cç]a|nobre|assistente|interlocutor|herdeir|gatinh|filhot|valent|examinador|cobrador|s[eê]nior|grupo|alunos|colegas|guardas|homens|mulheres|pessoas|capa$|manto|casaco|jaqueta|terno|armadura|m[aá]scara|chap[eé]u|capuz|cachecol|uniforme|gorro|tanque$|kendo|quimera|ave$|aves$|[aá]guia|cobra|serpente|lagart|urso|robô|rob[oô]s?$|papagaio|criatur|bich)/i;
 /** Título antes do nome ("Professor Martin", "CEO Kwon", "Coronel Yanggi"): o nome é o que vem depois. */
 export const TITLE_WORD = /^(professor[a]?|ceo|mestre|rei|rainha|capit[aã]o|sr\.?|sra\.?|srta\.?|senhor[a]?|dona?|dame|sir|lady|lorde?|pr[ií]ncipe|princesa|coronel|general|comandante|l[ií]der|irm[aã]o?|baronesa|bar[aã]o|duque(?:sa)?|conde(?:ssa)?|oficial|doutor[a]?|dr\.?|dra\.?|tio|tia|av[oó]|chefe|diretor[a]?|presidente|imperador|imperatriz|santa?|s[aã]o|anci[aã]o?|elder|tenente|sargento|cabo|agente|detetive|padre|madre)$/i;
 export const isRealName = (n: string) => {
@@ -51,6 +54,25 @@ export const isRealName = (n: string) => {
   // papel + qualificador ("Colega Mãos Juntas", "Lobo Gigante", "Elfo Ajoelhado"); título + nome ("Mestre Balza") vale
   if (w.length >= 2 && COMMON_WORD.test(w[0]) && !TITLE_WORD.test(w[0])) return false;
   return true;
+};
+/** Palavra de papel ou coisa pela terminação ("Pesquisador", "Repórter", "Entrevistado"), com nomes de gente que terminam igual de fora. */
+const ROLE_END = /^(?:rep[oó]rter(?:es)?|\p{L}{3,}(?:dor|dora|dores|doras|tor|tora|tores|sor|sora|sores|ista|istas|[aá]rio|[aá]ria|eir[oa]s?|rapeuta|sitad[oa]s?|vistad[oa]s?|inhas?|inhos?))$/iu;
+const NOT_ROLE = /^(salvador|heitor|victor|vitor|hector|nestor|castor|ribeir[oa]|oliveira|ferreira|pereira|moreira|teixeira|m[aá]rio|carlinhos|ronaldinho|martinha|batista)$/i;
+/**
+ * O rótulo é um PAPEL ou descrição ("Diretor", "Líder da equipe", "Mandrágora"), e não um nome próprio? `text` = o que a própria página
+ * descreve: palavra que aparece lá em minúscula é palavra comum.
+ */
+export function isRoleLabel(label: string, text: string): boolean {
+  const w = label.trim().split(/\s+/);
+  if (!w[0]) return false;
+  const common = (x: string) => !NOT_ROLE.test(x) && (COMMON_WORD.test(x) || TITLE_WORD.test(x) || ROLE_END.test(x) || new RegExp(`(?<![\\p{L}-])${esc(x.toLowerCase())}(?![\\p{L}-])`, 'u').test(text));
+  // palavra maiúscula depois da primeira tem de ser comum também: "Diretor Kwon" traz um nome
+  return common(w[0]) && w.slice(1).every((x) => /^[^\p{Lu}]/u.test(x) || common(x));
+}
+/** "Diretor Kwon" → "diretor"; sem título na frente, "figurante". */
+export const roleOf = (label: string) => {
+  const w = label.trim().split(/\s+/);
+  return w.length > 1 && TITLE_WORD.test(w[0]) ? w[0].toLowerCase() : 'figurante';
 };
 const PROTA_LOOK = /protagonista|narrador/i;
 const NOT_PROTA = /n[aã]o\s+(?:[ée]\s+)?(?:o\s+)?protagonista/i;
@@ -252,10 +274,27 @@ function labelTable(p: StudioProject, notes: Record<string, PageNote>, maxChars:
   return { text, intros: intros.join('\n') };
 }
 
+/** Tamanho das falas sem o dono: a passada de falantes roda depois do elenco e não pode fazê-lo rodar de novo (cada rodada pode mudar nomes certos). */
+const saidLen = (d: string) => d.split('\n').reduce((n, l) => n + l.slice(l.indexOf(':') + 1).trim().length, 0);
 /** Assinatura das notas (muda quando alguma página é lida de novo): a passada só roda quando há leitura nova. */
-const notesSig = (notes: Record<string, PageNote>) =>
-  crypto.createHash('sha1').update(Object.entries(notes).filter(([, n]) => !n.empty).map(([k, n]) => `${k}:${n.file}:${n.dialogue.length}`).sort().join('|')).digest('hex').slice(0, 16);
+export const notesSig = (notes: Record<string, PageNote>) =>
+  crypto.createHash('sha1').update(Object.entries(notes).filter(([, n]) => !n.empty).map(([k, n]) => `${k}:${n.file}:${saidLen(n.dialogue)}`).sort().join('|')).digest('hex').slice(0, 16);
 const elencoFile = (id: string) => path.join(projectDir(id), '.progress', 'elenco.json');
+
+/**
+ * Troca no texto corrido. Descrição que vira NOME leva o artigo junto ("A criatura branca ataca" → "Fulano ataca"; "da ave" → "de
+ * Fulana"), senão saía "a Fulano".
+ */
+export function swapLabel(t: string, from: string, to: string, flags = 'gu'): string {
+  if (isRealName(from) || !isRealName(to)) return t.replace(wordRe(from, flags), to);
+  const prep: Record<string, string> = { d: 'de ', n: 'em ', pel: 'por ', à: 'a ', ao: 'a ', num: 'em ' };
+  const re = new RegExp(`(?<![\\p{L}\\p{N}'’-])(?:(?:(d|n|pel)[oa]s?|(num|ao|à)s?a?|[oa]s?|uma?)\\s+)?${esc(from)}(?![\\p{L}\\p{N}'’-])`, flags.includes('i') ? flags : `${flags}i`);
+  return t.replace(re, (_m, a?: string, b?: string) => {
+    const k = (a ?? b ?? '').toLowerCase();
+    const pre = k ? prep[k] ?? '' : '';
+    return (pre && (a ?? b)![0] !== k[0] ? pre[0].toUpperCase() + pre.slice(1) : pre) + to;
+  });
+}
 
 /** Troca rótulo → nome numa nota (falante no início da linha, lista de personagens e texto corrido). Devolve se mudou. */
 export function applyRule(n: PageNote, from: string, to: string): boolean {
@@ -266,18 +305,39 @@ export function applyRule(n: PageNote, from: string, to: string): boolean {
     .split('\n')
     .map((l) => {
       const i = l.indexOf(':');
-      return i > 0 && i < 41 && keyOf(l.slice(0, i).replace(/\s*\(.*?\)\s*/g, '')) === fromK ? `${to}:${l.slice(i + 1)}` : l;
+      return i > 0 && i < 91 && keyOf(l.slice(0, i).replace(/\s*\(.*?\)\s*/g, '')) === fromK ? `${to}:${l.slice(i + 1)}` : l;
     })
     .join('\n');
   n.characters = [...new Set(n.characters.map((c) => (keyOf(c.replace(/\s*\(.*?\)\s*/g, '')) === fromK ? to : c)))];
   // no texto corrido, só rótulos que não são palavra comum (evita trocar todo "ele" da página)
   if (!GENERIC_LABEL.test(from) && from.length >= 4) {
-    const re = wordRe(from, /^protagonista$/i.test(from) ? 'giu' : 'gu');
-    n.events = n.events.replace(re, to);
-    for (const q of n.panels) q.what = q.what.replace(re, to);
-    if (!/^protagonista$/i.test(from)) n.dialogue = n.dialogue.replace(re, to);
+    const fix = (t: string) => swapLabel(t, from, to, /^protagonista$/i.test(from) ? 'giu' : 'gu');
+    n.events = fix(n.events);
+    for (const q of n.panels) q.what = fix(q.what);
+    mapScene(n, fix);
+    // dentro da FALA só nome próprio é trocado por nome: "um caçador quimera" dito por alguém não é apelido de ninguém
+    if (isRealName(from)) n.dialogue = n.dialogue.replace(wordRe(from), to);
   }
   return JSON.stringify(n) !== before;
+}
+
+/**
+ * Descrição e nome na MESMA página são duas pessoas: "homem de cabelo longo" não pode ser Fulano se Fulano está ali ao lado dele
+ * (o vilão de peruca virou o protagonista e "ele" atacava a menina que protegia). Basta uma página para recusar a regra inteira:
+ * sem nome é um erro menor que nome trocado, e o mapa da obra ainda tenta de novo com página de prova.
+ */
+export function splitRules(p: Pick<StudioProject, 'pages'>, notes: Record<string, PageNote>, rules: NameRule[]): { ok: NameRule[]; refused: (NameRule & { page: number })[] } {
+  const ok: NameRule[] = [], refused: (NameRule & { page: number })[] = [];
+  for (const r of rules) {
+    const at = isRealName(r.from) || /^(?:o\s+)?protagonista$/i.test(r.from) ? -1 : p.pages.findIndex((pg, i) => {
+      if ((r.de && i + 1 < r.de) || (r.ate && i + 1 > r.ate)) return false;
+      const who = (notes[pg.id]?.characters ?? []).map(keyOf);
+      return who.includes(keyOf(r.from)) && who.includes(keyOf(r.to));
+    });
+    if (at < 0) ok.push(r);
+    else refused.push({ ...r, page: at + 1 });
+  }
+  return { ok, refused };
 }
 
 /** Aplica as regras rótulo → nome em todas as notas (de/ate = posição da página no projeto, 1..). */
@@ -324,6 +384,7 @@ export function neutralizeNames(p: StudioProject, notes: Record<string, PageNote
       n.events = fix(n.events);
       n.dialogue = fix(n.dialogue);
       for (const q of n.panels) q.what = fix(q.what);
+      mapScene(n, fix);
     }
     if (JSON.stringify(n) !== before) changed++;
   });
@@ -352,8 +413,11 @@ export function firstPersonNote(n: PageNote, cast: CharacterEntry[], page: numbe
       .replace(new RegExp(`(^|[.!?…]\\s+)(?:[OoAa]\\s+)?(?:${alt})(?![\\p{L}\\p{N}'’-])`, 'gu'), `$1Eu (${now})`)
       .replace(new RegExp(`(?<![\\p{L}\\p{N}'’(-])(?:[oa]\\s+)?(?:${alt})(?![\\p{L}\\p{N}'’)-])`, 'gu'), me);
   const isMe = (label: string) => names.some((x) => keyOf(x) === keyOf(label.replace(/\s*\(.*?\)\s*/g, '')));
+  const scene = n.scene && { scene: { ...n.scene } };
+  if (scene) mapScene(scene, inText);
   return {
     ...n,
+    ...scene,
     events: inText(n.events),
     dialogue: n.dialogue
       .split('\n')
@@ -374,6 +438,26 @@ const num = (v: unknown) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Math.
  * Passada só-texto na obra inteira, depois da leitura e antes do roteiro: monta o elenco central e corrige as notas de
  * TODAS as páginas com o mapa rótulo → nome. Roda de novo só quando há páginas lidas novas. Falha não trava o job.
  */
+/**
+ * Nome que só a SINOPSE conhece: está no resumo da obra, mas ninguém o diz nem escreve em página nenhuma. Não entra na ficha nem nas
+ * notas (a IA dava o nome da mandrágora de estimação da sinopse a uma mandrágora qualquer). Protagonista fica: ele narra.
+ */
+export function onlyInSynopsis(context: string, notes: Record<string, PageNote>, cast: CharacterEntry[]): string[] {
+  if (!context.trim()) return [];
+  const list = Object.values(notes).filter((n) => !n.empty);
+  const said = plain(list.map((n) => n.dialogue.replace(/^[^:\n]{1,40}:/gm, ' ')).join('\n'));
+  const prose = list.map((n) => `${n.events}\n${n.panels.map((q) => q.what).join('\n')}`).join('\n');
+  const inText = (hay: string, name: string) => wordRe(plain(name)).test(hay);
+  return cast
+    .filter((c) => !c.protagonist && isRealName(c.name))
+    .filter((c) => {
+      const names = [c.name, castShort(c), ...(c.aliases ?? [])].filter((x) => x.length >= 3);
+      if (!names.some((x) => inText(plain(context), x)) || names.some((x) => inText(said, x))) return false;
+      return !wordRe(castShort(c).toLowerCase()).test(prose); // palavra comum ("centopeia") não é nome
+    })
+    .map((c) => c.name);
+}
+
 export async function consolidateCast(p: StudioProject, llm: LLMProvider, ctx: JobCtx): Promise<void> {
   if (process.env.MANGA_ELENCO === '0') return;
   const notes = readNotes(p.id);
@@ -433,7 +517,10 @@ export async function consolidateCast(p: StudioProject, llm: LLMProvider, ctx: J
   }
   const wrongKeys = new Set((out.wrong ?? []).map((w) => keyOf(str(w?.name))).concat(leaked.map(keyOf)));
   for (const c of cast) if (!wrongKeys.has(keyOf(c.name)) && !fresh.some((f) => [f.name, ...(f.aliases ?? [])].some((x) => sameName(x, c.name)))) fresh.push({ ...c, protagonist: undefined });
-  const merged = fresh.length ? cleanCast(fresh, notes, leaked).cast : cast;
+  const all = fresh.length ? cleanCast(fresh, notes, leaked).cast : cast;
+  const unproven = onlyInSynopsis(p.context ?? '', notes, all);
+  const merged = all.filter((c) => !unproven.includes(c.name));
+  if (unproven.length) ctx.log(`Elenco: ${unproven.join(', ')} só aparece(m) na sinopse; nenhuma página diz esse nome, então ficou fora`);
   // nome curto sem colisão: dois personagens com o mesmo curto ("Tols Busch" e "Tols Buno" → "Tols") ficam com o nome completo
   const shortCount = new Map<string, number>();
   for (const c of merged) shortCount.set(keyOf(castShort(c)), (shortCount.get(keyOf(castShort(c))) ?? 0) + 1);
@@ -443,12 +530,14 @@ export async function consolidateCast(p: StudioProject, llm: LLMProvider, ctx: J
     const c = merged.find((x) => sameName(x.name, n) || (x.aliases ?? []).some((a) => keyOf(a) === keyOf(n)));
     return c ? (c.aliases?.find((a) => keyOf(a) === keyOf(n) && a.split(/\s+/).length === 1 && (shortCount.get(keyOf(a)) ?? 0) <= 1) ?? safeShort(c)) : n;
   };
-  const rules: NameRule[] = [];
+  const found: NameRule[] = [];
   for (const m of out.map ?? []) {
-    const from = str(m?.label, 40), to = str(m?.name);
+    const from = str(m?.label, 90), to = str(m?.name);
     if (!from || !to || keyOf(from) === keyOf(to)) continue;
-    rules.push({ from, to: shortOf(to), de: num(m?.de), ate: num(m?.ate) });
+    found.push({ from, to: shortOf(to), de: num(m?.de), ate: num(m?.ate) });
   }
+  const { ok: rules, refused } = splitRules(p, notes, found);
+  if (refused.length) ctx.log(`Elenco: ${refused.length} ligação(ões) recusada(s), os dois estão na mesma página: ${refused.slice(0, 6).map((r) => `"${r.from}" = ${r.to} (p${r.page})`).join('; ')}`);
   for (const w of out.wrong ?? []) {
     const from = str(w?.name), to = str(w?.to);
     if (from && to) rules.push({ from, to: shortOf(to), de: num(w?.de), ate: num(w?.ate) });
@@ -475,6 +564,7 @@ export async function consolidateCast(p: StudioProject, llm: LLMProvider, ctx: J
   const orphan = [
     ...(out.wrong ?? []).filter((w) => str(w?.name) && !str(w?.to)).map((w) => ({ name: str(w?.name), de: num(w?.de), ate: num(w?.ate) })),
     ...leaked.map((name) => ({ name })),
+    ...unproven.flatMap((name) => [name, castShort(all.find((c) => c.name === name)!)]).map((name) => ({ name })),
   ];
   const gone = neutralizeNames(p, notes, orphan);
   if (gone) ctx.log(`Elenco: ${[...new Set(orphan.map((o) => o.name))].join(', ')} não é desta obra; virou "ele" em ${gone} página(s)`);
@@ -594,14 +684,21 @@ export function portraitBank(p: StudioProject): { key: string; name: string; fil
 }
 function readBank(p: StudioProject): Bank {
   try {
-    return JSON.parse(fs.readFileSync(path.join(bankDir(p), 'index.json'), 'utf8')) as Bank;
+    const all = listProjects();
+    const bank = JSON.parse(fs.readFileSync(path.join(bankDir(p), 'index.json'), 'utf8')) as Bank;
+    return Object.fromEntries(Object.entries(bank).filter(([, v]) => canRead(p, v.from, all)));
   } catch {
     return {};
   }
 }
 function saveToBank(p: StudioProject, name: string, cell: string, score: number, force = false) {
   try {
-    const bank = readBank(p);
+    let bank: Bank = {};
+    try {
+      bank = JSON.parse(fs.readFileSync(path.join(bankDir(p), 'index.json'), 'utf8')) as Bank;
+    } catch {
+      /* primeiro retrato */
+    }
     const k = keyOf(name);
     if (!force && bank[k] && bank[k].score > score) return;
     fs.mkdirSync(bankDir(p), { recursive: true });
@@ -668,7 +765,7 @@ export async function portraitSheet(p: StudioProject, notes: Record<string, Page
     const img = sheetCache.get(key);
     return img ? { image: img, names } : null;
   }
-  const fontArg = process.platform === 'win32' && fs.existsSync('C:/Windows/Fonts/arialbd.ttf') ? "fontfile='C\\:/Windows/Fonts/arialbd.ttf':" : '';
+  const fontArg = boldFontArg();
   const cells: string[] = [];
   let own = 0;
   // nome único por chamada: os lotes leem em paralelo na mesma pasta temporária e um apagava o retrato do outro (EBUSY)

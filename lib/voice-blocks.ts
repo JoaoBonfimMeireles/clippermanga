@@ -12,7 +12,7 @@ import { audioDuration } from './media';
 import { cachedSpeechFile, GeminiQuotaError, synthesizeSpeech, synthesizeWith } from './voice';
 import { DEFAULT_VOICE, VOICES } from './voices';
 import { OFF_VOICE, referenceProfile, voiceDistance, voiceProfile, type VoiceProfile } from './voice-check';
-import { mapPool, PROBE_CONCURRENCY } from './pool';
+import { concurrency, mapPool, pool, PROBE_CONCURRENCY } from './pool';
 
 export interface NarrationItem {
   id: string;
@@ -177,14 +177,16 @@ async function narrateRaw(items: NarrationItem[], opts: BlockOpts): Promise<Narr
   // cortes podem errar; fala a fala o timbre é o da voz escolhida e não há corte nenhum. (Gemini segue em blocos: cota por chamada.)
   if (v.engine !== 'gemini') {
     opts.onNotice?.(`Narração fala a fala com ${v.name}: ${fresh.length} falas novas${todo.length > fresh.length ? `, ${todo.length - fresh.length} do cache` : ''} (uma voz só em todo o vídeo)`);
-    for (const [k, it] of fresh.entries()) {
-      opts.onProgress?.(k, fresh.length);
-      if (opts.signal?.aborted) throw new Error('cancelado');
+    // Edge não tem cota: várias falas de uma vez. As outras têm limite de chamadas simultâneas por plano: uma por vez, a não
+    // ser que o dono aumente (MANGA_VOICE_CONCURRENCY). O resultado é o mesmo: cada fala é uma chamada independente.
+    let done = 0;
+    opts.onProgress?.(0, fresh.length);
+    await pool(fresh, concurrency('MANGA_VOICE_CONCURRENCY', v.engine === 'edge' ? 4 : 1), async (it) => {
       const f = path.join(opts.workDir, `one_${it.id}.wav`);
       const dur = await synthesizeSpeech(it.text.trim(), f, { signal: opts.signal, voice: v.id, cacheDir: opts.cacheDir, onNotice: opts.onNotice });
       out.set(it.id, { file: f, dur });
-    }
-    opts.onProgress?.(fresh.length, fresh.length);
+      opts.onProgress?.(++done, fresh.length);
+    }, opts.signal);
     return out;
   }
   const blocks = planBlocks(fresh);

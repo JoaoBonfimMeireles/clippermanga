@@ -37,7 +37,7 @@ export function applyChapterLimit(p: StudioProject, n: number | undefined): numb
 /** O que uma parte nova herda da anterior da mesma obra (inclui o link de importação com {n}). */
 export const inheritFromPart = (src: StudioProject) =>
   Object.fromEntries(
-    (['context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'englishAudio', 'autoPaid', 'lastImportUrl', 'ytTitle'] as const)
+    (['context', 'format', 'narration', 'voice', 'subtitles', 'endSilence', 'endTalkPad', 'englishAudio', 'autoPaid', 'aiLevel', 'lastImportUrl', 'ytTitle'] as const)
       .filter((k) => src[k] !== undefined)
       .map((k) => [k, src[k]]),
   ) as Partial<StudioProject>;

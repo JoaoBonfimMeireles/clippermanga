@@ -14,18 +14,15 @@
     "jsx": "react-jsx",
     "incremental": true,
     "plugins": [{ "name": "next" }],
-    // Pacotes e dependências vêm do monorepo ../videos (sem symlinks: o disco é exFAT).
-    "typeRoots": ["../videos/node_modules/@types"],
     "types": ["node", "react", "react-dom"],
     "paths": {
       "@/*": ["./*"],
-      "@clipper/shared": ["../videos/packages/shared/src/index.ts"],
-      "@clipper/shared/server": ["../videos/packages/shared/src/server.ts"],
-      "@clipper/ai-providers": ["../videos/packages/ai-providers/src/index.ts"],
-      "@clipper/video-processing": ["../videos/packages/video-processing/src/index.ts"],
-      "@clipper/editing-planner": ["../videos/packages/editing-planner/src/index.ts"],
-      "@clipper/clip-selection": ["../videos/packages/clip-selection/src/index.ts"],
-      "*": ["../videos/node_modules/@types/*", "../videos/node_modules/*"]
+      "@clipper/shared": ["./packages/shared/src/index.ts"],
+      "@clipper/shared/server": ["./packages/shared/src/server.ts"],
+      "@clipper/ai-providers": ["./packages/ai-providers/src/index.ts"],
+      "@clipper/video-processing": ["./packages/video-processing/src/index.ts"],
+      "@clipper/editing-planner": ["./packages/editing-planner/src/index.ts"],
+      "@clipper/clip-selection": ["./packages/clip-selection/src/index.ts"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],

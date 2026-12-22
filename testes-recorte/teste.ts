@@ -1,5 +1,5 @@
 // Teste isolado de três jeitos de recortar, em 25 partes que o dono ajustou à mão. SÓ LÊ o projeto.
-// Uso (na pasta clippermanga, CLIPPER_ROOT=<monorepo videos>): node ../videos/node_modules/tsx/dist/cli.mjs testes-recorte/teste.ts
+// Uso (na pasta clippermanga): npx tsx testes-recorte/teste.ts
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

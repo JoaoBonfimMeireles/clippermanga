@@ -1,5 +1,5 @@
 // Projetos em <pasta do app>/projetos/<id>/ (project.json + páginas + vídeos renderizados em videos/).
-// Antes ficavam em ../videos/data/manga-studio: na primeira execução são movidos para cá (mesmo disco = instantâneo).
+// Antes ficavam em data/manga-studio: na primeira execução são movidos para cá (mesmo disco = instantâneo).
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';

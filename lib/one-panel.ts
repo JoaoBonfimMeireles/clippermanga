@@ -19,7 +19,7 @@ import type { Rect, Shot, StudioPage } from './types';
 
 const sharp = process
   .getBuiltinModule('node:module')
-  .createRequire(path.join(process.env.VIDEOS_DIR ? path.resolve(process.env.VIDEOS_DIR) : path.resolve(process.cwd(), '../videos'), 'node_modules', 'x.js'))('sharp') as typeof SharpType;
+  .createRequire(path.join(process.cwd(), 'node_modules', 'x.js'))('sharp') as typeof SharpType;
 
 type Box = [number, number, number, number]; // px da página
 type Gray = { data: Buffer; width: number; height: number };

@@ -15,8 +15,9 @@ import { jobLLM } from './ai-meter';
 import { cropMetrics } from './crop-quality';
 import { pendingEdits } from './learning';
 import { seriesKey } from './series';
+import { nameKey, workKey, type LinkRef } from './work-link';
 import { addPagesToTimeline, chaptersInOrder } from './timeline';
-import { projectDir, readProject, studioDir, updateProject } from './store';
+import { listProjects, projectDir, readProject, studioDir, updateProject } from './store';
 import type { JobCtx } from './jobs';
 import type { Shot, StudioPage, StudioProject } from './types';
 import { readJsonRetry, writeJsonAtomic } from './json-file';
@@ -333,9 +334,9 @@ export async function learnCutProfile(projectId: string, ctx: JobCtx, signal?: A
   const final = p.shots.filter((s) => pageIds.has(s.pageId));
   const base = readBaseline(projectId);
   const key = seriesKey(p);
-  const prof: CutProfile = readCutProfile(key) ?? { key, title: p.series?.trim() || p.title, tags: [], rules: [], tests: [], updatedAt: '' };
+  const prof: CutProfile = { ...(profileFor(p) ?? { tags: [], rules: [], tests: [], updatedAt: '' }), key, title: p.series?.trim() || p.title };
   const glob = readGlobalCuts();
-  const others = listCutProfiles().filter((o) => o.key !== key);
+  const others: CutProfile[] = []; // projeto independente: o perfil de uma obra não influencia o de outra
 
   const ids = new Set([...final.map((s) => s.id), ...base.map((s) => s.id)]);
   const { summary: edits } = pendingEdits(projectId, { fields: CUT_FIELDS, shotIds: ids, ignoreMark: true }); // o aprendizado geral do render já consumiu a marca: o perfil de cortes lê o log inteiro
@@ -437,36 +438,22 @@ export function finishTest(projectId: string): { released: number; locked: boole
 
 // ---------------------------------------------------------------- uso no prompt
 
-const norm = (tags: string[]) => new Set(tags.map((t) => t.toLowerCase()));
-/** Obras parecidas: 2+ tags em comum e metade das tags da menor. */
-function similar(a: CutProfile, all: CutProfile[]): CutProfile[] {
-  const A = norm(a.tags);
-  return all
-    .filter((o) => o.key !== a.key)
-    .map((o) => {
-      const B = norm(o.tags);
-      const shared = [...A].filter((t) => B.has(t)).length;
-      return { o, shared, score: shared / Math.max(1, Math.min(A.size, B.size)) };
-    })
-    .filter((x) => x.shared >= 2 && x.score >= 0.5)
-    .sort((x, y) => y.score - x.score)
-    .slice(0, 2)
-    .map((x) => x.o);
-}
-
 const line = (r: CutRule) => `- ${r.confidence === 'baixa' ? '(hipótese, aplique com cuidado) ' : ''}${r.text}`;
 
-/** Bloco do prompt da edição: regras globais de corte + peculiaridades desta obra + sugestões de obras parecidas. */
-export function cutsPrompt(p: Pick<StudioProject, 'title' | 'series'>, max = 3500): string {
-  const g = readGlobalCuts().rules;
-  const prof = readCutProfile(seriesKey(p));
-  const kin = prof ? similar(prof, listCutProfiles()) : [];
-  const inherited = kin.flatMap((o) => o.rules.filter((r) => r.confidence !== 'baixa').slice(0, 5).map((r) => ({ r, from: o.title }))).slice(0, 8);
-  if (!g.length && !prof?.rules.length && !inherited.length) return '';
+/** Perfil desta obra. O arquivo antigo (só pelo nome) serve se nenhum projeto sem ligação usa o mesmo nome. */
+function profileFor(p: LinkRef): CutProfile | null {
+  const own = readCutProfile(seriesKey(p));
+  if (own) return own;
+  const key = nameKey(p);
+  return listProjects().some((o) => o.id !== p.id && nameKey(o) === key && workKey(o) !== workKey(p)) ? null : readCutProfile(key);
+}
+
+/** Bloco do prompt da edição: só as peculiaridades desta obra. */
+export function cutsPrompt(p: LinkRef, max = 3500): string {
+  const prof = profileFor(p);
+  if (!prof?.rules.length) return '';
   const parts = [
-    g.length ? `REGRAS DE CORTE E DISPOSIÇÃO (valem para todas as obras; aprendidas nos testes do dono):\n${g.map(line).join('\n')}` : '',
     prof?.rules.length ? `PECULIARIDADES DESTA OBRA (${prof.title}; aprendidas no teste dos primeiros capítulos):\n${prof.rules.map(line).join('\n')}` : '',
-    inherited.length ? `OBRAS PARECIDAS (sugestão, vale se combinar com o que você vê nas páginas):\n${inherited.map((x) => `- (${x.from}) ${x.r.text}`).join('\n')}` : '',
   ].filter(Boolean);
   return `${parts.join('\n')}\nEssas regras NÃO afrouxam as regras duras de tamanho/qualidade do recorte.\n`.slice(0, max);
 }

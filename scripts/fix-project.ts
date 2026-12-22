@@ -3,7 +3,7 @@
 //     passa a mostrar a imagem da parte vizinha (a fala dela é mantida);
 //  2) recorte alto demais (tira/página inteira) → vira troca rápida entre os principais quadros da página (leitura);
 //  3) início de fala que repete o fim da anterior → tirado.
-// Uso: CLIPPER_ROOT=../videos tsx scripts/fix-project.ts <projectId> [--apply]
+// Uso: npx tsx scripts/fix-project.ts <projectId> [--apply]
 import fs from 'node:fs';
 import path from 'node:path';
 import { MANGA_SIZES } from '@clipper/shared';

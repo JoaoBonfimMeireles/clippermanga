@@ -9,8 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import type SharpType from 'sharp';
-// sharp fica no node_modules do monorepo ../videos (este app não tem node_modules próprio): carrega de lá em tempo de execução.
-const sharp = process.getBuiltinModule('node:module').createRequire(path.join(process.env.VIDEOS_DIR ? path.resolve(process.env.VIDEOS_DIR) : path.resolve(process.cwd(), '../videos'), 'node_modules', 'x.js'))('sharp') as typeof SharpType;
+// sharp é nativo: carrega do node_modules em tempo de execução, fora do empacotador.
+const sharp = process.getBuiltinModule('node:module').createRequire(path.join(process.cwd(), 'node_modules', 'x.js'))('sharp') as typeof SharpType;
 import { extractJson } from '@clipper/editing-planner';
 import { createMangaLLM } from './llm';
 import { omniBaseUrl, omniConfigured } from './omniroute';

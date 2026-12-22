@@ -63,9 +63,10 @@ export function supervise<T extends LLMProvider>(inner: T, makeReviewer: () => L
     if (req.tier === 'manager') return complete(req); // o próprio gestor não é revisado
     const key = keyOf(req.system);
     const label = clean(req.system, 70);
-    const lessons = readReviews()[key]?.lessons ?? [];
-    const system = lessons.length ? `${req.system}\n\nLIÇÕES DO GESTOR (erros que já apareceram nesta tarefa; não repita):\n${lessons.map((l) => `- ${l}`).join('\n')}` : req.system;
-    let out = await complete({ ...req, system });
+    // as lições daqui são de TODOS os projetos misturados: servem só para o painel, nunca entram em prompt (cada projeto é independente)
+    const lessons: string[] = [];
+    const system = req.system;
+    let out = await complete(req);
     const worker = `${inner.name}${req.tier === 'small' ? '/haiku' : ''}`;
     const count = (f: (w: WorkerStats) => void) => update(key, label, (m) => f((m.workers[worker] ??= { calls: 0, reviewed: 0, redone: 0 })));
     count((w) => w.calls++);

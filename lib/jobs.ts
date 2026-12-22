@@ -25,6 +25,8 @@ export interface JobCtx {
   paid?: PaidGate;
   /** Gerar roteiro e editar com IA: só Antigravity, sem a reserva do Claude. */
   noClaude?: boolean;
+  /** Modelo fixado no projeto para leitura e roteiro (project.aiLevel). */
+  aiLevel?: 'sonnet';
   /** Pausa o job e espera a resposta do usuário na tela (POST kind 'resume'). */
   pause?: (info: JobPause) => Promise<JobAnswer>;
 }
@@ -259,6 +261,7 @@ export function startJob(kind: JobInfo['kind'], projectId: string, run: (ctx: Jo
     },
     signal: ac.signal,
     noClaude: false,
+    aiLevel: ['import', 'script', 'context', 'hooks', 'polish'].includes(kind) ? peekProject(projectId)?.aiLevel : undefined,
     paid: {
       // lê o check na hora: marcado depois do processo começar também vale (senão ele fica parado na pergunta)
       allowed: () => job.paid === 'yes' || (job.paid !== 'no' && !!peekProject(projectId)?.autoPaid),

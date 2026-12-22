@@ -218,7 +218,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
   // partes apagadas pelo dono: ajusta as falas em volta do buraco antes de gerar a voz
   if (!opts.extra && p.narration === 'voice' && p.gaps?.length) {
     try {
-      if ((await smoothGaps(projectId, jobLLM(ctx), { log: ctx.log, signal })) > 0) {
+      if ((await smoothGaps(projectId, jobLLM({ ...ctx, aiLevel: readProject(projectId)?.aiLevel }), { log: ctx.log, signal })) > 0) {
         const fresh = new Map((readProject(projectId)?.shots ?? []).map((s) => [s.id, s] as const));
         for (const s of p.shots) {
           const f = fresh.get(s.id);
@@ -291,7 +291,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
       : new Map();
   const base = narrated.size ? 0.3 : 0; // parte da barra que já foi da narração
   // volume único em todas as falas (troca de fala/bloco sem salto de volume)
-  const gains = narrated.size ? await planSpeechGains(new Map([...narrated].map(([id, r]) => [id, r.file])), work, signal) : new Map<string, number>();
+  const gains = narrated.size ? await planSpeechGains(new Map([...narrated].map(([id, r]) => [id, r.file])), work, signal, path.join(ttsCache, 'lufs.json')) : new Map<string, number>();
   if (gains.size) ctx.log(`Volume: ${gains.size} fala(s) serão niveladas ao volume padrão`);
 
   const cutWords = (p.cutWords ?? []).filter((w) => w.trim());
@@ -312,7 +312,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
   fs.mkdirSync(segCache, { recursive: true });
   // TTS (cota/limite de chamadas) e Whisper (memória) não rodam em paralelo; o ffmpeg de cada parte, sim
   const oneAtATime = serial();
-  const conc = renderConcurrency(nvenc);
+  const conc = renderConcurrency();
   if (conc > 1 && p.shots.length > 1) ctx.log(`Renderizando até ${conc} partes ao mesmo tempo`);
   let finished = 0;
   const tick = (i: number, cached: boolean) => {
@@ -351,7 +351,7 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
     const audioSig = [pre?.file, mine?.file].filter((f): f is string => !!f && fs.existsSync(f)).map(fileHash).join(',') // mesmo sha1 do conteúdo, mas lembrado entre renders;
     const clean = [shot, ...(shot.extra ?? [])].some((v) => isClean(p.id, (pageById.get(v.pageId) ?? pg).file));
     const segKey = createHash('sha1')
-      .update(JSON.stringify({ v: 3, ...(clean ? { limpo: 1 } : {}), ...(isLast ? { endPad } : {}), ...(p.format === 'vertical' ? { vAss: 1, pn: (shot.impact ?? 5) >= 8 ? 1 : 0, ...(process.env.MANGA_SHORT_PARALLAX === '1' && i === 0 ? { par: 1 } : {}) } : {}),...([...cont].some(([k]) => k.startsWith(`${i}:`)) ? { cont: [...cont].filter(([k]) => k.startsWith(`${i}:`)) } : {}), ...(gains.get(shot.id) ? { gain: gains.get(shot.id) } : {}), W, H, sub: !!p.subtitles, nar: p.narration, voice: p.voice, page: [pg.file, pg.width, pg.height], audioSig, cut: hasCutWord(shot.text, cutWords) ? cutWords : [], s: { ...shot, id: undefined, kind: undefined, impact: undefined, newImage: undefined } }))
+      .update(JSON.stringify({ v: 3, ...(nvenc ? { enc: 'nvenc' } : {}) /* o vídeo é juntado sem recodificar: não mistura partes de codificadores diferentes */, ...(clean ? { limpo: 1 } : {}), ...(isLast ? { endPad } : {}), ...(p.format === 'vertical' ? { vAss: 1, pn: (shot.impact ?? 5) >= 8 ? 1 : 0, ...(process.env.MANGA_SHORT_PARALLAX === '1' && i === 0 ? { par: 1 } : {}) } : {}),...([...cont].some(([k]) => k.startsWith(`${i}:`)) ? { cont: [...cont].filter(([k]) => k.startsWith(`${i}:`)) } : {}), ...(gains.get(shot.id) ? { gain: gains.get(shot.id) } : {}), W, H, sub: !!p.subtitles, nar: p.narration, voice: p.voice, page: [pg.file, pg.width, pg.height], audioSig, cut: hasCutWord(shot.text, cutWords) ? cutWords : [], s: { ...shot, id: undefined, kind: undefined, impact: undefined, newImage: undefined } }))
       .digest('hex')
       .slice(0, 24);
     const cachedSeg = path.join(segCache, `${segKey}.mp4`);
@@ -395,7 +395,8 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
         const [b0, b1] = bgBandRange(v.bgBand);
         const bgCrop = b1 - b0 < 1 ? `crop=iw:trunc(ih*${(b1 - b0).toFixed(3)}/2)*2:0:trunc(ih*${b0.toFixed(3)}),` : '';
         const ox = Math.round(box.x * CW), oy = Math.round(box.y * CH);
-        await runFfmpeg(['-i', vimg, '-filter_complex', `[0:v]${crop},split[a][b];[a]${bgCrop}scale=${CW}:${CH}:force_original_aspect_ratio=increase,crop=${CW}:${CH},boxblur=30:3,eq=brightness=-0.15[bg];[b]scale=${fw}:${fh}:flags=lanczos[fg];[bg][fg]overlay=${ox}:${oy}`, '-frames:v', '1', '-q:v', '2', canvas], { signal });
+        // desfoca em 1/3 do tamanho (raio 10 no lugar de 30) e amplia: mesma aparência, com bem menos conta que desfocar em 2x
+        await runFfmpeg(['-i', vimg, '-filter_complex', `[0:v]${crop},split[a][b];[a]${bgCrop}scale=${CW / 3}:${CH / 3}:force_original_aspect_ratio=increase,crop=${CW / 3}:${CH / 3},boxblur=10:3,eq=brightness=-0.15,scale=${CW}:${CH}[bg];[b]scale=${fw}:${fh}:flags=lanczos[fg];[bg][fg]overlay=${ox}:${oy}`, '-frames:v', '1', '-q:v', '2', canvas], { signal });
       }
       prepared.push({ canvas, pan, vpg, v, adj, motion: ct?.motion ?? v.motion });
     }
@@ -517,7 +518,8 @@ async function renderProjectInner(projectId: string, ctx: JobCtx, signal: AbortS
       const style = `FontName=Arial,FontSize=${p.format === 'vertical' ? 13 : 20},Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=0,MarginV=${p.format === 'vertical' ? 60 : 28}`;
       vf += `,subtitles=sub_${n}.srt:force_style='${style}'`;
     }
-    vf += `[v];[${prepared.length}:a]apad,aformat=sample_rates=48000:channel_layouts=stereo[aud]`;
+    // silêncio só até o fim da parte: sem o limite o ffmpeg gerava áudio sem parar enquanto os quadros não ficavam prontos
+    vf += `[v];[${prepared.length}:a]apad=whole_dur=${D.toFixed(3)},aformat=sample_rates=48000:channel_layouts=stereo[aud]`;
     const imgIn = prepared.flatMap((x, k) => (parallaxFile && k === 0 ? ['-i', parallaxFile] : ['-framerate', String(FPS), '-i', x.canvas]));
     const seg = path.join(work, `seg_${n}.mp4`);
     const args = (venc: string[]) => [...imgIn, ...audioIn, '-filter_complex', vf, '-map', '[v]', '-map', '[aud]', ...venc, '-r', String(FPS), '-c:a', 'aac', '-b:a', '160k', '-t', D.toFixed(3), seg];

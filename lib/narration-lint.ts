@@ -16,6 +16,8 @@ export interface LintRow {
 
 /** Rótulos crus da leitura que nunca podem ir para a narração. */
 const RAW_LABEL = /\b(figurante|falante[- ]n[aã]o[- ]identificad[oa]|voz[- ]oculta|n[aã]o identificad[oa]|fora do quadro|voz[- ]de[- ]fora|personagem desconhecid[oa])\b/i;
+/** Gancho que conta antes da hora o que ainda vem. */
+const AHEAD = /(mal (sabia|imaginava|podia imaginar)|(era|seria|foi) (só|somente|apenas) o (começo|início)|cobraria (um|o seu|seu|caro)|(ainda )?(ia|iria) (me |nos |lhe )?(custar|cobrar|pagar) (muito )?caro|(ainda )?(ia|iria) (me )?mostrar o (seu )?pior|(eu )?(ainda )?não sabia que (isso|aquilo) (ia|iria|mudaria))/iu;
 const NAME_WORD = /\b\p{Lu}[\p{L}'-]{2,}\b/gu;
 const STOP_OPEN = /^(e|mas|só|então|aí|foi|quando|depois|agora|o|a|os|as|um|uma|eu|ele|ela)$/i;
 
@@ -49,6 +51,7 @@ export function lintNarration(rows: LintRow[], cast: CharacterEntry[], banned: s
     if (!t) return;
     if (protagonistIn3rdPerson(t, cast)) flag(i, '⚠ EU EM 3ª PESSOA');
     if (labelsByLooks(t)) flag(i, '⚠ ROUPA');
+    if (AHEAD.test(t) && i < rows.length - 1) flag(i, '⚠ ADIANTA A HISTÓRIA (termine no que já aconteceu)');
     if (RAW_LABEL.test(t)) flag(i, '⚠ RÓTULO DE LEITURA (troque pelo nome ou papel simples)');
     if (bannedRe?.test(t)) flag(i, '⚠ NOME DE OUTRA OBRA');
     // 3+ partes numa janela de 5 abrindo com as mesmas 2 palavras ("Só que", "Foi aí")

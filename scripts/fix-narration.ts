@@ -1,7 +1,7 @@
 // Corrige a narração olhando as páginas: protagonista contado como outra pessoa, gente identificada por roupa/cabelo,
 // falas atribuídas à pessoa errada. Só troca o texto (recortes e imagens ficam). Retoma de onde parou.
-// Uso (na pasta clippermanga, CLIPPER_ROOT=<monorepo videos>):
-//   node ../videos/node_modules/tsx/dist/cli.mjs scripts/fix-narration.ts <id>[:<fala inicial>[-<final>]] [...] [--paralelo=3]
+// Uso (na pasta clippermanga):
+//   npx tsx scripts/fix-narration.ts <id>[:<fala inicial>[-<final>]] [...] [--paralelo=3]
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

@@ -95,7 +95,7 @@ export async function framePass(projectId: string, ctx: JobCtx): Promise<string>
   if (!groups.length) return 'Encaixe nos quadros: nenhum recorte precisou mudar';
 
   // 2) a IA olha o recorte encaixado
-  const system = `${SYSTEM}${skillsPrompt('montador')}\n${learningPrompt()}${cutsPrompt(p)}`;
+  const system = `${SYSTEM}${skillsPrompt('montador')}\n${learningPrompt(p)}${cutsPrompt(p)}`;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'manga-framecheck-'));
   const judge = async (list: Group[], rectOf: (g: Group) => Rect, base: number, span: number) => {
     const out = new Map<Group, Verdict>();

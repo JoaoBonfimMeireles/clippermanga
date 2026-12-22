@@ -22,7 +22,7 @@ export type Boxes = Record<string, [number, number, number, number][]>;
 
 const sharp = process
   .getBuiltinModule('node:module')
-  .createRequire(path.join(process.env.VIDEOS_DIR ? path.resolve(process.env.VIDEOS_DIR) : path.resolve(process.cwd(), '../videos'), 'node_modules', 'x.js'))('sharp') as typeof SharpType;
+  .createRequire(path.join(process.cwd(), 'node_modules', 'x.js'))('sharp') as typeof SharpType;
 
 type Box = [number, number, number, number];
 type Gray = { data: Buffer; width: number; height: number };

@@ -1,5 +1,5 @@
 // Provedor de IA com reserva: usa os modelos GRÁTIS do OmniRoute primeiro e só vai para o provedor do app de cortes
-// (../videos, Configurações — na prática o Claude) quando todos os grátis estão esgotados por mais tempo do que vale
+// (config/app-settings.json, Configurações — na prática o Claude) quando todos os grátis estão esgotados por mais tempo do que vale
 // esperar. Se o OmniRoute não estiver configurado, usa direto o provedor do app.
 //
 // Ordem de cada chamada:
@@ -32,6 +32,8 @@ export interface MangaLLMOptions {
   paidGate?: { allowed(): boolean; denied(): boolean; ask(): void };
   /** Etapa que usa só o Antigravity (gerar roteiro e editar com IA): sem cota, espera; não usa o Claude do usuário. */
   noClaude?: boolean;
+  /** Projeto fixado num modelo do Claude (project.aiLevel): toda chamada vai nele, sem OmniRoute, Google, Haiku ou Opus. */
+  level?: 'sonnet';
 }
 
 const envNum = (k: string): number | undefined => {
@@ -314,7 +316,7 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
   const omniActive = omniConfigured();
   const agyActive = agy != null;
 
-  if (!omniActive && !agyActive) {
+  if (!omniActive && !agyActive && !opts.level) {
     const app = makeBackup();
     if (!app) throw new Error('Configure o Antigravity, OmniRoute ou um provedor de IA no app de cortes');
     if (opts.paidBackup === false) throw new Error('OmniRoute não configurado e o provedor do app é pago (reserva paga desativada nesta etapa)');
@@ -323,8 +325,8 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
   }
 
   const omni = omniActive ? createOmniRouteLLM() : null;
-  let backup: LLMProvider | null | undefined;
-  let current: LLMProvider = agyActive && process.env.MANGA_ANTIGRAVITY_AS_BACKUP !== '1' ? agy : (omni ?? agy!);
+  let backup: LLMProvider | null | undefined = opts.level ? createLLM({ ...getAppSettings(), aiProvider: 'claude-code', claudeCodeModel: opts.level }, 'edit') : undefined;
+  let current: LLMProvider = backup ? backup : agyActive && process.env.MANGA_ANTIGRAVITY_AS_BACKUP !== '1' ? agy : (omni ?? agy!);
   let downUntil = 0; // OmniRoute fora do ar: só re-testa depois disso
   let claudeUntil = 0; // reserva em uso: segue nela até aqui sem testar os grátis
   let paidCalls = 0;
@@ -490,6 +492,12 @@ function createRawLLM(opts: MangaLLMOptions): MangaLLM {
         }
         return backup ? tracked('claude', () => useBackup(r, `Claude pessoal (${roleModel})`)) : null;
       };
+
+      if (opts.level) {
+        const out = await claudeCall({ ...req, tier: undefined, readModel: opts.level }, opts.level);
+        if (out == null) throw new Error('Este projeto está fixado no Claude (Sonnet) para leitura e roteiro, mas o Claude não está disponível');
+        return out;
+      }
 
       // Modo escolhido no header (lib/ai-mode.ts): uma das duas assinaturas acabou e o usuário migrou tudo para a outra.
       const mode = getAiMode();

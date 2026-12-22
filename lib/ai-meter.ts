@@ -123,8 +123,8 @@ export function meter(llm: LLMProvider): MeteredLLM {
 }
 
 /** Provedor do job (OmniRoute → reserva do app de cortes), com avisos no log e medidor de uso. */
-export function jobLLM(ctx: Pick<JobCtx, 'log' | 'paid' | 'noClaude'>): MeteredLLM {
-  const llm = createMangaLLM({ paidGate: ctx.paid, noClaude: ctx.noClaude });
+export function jobLLM(ctx: Pick<JobCtx, 'log' | 'paid' | 'noClaude' | 'aiLevel'>): MeteredLLM {
+  const llm = createMangaLLM({ paidGate: ctx.paid, noClaude: ctx.noClaude, level: ctx.aiLevel });
   if (!llm) throw new Error('Configure um provedor de IA (OMNIROUTE_API_KEY no .env ou Configurações do app de cortes)');
   llm.onNotice = ctx.log;
   return meter(llm);
